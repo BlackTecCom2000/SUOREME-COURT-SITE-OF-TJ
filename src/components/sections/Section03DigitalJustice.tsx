@@ -4,10 +4,11 @@ import {
   ArrowUpRight, 
   BookOpen, 
   ShieldCheck, 
-  X
+  X,
 } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { JusticeStoryNavigator, JusticeStage } from '../symbols/JusticeStoryNavigator';
 import { JusticeStoryTimeline } from '../symbols/JusticeStoryTimeline';
 import { JudicialActPreview } from '../symbols/JudicialActPreview';
@@ -21,6 +22,8 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
   onOpenActs,
 }) => {
   const { language, t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   const [activeStage, setActiveStage] = useState<JusticeStage>('themis');
   const [storyModalOpen, setStoryModalOpen] = useState(false);
 
@@ -40,7 +43,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               <div className="flex items-center gap-3">
                 <span className="tracking-widest text-theme-gold font-semibold">( 03 )</span>
                 <span className="text-theme-textMuted">[ 003 / 008 ]</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse ml-1" />
+                <span className={`w-1.5 h-1.5 rounded-full bg-cyan-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
                 <span className="text-2xs text-theme-textMuted tracking-wider uppercase">
                   {language === 'tj' ? 'АДОЛАТИ РАҚАМӢ ВА САНАДҲОИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE EXPERIENCE' : 'ЦИФРОВОЕ ПРАВОСУДИЕ'}
                 </span>
@@ -217,6 +220,37 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           </div>
 
         </div>
+
+        {/* Three justice pillars — quick insight chips */}
+        <Reveal delay={300}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                title: language === 'tj' ? 'БеғаразӢ' : language === 'en' ? 'Impartiality' : 'Беспристрастность',
+                desc: language === 'tj' ? 'Баробари ҳама дар назди қонун' : language === 'en' ? 'Equality before the law' : 'Равенство перед законом',
+                symbol: 'Themis',
+              },
+              {
+                title: language === 'tj' ? 'МувазоНАТ' : language === 'en' ? 'Equilibrium' : 'Равновесие',
+                desc: language === 'tj' ? 'Дақиқи баҳои далелҳо ва ҳуқуқ' : language === 'en' ? 'Exact weighing of evidence' : 'Точная оценка доказательств',
+                symbol: 'Scales',
+              },
+              {
+                title: language === 'tj' ? 'Қувваи санад' : language === 'en' ? 'Legal force' : 'Законная сила',
+                desc: language === 'tj' ? 'Қатъияти қарори баровардашуда' : language === 'en' ? 'Finality of judgment' : 'Окончательность решения',
+                symbol: 'Gavel',
+              },
+            ].map((p) => (
+              <div key={p.title} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+                <div className="font-mono text-[10px] text-theme-gold uppercase tracking-wider font-bold">
+                  {p.symbol}
+                </div>
+                <h4 className="text-sm font-semibold text-theme-text">{p.title}</h4>
+                <p className="text-xs text-theme-textSec leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Bottom Interactive Story Path Timeline */}
         <Reveal delay={350}>
