@@ -57,6 +57,9 @@ export const en = {
     adminDesc: 'Adjudication of administrative offenses and public law disputes.',
     militaryName: 'Military Collegium',
     militaryDesc: 'Judicial proceedings concerning military personnel and military justice bodies.',
+    statAccess: 'Access to justice',
+    statCourts: 'Courts in network',
+    statDays: 'Response time',
   },
 
   // Section 03: Digital Justice & Hammer

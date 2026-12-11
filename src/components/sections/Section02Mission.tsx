@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, BookOpen, Shield, Users, Gavel, Scale } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 interface Section02MissionProps {
   onOpenAbout: () => void;
@@ -13,6 +14,8 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
   onOpenCollegium,
 }) => {
   const { t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
 
   const collegiums = [
     {
@@ -67,7 +70,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 02 )</span>
               <span className="text-theme-textMuted">[ 002 / 008 ]</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-theme-gold animate-pulse ml-1" />
+              <span className={`w-1.5 h-1.5 rounded-full bg-theme-gold ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase">
                 {t('mission.badge')}
               </span>
@@ -99,8 +102,41 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
           </div>
         </Reveal>
 
+        {/* Collegium purpose stats row */}
+        <Reveal delay={340}>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                label: t('mission.statAccess'),
+                value: '100%',
+                accent: 'text-theme-gold',
+              },
+              {
+                label: t('mission.statCourts'),
+                value: '75',
+                accent: 'text-cyan-600 dark:text-cyan-400',
+              },
+              {
+                label: t('mission.statDays'),
+                value: '3',
+                accent: 'text-emerald-600 dark:text-emerald-400',
+              },
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1"
+              >
+                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
         {/* 5 Judicial Collegiums Grid */}
-        <Reveal delay={300}>
+        <Reveal delay={400}>
           <div className="font-mono text-xs text-theme-textMuted uppercase tracking-wider mb-4">
             {t('mission.collegiumsTitle')}
           </div>
@@ -122,7 +158,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
                       </div>
                       <ArrowUpRight
                         size={14}
-                        className="text-theme-textMuted group-hover:text-theme-gold group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"
+                        className="text-theme-textMuted group-hover:text-theme-gold group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-[transform,color]"
                       />
                     </div>
                     <h3 className="font-medium text-sm sm:text-base text-theme-text mb-2">
