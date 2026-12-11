@@ -3,6 +3,7 @@ import { Reveal } from '../Reveal';
 import { MapPin, Phone, Mail, ArrowUpRight, BookOpen } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useGlobalSync } from '../../hooks/useGlobalSync';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 interface Section10SupremeCourtProps {
   onOpenNews: () => void;
@@ -23,6 +24,8 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
   onOpenContacts,
 }) => {
   const { language, t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -54,7 +57,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
           <div className="flex items-center gap-3 font-mono text-theme-textSec text-xs mb-4">
             <span className="tracking-widest text-theme-gold font-semibold">( J )</span>
             <span className="text-theme-textMuted">[ 010 / 010 ]</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-2" />
+            <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ml-2 ${motionOff ? '' : 'animate-pulse'}`} />
             <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
               {t('contacts.badge')}
             </span>
@@ -140,7 +143,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                 <button
                   type="button"
                   onClick={onOpenContacts}
-                  className="w-full py-3.5 rounded-full glass border-theme-border hover:border-theme-gold hover:text-theme-text font-mono text-xs uppercase tracking-wider text-theme-textSec flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-3.5 rounded-full glass border-theme-border hover:border-theme-gold hover:text-theme-text font-mono text-xs uppercase tracking-wider text-theme-textSec flex items-center justify-center gap-2 transition-[border-color,color]"
                 >
                   <span>{t('contacts.ctaAllContacts')}</span>
                   <ArrowUpRight size={14} />
@@ -179,7 +182,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                       <div
                         key={item.id}
                         onClick={onOpenNews}
-                        className="group p-4 rounded-xl glass-nest border hover:border-theme-gold transition-all cursor-pointer shadow-xs"
+                        className="group p-4 rounded-xl glass-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs"
                       >
                         <div className="flex items-center justify-between text-2xs font-mono text-theme-textMuted mb-1">
                           <span>{new Date(item.published_at).toLocaleDateString()}</span>
@@ -205,6 +208,33 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
           </Reveal>
         </div>
 
+        {/* Court statistics — trust signals */}
+        <Reveal delay={450}>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                label: language === 'tj' ? 'Хизматрасони' : language === 'en' ? 'Services' : 'Услуги',
+                value: '12',
+                accent: 'text-theme-gold',
+              },
+              {
+                label: language === 'tj' ? 'Баро сохт' : language === 'en' ? 'Available' : 'Доступно',
+                value: '24/7',
+                accent: 'text-emerald-600 dark:text-emerald-400',
+              },
+              {
+                label: language === 'tj' ? 'Вилоятҳо' : language === 'en' ? 'Regions' : 'Регионы',
+                value: '5',
+                accent: 'text-cyan-600 dark:text-cyan-400',
+              },
+            ].map((s) => (
+              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
 
       {/* Final Institutional Statement */}
