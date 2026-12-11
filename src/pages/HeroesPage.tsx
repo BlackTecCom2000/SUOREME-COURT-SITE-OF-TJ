@@ -6,6 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { HeroImage } from '../components/HeroImage';
 import { HERO_CATEGORIES, heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
+import { Reveal } from '../components/Reveal';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
   language === 'tj' ? tj : language === 'en' ? en : ru;
@@ -98,27 +99,30 @@ export const HeroesPage: React.FC = () => {
         items={[{ label: L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan') }]}
       />
 
-      <div data-cinematic-stage="page" className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-8">
-        <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-          <span className="tracking-widest text-theme-gold font-semibold">( 09 )</span>
-          <span className="text-theme-textMuted">[ 009 / 009 ]</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-theme-gold ml-1" aria-hidden="true" />
+      <Reveal delay={100}>
+        <div data-cinematic-stage="page" className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-8">
+          <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+            <span className="tracking-widest text-theme-gold font-semibold">( 09 )</span>
+            <span className="text-theme-textMuted">[ 009 / 009 ]</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-theme-gold ml-1" aria-hidden="true" />
+          </div>
+          <h1 className="public-section-title type-glass text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
+            {L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan')}
+          </h1>
+          <p className="text-theme-textSec text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
+            {L(
+              language,
+              'Биографии шахсониятҳои таърихӣ, давлатӣ, илмӣ ва фарҳангии Тоҷикистон. Ҳар як маълумот бо манбаъи расмӣ ва истиноди манбаъ оварда шудааст.',
+              'Биографии исторических, государственных, научных и культурных деятелей Таджикистана. Каждый материал сопровождается официальными источниками и указанием первоисточника.',
+              'Biographies of historical, state, scientific and cultural figures of Tajikistan. Every entry carries its official sources and the original reference.'
+            )}
+          </p>
         </div>
-        <h1 className="public-section-title type-glass text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
-          {L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan')}
-        </h1>
-        <p className="text-theme-textSec text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
-          {L(
-            language,
-            'Биографии шахсониятҳои таърихӣ, давлатӣ, илмӣ ва фарҳангии Тоҷикистон. Ҳар як маълумот бо манбаъи расмӣ ва истиноди манбаъ оварда шудааст.',
-            'Биографии исторических, государственных, научных и культурных деятелей Таджикистана. Каждый материал сопровождается официальными источниками и указанием первоисточника.',
-            'Biographies of historical, state, scientific and cultural figures of Tajikistan. Every entry carries its official sources and the original reference.'
-          )}
-        </p>
-      </div>
+      </Reveal>
 
       {/* Filters */}
-      <div className="glass glass-card rounded-2xl border p-4 sm:p-5 mb-8 space-y-4">
+      <Reveal delay={200}>
+        <div className="glass glass-card rounded-2xl border p-4 sm:p-5 mb-8 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
           <label className="relative flex-1">
             <span className="sr-only">
@@ -204,71 +208,81 @@ export const HeroesPage: React.FC = () => {
           })}
         </div>
       </div>
+      </Reveal>
 
       {error && (
-        <p role="status" className="glass glass-card rounded-xl border border-theme-gold/30 p-4 text-sm text-theme-textSec mb-6">
-          {error}
-        </p>
+        <Reveal delay={300}>
+          <p role="status" className="glass glass-card rounded-xl border border-theme-gold/30 p-4 text-sm text-theme-textSec mb-6">
+            {error}
+          </p>
+        </Reveal>
       )}
 
       {loading && rows.length === 0 && (
-        <p className="text-sm text-theme-textMuted font-mono" role="status">
-          {L(language, 'Бор мешавад…', 'Загрузка…', 'Loading…')}
-        </p>
+        <Reveal delay={400}>
+          <p className="text-sm text-theme-textMuted font-mono" role="status">
+            {L(language, 'Бор мешавад…', 'Загрузка…', 'Loading…')}
+          </p>
+        </Reveal>
       )}
 
       {!loading && rows.length === 0 && (
-        <div className="glass glass-card rounded-2xl border p-10 text-center">
-          <Landmark size={26} className="mx-auto text-theme-gold mb-3" aria-hidden="true" />
-          <p className="text-theme-textSec text-sm">
-            {L(
-              language,
-              'Дар ин база маълумот ёфт нашуд.',
-              'В этой базе пока нет записей.',
-              'No entries in this base yet.'
-            )}
-          </p>
-        </div>
+        <Reveal delay={400}>
+          <div className="glass glass-card rounded-2xl border p-10 text-center">
+            <Landmark size={26} className="mx-auto text-theme-gold mb-3" aria-hidden="true" />
+            <p className="text-theme-textSec text-sm">
+              {L(
+                language,
+                'Дар ин база маълумот ёфт нашуд.',
+                'В этой базе пока нет записей.',
+                'No entries in this base yet.'
+              )}
+            </p>
+          </div>
+        </Reveal>
       )}
 
       {loading && rows.length === 0 && (
-        /* Skeleton cards keep the footer below the fold while the archive is
-           fetched, so the page does not jump when the real cards arrive
-           (that jump was worth 0.42 CLS). */
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <li key={i} className="glass glass-card rounded-2xl border overflow-hidden animate-pulse">
-              <div className="aspect-[4/5] bg-theme-surface/40" />
-              <div className="p-5 space-y-2">
-                <div className="h-3 w-2/3 rounded bg-theme-surface/50" />
-                <div className="h-3 w-full rounded bg-theme-surface/40" />
-                <div className="h-3 w-1/2 rounded bg-theme-surface/30" />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <Reveal delay={400}>
+          {/* Skeleton cards keep the footer below the fold while the archive is
+             fetched, so the page does not jump when the real cards arrive
+             (that jump was worth 0.42 CLS). */}
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <li key={i} className="glass glass-card rounded-2xl border overflow-hidden animate-pulse">
+                <div className="aspect-[4/5] bg-theme-surface/40" />
+                <div className="p-5 space-y-2">
+                  <div className="h-3 w-2/3 rounded bg-theme-surface/50" />
+                  <div className="h-3 w-full rounded bg-theme-surface/40" />
+                  <div className="h-3 w-1/2 rounded bg-theme-surface/30" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       )}
 
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-h-[60vh] content-start">
-        {rows.map((row) => {
-          const name =
-            (language === 'tj' ? row.name_tj : language === 'en' ? row.name_en : row.name_ru) || row.name_ru;
-          const profession =
-            (language === 'tj' ? row.profession_tj : language === 'en' ? row.profession_en : row.profession_ru) || '';
-          const years = yearsOf(row);
-          const official = !!row.is_official_hero;
-          const portraitNote =
-            (language === 'tj'
-              ? row.portrait_note_tj
-              : language === 'en'
-                ? row.portrait_note_en
-                : row.portrait_note_ru) || '';
-          return (
-            <li key={row.id}>
-              <Link
-                to={`/heroes/${row.slug}`}
-                className="group block h-full glass glass-card rounded-2xl border overflow-hidden hover:border-theme-gold/50 transition-colors"
-              >
+      <Reveal delay={500}>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-h-[60vh] content-start">
+          {rows.map((row) => {
+            const name =
+              (language === 'tj' ? row.name_tj : language === 'en' ? row.name_en : row.name_ru) || row.name_ru;
+            const profession =
+              (language === 'tj' ? row.profession_tj : language === 'en' ? row.profession_en : row.profession_ru) || '';
+            const years = yearsOf(row);
+            const official = !!row.is_official_hero;
+            const portraitNote =
+              (language === 'tj'
+                ? row.portrait_note_tj
+                : language === 'en'
+                  ? row.portrait_note_en
+                  : row.portrait_note_ru) || '';
+            return (
+              <li key={row.id}>
+                <Link
+                  to={`/heroes/${row.slug}`}
+                  className="group block h-full glass glass-card rounded-2xl border overflow-hidden hover:border-theme-gold/50 transition-[border-color]"
+                >
                 {/* Portraits are mostly 3:4 (photographs, banknote crops); a
                     short wide frame would zoom them into the top of a head. */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-theme-bg/40">
@@ -302,7 +316,7 @@ export const HeroesPage: React.FC = () => {
                     <ScrollText size={12} aria-hidden="true" />
                     <span className="truncate">{heroCategoryLabel(row.category || 'other', language)}</span>
                   </div>
-                  <h2 className="font-serif text-xl leading-tight text-theme-text group-hover:text-theme-gold transition-colors">
+                  <h2 className="font-serif text-xl leading-tight text-theme-text group-hover:text-theme-gold transition-[color]">
                     {name}
                   </h2>
                   {profession && <p className="text-sm text-theme-textSec mt-1.5 leading-snug">{profession}</p>}
@@ -314,7 +328,8 @@ export const HeroesPage: React.FC = () => {
             </li>
           );
         })}
-      </ul>
+        </ul>
+      </Reveal>
     </div>
   );
 };

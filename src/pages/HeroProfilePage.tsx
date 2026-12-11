@@ -4,6 +4,7 @@ import { ArrowLeft, Award, BookOpen, Calendar, Images, Landmark, MapPin, ScrollT
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { Reveal } from '../components/Reveal';
 import { HeroImage } from '../components/HeroImage';
 import { heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
 
@@ -149,15 +150,18 @@ export const HeroProfilePage: React.FC = () => {
 
   return (
     <div className="site-container px-4 sm:px-8 md:px-12 py-10 text-theme-text">
-      <Breadcrumbs
-        items={[
-          { label: L(language, 'Қаҳрамони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan'), to: '/heroes' },
-          { label: name },
-        ]}
-      />
+      <Reveal delay={100}>
+        <Breadcrumbs
+          items={[
+            { label: L(language, 'Қаҳрамони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan'), to: '/heroes' },
+            { label: name },
+          ]}
+        />
+      </Reveal>
 
-        {/* The biography arrives from the API after the first paint; the
-            reserved height keeps the footer from jumping when it lands. */}
+      {/* The biography arrives from the API after the first paint; the
+          reserved height keeps the footer from jumping when it lands. */}
+      <Reveal delay={200}>
         <div className="min-h-[70vh]">
           <article className="grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         {/* Portrait / identity */}
@@ -363,7 +367,7 @@ export const HeroProfilePage: React.FC = () => {
                   <li key={r.id}>
                     <Link
                       to={`/heroes/${r.slug}`}
-                      className="block glass glass-card rounded-xl border p-4 hover:border-theme-gold/50 transition-colors"
+                      className="block glass glass-card rounded-xl border p-4 hover:border-theme-gold/50 transition-[border-color]"
                     >
                       <p className="font-serif text-base text-theme-text">
                         {(language === 'tj' ? r.name_tj : language === 'en' ? r.name_en : r.name_ru) || r.name_ru}
@@ -388,6 +392,7 @@ export const HeroProfilePage: React.FC = () => {
           </div>
         </article>
         </div>
+      </Reveal>
     </div>
   );
 };
