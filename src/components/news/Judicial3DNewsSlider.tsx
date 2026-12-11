@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Play, Pause, Calendar, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import {
   Slider3DConfig,
   Slider3DSlide,
@@ -54,6 +55,10 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
 }) => {
   const { language: ctxLanguage } = useLanguage();
   const { isDark: ctxDark } = useTheme();
+  // Low-end devices and reduced-motion users: no autoplay, no pointer tilt
+  // (the tilt writes React state on every pointermove).
+  const { isReducedMotion, tier } = useDeviceCapability();
+  const motionOff = isReducedMotion || tier === 'low-end';
 
   const language = previewLanguage || ctxLanguage || 'tj';
   const isDark = previewDark !== undefined ? previewDark : ctxDark;
@@ -178,13 +183,13 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
 
   // Autoplay timer
   useEffect(() => {
-    if (!config.autoplay || !isPlaying || isDragging || total <= 1 || (config.pauseOnHover && isHovered)) {
+    if (motionOff || !config.autoplay || !isPlaying || isDragging || total <= 1 || (config.pauseOnHover && isHovered)) {
       return;
     }
     const intervalSec = Math.max(2, config.interval || 6);
     const interval = setInterval(nextSlide, intervalSec * 1000);
     return () => clearInterval(interval);
-  }, [isPlaying, isDragging, total, nextSlide, config.autoplay, config.interval, config.pauseOnHover, isHovered]);
+  }, [motionOff, isPlaying, isDragging, total, nextSlide, config.autoplay, config.interval, config.pauseOnHover, isHovered]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -213,7 +218,7 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
       setDragDistance(e.clientX - dragStartX);
     }
     // Subtle parallax tilt on hover
-    if (config.tiltEnabled && sliderRef.current) {
+    if (config.tiltEnabled && !motionOff && sliderRef.current) {
       const rect = sliderRef.current.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -477,7 +482,7 @@ const toReadableTitle = (text: string): string => {
               }}
               className={`
                 absolute w-[92%] overflow-hidden cursor-pointer
-                border transition-all duration-500 ease-out will-change-transform group
+                border transition-[transform,opacity,border-color,background-color,box-shadow] duration-500 ease-out will-change-transform group
                 ${!isCenter ? 'border-white/10 hover:border-white/30' : ''}
                 ${getCardThemeClasses(isCenter)}
               `}
@@ -497,6 +502,9 @@ const toReadableTitle = (text: string): string => {
                 <img
                   src={item.image}
                   alt={title}
+                  loading={isCenter ? 'eager' : 'lazy'}
+                  decoding="async"
+                  draggable={false}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   style={{ opacity: `${(100 - (config.imageOverlayOpacity ?? 40)) / 100}` }}
                 />

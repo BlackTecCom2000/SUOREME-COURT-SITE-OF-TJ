@@ -253,10 +253,14 @@ export const Section08Heroes: React.FC = () => {
                               aria-selected={d === index}
                               aria-label={`${L.name} — ${pad(d)}`}
                               onClick={() => jump(d)}
-                              className={`tap-target h-2 rounded-full transition-all duration-300 ${
-                                d === index ? 'w-7 bg-theme-gold' : 'w-2 bg-theme-textMuted/50 hover:bg-theme-textMuted'
-                              }`}
-                            />
+                              className="tap-target group h-2 w-7 rounded-full bg-theme-textMuted/20 overflow-hidden"
+                            >
+                              <span
+                                className={`block h-full w-full rounded-full origin-left transition-[transform,background-color] duration-300 ${
+                                  d === index ? 'scale-x-100 bg-theme-gold' : 'scale-x-[0.29] bg-theme-textMuted/50 group-hover:bg-theme-textMuted'
+                                }`}
+                              />
+                            </button>
                           ))}
                         </div>
                       </div>

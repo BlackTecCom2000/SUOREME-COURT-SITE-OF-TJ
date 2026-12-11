@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useDeviceCapability } from '../context/DeviceCapabilityContext';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -8,6 +9,14 @@ interface RevealProps {
   priority?: boolean;
 }
 
+/**
+ * Scroll reveal.
+ *
+ * PERF: only `opacity` and `transform` are animated (compositor-only). The old
+ * entrance also transitioned `filter: blur()`, which repaints the element every
+ * frame and is the first thing to stutter on a low-end machine. Reduced-motion
+ * users and the low-end device tier get the final state immediately.
+ */
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
@@ -15,11 +24,16 @@ export const Reveal: React.FC<RevealProps> = ({
   as = 'div',
   priority = false,
 }) => {
-  const [isVisible, setIsVisible] = useState(priority);
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const skipMotion = isReducedMotion || tier === 'low-end';
+  const [isVisible, setIsVisible] = useState(priority || skipMotion);
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (priority) return;
+    if (priority || skipMotion) {
+      setIsVisible(true);
+      return;
+    }
 
     const element = ref.current;
     if (!element) return;
@@ -40,7 +54,7 @@ export const Reveal: React.FC<RevealProps> = ({
     return () => {
       observer.disconnect();
     };
-  }, [priority]);
+  }, [priority, skipMotion]);
 
   const Component = as;
 
@@ -55,14 +69,20 @@ export const Reveal: React.FC<RevealProps> = ({
     );
   }
 
-  // PERF: animate opacity + transform + temporary blur ONLY (never
-  // transition-all). The blur is part of the entrance and resolves to 0.
+  if (skipMotion) {
+    return (
+      <Component ref={ref as any} className={`reveal ${className}`}>
+        {children}
+      </Component>
+    );
+  }
+
   return (
     <Component
       ref={ref as any}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible ? 'translate-y-0 scale-100 opacity-100 blur-0' : 'translate-y-8 scale-[0.985] opacity-0 blur-md will-change-transform'
+      className={`reveal transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 will-change-transform'
       } ${className}`}
     >
       {children}

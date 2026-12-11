@@ -23,7 +23,7 @@ export const RegionalStats: React.FC<RegionalStatsProps> = ({
   const districtLabel = language === 'tj' ? 'Суди ноҳия' : language === 'en' ? 'District courts' : 'Районные суды';
 
   const card = (active: boolean) => ({
-    className: `flex-1 rounded-[10px] border p-2.5 flex items-center gap-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-[1px] min-h-[64px] ${
+    className: `flex-1 rounded-[10px] border p-2.5 flex items-center gap-2.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 cursor-pointer hover:-translate-y-[1px] min-h-[64px] ${
       active
         ? 'shadow-[0_0_25px_rgba(0,0,0,0.12)]'
         : 'bg-white/[0.02] hover:bg-white/[0.05]'

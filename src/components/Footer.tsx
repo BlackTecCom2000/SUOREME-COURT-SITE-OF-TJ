@@ -350,7 +350,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
         type="button"
         aria-label={language === 'en' ? 'Back to top' : language === 'tj' ? 'Ба боло' : 'Наверх'}
         onClick={scrollToTop}
-        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 w-11 h-11 rounded-full glass border border-theme-border flex items-center justify-center text-theme-textSec hover:text-theme-gold hover:border-theme-gold shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-all duration-300 ${showTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
+        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 w-11 h-11 rounded-full glass border border-theme-border flex items-center justify-center text-theme-textSec hover:text-theme-gold hover:border-theme-gold shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-[opacity,transform,color,border-color] duration-300 ${showTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
       >
         <ArrowUp size={18} />
       </button>

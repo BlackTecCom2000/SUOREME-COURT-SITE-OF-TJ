@@ -236,7 +236,7 @@ const { isDark, revealToggle } = useThemeReveal();
                             <button
                               type="button"
                               onClick={() => scrollTo(item.id)}
-                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-theme-bg/80 border border-transparent hover:border-theme-gold/30 transition-all group flex items-center justify-between"
+                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-theme-bg/80 border border-transparent hover:border-theme-gold/30 transition-[background-color,border-color] group flex items-center justify-between"
                             >
                               <div className="min-w-0 pr-1 flex items-center gap-2">
                                 <Icon size={13} className="text-theme-gold shrink-0" />

@@ -5,6 +5,7 @@ import { FileText, ArrowUpRight, CheckCircle2, Newspaper, ExternalLink } from 'l
 import { useLanguage } from '../../context/LanguageContext';
 import { JudicialNewsHub } from '../news/JudicialNewsHub';
 import { useGlobalSync } from '../../hooks/useGlobalSync';
+import { PRESIDENT_MESSAGE } from '../../data/portalLinks';
 
 interface Section06JudicialInformationProps {
   onOpenActs: () => void;
@@ -37,6 +38,17 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
   useEffect(() => { refetchNews06(); }, []);
   useGlobalSync(refetchNews06, 5000);
 
+  const presidentLabel =
+    language === 'tj' ? 'Паёмҳои Президент' : language === 'en' ? 'Messages of the President' : 'Послания Президента';
+  const presidentAlt =
+    language === 'tj'
+      ? 'Эмомалӣ Раҳмон, Президенти Ҷумҳурии Тоҷикистон'
+      : language === 'en'
+        ? 'Emomali Rahmon, President of the Republic of Tajikistan'
+        : 'Эмомали Рахмон, Президент Республики Таджикистан';
+  const leaderLabel =
+    language === 'tj' ? 'Пешвои миллат' : language === 'en' ? 'Leader of the Nation' : 'Лидер нации';
+
   return (
     <section
       id="information"
@@ -45,29 +57,67 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
     >
 
       <div className="site-container relative z-10 space-y-16">
-        {/* Section Header with Liquid Glass UI Pod */}
+        {/* Section Header with Liquid Glass UI Pod + Presidential Messages */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-8">
-            <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-              <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
-              <span className="text-theme-textMuted">[ 001 / 008 ]</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
-              <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
-                {t('acts.badge')}
-              </span>
+          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-5xl mb-8">
+            <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+                  <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
+                  <span className="text-theme-textMuted">[ 001 / 008 ]</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
+                  <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
+                    {t('acts.badge')}
+                  </span>
+                </div>
+
+                <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text hero-blur-in" style={{ animationDelay: '0.15s' }}>
+                  {t('acts.title1')}{' '}
+                  <span className="italic font-light text-theme-gold">
+                    {t('acts.title1Italic')}
+                  </span>{' '}
+                  {t('acts.title2')}
+                </h2>
+
+                <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-3xl hero-blur-in" style={{ animationDelay: '0.3s' }}>
+                  {t('acts.description')}
+                </p>
+              </div>
+
+              {/* Presidential messages: portrait + caption, whole card is the link. */}
+              <a
+                href={PRESIDENT_MESSAGE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={presidentLabel}
+                className="group mx-auto block w-full max-w-[16rem] shrink-0 rounded-xl outline-none sm:mx-0 sm:w-44 md:w-48 focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              >
+                <div className="relative overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
+                  <img
+                    src="/images/heroes/rahmon.jpg"
+                    alt={presidentAlt}
+                    width={320}
+                    height={427}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                  <span className="absolute left-2 top-2 rounded border border-theme-gold/40 bg-black/35 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-theme-gold">
+                    {leaderLabel}
+                  </span>
+                </div>
+                <div className="mt-3 text-center sm:text-left">
+                  <p className="text-sm font-semibold text-theme-text transition-colors group-hover:text-theme-gold">
+                    {presidentLabel}
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted transition-colors group-hover:text-theme-gold">
+                    president.tj
+                    <ArrowUpRight size={11} />
+                  </span>
+                </div>
+              </a>
             </div>
-
-            <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text hero-blur-in" style={{ animationDelay: '0.15s' }}>
-              {t('acts.title1')}{' '}
-              <span className="italic font-light text-theme-gold">
-                {t('acts.title1Italic')}
-              </span>{' '}
-              {t('acts.title2')}
-            </h2>
-
-            <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-3xl hero-blur-in" style={{ animationDelay: '0.3s' }}>
-              {t('acts.description')}
-            </p>
           </div>
         </Reveal>
 
@@ -95,7 +145,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                   <Reveal key={act.id} delay={200 + i * 50} className="flex-1">
                     <div
                       onClick={onOpenActs}
-                      className="group p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-all duration-200 cursor-pointer relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 h-full"
+                      className="group p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 h-full"
                     >
                       <div>
                         <div className="flex items-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">
@@ -158,7 +208,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                   <Reveal key={item.id} delay={250 + idx * 60} className="flex-1">
                     <div
                       onClick={onOpenNews}
-                      className="group p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-all duration-200 cursor-pointer relative overflow-hidden h-full"
+                      className="group p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden h-full"
                     >
                       <div className="flex items-center justify-between font-mono text-2xs text-theme-textMuted mb-1.5">
                         <span className="text-theme-gold font-semibold">ПРЕСС-ЦЕНТР</span>

@@ -254,7 +254,7 @@ export const CourtSitePage: React.FC = () => {
                   href={tile.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col items-center justify-center text-center gap-3 p-4 sm:p-5 rounded-2xl border border-theme-gold/40 glass bg-gradient-to-b from-theme-gold/20 via-theme-surface to-theme-surface hover:border-theme-gold hover:-translate-y-1 transition-all h-full min-h-[150px] sm:min-h-[170px] shadow-theme-card"
+                  className="group flex flex-col items-center justify-center text-center gap-3 p-4 sm:p-5 rounded-2xl border border-theme-gold/40 glass bg-gradient-to-b from-theme-gold/20 via-theme-surface to-theme-surface hover:border-theme-gold hover:-translate-y-1 transition-[transform,border-color,box-shadow] h-full min-h-[150px] sm:min-h-[170px] shadow-theme-card"
                 >
                   <span className="p-3 rounded-full border border-theme-gold/50 bg-theme-gold/15 text-theme-gold group-hover:bg-theme-gold group-hover:text-black transition-colors">
                     <tile.icon size={26} />
@@ -268,7 +268,7 @@ export const CourtSitePage: React.FC = () => {
             <Reveal delay={240}>
               <a
                 href="#court-hearings"
-                className="group flex flex-col items-center justify-center text-center gap-3 p-4 sm:p-5 glass glass-card hover:border-theme-gold hover:-translate-y-1 transition-all h-full min-h-[150px] sm:min-h-[170px]"
+                className="group flex flex-col items-center justify-center text-center gap-3 p-4 sm:p-5 glass glass-card hover:border-theme-gold hover:-translate-y-1 transition-[transform,border-color,box-shadow] h-full min-h-[150px] sm:min-h-[170px]"
               >
                 <span className="p-3 rounded-full border border-theme-border text-theme-textSec group-hover:border-theme-gold group-hover:text-theme-gold transition-colors">
                   <Scale size={26} />
