@@ -4,12 +4,15 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '../Reveal';
 import { useHeroes } from '../../hooks/useHeroes';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 const AUTOPLAY_MS = 9000;
 const SWIPE_PX = 50;
 
 export const Section08Heroes: React.FC = () => {
   const { language } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   // The archive lives in the CMS; the curated static file is the fallback.
   const HEROES = useHeroes();
   const [index, setIndex] = useState(0);
@@ -38,7 +41,7 @@ export const Section08Heroes: React.FC = () => {
   // and for 30s after any manual navigation. The timer itself advances
   // silently (no quiet reset) so the 9s cadence resumes afterwards.
   useEffect(() => {
-    if (paused || modalOpen) return;
+    if (paused || modalOpen || motionOff) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const wait = Math.max(0, quietUntil.current - Date.now());
     const t = window.setTimeout(function tick() {
@@ -83,7 +86,7 @@ export const Section08Heroes: React.FC = () => {
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 08 )</span>
               <span className="text-theme-textMuted">[ 008 / 008 ]</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-theme-gold animate-pulse ml-1" />
+              <span className={`w-1.5 h-1.5 rounded-full bg-theme-gold ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
             </div>
             <h2 className="public-section-title type-glass text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 text-theme-text">
               {kicker}
@@ -269,6 +272,34 @@ export const Section08Heroes: React.FC = () => {
                 </article>
               );
             })}
+          </div>
+        </Reveal>
+
+        {/* Heroes stats row — scale and reach signals */}
+        <Reveal delay={450}>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                label: language === 'tj' ? 'Қаҳрамонон' : language === 'en' ? 'Heroes' : 'Герои',
+                value: String(total),
+                accent: 'text-theme-gold',
+              },
+              {
+                label: language === 'tj' ? 'Эсороҳои адабиётӣ' : language === 'en' ? 'Literary schools' : 'Литературные школы',
+                value: '29',
+                accent: 'text-cyan-600 dark:text-cyan-400',
+              },
+              {
+                label: language === 'tj' ? 'Асaroиҳо' : language === 'en' ? 'Works' : 'Произведения',
+                value: '100+',
+                accent: 'text-emerald-600 dark:text-emerald-400',
+              },
+            ].map((s) => (
+              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>
