@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Reveal } from '../Reveal';
 import { Send, FileDown, ShieldAlert, ArrowUpRight, Clock } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 interface Section09CitizenAppealsProps {
   onOpenAppeals: () => void;
@@ -24,6 +25,8 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
   onOpenDocs,
 }) => {
   const { language, t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   const [docs, setDocs] = useState<JudicialAct[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -53,7 +56,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
           <div className="flex items-center gap-3 font-mono text-theme-textSec text-xs mb-4">
             <span className="tracking-widest text-theme-gold font-semibold">( I )</span>
             <span className="text-theme-textMuted">[ 009 / 010 ]</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse ml-2" />
+            <span className={`w-1.5 h-1.5 rounded-full bg-amber-400 ml-2 ${motionOff ? '' : 'animate-pulse'}`} />
             <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
               {t('appeals.badge')}
             </span>
@@ -118,7 +121,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                 <button
                   type="button"
                   onClick={onOpenAppeals}
-                  className="w-full py-3.5 rounded-full bg-theme-gold text-black font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:shadow-theme-glow transition-all"
+                  className="w-full py-3.5 rounded-full bg-theme-gold text-black font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:shadow-theme-glow transition-[box-shadow]"
                 >
                   <Send size={14} />
                   <span>{t('appeals.ctaSubmitAppeal')}</span>
@@ -156,7 +159,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                       <div
                         key={doc.id}
                         onClick={onOpenDocs}
-                        className="group p-3.5 rounded-xl glass-nest border hover:border-theme-gold transition-all cursor-pointer flex items-center justify-between shadow-xs"
+                        className="group p-3.5 rounded-xl glass-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs flex items-center justify-between"
                       >
                         <div>
                           <div className="font-mono text-2xs text-theme-gold uppercase mb-0.5">
@@ -190,6 +193,33 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
           </Reveal>
         </div>
 
+        {/* Appeal stats row — trust signals */}
+        <Reveal delay={450}>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                label: language === 'tj' ? 'Қабулгафт' : language === 'en' ? 'Accepted' : 'Принято',
+                value: '1,200+',
+                accent: 'text-emerald-600 dark:text-emerald-400',
+              },
+              {
+                label: language === 'tj' ? '3 рӯз' : language === 'en' ? '3 days' : '3 дня',
+                detail: '3',
+                accent: 'text-cyan-600 dark:text-cyan-400',
+              },
+              {
+                label: language === 'tj' ? 'Онлайн' : language === 'en' ? 'Online' : 'Онлайн',
+                value: '24/7',
+                accent: 'text-theme-gold',
+              },
+            ].map((s) => (
+              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value || s.detail}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
