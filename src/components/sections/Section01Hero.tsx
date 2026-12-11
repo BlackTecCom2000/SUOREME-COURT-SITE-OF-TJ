@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ShieldCheck, Sparkles, FileText } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ShieldCheck, Sparkles, FileText, Clock } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { InteractiveProcessFlow } from '../digital-court/InteractiveProcessFlow';
 
 interface Section01HeroProps {
@@ -16,6 +17,8 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
   onScrollNext,
 }) => {
   const { language, t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   // Glass surfaces stay in normal document flow so their backdrop remains
   // stable while the page scrolls.
   // Live portal counters — real /api/stats only, never hardcoded.
@@ -57,7 +60,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
             <div className="flex items-center gap-3">
               <span className="tracking-widest text-theme-gold font-semibold">( 06 )</span>
               <span className="text-theme-textMuted">[ 006 / 008 ]</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
+              <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                 {language === 'tj' ? 'ПЛАТФОРМАИ РАҚАМИИ АДОЛАТИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE PLATFORM' : 'ЦИФРОВАЯ СУДЕБНАЯ ПЛАТФОРМА'}
               </span>
@@ -173,24 +176,24 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                   <span className="text-xs text-theme-textMuted uppercase block">
                     {language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды'}
                   </span>
-                  <span className="text-lg font-bold text-theme-text" aria-live="polite">
-                    {liveStats ? liveStats.courts : '…'}
+                  <span className="text-lg font-bold text-theme-text stat-value animate-pulse" aria-live="polite">
+                    {liveStats ? liveStats.courts : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
                   </span>
                 </div>
                 <div>
                   <span className="text-xs text-theme-textMuted uppercase block">
                     {language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Acts' : 'Акты'}
                   </span>
-                  <span className="text-lg font-bold text-theme-gold" aria-live="polite">
-                    {liveStats ? liveStats.acts : '…'}
+                  <span className="text-lg font-bold text-theme-gold stat-value animate-pulse" aria-live="polite">
+                    {liveStats ? liveStats.acts : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
                   </span>
                 </div>
                 <div>
                   <span className="text-xs text-theme-textMuted uppercase block">
                     {language === 'tj' ? 'Маҷлисҳо' : language === 'en' ? 'Hearings' : 'Заседания'}
                   </span>
-                  <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400" aria-live="polite">
-                    {liveStats ? liveStats.hearings : '…'}
+                  <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400 stat-value animate-pulse" aria-live="polite">
+                    {liveStats ? liveStats.hearings : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
                   </span>
                 </div>
               </div>
@@ -207,8 +210,39 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
         </div>
       </div>
 
+      {/* Hero advantage cards — three trust signals under the counters */}
+      <Reveal delay={520}>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          {[
+            {
+              icon: ShieldCheck,
+              title: language === 'tj' ? 'Ҳимояи электронии' : language === 'en' ? 'E-signature protection' : 'Защита ЭЦП',
+              desc: language === 'tj' ? 'Ҳуҷҷатҳо бо имзои рақамӣ ва 256-bit шифрҳо' : language === 'en' ? 'E-signature + 256-bit encryption' : 'Электронная подпись + 256-битное шифрование',
+            },
+            {
+              icon: Clock,
+              title: language === 'tj' ? 'Ҷавоб 3 рӯз' : language === 'en' ? '3-day response' : 'Ответ за 3 дня',
+              desc: language === 'tj' ? 'Расмӣ ҷавоб ба давоми 3 рӯзи корӣ' : language === 'en' ? 'Official response within 3 business days' : 'Официальный ответ в течение 3 рабочих дней',
+            },
+            {
+              icon: ArrowUpRight,
+              title: language === 'tj' ? 'Онлайн ба ҳама вақт' : language === 'en' ? 'Online 24/7' : 'Онлайн круглосуточно',
+              desc: language === 'tj' ? 'Парвандаҳоро дар ҳама вақт баррасӣ кунед' : language === 'en' ? 'Track cases anytime, anywhere' : 'Отслеживайте дела в любое время',
+            },
+          ].map((card) => (
+            <div key={card.title} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+              <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
+                <card.icon size={18} />
+              </div>
+              <h4 className="text-sm font-semibold text-theme-text">{card.title}</h4>
+              <p className="text-xs text-theme-textSec leading-relaxed">{card.desc}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
       {/* Bottom Scroll Down trigger — glass pill */}
-      <div className="px-5 sm:px-8 md:px-12 max-w-7xl mx-auto w-full mt-4 flex justify-between items-center text-xs font-mono text-theme-textMuted glass glass-card rounded-full px-5 sm:px-6 py-2.5">
+      <div className="px-5 sm:px-8 md:px-12 max-w-7xl mx-auto w-full mt-8 flex justify-between items-center text-xs font-mono text-theme-textMuted glass glass-card rounded-full px-5 sm:px-6 py-2.5">
         <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
         <button
           type="button"
@@ -216,7 +250,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
           className="tap-target flex items-center gap-1.5 text-theme-textSec hover:text-theme-gold transition-colors"
         >
           <span>{language === 'tj' ? 'Ба пеш' : language === 'en' ? 'Explore' : 'Исследовать'}</span>
-          <ArrowDown size={13} className="text-theme-gold animate-bounce" />
+          <ArrowDown size={13} className={`text-theme-gold ${motionOff ? '' : 'animate-bounce'}`} />
         </button>
       </div>
       </div>

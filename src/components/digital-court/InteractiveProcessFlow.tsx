@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { 
   FileText, 
   Binary, 
@@ -28,8 +29,10 @@ export interface ProcessStep {
 
 export const InteractiveProcessFlow: React.FC = () => {
   const { language } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   const [activeStep, setActiveStep] = useState<number>(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(true);
+  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(!motionOff);
 
   const steps: ProcessStep[] = [
     {
@@ -115,18 +118,22 @@ export const InteractiveProcessFlow: React.FC = () => {
 
   return (
     <div 
-      className="relative glass glass-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-all duration-300 hover:border-theme-borderHover"
+      className="relative glass glass-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
       {/* Decorative Glow Spots */}
-      <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-theme-gold/10 blur-3xl pointer-events-none" />
-      <div className="absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+      {!motionOff && (
+        <>
+          <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-theme-gold/10 blur-3xl pointer-events-none" />
+          <div className="absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+        </>
+      )}
 
       {/* Top Header info */}
       <div className="flex items-center justify-between border-b border-theme-border/40 pb-4 mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <div className={`w-2 h-2 rounded-full bg-emerald-400 ${motionOff ? '' : 'animate-ping'}`} />
           <span className="font-mono text-xs tracking-wider uppercase text-theme-text font-semibold flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-theme-gold" />
             {language === 'tj' ? 'РАВАНДИ РАҚАМИИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE PIPELINE' : 'ЦИФРОВОЙ СУДЕБНЫЙ ПРОЦЕСС'}
@@ -166,7 +173,7 @@ export const InteractiveProcessFlow: React.FC = () => {
                 setActiveStep(idx);
                 setIsAutoPlaying(false);
               }}
-              className={`group relative flex flex-col items-center justify-center p-2 sm:p-3 rounded-xl transition-all duration-300 text-center ${
+              className={`group relative flex flex-col items-center justify-center p-2 sm:p-3 rounded-xl transition-[background-color,border-color,color,box-shadow,transform] duration-300 text-center ${
                 isActive
                   ? 'bg-theme-gold text-black shadow-lg shadow-theme-gold/20 scale-[1.03]'
                   : isPassed
