@@ -8,6 +8,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useDeviceCapability } from '../context/DeviceCapabilityContext';
 import { pickTri } from '../sites/types';
 import {
   ShelfBook,
@@ -19,6 +20,7 @@ import {
 } from '../components/digital-court/LawBookshelf';
 import { FoliantReader } from '../components/digital-court/FoliantReader';
 import { DiamondCatalog } from '../components/library/DiamondCatalog';
+import { Reveal } from '../components/Reveal';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './LibraryPage.css';
 
@@ -27,6 +29,8 @@ const L = (language: string, tj: string, ru: string, en: string) =>
 
 export const LibraryPage: React.FC = () => {
   const { language } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   usePageMeta(
     L(language, 'Китобхонаи электронии суд', 'Электронная библиотека суда', 'Electronic Court Library')
   );
@@ -270,7 +274,8 @@ export const LibraryPage: React.FC = () => {
     <div className="elib">
       {/* Top bar */}
       <header className="elib-topbar">
-        <div className="elib-topbar-inner">
+        <Reveal delay={100}>
+          <div className="elib-topbar-inner">
           <Link to="/" className="elib-back" aria-label={L(language, 'Ба саҳифаи асосӣ', 'На главную', 'Back to home')}>
             <ArrowLeft size={15} />
             <span className="elib-back-text">SUD.TJ</span>
@@ -370,10 +375,40 @@ export const LibraryPage: React.FC = () => {
             )}
           </div>
         </div>
+      </Reveal>
       </header>
 
+      {/* Library stats — trust signals */}
+      <Reveal delay={300}>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-full">
+          {[
+            {
+              label: language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Documents' : 'Документы',
+              value: String(filtered.length),
+              accent: 'text-theme-gold',
+            },
+            {
+              label: language === 'tj' ? 'Категорияҳо' : language === 'en' ? 'Categories' : 'Категории',
+              value: String(DOC_KINDS.length),
+              accent: 'text-cyan-600 dark:text-cyan-400',
+            },
+            {
+              label: language === 'tj' ? 'Забонҳо' : language === 'en' ? 'Languages' : 'Языки',
+              value: '3',
+              accent: 'text-emerald-600 dark:text-emerald-400',
+            },
+          ].map((s) => (
+            <div key={s.label} className="glass glass-card p-6 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+              <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+              <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
       {/* Body — diamond catalog like CodePen */}
-      <div className="elib-body !max-w-none !p-0 !overflow-hidden" style={{ display: 'block', height: 'calc(100dvh - 112px)' }}>
+      <Reveal delay={400}>
+        <div className="elib-body !max-w-none !p-0 !overflow-hidden" style={{ display: 'block', height: 'calc(100dvh - 112px)' }}>
         {/* Mobile doc picker */}
         <div className="elib-mobilepick !block sm:!hidden">
           <select
@@ -395,7 +430,7 @@ export const LibraryPage: React.FC = () => {
 
         {/* Reader overlay */}
         {selected && (
-          <div className="fixed inset-0 z-40 flex flex-col bg-black/78 backdrop-blur-[6px]" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) setSelectedKey(null); }}>
+          <div className={`fixed inset-0 z-40 flex flex-col bg-black/78 ${motionOff ? '' : 'backdrop-blur-[6px]'}`} role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) setSelectedKey(null); }}>
             <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4 md:p-6">
               <div className="max-w-[980px] mx-auto">
                 <div className="flex items-center justify-between gap-3 mb-3">
@@ -444,6 +479,7 @@ export const LibraryPage: React.FC = () => {
           </div>
         )}
       </div>
+      </Reveal>
     </div>
   );
 };
