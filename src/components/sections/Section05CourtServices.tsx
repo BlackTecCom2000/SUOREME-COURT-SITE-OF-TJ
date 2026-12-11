@@ -9,8 +9,10 @@ import {
   ShieldCheck,
   CheckCircle2,
   LibraryBig,
+  Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 interface Section05CourtServicesProps {
   onOpenService: (serviceKey: string) => void;
@@ -24,6 +26,8 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
   onOpenDocs,
 }) => {
   const { language, t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
   const [calcClaimSum, setCalcClaimSum] = useState<string>('');
   const [calculatedDuty, setCalculatedDuty] = useState<number | null>(null);
 
@@ -96,7 +100,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 05 )</span>
               <span className="text-theme-textMuted">[ 005 / 008 ]</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse ml-1" />
+              <span className={`w-1.5 h-1.5 rounded-full bg-cyan-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                 {t('eservices.badge')}
               </span>
@@ -129,7 +133,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       document.getElementById('legislative-library')?.scrollIntoView({ behavior: 'smooth' });
                     } else onOpenService(item.id);
                   }}
-                  className="group p-5 glass glass-card sheen press-tactile hover:border-theme-gold transition-all duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[180px] relative overflow-hidden"
+                  className="group p-5 glass glass-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[180px] relative overflow-hidden"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -162,6 +166,42 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
             );
           })}
         </div>
+
+        {/* Service Guarantees row — trust signals under the service cards */}
+        <Reveal delay={520}>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-full">
+            {[
+              {
+                icon: ShieldCheck,
+                label: language === 'tj' ? 'Шифрбутӣ' : language === 'en' ? 'Encrypted' : 'Зашифровано',
+                detail: '256-bit',
+              },
+              {
+                icon: Clock,
+                label: language === 'tj' ? 'Ба ҳама вақт' : language === 'en' ? '24/7 access' : 'Доступ круглосуточно',
+                detail: '7/24',
+              },
+              {
+                icon: CheckCircle2,
+                label: language === 'tj' ? 'Верифация' : language === 'en' ? 'Verified' : 'Верифицировано',
+                detail: 'QR',
+              },
+              {
+                icon: Sparkles,
+                label: language === 'tj' ? 'Бинзабат' : language === 'en' ? 'Impartial' : 'Беспристрастно',
+                detail: 'AI-free',
+              },
+            ].map((g) => (
+              <div key={g.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-start gap-1.5">
+                <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
+                  <g.icon size={16} />
+                </div>
+                <span className="font-mono text-xs text-theme-text">{g.label}</span>
+                <span className="font-mono text-2xs text-theme-textMuted">{g.detail}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
 
         {/* Integrated Lower Block: Live State Duty Calculator & Internet Reception */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
