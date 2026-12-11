@@ -33,7 +33,7 @@ export const MilitaryCourtButton: React.FC<MilitaryCourtButtonProps> = ({
         else onSelect(court);
       }}
       aria-pressed={selected}
-      className="w-full flex items-center gap-2.5 px-3 py-3 min-h-[48px] rounded-[10px] border text-left transition-all duration-200 cursor-pointer group hover:-translate-y-[1px] mt-2"
+      className="w-full flex items-center gap-2.5 px-3 py-3 min-h-[48px] rounded-[10px] border text-left transition-[background-color,border-color,transform] duration-200 cursor-pointer group hover:-translate-y-[1px] mt-2"
       style={
         selected
           ? { borderColor: accent, background: `color-mix(in srgb, ${accent} 12%, transparent)` }
@@ -50,7 +50,7 @@ export const MilitaryCourtButton: React.FC<MilitaryCourtButtonProps> = ({
       <span className="flex-1 min-w-0 text-[13px] font-medium text-[var(--jm-text)] leading-snug" style={{ opacity: dimmed ? 0.35 : 1 }}>
         {name}
       </span>
-      <ChevronRight size={14} className="shrink-0 text-[var(--jm-muted)] group-hover:translate-x-0.5 transition-all" />
+      <ChevronRight size={14} className="shrink-0 text-[var(--jm-muted)] group-hover:translate-x-0.5 transition-[transform,color]" />
     </button>
   );
 };

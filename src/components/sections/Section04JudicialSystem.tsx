@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useGlobalSync } from '../../hooks/useGlobalSync';
+import { Reveal } from '../Reveal';
 import {
   REGIONAL_CLUSTERS,
   SUPREME_COURT_NODE,
@@ -19,7 +20,7 @@ interface Section04JudicialSystemProps {
 export const Section04JudicialSystem: React.FC<Section04JudicialSystemProps> = ({
   onOpenService,
 }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourt, setSelectedCourt] = useState<CourtNodeData | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
@@ -143,6 +144,34 @@ export const Section04JudicialSystem: React.FC<Section04JudicialSystemProps> = (
           onResetFilters={handleResetFilters}
           onOpenImmersive={() => setIsImmersiveOpen(true)}
         />
+
+        {/* Courts network stats — trust signals */}
+        <Reveal delay={300}>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                label: language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды',
+                value: String(allCourtsList.length),
+                accent: 'text-theme-gold',
+              },
+              {
+                label: language === 'tj' ? 'Вилоятҳо' : language === 'en' ? 'Regions' : 'Регионы',
+                value: '5',
+                accent: 'text-cyan-600 dark:text-cyan-400',
+              },
+              {
+                label: language === 'tj' ? 'Онлайн' : language === 'en' ? 'Online' : 'Онлайн',
+                value: '24/7',
+                accent: 'text-emerald-600 dark:text-emerald-400',
+              },
+            ].map((s) => (
+              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
 
         {/* 6. CONTEXT HUBS AREA: INTEGRATED COURT / REGION / SUPREME COURT PANEL */}
         {isSupremeCourtSelected && (

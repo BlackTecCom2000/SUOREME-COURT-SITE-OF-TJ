@@ -119,7 +119,7 @@ export const RegionalCourtPanel: React.FC<RegionalCourtPanelProps> = ({
       aria-label={title}
       onMouseEnter={() => onHover(cluster.id)}
       onMouseLeave={() => onHover(null)}
-      className={`w-full rounded-[18px] border judmap-panel p-3.5 sm:p-4 flex flex-col gap-2.5 transition-all duration-300 jm-enter ${expanded ? '' : 'self-start'}`}
+      className={`w-full rounded-[18px] border judmap-panel p-3.5 sm:p-4 flex flex-col gap-2.5 transition-[transform,border-color,box-shadow] duration-300 jm-enter ${expanded ? '' : 'self-start'}`}
       style={{
         borderColor: selected ? accent : undefined,
         opacity: muted ? 0.45 : 1,

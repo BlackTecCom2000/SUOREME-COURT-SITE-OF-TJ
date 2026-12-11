@@ -8,7 +8,7 @@ interface TopCourtNavigationProps {
 }
 
 const cardBase =
-  'relative rounded-[18px] glass glass-card border p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2 transition-all duration-200 min-h-[118px] judmap-card-enter sheen press-tactile overflow-hidden';
+  'relative rounded-[18px] glass glass-card border p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2 transition-[transform,border-color,box-shadow] duration-200 min-h-[118px] judmap-card-enter sheen press-tactile overflow-hidden';
 
 export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
   onSelectSupreme,
