@@ -1,7 +1,16 @@
 import React from 'react';
 import { Reveal } from '../Reveal';
-import { MapPin, Phone, Mail, ArrowUpRight, Calendar, ShieldCheck } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ArrowUpRight,
+  Calendar,
+  ShieldCheck,
+  Clock,
+} from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 interface Section07ContactsProps {
   onOpenContacts: () => void;
@@ -11,6 +20,8 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
   onOpenContacts,
 }) => {
   const { language, t } = useLanguage();
+  const { tier, isReducedMotion } = useDeviceCapability();
+  const motionOff = tier === 'low-end' || isReducedMotion;
 
   return (
     <section
@@ -26,7 +37,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 07 )</span>
               <span className="text-theme-textMuted">[ 007 / 008 ]</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
+              <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                 {t('contacts.badge')}
               </span>
@@ -159,6 +170,46 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
           </div>
 
         </div>
+
+        {/* Quick-contact chips — fast paths to the court */}
+        <Reveal delay={450}>
+          <div className="mt-8 flex flex-wrap gap-3 max-w-full">
+            {[
+              {
+                icon: MapPin,
+                label: language === 'tj' ? 'Манзили рӋсмӣ' : language === 'en' ? 'Official address' : 'Официальный адрес',
+                value: t('contacts.cityCountry'),
+              },
+              {
+                icon: Phone,
+                label: language === 'tj' ? 'Гуруҳӣ' : language === 'en' ? 'Hotline' : 'Горячая линия',
+                value: '+992 (37) 233-14-15',
+              },
+              {
+                icon: Mail,
+                label: language === 'tj' ? 'Почта' : language === 'en' ? 'E-mail' : 'Электронная почта',
+                value: 'info@sud.tj',
+              },
+              {
+                icon: Clock,
+                label: language === 'tj' ? 'Иловати офис' : language === 'en' ? 'Office hours' : 'Часы работы офиса',
+                value: '09:00 – 18:00',
+              },
+            ].map((c) => (
+              <a
+                key={c.label}
+                href={c.icon === Mail ? 'mailto:info@sud.tj' : c.icon === Phone ? 'tel:+992372331415' : '#'}
+                target={c.icon === Mail || c.icon === Phone ? '_self' : '_blank'}
+                rel={c.icon === Mail || c.icon === Phone ? undefined : 'noopener noreferrer'}
+                className="glass glass-card px-4 py-2.5 rounded-xl border border-theme-gold/30 flex items-center gap-2 font-mono text-2xs text-theme-text group-hover:text-theme-gold transition-colors cursor-pointer shrink-0"
+              >
+                <c.icon size={14} className="shrink-0 text-theme-gold" />
+                <span className="font-medium">{c.label}</span>
+                <span className="text-theme-textMuted">{c.value}</span>
+              </a>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
