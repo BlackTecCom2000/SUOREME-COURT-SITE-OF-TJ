@@ -5,7 +5,7 @@ import { DigitalThemis } from '../symbols/DigitalThemis';
 import { DigitalJusticeScales } from '../symbols/DigitalJusticeScales';
 
 export const Section04ThemisScales: React.FC = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <section
@@ -78,6 +78,34 @@ export const Section04ThemisScales: React.FC = () => {
             </Reveal>
           </div>
         </div>
+
+        {/* Justice principles stats — trust signals */}
+        <Reveal delay={450}>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+            {[
+              {
+                label: language === 'tj' ? 'Бес们гаро' : language === 'en' ? 'Impartiality' : 'Беспристрастность',
+                value: '100%',
+                accent: 'text-theme-gold',
+              },
+              {
+                label: language === 'tj' ? 'Мувазанат' : language === 'en' ? 'Equilibrium' : 'Равновесие',
+                value: '50/50',
+                accent: 'text-cyan-600 dark:text-cyan-400',
+              },
+              {
+                label: language === 'tj' ? 'Қатъият' : language === 'en' ? 'Finality' : 'Окончательность',
+                value: 'Законная сила',
+                accent: 'text-emerald-600 dark:text-emerald-400',
+              },
+            ].map((s) => (
+              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
