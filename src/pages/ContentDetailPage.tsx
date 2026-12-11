@@ -75,7 +75,7 @@ export const ContentDetailPage: React.FC = () => {
         ]}
       />
       <Reveal>
-        <Link to="/" className="inline-flex items-center gap-2 font-mono text-xs text-theme-textSec hover:text-theme-gold transition-colors mb-6">
+        <Link to="/" className="inline-flex items-center gap-2 font-mono text-xs text-theme-textSec hover:text-theme-gold transition-[color] mb-6">
           <ArrowLeft size={14} />
           <span>SUD.TJ</span>
         </Link>
@@ -182,7 +182,7 @@ export const ContentDetailPage: React.FC = () => {
                     <li key={r.id}>
                       <Link
                         to={`/${type}/${r.slug}`}
-                        className="block h-full content-card p-4 hover:border-theme-gold/40 transition-colors"
+                        className="block h-full content-card p-4 hover:border-theme-gold/40 transition-[border-color]"
                       >
                         <span className="font-mono text-[11px] text-theme-textMuted">
                           {r.published_at ? new Date(r.published_at).toLocaleDateString() : ''}

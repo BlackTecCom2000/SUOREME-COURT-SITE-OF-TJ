@@ -8,6 +8,7 @@ import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
+import { Reveal } from '../components/Reveal';
 
 type SearchItem = {
   id: number | string;
@@ -112,7 +113,8 @@ export const SearchPage: React.FC = () => {
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <Breadcrumbs items={[{ label: L(language,'Асосӣ','Главная','Home'), to: '/' }, { label: L(language,'Ҷустуҷӯ','Поиск','Search') }]} />
-      <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-theme-text">{L(language,'Ҷустуҷӯ','Поиск','Search')}</h1>
+      <Reveal delay={100}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-theme-text">{L(language,'Ҷустуҷӯ','Поиск','Search')}</h1>
 
       <form onSubmit={submit} className="flex gap-2 mb-6">
         <Input
@@ -131,7 +133,7 @@ export const SearchPage: React.FC = () => {
           <button
             key={t}
             onClick={() => setFilter(t)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-[background-color,border-color,color] ${
               type === t || (t === 'all' && !params.get('type'))
                 ? 'bg-theme-gold text-theme-bg border-theme-gold'
                 : 'border-theme-border text-theme-textSec hover:border-theme-gold/50'
@@ -141,7 +143,8 @@ export const SearchPage: React.FC = () => {
           </button>
         ))}
       </div>
-
+      </Reveal>
+      <Reveal delay={300}>
       {loading && <p className="text-theme-textSec">{L(language,'Боркунии...','Загрузка...','Loading...')}</p>}
       {error && <p className="text-red-500">{error}</p>}
 
@@ -151,7 +154,7 @@ export const SearchPage: React.FC = () => {
 
       <div className="space-y-4">
         {items.map((it, idx) => (
-          <Card key={`${it.kind}-${it.id}-${idx}`} className="p-4 hover:shadow-md transition-shadow">
+          <Card key={`${it.kind}-${it.id}-${idx}`} className="p-4 hover:shadow-md transition-[box-shadow]">
             <div className="flex items-start gap-3">
               <div className="mt-1 text-theme-gold"><FileText size={18} /></div>
               <div className="flex-1 min-w-0">
@@ -163,7 +166,7 @@ export const SearchPage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <Link to={linkFor(it)} className="font-semibold text-theme-text hover:text-theme-gold transition-colors block">
+                <Link to={linkFor(it)} className="font-semibold text-theme-text hover:text-theme-gold transition-[color] block">
                   {titleOf(it, language)}
                 </Link>
                 {it.excerpt && (
@@ -181,6 +184,7 @@ export const SearchPage: React.FC = () => {
           {total > items.length ? ` / ${total}` : ''}
         </p>
       )}
+      </Reveal>
     </div>
   );
 };
