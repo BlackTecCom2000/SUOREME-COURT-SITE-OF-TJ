@@ -1,7 +1,7 @@
 {
   "name": "sud-tj",
   "private": true,
-  "version": "2.83.0",
+  "version": "2.83.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -36,6 +36,7 @@
     "@tiptap/starter-kit": "^3.31.4",
     "@types/react-router-dom": "^5.3.3",
     "@types/three": "^0.185.4",
+    "animejs": "^5.0.1",
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.0.3",
     "clsx": "^2.1.1",
