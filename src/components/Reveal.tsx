@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { animate } from 'animejs';
 import { useDeviceCapability } from '../context/DeviceCapabilityContext';
 
 interface RevealProps {
@@ -10,12 +11,15 @@ interface RevealProps {
 }
 
 /**
- * Scroll reveal.
+ * Scroll reveal, driven by anime.js.
  *
- * PERF: only `opacity` and `transform` are animated (compositor-only). The old
- * entrance also transitioned `filter: blur()`, which repaints the element every
- * frame and is the first thing to stutter on a low-end machine. Reduced-motion
- * users and the low-end device tier get the final state immediately.
+ * PERF: only `opacity` and `translateY` are animated (compositor-only), so the
+ * entrance never triggers layout or paint of the animated element itself.
+ * Reduced-motion users and the low-end device tier get the final state
+ * immediately, with no animation object created at all.
+ *
+ * `priority` marks above-the-fold content: it animates on mount instead of
+ * waiting for the IntersectionObserver.
  */
 export const Reveal: React.FC<RevealProps> = ({
   children,
@@ -56,18 +60,26 @@ export const Reveal: React.FC<RevealProps> = ({
     };
   }, [priority, skipMotion]);
 
-  const Component = as;
+  // Entrance: anime.js, compositor-only properties only.
+  useEffect(() => {
+    if (skipMotion || !isVisible) return;
+    const element = ref.current;
+    if (!element) return;
 
-  if (priority) {
-    return (
-      <Component
-        style={{ animationDelay: `${delay}ms`, opacity: 0 }}
-        className={`reveal animate-blur-out-up ${className}`}
-      >
-        {children}
-      </Component>
-    );
-  }
+    const animation = animate(element, {
+      opacity: [0, 1],
+      translateY: [18, 0],
+      duration: 800,
+      delay,
+      ease: 'outQuart',
+    });
+
+    return () => {
+      animation.cancel();
+    };
+  }, [isVisible, skipMotion, delay]);
+
+  const Component = as;
 
   if (skipMotion) {
     return (
@@ -80,10 +92,8 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <Component
       ref={ref as any}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0 will-change-transform'
-      } ${className}`}
+      style={isVisible ? undefined : { opacity: 0 }}
+      className={`reveal ${isVisible ? '' : 'will-change-transform'} ${className}`}
     >
       {children}
     </Component>

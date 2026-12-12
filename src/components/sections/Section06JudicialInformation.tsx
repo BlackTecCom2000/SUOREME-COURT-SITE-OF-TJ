@@ -143,7 +143,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                       <button
                         type="button"
                         onClick={onOpenActs}
-                        className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 h-full"
+                        className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 h-full outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                       >
                         <div>
                           <div className="flex items-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">
@@ -211,7 +211,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                       <button
                         type="button"
                         onClick={onOpenNews}
-                        className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden h-full"
+                        className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden h-full outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                       >
                         <div className="flex items-center justify-between font-mono text-2xs text-theme-textMuted mb-1.5">
                           <span className="text-theme-gold font-semibold">
