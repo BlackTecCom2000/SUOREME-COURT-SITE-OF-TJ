@@ -779,12 +779,18 @@ html.is-morphing-theme ::view-transition-new(root) {
     outline-offset: 2px;
   }
 
-  /* Content Safe Backdrop Card — same material as .glass, so a content-card
-     and a glass-card are visually identical instead of two near-matches. */
-  .content-card {
-    border-radius: var(--lg-radius-card);
-    padding: 1.5rem;
-  }
+  /* ── THE surface primitive ────────────────────────────────────────
+     ONE material for the entire platform (v2.11.1, consolidated v2.82.1).
+     Every glass surface shares this single background declaration: the tint
+     is painted exactly once, no matter how many glass classes an element
+     carries. Pseudo-element ownership is strict:
+       ::before  -> specular rim + lens (decorative edge)
+       ::after   -> sheen sweep only (never the rim)
+     Layer order: tint -> backdrop -> rim (::before) -> sheen (::after).
+     A flat 1px border is the clearest "fake glass" tell, so the rim is a
+     masked gradient ring rather than a stroke. */
+  .glass,
+  .lg-material,
   .content-card,
   .glass-card,
   .glass-panel,
@@ -795,142 +801,46 @@ html.is-morphing-theme ::view-transition-new(root) {
   .glass-chip,
   .glass-admin,
   .glass-admin-strong {
-    background: var(--lg-tint);
-    border: 0;
-    backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    box-shadow: var(--lg-shadow), var(--lg-highlight);
-    position: relative;
-    isolation: isolate;
-    transition:
-      background-color var(--lg-dur-hover) var(--lg-ease-out),
-      box-shadow var(--lg-dur-hover) var(--lg-ease-out);
-  }
-  /* Every one of those surfaces also gets the specular rim. */
-  .content-card::after,
-  .glass-card::after,
-  .glass-panel::after,
-  .glass-premium::after,
-  .glass-ultra::after,
-  .glass-navigation::after,
-  .glass-large::after,
-  .glass-chip::after,
-  .glass-admin::after,
-  .glass-admin-strong::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: var(--lg-rim-width);
-    background: linear-gradient(
-      /* v2.36.0: chromatic dispersion hairline (top cool, bottom warm). */
-      180deg,
-      var(--lg-chroma-cool) 0%,
-      transparent 26%,
-      transparent 74%,
-      var(--lg-chroma-warm) 100%
-    ),
-    linear-gradient(
-      150deg,
-      var(--lg-rim-top) 0%,
-      var(--lg-rim-side) 32%,
-      var(--lg-rim-bottom) 58%,
-      rgba(255, 255, 255, calc(var(--lg-rim-strength) * 0.42)) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0.9;
-    z-index: 1;
-    transition: opacity var(--lg-dur-hover) var(--lg-ease-out);
-  }
-  .glass-card:hover::after,
-  .glass-panel:hover::after,
-  .glass-premium:hover::after,
-  .glass-ultra:hover::after,
-  .glass-navigation:hover::after,
-  .content-card:hover::after {
-    opacity: 1;
-  }
-  .glass-navigation {
-    border-radius: var(--lg-radius-panel);
-  }
-  .glass-large {
-    border-radius: var(--lg-radius-panel);
-  }
-  .glass-chip {
-    border-radius: var(--lg-radius-chip);
-  }
-  .glass-panel {
-    border-radius: var(--lg-radius-panel);
-  }
-  .glass-premium {
-    border-radius: var(--lg-radius-panel);
-  }
-  .glass-ultra {
-    border-radius: var(--lg-radius-panel);
-  }
-
-  /* ── THE surface primitive ────────────────────────────────────────
-     ONE material for the entire platform (v2.11.1).
-     `.glass` is not one option among several: it IS the liquid glass
-     material, so every existing `.glass` / `.glass-card` / `.glass-panel`
-     surface in the codebase becomes real glass without touching a single
-     component. `.lg-material` stays as the alias used by LiquidGlassSurface.
-
-     Layer 1 tint -> layer 2 backdrop -> layer 3 specular rim (::after, which
-     follows the pointer through --lg-px/--lg-py) -> layer 4 inner highlight.
-     A flat 1px border is the clearest "fake glass" tell, so the rim is a
-     masked gradient ring rather than a stroke. */
-  .glass,
-  .lg-material {
     position: relative;
     isolation: isolate;
     background: var(--lg-tint);
     border: 0;
     backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
     -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    box-shadow: var(--lg-shadow), var(--lg-highlight);
+    box-shadow: var(--lg-shadow), var(--lg-highlight), var(--glass-highlight-inner), var(--lg-lens-inner);
     transition:
       background-color var(--lg-dur-hover) var(--lg-ease-out),
       box-shadow var(--lg-dur-hover) var(--lg-ease-out);
   }
-
-  /* Small controls and chips: same tint, rim, shadow and hierarchy — just a
-     cheaper backdrop sample. Over a photo the difference between 24px and
-     10px is imperceptible at chip size, but it is paid for every frame. */
-  .glass.glass-chip,
-  .glass.glass-input,
-  .glass.glass-control,
-  .lg-material.lg-chip,
-  .lg-material.lg-button,
-  .btn-primary,
-  .btn-gold,
-  .btn-secondary,
-  .btn-outline,
-  .btn-ghost {
-    backdrop-filter: blur(var(--lg-blur-control)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    -webkit-backdrop-filter: blur(var(--lg-blur-control)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+  /* Content Safe Backdrop Card geometry (material comes from the rule above). */
+  .content-card {
+    border-radius: var(--lg-radius-card);
+    padding: 1.5rem;
   }
-  /* Specular rim: bright where light catches the bevel, dark where the
-     surface turns away, and tracking the pointer on top of that. */
-  .glass::after,
-  .lg-material::after {
+
+  /* The ONE specular rim: every glass surface, exactly one owner (::before).
+     Bright where light catches the bevel, dark where the surface turns away,
+     tracking the pointer through --lg-px/--lg-py. Masked to a hairline ring,
+     so it never becomes a flat fake border. */
+  .glass::before,
+  .lg-material::before,
+  .content-card::before,
+  .glass-card::before,
+  .glass-panel::before,
+  .glass-premium::before,
+  .glass-ultra::before,
+  .glass-navigation::before,
+  .glass-large::before,
+  .glass-chip::before,
+  .glass-admin::before,
+  .glass-admin-strong::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: var(--lg-rim-width);
     background:
-      /* v2.36.0: chromatic dispersion — faint cool fringe at the top edge,
-         warm at the bottom, as if white light split at the bevel.
-         Shares the mask, so it stays a hairline. */
+      /* v2.36.0: chromatic dispersion hairline (top cool, bottom warm). */
       linear-gradient(
         180deg,
         var(--lg-chroma-cool) 0%,
@@ -964,9 +874,75 @@ html.is-morphing-theme ::view-transition-new(root) {
     z-index: 1;
     transition: opacity var(--lg-dur-hover) var(--lg-ease-out);
   }
-  .glass:hover::after,
-  .lg-material:hover::after {
+  .glass-card:hover::before,
+  .glass-panel:hover::before,
+  .glass-premium:hover::before,
+  .glass-ultra:hover::before,
+  .glass-navigation:hover::before,
+  .content-card:hover::before,
+  .glass:hover::before,
+  .lg-material:hover::before {
     opacity: 1;
+  }
+  .glass-navigation {
+    border-radius: var(--lg-radius-panel);
+  }
+  .glass-large {
+    border-radius: var(--lg-radius-panel);
+  }
+  .glass-chip {
+    border-radius: var(--lg-radius-chip);
+  }
+  .glass-panel {
+    border-radius: var(--lg-radius-panel);
+  }
+  .glass-premium {
+    border-radius: var(--lg-radius-panel);
+  }
+  .glass-ultra {
+    border-radius: var(--lg-radius-panel);
+  }
+
+  /* ── THE surface primitive ────────────────────────────────────────
+     ONE material for the entire platform (v2.11.1).
+     `.glass` is not one option among several: it IS the liquid glass
+     material, so every existing `.glass` / `.glass-card` / `.glass-panel`
+     surface in the codebase becomes real glass without touching a single
+     component. `.lg-material` stays as the alias used by LiquidGlassSurface.
+
+     Layer 1 tint -> layer 2 backdrop -> layer 3 specular rim (::before, which
+     follows the pointer through --lg-px/--lg-py) -> layer 4 sheen (::after).
+     A flat 1px border is the clearest "fake glass" tell, so the rim is a
+     masked gradient ring rather than a stroke. */
+  .glass,
+  .lg-material {
+    position: relative;
+    isolation: isolate;
+    background: var(--lg-tint);
+    border: 0;
+    backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+    -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+    box-shadow: var(--lg-shadow), var(--lg-highlight);
+    transition:
+      background-color var(--lg-dur-hover) var(--lg-ease-out),
+      box-shadow var(--lg-dur-hover) var(--lg-ease-out);
+  }
+
+  /* Small controls and chips: same tint, rim, shadow and hierarchy — just a
+     cheaper backdrop sample. Over a photo the difference between 24px and
+     10px is imperceptible at chip size, but it is paid for every frame. */
+  .glass.glass-chip,
+  .glass.glass-input,
+  .glass.glass-control,
+  .lg-material.lg-chip,
+  .lg-material.lg-button,
+  .btn-primary,
+  .btn-gold,
+  .btn-secondary,
+  .btn-outline,
+  .btn-ghost {
+    backdrop-filter: blur(var(--lg-blur-control)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+    -webkit-backdrop-filter: blur(var(--lg-blur-control)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
   }
   /* Inputs: 44px minimum, full-width safe padding so text never sits under
      the browser's autofill/clear affordance. Focus uses :focus-visible so a
@@ -1041,19 +1017,6 @@ html.is-morphing-theme ::view-transition-new(root) {
     background: var(--glass-surface-scene);
     border-color: var(--glass-border-scene);
     box-shadow: var(--glass-shadow), var(--glass-highlight), inset 0 0 40px rgba(0, 0, 0, 0.12);
-  }
-  /* Soft inner top highlight + edge reflection — ultra-subtle so background stays clean.
-     v2.36.0: the same layer now carries the lens — the darker compressed band
-     just inside the rim where real glass bends the background. */
-  .glass::before,
-  .content-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow: var(--glass-highlight-inner), var(--lg-lens-inner);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 18%);
   }
   .glass-card {
     border-radius: var(--glass-radius-card);
@@ -1561,64 +1524,10 @@ html[data-a11y="true"] .content-card::before {
 
   /* ═══════════════════════════════════════════════════════════════════
      LIQUID GLASS MATERIAL
-     Four stacked layers: tint, backdrop, specular rim, inner highlight.
-     Used by cards, buttons, inputs, modals and the nav — the same material
-     everywhere, with size deciding the weight (see anim-apple-design §12).
+     The material itself (tint, backdrop, rim, highlight) lives in the single
+     consolidated rule near the top of this file. This block only holds the
+     state and geometry variants: pressed, elevation tiers, hover, vibrancy.
      ═══════════════════════════════════════════════════════════════════ */
-  .lg-material {
-    position: relative;
-    isolation: isolate;
-    background: var(--lg-tint);
-    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    box-shadow: var(--lg-shadow), var(--lg-highlight);
-    transition:
-      background-color var(--lg-dur-hover) var(--lg-ease-out),
-      box-shadow var(--lg-dur-hover) var(--lg-ease-out);
-  }
-
-  /* Layer 3 — the specular rim.
-     Drawn as a masked gradient ring rather than a border, because a flat
-     stroke is the clearest "fake glass" tell: real edges are bright where
-     light catches the bevel and dark where the surface turns away.
-     `--lg-px/--lg-py` are written by LiquidGlassSurface so the highlight
-     tracks the pointer. */
-  .lg-material::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: var(--lg-rim-width);
-    background:
-      radial-gradient(
-        120% 120% at var(--lg-px, 30%) var(--lg-py, 0%),
-        rgba(255, 255, 255, 0.55) 0%,
-        rgba(255, 255, 255, 0.06) 38%,
-        rgba(255, 255, 255, 0) 62%
-      ),
-      linear-gradient(
-        150deg,
-        var(--lg-rim-top) 0%,
-        var(--lg-rim-side) 32%,
-        var(--lg-rim-bottom) 58%,
-        rgba(255, 255, 255, calc(var(--lg-rim-strength) * 0.42)) 100%
-      );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0.9;
-    transition: opacity var(--lg-dur-hover) var(--lg-ease-out);
-    z-index: 1;
-  }
-  .lg-material:hover::after {
-    opacity: 1;
-  }
 
   /* Press: the material compresses — less tint, flatter shadow, tighter
      blur — then springs back. Transform is handled by a spring in
@@ -1688,7 +1597,7 @@ html[data-a11y="true"] .content-card::before {
       --lg-tint-hover: transparent;
       --lg-tint-press: transparent;
     }
-    .lg-material::after {
+    .lg-material::before {
       opacity: 0.55;
     }
   }
@@ -1699,7 +1608,7 @@ html[data-a11y="true"] .content-card::before {
       background: var(--surface-card) !important;
       box-shadow: none !important;
     }
-    .lg-material::after {
+    .lg-material::before {
       --lg-rim-strength: 1;
       opacity: 1;
     }
