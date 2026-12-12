@@ -50,9 +50,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
   const { language, t } = useLanguage();
   const navigate = useNavigate();
   const pickLink = (l: { labelRu: string; labelTj: string; labelEn: string }) => language === 'en' ? l.labelEn : language === 'tj' ? l.labelTj : l.labelRu;
-  const tickerRef = useRef<HTMLDivElement>(null);
   const tickerStageRef = useRef<HTMLDivElement>(null);
   const [showTop, setShowTop] = useState(false);
+  const [tickerDir, setTickerDir] = useState<'normal' | 'reverse' | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [marquee, setMarquee] = useState({ speed: 36, direction: 'left' as 'left'|'right', autoplay: true, pause_on_hover: true, pause_on_focus: true, logo_size: 84, gap: 12 });
   const [usefulSites, setUsefulSites] = useState<typeof USEFUL_LINKS>(USEFUL_LINKS);
@@ -84,7 +84,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
   }, []);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  const scrollBy = (dir: number) => tickerRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
 
   // Data-driven single source
   const courtNav = [
@@ -268,10 +267,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               <div className="flex items-center justify-between mb-1 gap-3">
                 <h2 className="text-[11px] uppercase tracking-widest text-theme-gold font-mono font-bold">СОМОНАҲОИ МУФИД</h2>
                 <div className="hidden sm:flex items-center gap-1.5">
-                  <button type="button" aria-label="Prev" onClick={() => scrollBy(-1)} className="w-7 h-7 rounded-full glass border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
+                  <button type="button" aria-label="Prev" onClick={() => setTickerDir('reverse')} className="w-7 h-7 rounded-full glass border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
                     <ChevronLeft size={14} />
                   </button>
-                  <button type="button" aria-label="Next" onClick={() => scrollBy(1)} className="w-7 h-7 rounded-full glass border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
+                  <button type="button" aria-label="Next" onClick={() => setTickerDir('normal')} className="w-7 h-7 rounded-full glass border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
                     <ChevronRight size={14} />
                   </button>
                 </div>
@@ -288,7 +287,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               >
                 <div
                   className="ticker-track"
-                  style={{ animationDuration: `${marquee.speed}s`, animationDirection: marquee.direction === 'right' ? 'reverse' as const : 'normal' as const, animationPlayState: marquee.autoplay ? 'running' as const : 'paused' as const, gap: `${marquee.gap}px` } as React.CSSProperties}
+                  style={{ animationDuration: `${marquee.speed}s`, animationDirection: (tickerDir ?? (marquee.direction === 'right' ? 'reverse' : 'normal')) as 'normal' | 'reverse', animationPlayState: marquee.autoplay ? 'running' as const : 'paused' as const, gap: `${marquee.gap}px` } as React.CSSProperties}
                 >
                   {[0, 1].map((copy) => (
                     <div key={copy} className="ticker-run" aria-hidden={copy === 1 ? 'true' : undefined} style={{ gap: `${marquee.gap}px` } as React.CSSProperties}>
@@ -318,8 +317,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                 <span className="hidden sm:inline opacity-60">{marquee.autoplay ? (language === 'en' ? 'Auto • hover to pause' : 'Авто • пауза при наведении') : (language === 'en' ? 'Paused' : 'Пауза')}</span>
                 <span className="hidden sm:inline opacity-60">{marquee.speed}s • {marquee.direction}</span>
               </div>
-              {/* hidden fallback scroll container for touch/keyboard when marquee disabled */}
-              <div ref={tickerRef} className="hidden" aria-hidden="true" />
             </section>
 
             {/* Bottom bar — GlassBottomBar */}

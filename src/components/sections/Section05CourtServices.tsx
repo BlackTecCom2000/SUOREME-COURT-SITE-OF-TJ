@@ -96,7 +96,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         {/* Section Header Indicator */}
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
+          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 mb-12">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 05 )</span>
               <span className="text-theme-textMuted">[ 005 / 008 ]</span>

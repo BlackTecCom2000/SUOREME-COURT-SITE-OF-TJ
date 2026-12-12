@@ -79,7 +79,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
 
       {/* Main Split Grid: Left Authority & CTA + Right Live Process Visualizer */}
       <div className="px-4 sm:px-8 md:px-12 site-container my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* LEFT: Institutional Authority & Direct Primary CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
@@ -169,33 +169,49 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
               </div>
             </Reveal>
 
-            {/* Live portal counters (real /api/stats; skeleton until loaded) — glass pod */}
+            {/* Live portal counters (real /api/stats; skeleton until loaded) — each
+                counter opens the e-Sud platform, so the strip is informative AND actionable. */}
             <Reveal delay={450}>
               <div className="mt-6 glass glass-card rounded-2xl px-5 sm:px-6 py-4 grid grid-cols-3 gap-4 text-left font-mono max-w-full">
-                <div>
-                  <span className="text-xs text-theme-textMuted uppercase block">
+                <button
+                  type="button"
+                  onClick={onOpenESud}
+                  aria-label={language === 'tj' ? 'Кушодани низоми суди электронӣ' : language === 'en' ? 'Open the e-justice system' : 'Открыть систему электронного суда'}
+                  className="group text-left rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                >
+                  <span className="text-xs text-theme-textMuted uppercase block group-hover:text-theme-gold transition-colors">
                     {language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды'}
                   </span>
-                  <span className="text-lg font-bold text-theme-text stat-value animate-pulse" aria-live="polite">
+                  <span className="text-lg font-bold text-theme-text stat-value" aria-live="polite">
                     {liveStats ? liveStats.courts : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
                   </span>
-                </div>
-                <div>
-                  <span className="text-xs text-theme-textMuted uppercase block">
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenESud}
+                  aria-label={language === 'tj' ? 'Кушодани низоми суди электронӣ' : language === 'en' ? 'Open the e-justice system' : 'Открыть систему электронного суда'}
+                  className="group text-left rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                >
+                  <span className="text-xs text-theme-textMuted uppercase block group-hover:text-theme-gold transition-colors">
                     {language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Acts' : 'Акты'}
                   </span>
-                  <span className="text-lg font-bold text-theme-gold stat-value animate-pulse" aria-live="polite">
+                  <span className="text-lg font-bold text-theme-gold stat-value" aria-live="polite">
                     {liveStats ? liveStats.acts : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
                   </span>
-                </div>
-                <div>
-                  <span className="text-xs text-theme-textMuted uppercase block">
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenESud}
+                  aria-label={language === 'tj' ? 'Кушодани низоми суди электронӣ' : language === 'en' ? 'Open the e-justice system' : 'Открыть систему электронного суда'}
+                  className="group text-left rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                >
+                  <span className="text-xs text-theme-textMuted uppercase block group-hover:text-theme-gold transition-colors">
                     {language === 'tj' ? 'Маҷлисҳо' : language === 'en' ? 'Hearings' : 'Заседания'}
                   </span>
-                  <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400 stat-value animate-pulse" aria-live="polite">
+                  <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400 stat-value" aria-live="polite">
                     {liveStats ? liveStats.hearings : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
                   </span>
-                </div>
+                </button>
               </div>
             </Reveal>
           </div>

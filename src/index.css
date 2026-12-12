@@ -2048,3 +2048,66 @@ html[data-a11y="true"] .content-card::before {
     background: var(--bg-secondary) !important;
   }
 }
+
+/* ===================================================================
+   v2.85.0 STATIC OPAQUE SURFACES (user request)
+   One opaque background for every glass surface, in every theme.
+   No backdrop blur, no specular rim, no sheen sweep, no decorative
+   glow pseudo-elements: a card is a card, not a lens.
+   =================================================================== */
+:root {
+  --surface-solid: #ffffff;
+  --surface-solid-alt: #f8fafc;
+}
+[data-theme="dark"], .dark {
+  --surface-solid: #0b1728;
+  --surface-solid-alt: #101f36;
+}
+
+.glass,
+.lg-material,
+.content-card,
+.glass-card,
+.glass-panel,
+.glass-premium,
+.glass-ultra,
+.glass-navigation,
+.glass-large,
+.glass-chip,
+.glass-admin,
+.glass-admin-strong,
+.glass-login-card,
+.glass-input,
+.glass-nest,
+.liquid-glass-title-pod,
+.btn-secondary,
+.btn-ghost,
+.btn-outline,
+.btn-accent {
+  background: var(--surface-solid) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border-primary);
+}
+
+/* Kill the decorative overlays that used to sit on top of the surface. */
+.glass::before,
+.lg-material::before,
+.content-card::before,
+.glass-card::before,
+.glass-panel::before,
+.glass-premium::before,
+.glass-ultra::before,
+.glass-navigation::before,
+.glass-large::before,
+.glass-chip::before,
+.glass-admin::before,
+.glass-admin-strong::before,
+.liquid-glass-title-pod::before {
+  display: none !important;
+}
+
+/* Sheen is decoration, not function. */
+.sheen::after {
+  content: none !important;
+}
