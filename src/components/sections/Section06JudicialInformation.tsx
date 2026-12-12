@@ -90,14 +90,14 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={presidentLabel}
-                  className="group block w-full shrink-0 rounded-xl outline-none transition-[border-color,color]"
+                  className="group block max-w-[14rem] sm:max-w-[18rem] shrink-0 rounded-xl outline-none transition-[border-color,color] mx-auto sm:mx-0"
                 >
                   <div className="relative overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
                     <img
                       src="/images/heroes/rahmon.jpg"
                       alt={presidentAlt}
-                      width={320}
-                      height={427}
+                      width={260}
+                      height={347}
                       loading="lazy"
                       decoding="async"
                       className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
