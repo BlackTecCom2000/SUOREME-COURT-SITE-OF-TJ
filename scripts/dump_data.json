@@ -1,0 +1,757 @@
+{
+  "PRESS_NEWS": [
+    {
+      "id": "4895",
+      "date": "18.08.2026",
+      "titleRu": "Объявление: Порядок приема обращений граждан в электронной форме",
+      "titleTj": "Эълон: Тартиби қабули муроҷиатҳои шаҳрвандон дар шакли электронӣ",
+      "summaryRu": "Верховный суд разъясняет порядок подачи и регистрации электронных заявлений через единый портал sud.tj.",
+      "summaryTj": "Суди Олӣ тартиби пешниҳод ва бақайдгирии аризаҳои электрониро тавассути сомонаи ягонаи sud.tj шарҳ медиҳад.",
+      "source": "sud.tj"
+    },
+    {
+      "id": "4776",
+      "date": "15.08.2026",
+      "titleRu": "Заседание Пленума Верховного суда Республики Таджикистан",
+      "titleTj": "Ҷаласаи Пленуми Суди Олии Ҷумҳурии Тоҷикистон",
+      "summaryRu": "Рассмотрены итоги обобщения судебной практики по применению норм семейного и жилищного законодательства.",
+      "summaryTj": "Натиҷаҳои ҷамъбасти амалияи судӣ оид ба татбиқи меъёрҳои қонунгузории оилавӣ ва манзилӣ баррасӣ гардиданд.",
+      "source": "sud.tj/plenum"
+    },
+    {
+      "id": "4889",
+      "date": "14.08.2026",
+      "titleRu": "Обеспечение доступности правосудия для лиц с ограниченными возможностями",
+      "titleTj": "Баррасии масъалаҳои дастрасии шахсони дорои маъюбият ба адолати судӣ",
+      "summaryRu": "Внедрение цифровых инструментов и адаптивных интерфейсов в зданиях судов и на веб-порталах республики.",
+      "summaryTj": "Ҷорӣ намудани воситаҳои рақамӣ ва интерфейсҳои мутобиқшуда дар биноҳои судҳо ва сомонаҳои ҷумҳурӣ.",
+      "source": "sud.tj"
+    },
+    {
+      "id": "3617",
+      "date": "10.08.2026",
+      "titleRu": "Выпуск официального издания Верховного суда «Мизони Қонун»",
+      "titleTj": "Нашри нашрияи расмии Суди Олӣ таҳти унвони «Мизони Қонун»",
+      "summaryRu": "Опубликованы аналитические статьи судей, обзоры кассационной практики и методические рекомендации.",
+      "summaryTj": "Мақолаҳои таҳлилии судяҳо, шарҳҳои амалияи кассатсионӣ ва тавсияҳои методӣ нашр шуданд.",
+      "source": "sud.tj/mizoni-qonun"
+    }
+  ],
+  "REGIONAL_COURT_NEWS": [
+    {
+      "id": "rn-1",
+      "titleTj": "ВОЛОИЯТИ ҚОНУН-КАФИЛИ СУБОТ ВА АДОЛАТИ ИҶТИМОӢ",
+      "titleRu": "Верховенство закона — гарант стабильности и социальной справедливости",
+      "titleEn": "Rule of Law — Guarantee of Stability and Social Justice",
+      "courtDomain": "firdavsi.sud.tj",
+      "region": "dushanbe",
+      "date": "12.08.2026"
+    },
+    {
+      "id": "rn-2",
+      "titleTj": "35 СОЛИ ИСТИҚЛОЛИЯТИ ДАВЛАТӢ: ДАСТОВАРДИ МИЛЛӢ ВА МАСЪУЛИЯТИ ТАЪРИХӢ",
+      "titleRu": "35 лет государственной независимости: национальные достижения и историческая ответственность",
+      "titleEn": "35 Years of Independence: National Achievements and Historic Responsibility",
+      "courtDomain": "dushanbe.sud.tj",
+      "region": "dushanbe",
+      "date": "12.08.2026"
+    },
+    {
+      "id": "rn-3",
+      "titleTj": "ЭМОМАЛӢ РАҲМОН ВА ТАШАББУСҲОИ ҶАҲОНИИ СУЛҲОФАР: ДАҲСОЛАИ БАЙНАЛМИЛАЛИИ ТАҲКИМИ СУЛҲ БА ХОТИРИ НАСЛҲОИ ОЯНДА — ИБТИКОРИ НАВИ ТОҶИКИСТОН ДАР АРСАИ ҶАҲОНӢ",
+      "titleRu": "Эмомали Рахмон и глобальные мирные инициативы: Международное десятилетие укрепления мира",
+      "titleEn": "Emomali Rahmon and Global Peace Initiatives: International Decade for Peace",
+      "courtDomain": "dushanbe.sud.tj",
+      "region": "dushanbe",
+      "date": "11.08.2026"
+    },
+    {
+      "id": "rn-4",
+      "titleTj": "«Истиқлол пояи давлатдорӣ, сулҳ кафили пешрафт, созандагӣ заминаи шукуфоии Ватан»",
+      "titleRu": "«Независимость — оплот государственности, мир — гарантия прогресса»",
+      "titleEn": "«Independence — the foundation of statehood, peace — the guarantee of progress»",
+      "courtDomain": "sino.sud.tj",
+      "region": "dushanbe",
+      "date": "10.08.2026"
+    },
+    {
+      "id": "rn-5",
+      "titleTj": "«Ҷашни 35-солагии Истиқлоли давлатии Ҷумҳурии Тоҷикистон рамзи давлатдории миллӣ, созандагӣ ва рушди устувор»",
+      "titleRu": "«Празднование 35-летия Государственной независимости Республики Таджикистан»",
+      "titleEn": "«Celebration of the 35th Anniversary of State Independence of RT»",
+      "courtDomain": "sino.sud.tj",
+      "region": "dushanbe",
+      "date": "10.08.2026"
+    },
+    {
+      "id": "rn-6",
+      "titleTj": "Рӯйхати парвандаҳои таъингардида аз ҷониби муовини раиси суд подполковники адлия Шамсуллозода А.М.",
+      "titleRu": "Список дел, назначенных к слушанию заместителем председателя военного суда",
+      "titleEn": "Schedule of Court Hearings Appointed by Deputy Military Court President",
+      "courtDomain": "harbidushanbe.sud.tj",
+      "region": "dushanbe",
+      "date": "10.08.2026"
+    },
+    {
+      "id": "rn-7",
+      "titleTj": "РӮЙХАТИ ПАРВАНДАҲОИ ДАР ДАВОМИ ҲАФТА АЗ 10.08.2026 СОЛ ТО 14.08.2026 СОЛ ТАЪИН КАРДАШУДА",
+      "titleRu": "Реестр судебных дел, назначенных на период с 10.08.2026 по 14.08.2026",
+      "titleEn": "List of Cases Scheduled for Hearing from 10.08.2026 to 14.08.2026",
+      "courtDomain": "sino.sud.tj",
+      "region": "dushanbe",
+      "date": "09.08.2026"
+    },
+    {
+      "id": "rn-8",
+      "titleTj": "Судяҳои суди ноҳияи Сино бо кормандони КВД нақлиёти махсуси партовҳои сахти маишӣ вохӯрии судманд баргузор намуданд",
+      "titleRu": "Судьи суда района Сино провели праворазъяснительную встречу с трудовым коллективом",
+      "titleEn": "Judges of Sino District Court Held a Legal Awareness Meeting",
+      "courtDomain": "sino.sud.tj",
+      "region": "dushanbe",
+      "date": "05.08.2026"
+    },
+    {
+      "id": "rn-9",
+      "titleTj": "Рушди низоми судӣ дар давраи Истиқлолияти давлатии Ҷумҳурии Тоҷикистон: дастовардҳо, мушкилот ва дурнамои такмил",
+      "titleRu": "Развитие судебной системы в период государственной независимости РТ",
+      "titleEn": "Development of the Judicial System during the Period of Independence",
+      "courtDomain": "sino.sud.tj",
+      "region": "dushanbe",
+      "date": "04.08.2026"
+    },
+    {
+      "id": "rn-10",
+      "titleTj": "35-солагии Истиқлолияти давлатии Ҷумҳурии Тоҷикистон заминаи ҳуқуқии давлатдории миллӣ ва кафили рушди устувор",
+      "titleRu": "35-летие Государственной независимости РТ — правовой фундамент устойчивого развития",
+      "titleEn": "35th Anniversary of State Independence — Legal Foundation of Progress",
+      "courtDomain": "sino.sud.tj",
+      "region": "dushanbe",
+      "date": "04.08.2026"
+    }
+  ],
+  "SAMPLE_DOCUMENTS": [
+    {
+      "id": "doc-1",
+      "titleRu": "Образец искового заявления о взыскании задолженности",
+      "titleTj": "Намунаи аризаи даъвогӣ оид ба рӯёнидани қарз",
+      "categoryRu": "Гражданские дела",
+      "categoryTj": "Парвандаҳои маданӣ",
+      "format": "DOCX / PDF",
+      "size": "42 KB"
+    },
+    {
+      "id": "doc-2",
+      "titleRu": "Образец кассационной жалобы на решение суда",
+      "titleTj": "Намунаи шикояти кассатсионӣ нисбати ҳалномаи суд",
+      "categoryRu": "Судебное обжалование",
+      "categoryTj": "Шикоятҳои судӣ",
+      "format": "DOCX / PDF",
+      "size": "38 KB"
+    },
+    {
+      "id": "doc-3",
+      "titleRu": "Образец ходатайства об отсрочке уплаты госпошлины",
+      "titleTj": "Намунаи дархост барои мавқуф гузоштани пардохти боҷи давлатӣ",
+      "categoryRu": "Процессуальные ходатайства",
+      "categoryTj": "Дархостҳои мурофиавӣ",
+      "format": "DOCX / PDF",
+      "size": "29 KB"
+    },
+    {
+      "id": "doc-4",
+      "titleRu": "Кодекс судейской этики Республики Таджикистан",
+      "titleTj": "Кодекси одоби судяи Ҷумҳурии Тоҷикистон",
+      "categoryRu": "Нормативные акты",
+      "categoryTj": "Санадҳои меъёрӣ",
+      "format": "PDF",
+      "size": "210 KB"
+    }
+  ],
+  "LEGISLATIVE_ACTS": [
+    {
+      "id": 1,
+      "titleTj": "Конститутсияи Ҷумҳурии Тоҷикистон",
+      "titleRu": "Конституция Республики Таджикистан",
+      "titleEn": "Constitution of the Republic of Tajikistan",
+      "type": "constitution",
+      "typeTj": "Қонуни асосӣ",
+      "typeRu": "Основной закон",
+      "typeEn": "Fundamental Law"
+    },
+    {
+      "id": 2,
+      "titleTj": "Қонуни конститутсионии ҶТ «Дар бораи Судҳои Ҷумҳурии Тоҷикистон»",
+      "titleRu": "Конституционный Закон РТ «О Судах Республики Таджикистан»",
+      "titleEn": "Constitutional Law of RT \"On Courts of the Republic of Tajikistan\"",
+      "type": "constitutional_law",
+      "typeTj": "Қонуни конститутсионӣ",
+      "typeRu": "Конституционный закон",
+      "typeEn": "Constitutional Law"
+    },
+    {
+      "id": 3,
+      "titleTj": "Қонуни ҶТ «Дар бораи дастрасӣ ба иттилоот оид ба фаъолияти Судҳо»",
+      "titleRu": "Закон РТ «О доступе к информации о деятельности Судов»",
+      "titleEn": "Law of RT \"On Access to Information on Court Activities\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 4,
+      "titleTj": "Кодекси мадании Ҷумҳурии Тоҷикистон",
+      "titleRu": "Гражданский кодекс Республики Таджикистан",
+      "titleEn": "Civil Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 5,
+      "titleTj": "Кодекси мурофиавии мадании Ҷумҳурии Тоҷикистон",
+      "titleRu": "Гражданский процессуальный кодекс Республики Таджикистан",
+      "titleEn": "Civil Procedure Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 6,
+      "titleTj": "Кодекси расмиёти маъмурии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Кодекс об административных процедурах Республики Таджикистан",
+      "titleEn": "Administrative Procedures Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 7,
+      "titleTj": "Кодекси манзили Ҷумҳурии Тоҷикистон",
+      "titleRu": "Жилищный кодекс Республики Таджикистан",
+      "titleEn": "Housing Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 8,
+      "titleTj": "Кодекси оилаи Ҷумҳурии Тоҷикистон",
+      "titleRu": "Семейный кодекс Республики Таджикистан",
+      "titleEn": "Family Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 9,
+      "titleTj": "Кодекси замини Ҷумҳурии Тоҷикистон",
+      "titleRu": "Земельный кодекс Республики Таджикистан",
+      "titleEn": "Land Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 10,
+      "titleTj": "Кодекси ҷиноятии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Уголовный кодекс Республики Таджикистан",
+      "titleEn": "Criminal Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 11,
+      "titleTj": "Кодекси мурофиавии ҷиноятии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Уголовно-процессуальный кодекс Республики Таджикистан",
+      "titleEn": "Criminal Procedure Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 12,
+      "titleTj": "Кодекси иҷрои ҷазои ҷиноятии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Кодекс исполнения уголовных наказаний Республики Таджикистан",
+      "titleEn": "Penal Enforcement Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 13,
+      "titleTj": "Қонуни ҶТ «Дар бораи тартиб ва шароити дар ҳабс нигоҳ доштани гумонбаршуда, айбдоршаванда ва судшаванда»",
+      "titleRu": "Закон РТ «О порядке и условиях содержания под стражей подозреваемых, обвиняемых и подсудимых»",
+      "titleEn": "Law of RT \"On Procedure and Conditions of Detention of Suspects, Accused and Defendants\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 14,
+      "titleTj": "Кодекси ҳуқуқвайронкунии маъмурии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Кодекс об административных правонарушениях Республики Таджикистан",
+      "titleEn": "Code of Administrative Offences of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 15,
+      "titleTj": "Кодекси мурофиаи ҳуқуқвайронкунии маъмурии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Процессуальный кодекс об административных правонарушениях Республики Таджикистан",
+      "titleEn": "Procedural Code of Administrative Offences of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 16,
+      "titleTj": "Кодекси меҳнати Ҷумҳурии Тоҷикистон",
+      "titleRu": "Трудовой кодекс Республики Таджикистан",
+      "titleEn": "Labour Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 17,
+      "titleTj": "Кодекси мурофиавии иқтисодии Ҷумҳурии Тоҷикистон",
+      "titleRu": "Экономический процессуальный кодекс Республики Таджикистан",
+      "titleEn": "Economic Procedure Code of the Republic of Tajikistan",
+      "type": "code",
+      "typeTj": "Кодекс",
+      "typeRu": "Кодекс",
+      "typeEn": "Code"
+    },
+    {
+      "id": 18,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи истеҳсолоти иҷро»",
+      "titleRu": "Закон Республики Таджикистан «Об исполнительном производстве»",
+      "titleEn": "Law of the Republic of Tajikistan \"On Enforcement Proceedings\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 19,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи санадҳои меъёрии ҳуқуқӣ»",
+      "titleRu": "Закон Республики Таджикистан «О нормативных правовых актах»",
+      "titleEn": "Law of the Republic of Tajikistan \"On Normative Legal Acts\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 20,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи шартномаҳои байналмилалии Ҷумҳурии Тоҷикистон»",
+      "titleRu": "Закон Республики Таджикистан «О международных договорах Республики Таджикистан»",
+      "titleEn": "Law of the Republic of Tajikistan \"On International Treaties of the Republic of Tajikistan\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 21,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи масъулияти падару модар дар таълиму тарбияи кӯдак»",
+      "titleRu": "Закон Республики Таджикистан «Об ответственности родителей за обучение и воспитание детей»",
+      "titleEn": "Law of the Republic of Tajikistan \"On Parental Responsibility for Education and Upbringing of Children\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 22,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи танзими анъана ва ҷашну маросим дар Ҷумҳурии Тоҷикистон»",
+      "titleRu": "Закон Республики Таджикистан «Об упорядочении традиций, торжеств и обрядов в Республике Таджикистан»",
+      "titleEn": "Law of the Republic of Tajikistan \"On Regulation of Traditions, Celebrations and Ceremonies\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 23,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи муроҷиатҳои шахсони воқеӣ ва ҳуқуқӣ»",
+      "titleRu": "Закон Республики Таджикистан «Об обращениях физических и юридических лиц»",
+      "titleEn": "Law of the Republic of Tajikistan \"On Appeals of Natural and Legal Persons\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    },
+    {
+      "id": 24,
+      "titleTj": "Қонуни Ҷумҳурии Тоҷикистон «Дар бораи хизмати давлатӣ»",
+      "titleRu": "Закон Республики Таджикистан «О государственной службе»",
+      "titleEn": "Law of the Republic of Tajikistan \"On Civil Service\"",
+      "type": "law",
+      "typeTj": "Қонуни ҶТ",
+      "typeRu": "Закон РТ",
+      "typeEn": "Law of RT"
+    }
+  ],
+  "SUPREME_COURT_NODE": {
+    "id": "supreme-court",
+    "nameRu": "ВЕРХОВНЫЙ СУД РЕСПУБЛИКИ ТАДЖИКИСТАН",
+    "nameTj": "СУДИ ОЛИИ ҶУМҲУРИИ ТОҶИКИСТОН",
+    "nameEn": "SUPREME COURT OF THE REPUBLIC OF TAJIKISTAN",
+    "shortNameRu": "Верховный суд РТ",
+    "shortNameTj": "Суди Олии ҶТ",
+    "shortNameEn": "Supreme Court of RT",
+    "regionId": "dushanbe_rrp",
+    "type": "supreme"
+  },
+  "SUPPORTING_INSTITUTIONS": [
+    {
+      "id": "council",
+      "nameRu": "СОВЕТ СУДЕЙ",
+      "nameTj": "ШӮРОИ СУДҲО",
+      "nameEn": "COUNCIL OF JUDGES",
+      "roleRu": "СТРАТЕГИЧЕСКОЕ ПЛАНИРОВАНИЕ И АНАЛИЗ",
+      "roleTj": "БАНАҚШАГИРИИ СТРАТЕГӢ ВА ТАҲЛИЛ",
+      "roleEn": "STRATEGIC PLANNING & ANALYSIS",
+      "descriptionRu": "Орган судейского сообщества по укреплению независимости судей и этическим стандартам.",
+      "descriptionTj": "Мақоми ҷомеаи судяҳо оид ба таҳкими мустақилияти судяҳо ва меъёрҳои одоб.",
+      "descriptionEn": "Judicial community body for strengthening judicial independence and professional ethics.",
+      "position": "left"
+    },
+    {
+      "id": "administration",
+      "nameRu": "АДМИНИСТРАТИВНОЕ УПРАВЛЕНИЕ",
+      "nameTj": "РАЁСАТИ МАЪМУРИЯТ",
+      "nameEn": "ADMINISTRATIVE DIRECTORATE",
+      "roleRu": "АППАРАТНОЕ ОБЕСПЕЧЕНИЕ И ИНФРАСТРУКТУРА",
+      "roleTj": "ИДОРАКУНИИ ДАСТГОҲ ВА ТАЪМИНОТ",
+      "roleEn": "APPARATUS & INFRASTRUCTURE MANAGEMENT",
+      "descriptionRu": "Организационное, материально-техническое и цифровое обеспечение деятельности судов.",
+      "descriptionTj": "Таъминоти ташкилӣ, моддӣ-техникӣ ва рақамии фаъолияти судҳои ҷумҳурӣ.",
+      "descriptionEn": "Organizational, logistical, and digital infrastructure support for all courts.",
+      "position": "right"
+    }
+  ],
+  "TREE_ROOTS": [
+    {
+      "id": "const",
+      "titleRu": "КОНСТИТУЦИЯ",
+      "titleTj": "КОНСТИТУТСИЯ",
+      "titleEn": "CONSTITUTION",
+      "subtitleRu": "Высшая юридическая сила",
+      "subtitleTj": "Эътибори олии ҳуқуқӣ",
+      "subtitleEn": "Supreme Legal Authority"
+    },
+    {
+      "id": "law",
+      "titleRu": "ЗАКОН",
+      "titleTj": "ҚОНУН",
+      "titleEn": "THE LAW",
+      "subtitleRu": "Верховенство права",
+      "subtitleTj": "Волоияти ҳуқуқ",
+      "subtitleEn": "Rule of Law"
+    },
+    {
+      "id": "justice",
+      "titleRu": "ПРАВОСУДИЕ",
+      "titleTj": "АДОЛАТИ СУДӢ",
+      "titleEn": "JUSTICE",
+      "subtitleRu": "Беспристрастность и равенство",
+      "subtitleTj": "Беғаразӣ ва баробарӣ",
+      "subtitleEn": "Impartiality & Equality"
+    },
+    {
+      "id": "human_rights",
+      "titleRu": "ПРАВА ЧЕЛОВЕКА",
+      "titleTj": "ҲУҚУҚИ ИНСОН",
+      "titleEn": "HUMAN RIGHTS",
+      "subtitleRu": "Высшая ценность общества",
+      "subtitleTj": "Арзиши олии ҷомеа",
+      "subtitleEn": "Supreme Value of Society"
+    }
+  ],
+  "OFFICIAL_ANNOUNCEMENTS": [
+    {
+      "id": "ann-1",
+      "titleTj": "НАТИҶАИ ОЗМУН",
+      "titleRu": "Результаты конкурса на замещение вакантных должностей",
+      "titleEn": "Results of the Civil Service Competition",
+      "date": "17.06.2026"
+    },
+    {
+      "id": "ann-2",
+      "titleTj": "ОЗМУН БАРОИ ИШҒОЛИ МАНСАБҲОИ ХОЛИИ МАЪМУРИИ ХИЗМАТИ ДАВЛАТӢ",
+      "titleRu": "Конкурс на замещение вакантных административных должностей государственной службы",
+      "titleEn": "Competition for Vacant Administrative Civil Service Positions",
+      "date": "14.04.2026"
+    },
+    {
+      "id": "ann-3",
+      "titleTj": "НАТИҶАИ ОЗМУН",
+      "titleRu": "Результаты отборочного конкурса",
+      "titleEn": "Civil Service Selection Results",
+      "date": "19.08.2025"
+    },
+    {
+      "id": "ann-4",
+      "titleTj": "Суди Олӣ барои ишғоли мансабҳои холии маъмурии хизмати давлатӣ дар дастгоҳи Суди Олӣ, Маркази таълимии судяҳои назди Суди Олӣ, дастгоҳҳои судҳои ВМКБ, вилоятҳои Суғду Хатлон, шаҳри Душанбе ва шаҳру ноҳияҳои тобеи ҷумҳурӣ озмун эълон менамояд.",
+      "titleRu": "Верховный суд объявляет конкурс на замещение вакантных должностей государственной службы в аппаратах судов республики.",
+      "titleEn": "Supreme Court announces public vacancy competition across regional court administrative offices.",
+      "date": "22.05.2025"
+    },
+    {
+      "id": "ann-5",
+      "titleTj": "РӮЙХАТИ РАСМИИ СОМОНА ВА ПОЧТАҲОИ ЭЛЕКТРОНИИ СУДҲОИ ҶУМҲУРӢ",
+      "titleRu": "Официальный реестр веб-сайтов и адресов электронной почты судов Республики Таджикистан",
+      "titleEn": "Official Directory of Websites and Emails of Courts of the Republic",
+      "date": "12.03.2025"
+    },
+    {
+      "id": "ann-6",
+      "titleTj": "НАТИҶАИ ОЗМУН БАРОИ ИШҒОЛИ МАНСАБҲОИ ХОЛИИ МАЪМУРИИ ХИЗМАТИ ДАВЛАТӢ ДАР ДАСТГОҲИ СУДИ ОЛӢ, МАРКАЗИ ТАЪЛИМИИ СУДЯҲОИ НАЗДИ СУДИ ОЛӢ, ДАСТГОҲҲОИ СУДИ ВМКБ, ВИЛОЯТҲОИ СУҒДУ ХАТЛОН, ШАҲРИ ДУШАНБЕ ВА ШАҲРУ НОҲИЯҲОИ ТОБЕИ ҶУМҲУРӢ",
+      "titleRu": "Итоги конкурса на замещение вакантных должностей государственной службы в судебных органах РТ",
+      "titleEn": "Results of the civil service competition for administrative positions in the court system of RT",
+      "date": "24.09.2024"
+    }
+  ],
+  "HEROES": [
+    {
+      "id": "ayni",
+      "portrait": "/images/heroes/ayni.jpg",
+      "initials": "СА",
+      "tj": {
+        "name": "Садриддин Айнӣ",
+        "title": "Адиб, олим, асосгузори адабиёти муосири тоҷик",
+        "years": "1878 – 1954",
+        "excerpt": "Аввалин Президенти Академияи илмҳои Ҷумҳурии Тоҷикистон. Асарҳояш ба 29 забони хориҷӣ нашр шудаанд.",
+        "bio": [
+          "Садриддин Айнӣ (1878 – 1954) — адиб, олим ва асосгузори адабиёти муосири тоҷик. Аввалин Президенти Академияи илмҳои Ҷумҳурии Тоҷикистон.",
+          "Муаллифи асарҳои «Таърихи амирони манғитияи Бухоро», «Таърихи инқилоби фикрӣ дар Бухоро», «Намунаи адабиёти тоҷик», «Дохунда», «Ғуломон», «Ёддоштҳо» ва дигар асарҳо, ки ба 29 забони хориҷӣ нашр шудаанд."
+        ],
+        "decree": "Бо фармони Президенти Ҷумҳурии Тоҷикистон Эмомалӣ Раҳмон аз 08 сентябри соли 1997 ба асосгузори адабиёти муосири тоҷик Садриддин Айнӣ унвони олии «Қаҳрамони Тоҷикистон» дода шуд."
+      },
+      "ru": {
+        "name": "Садриддин Айни",
+        "title": "Писатель, учёный, основоположник современной таджикской литературы",
+        "years": "1878 – 1954",
+        "excerpt": "Первый президент Академии наук Республики Таджикистан. Его произведения переведены на 29 иностранных языков.",
+        "bio": [
+          "Садриддин Айни (1878 – 1954) — писатель, учёный, основоположник современной таджикской литературы. Первый президент Академии наук Республики Таджикистан.",
+          "Автор произведений «История мангытских эмиров Бухары», «История интеллектуальной революции в Бухаре», «Образцы таджикской литературы», «Дохунда», «Рабы», «Воспоминания» и других сочинений, переведённых на 29 иностранных языков."
+        ],
+        "decree": "Указом Президента Республики Таджикистан Эмомали Рахмона от 8 сентября 1997 года основоположнику современной таджикской литературы Садриддину Айни присвоено высшее звание «Герой Таджикистана»."
+      },
+      "en": {
+        "name": "Sadriddin Ayni",
+        "title": "Writer, scholar, founder of modern Tajik literature",
+        "years": "1878 – 1954",
+        "excerpt": "First President of the Academy of Sciences of the Republic of Tajikistan. His works are translated into 29 foreign languages.",
+        "bio": [
+          "Sadriddin Ayni (1878 – 1954) was a writer, scholar and the founder of modern Tajik literature. He served as the first President of the Academy of Sciences of the Republic of Tajikistan.",
+          "He authored “History of the Manghit Emirs of Bukhara”, “History of the Intellectual Revolution in Bukhara”, “Samples of Tajik Literature”, “Dokhunda”, “The Slaves”, “Memoirs” and other works translated into 29 foreign languages."
+        ],
+        "decree": "By Decree of the President of the Republic of Tajikistan Emomali Rahmon of 8 September 1997, Sadriddin Ayni was awarded the supreme title “Hero of Tajikistan”."
+      }
+    },
+    {
+      "id": "gafurov",
+      "portrait": "/images/heroes/gafurov.jpg",
+      "initials": "БҒ",
+      "tj": {
+        "name": "Бобоҷон Ғафуров",
+        "title": "Олим, академик, муаллифи китоби оламшумули «Тоҷикон»",
+        "years": "1909 – 1977",
+        "excerpt": "Муаллифи китоби «Тоҷикон» ва зиёда аз 300 асару мақолаҳо. Солҳои 1956 – 1977 — сарвари Пажуҳишгоҳи шарқшиносии ИҶШС.",
+        "bio": [
+          "Бобоҷон Ғафуров (1909 – 1977) — олим, академики Академияи Илмҳои ИҶШС, арбоби ҳизбӣ ва давлатӣ, муаллифи китоби оламшумули «Тоҷикон» ва зиёда аз 300 асару мақолаҳо.",
+          "Солҳои 1944 – 1946 котиби дуюм, солҳои 1946 – 1956 котиби якуми КМ Ҳизби коммунистии Тоҷикистон, солҳои 1956 – 1977 сарвари Пажуҳишгоҳи шарқшиносии ИҶШС."
+        ],
+        "decree": "Бо фармони Президенти Ҷумҳурии Тоҷикистон Эмомалӣ Раҳмон аз 08 сентябри соли 1997 ба таърихшинос ва шарқшиноси шинохтаи тоҷик, академик, муаллифи китоби «Тоҷикон» Бобоҷон Ғафуров унвони олии «Қаҳрамони Тоҷикистон» дода шуд."
+      },
+      "ru": {
+        "name": "Бободжан Гафуров",
+        "title": "Учёный, академик, автор всемирно известной книги «Таджики»",
+        "years": "1909 – 1977",
+        "excerpt": "Автор книги «Таджики» и более 300 трудов и статей. В 1956 – 1977 годах — директор Института востоковедения АН СССР.",
+        "bio": [
+          "Бободжан Гафуров (1909 – 1977) — учёный, академик Академии наук СССР, партийный и государственный деятель, автор всемирно известной книги «Таджики» и более 300 трудов и статей.",
+          "В 1944 – 1946 годах — второй секретарь, в 1946 – 1956 годах — первый секретарь ЦК Компартии Таджикистана; в 1956 – 1977 годах — директор Института востоковедения АН СССР."
+        ],
+        "decree": "Указом Президента Республики Таджикистан Эмомали Рахмона от 8 сентября 1997 года известному таджикскому историку и востоковеду, академику, автору книги «Таджики» Бободжану Гафурову присвоено высшее звание «Герой Таджикистана»."
+      },
+      "en": {
+        "name": "Bobojon Gafurov",
+        "title": "Scholar, academician, author of the world-renowned “The Tajiks”",
+        "years": "1909 – 1977",
+        "excerpt": "Author of “The Tajiks” and over 300 works and articles. In 1956 – 1977, Director of the Institute of Oriental Studies of the USSR Academy of Sciences.",
+        "bio": [
+          "Bobojon Gafurov (1909 – 1977) was a scholar, Academician of the USSR Academy of Sciences, party and state figure, and author of the world-renowned book “The Tajiks” and over 300 works and articles.",
+          "In 1944 – 1946 he was Second Secretary and in 1946 – 1956 First Secretary of the Central Committee of the Communist Party of Tajikistan; in 1956 – 1977 he headed the Institute of Oriental Studies of the USSR Academy of Sciences."
+        ],
+        "decree": "By Decree of the President of the Republic of Tajikistan Emomali Rahmon of 8 September 1997, Bobojon Gafurov was awarded the supreme title “Hero of Tajikistan”."
+      }
+    },
+    {
+      "id": "tursunzoda",
+      "portrait": "/images/heroes/tursunzoda.jpg",
+      "initials": "МТ",
+      "tj": {
+        "name": "Мирзо Турсунзода",
+        "title": "Шоири халқӣ, раиси Иттифоқи нависандагони Тоҷикистон",
+        "years": "1911 – 1977",
+        "excerpt": "Қаҳрамони меҳнати сотсиалистӣ. Барандаи ҷоизаҳои давлатии ИҶШС, ҶШС Тоҷикистон ва ҷоизаи байналмилалии ба номи Ҷ. Неҳру (1967).",
+        "bio": [
+          "Мирзо Турсунзода (1911 – 1977) — шоири халқӣ, раиси Иттифоқи нависандагони Тоҷикистон, Қаҳрамони меҳнати сотсиалистӣ, Раиси Кумитаи якдилии халқҳои Осиё ва Африқо.",
+          "Барои достонҳои «Қиссаи Ҳиндустон» (1948), «Ҳасани аробакаш», «Чароғи абадӣ», «Садои Осиё» (1960), «Ҷони ширин» (1963) бо ҷоизаҳои давлатии ИҶШС, ҶШС Тоҷикистон ва ҷоизаи байналмилалии ба номи Ҷ. Неҳру (1967) сарфароз шуда буд."
+        ],
+        "decree": "Бо фармони Президенти Ҷумҳурии Тоҷикистон Эмомалӣ Раҳмон аз 07 майи соли 2001 ба шоири халқии Тоҷикистон, ходими намоёни ҷамъиятӣ Мирзо Турсунзода унвони олии «Қаҳрамони Тоҷикистон» дода шуд."
+      },
+      "ru": {
+        "name": "Мирзо Турсунзаде",
+        "title": "Народный поэт, председатель Союза писателей Таджикистана",
+        "years": "1911 – 1977",
+        "excerpt": "Герой Социалистического Труда. Лауреат госпремий СССР и Таджикской ССР, международной премии им. Дж. Неру (1967).",
+        "bio": [
+          "Мирзо Турсунзаде (1911 – 1977) — народный поэт, председатель Союза писателей Таджикистана, Герой Социалистического Труда, председатель Комитета солидарности народов Азии и Африки.",
+          "За поэмы «Сказание об Индии» (1948), «Хасани-аробакаш», «Вечный светильник», «Голос Азии» (1960), «Душа милая» (1963) удостоен государственных премий СССР и Таджикской ССР, а также международной премии имени Дж. Неру (1967)."
+        ],
+        "decree": "Указом Президента Республики Таджикистан Эмомали Рахмона от 7 мая 2001 года народному поэту Таджикистана, видному общественному деятелю Мирзо Турсунзаде присвоено высшее звание «Герой Таджикистана»."
+      },
+      "en": {
+        "name": "Mirzo Tursunzoda",
+        "title": "People’s Poet, Chairman of the Union of Writers of Tajikistan",
+        "years": "1911 – 1977",
+        "excerpt": "Hero of Socialist Labour. Laureate of USSR and Tajik SSR state prizes and the international Jawaharlal Nehru Award (1967).",
+        "bio": [
+          "Mirzo Tursunzoda (1911 – 1977) was the People’s Poet, Chairman of the Union of Writers of Tajikistan, Hero of Socialist Labour, and Chairman of the Afro-Asian People’s Solidarity Committee.",
+          "His poems “Tale of India” (1948), “Hasani the Cart-Driver”, “The Eternal Lamp”, “Voice of Asia” (1960) and “Sweet Soul” (1963) earned him USSR and Tajik SSR state prizes and the international Jawaharlal Nehru Award (1967)."
+        ],
+        "decree": "By Decree of the President of the Republic of Tajikistan Emomali Rahmon of 7 May 2001, Mirzo Tursunzoda was awarded the supreme title “Hero of Tajikistan”."
+      }
+    },
+    {
+      "id": "rahmon",
+      "portrait": "/images/heroes/rahmon.jpg",
+      "initials": "ЭР",
+      "tj": {
+        "name": "Эмомалӣ Раҳмон",
+        "title": "Президенти Ҷумҳурии Тоҷикистон. Асосгузори сулҳу ваҳдати миллӣ — Пешвои миллат",
+        "years": "",
+        "excerpt": "19 ноябри соли 1992 раиси Шӯрои Олии Ҷумҳурии Тоҷикистон; солҳои 1994, 1999, 2006 ва 2013 Президенти Ҷумҳурии Тоҷикистон интихоб гардидаст.",
+        "bio": [
+          "Эмомалӣ Раҳмон — Президенти Ҷумҳурии Тоҷикистон. 19 ноябри соли 1992 дар иҷлосияи XVI Шӯрои Олии Ҷумҳурии Тоҷикистон раиси Шӯрои Олии Ҷумҳурии Тоҷикистон, 6 ноябри соли 1994 бори аввал, солҳои 1999, 2006 ва 2013 Президенти Ҷумҳурии Тоҷикистон интихоб гардидаст.",
+          "Асосгузори сулҳу ваҳдати миллӣ — Пешвои миллат."
+        ],
+        "decree": "Бо қарори Маҷлиси Олии Ҷумҳурии Тоҷикистон 11 декабри соли 1999 барои мустаҳкам намудани давлатдории соҳибистиқлол ва пойдории сулҳ дар Ҷумҳурии Тоҷикистон бо унвони олии «Қаҳрамони Тоҷикистон» мукофотонида шудааст."
+      },
+      "ru": {
+        "name": "Эмомали Рахмон",
+        "title": "Президент Республики Таджикистан. Основатель мира и национального единства — Лидер нации",
+        "years": "",
+        "excerpt": "19 ноября 1992 года — Председатель Верховного Совета РТ; в 1994, 1999, 2006 и 2013 годах избран Президентом Республики Таджикистан.",
+        "bio": [
+          "Эмомали Рахмон — Президент Республики Таджикистан. 19 ноября 1992 года на XVI сессии Верховного Совета Республики Таджикистан избран Председателем Верховного Совета; 6 ноября 1994 года впервые, а в 1999, 2006 и 2013 годах — Президентом Республики Таджикистан.",
+          "Основатель мира и национального единства — Лидер нации."
+        ],
+        "decree": "Постановлением Маджлиси Оли Республики Таджикистан от 11 декабря 1999 года за укрепление независимой государственности и установление мира в Республике Таджикистан награждён высшим званием «Герой Таджикистана»."
+      },
+      "en": {
+        "name": "Emomali Rahmon",
+        "title": "President of the Republic of Tajikistan. Founder of peace and national unity — Leader of the Nation",
+        "years": "",
+        "excerpt": "On 19 November 1992 elected Chairman of the Supreme Council; in 1994, 1999, 2006 and 2013 elected President of the Republic of Tajikistan.",
+        "bio": [
+          "Emomali Rahmon is the President of the Republic of Tajikistan. On 19 November 1992, at the 16th session of the Supreme Council, he was elected its Chairman; on 6 November 1994 he was first elected President, and re-elected in 1999, 2006 and 2013.",
+          "Founder of peace and national unity — Leader of the Nation."
+        ],
+        "decree": "By Resolution of the Majlisi Oli of the Republic of Tajikistan of 11 December 1999, for strengthening independent statehood and establishing peace, he was awarded the supreme title “Hero of Tajikistan”."
+      }
+    },
+    {
+      "id": "makhsum",
+      "portrait": "/images/heroes/makhsum.jpg",
+      "initials": "НМ",
+      "tj": {
+        "name": "Нусратулло Махсум",
+        "title": "Ходими давлатӣ ва ҳизбӣ",
+        "years": "1881 – 1938",
+        "excerpt": "Солҳои 1924 – 1926 раиси Кумитаи инқилобии ҶМШС Тоҷикистон, солҳои 1926 – 1933 раиси Кумитаи Иҷроияи Марказии ҶШС Тоҷикистон.",
+        "bio": [
+          "Нусратулло Махсум (Лутфуллоев) (1881 – 1938) — ходими давлатӣ ва ҳизбӣ. Солҳои 1924 – 1926 раиси Кумитаи инқилобии ҶМШС Тоҷикистон, солҳои 1926 – 1933 раиси Кумитаи Иҷроияи Марказии ҶШС Тоҷикистон."
+        ],
+        "decree": "Бо фармони Президенти Ҷумҳурии Тоҷикистон аз 27 июни соли 2006 ба фарзанди барӯманди халқи тоҷик Нусратулло Махсум унвони олии «Қаҳрамони Тоҷикистон» дода шудааст."
+      },
+      "ru": {
+        "name": "Нусратулло Махсум",
+        "title": "Государственный и партийный деятель",
+        "years": "1881 – 1938",
+        "excerpt": "В 1924 – 1926 годах — председатель Ревкома Таджикской АССР, в 1926 – 1933 годах — председатель ЦИК Таджикской ССР.",
+        "bio": [
+          "Нусратулло Махсум (Лутфуллоев) (1881 – 1938) — государственный и партийный деятель. В 1924 – 1926 годах — председатель Революционного комитета Таджикской АССР, в 1926 – 1933 годах — председатель Центрального Исполнительного Комитета Таджикской ССР."
+        ],
+        "decree": "Указом Президента Республики Таджикистан от 27 июня 2006 года славному сыну таджикского народа Нусратулло Махсуму присвоено высшее звание «Герой Таджикистана»."
+      },
+      "en": {
+        "name": "Nusratullo Makhsum",
+        "title": "Statesman and party figure",
+        "years": "1881 – 1938",
+        "excerpt": "In 1924 – 1926 Chairman of the Revolutionary Committee of the Tajik ASSR; in 1926 – 1933 Chairman of the Central Executive Committee of the Tajik SSR.",
+        "bio": [
+          "Nusratullo Makhsum (Lutfulloyev) (1881 – 1938) was a state and party figure. In 1924 – 1926 he chaired the Revolutionary Committee of the Tajik ASSR, and in 1926 – 1933 the Central Executive Committee of the Tajik SSR."
+        ],
+        "decree": "By Decree of the President of the Republic of Tajikistan of 27 June 2006, Nusratullo Makhsum was awarded the supreme title “Hero of Tajikistan”."
+      }
+    },
+    {
+      "id": "shotemur",
+      "portrait": "/images/heroes/shotemur.jpg",
+      "initials": "ШШ",
+      "tj": {
+        "name": "Шириншоҳ Шоҳтемур",
+        "title": "Ходими давлатӣ ва ҳизбӣ",
+        "years": "1899 – 1937",
+        "excerpt": "Солҳои 1929 – 1931 котиби Ҳизби коммунистии ҶШС Тоҷикистон, солҳои 1933 – 1937 Раиси Кумитаи Иҷроияи Марказии ҶШС Тоҷикистон.",
+        "bio": [
+          "Шириншоҳ Шоҳтемур (1899 – 1937) — ходими давлатӣ ва ҳизбӣ. Солҳои 1929 – 1931 котиби Ҳизби коммунистии ҶШС Тоҷикистон, солҳои 1933 – 1937 Раиси Кумитаи Иҷроияи Марказии ҶШС Тоҷикистон."
+        ],
+        "decree": "Бо фармони Президенти Ҷумҳурии Тоҷикистон аз 27 июни соли 2006 ба фарзанди барӯманди халқи тоҷик Шириншоҳ Шоҳтемур унвони олии «Қаҳрамони Тоҷикистон» дода шудааст."
+      },
+      "ru": {
+        "name": "Шириншо Шотемур",
+        "title": "Государственный и партийный деятель",
+        "years": "1899 – 1937",
+        "excerpt": "В 1929 – 1931 годах — секретарь Компартии Таджикской ССР, в 1933 – 1937 годах — Председатель ЦИК Таджикской ССР.",
+        "bio": [
+          "Шириншо Шотемур (1899 – 1937) — государственный и партийный деятель. В 1929 – 1931 годах — секретарь Коммунистической партии Таджикской ССР, в 1933 – 1937 годах — Председатель Центрального Исполнительного Комитета Таджикской ССР."
+        ],
+        "decree": "Указом Президента Республики Таджикистан от 27 июня 2006 года славному сыну таджикского народа Шириншо Шотемуру присвоено высшее звание «Герой Таджикистана»."
+      },
+      "en": {
+        "name": "Shirinsho Shotemur",
+        "title": "Statesman and party figure",
+        "years": "1899 – 1937",
+        "excerpt": "In 1929 – 1931 Secretary of the Communist Party of the Tajik SSR; in 1933 – 1937 Chairman of the Central Executive Committee of the Tajik SSR.",
+        "bio": [
+          "Shirinsho Shotemur (1899 – 1937) was a state and party figure. In 1929 – 1931 he served as Secretary of the Communist Party of the Tajik SSR, and in 1933 – 1937 as Chairman of its Central Executive Committee."
+        ],
+        "decree": "By Decree of the President of the Republic of Tajikistan of 27 June 2006, Shirinsho Shotemur was awarded the supreme title “Hero of Tajikistan”."
+      }
+    }
+  ]
+}
