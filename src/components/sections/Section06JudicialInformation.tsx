@@ -92,13 +92,13 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
               >
                 <div className="relative overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
                   <img
-                    src="/images/heroes/rahmon.jpg"
+                    src="/images/heroes/rahmon-hall.jpg"
                     alt={presidentAlt}
-                    width={260}
-                    height={347}
+                    width={1024}
+                    height={768}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                   <span className="absolute left-2 top-2 rounded border border-theme-gold/40 bg-black/35 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-theme-gold">
