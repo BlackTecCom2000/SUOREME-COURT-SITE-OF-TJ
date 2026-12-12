@@ -100,7 +100,8 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
-                  <span className="absolute left-2 top-2 rounded-md border border-white/15 bg-black/70 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-theme-gold backdrop-blur-sm">
+                  <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md bg-black/80 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-200 ring-1 ring-white/20">
+                    <span className="h-1 w-1 rounded-full bg-theme-gold" aria-hidden="true" />
                     {leaderLabel}
                   </span>
                 </div>
