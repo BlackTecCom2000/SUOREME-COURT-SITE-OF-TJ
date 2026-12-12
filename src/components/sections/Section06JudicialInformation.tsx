@@ -46,6 +46,12 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
   const leaderLabel =
     language === 'tj' ? 'Пешвои миллат' : language === 'en' ? 'Leader of the Nation' : 'Лидер нации';
 
+  const presidentLinks = [
+    { url: 'https://president.tj/meetings', label: language === 'tj' ? 'Мулоқотҳо' : language === 'en' ? 'Meetings' : 'Встречи' },
+    { url: 'https://president.tj/speeches', label: language === 'tj' ? 'Суханрониҳо' : language === 'en' ? 'Speeches' : 'Выступления' },
+    { url: 'https://president.tj/missives', label: language === 'tj' ? 'Паёмҳо' : language === 'en' ? 'Missives' : 'Послания' },
+  ];
+
   return (
     <section
       id="information"
@@ -83,14 +89,14 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
 
             {/* Presidential card — separate glass card, equal height with the header pod */}
             <div className="lg:col-span-4 xl:col-span-3 flex">
-              <a
-                href={PRESIDENT_MESSAGE.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={presidentLabel}
-                className="group flex w-full flex-col overflow-hidden rounded-2xl glass outline-none transition-colors focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-              >
-                <div className="relative min-h-[13rem] flex-1 overflow-hidden">
+              <div className="flex w-full flex-col overflow-hidden rounded-2xl glass">
+                <a
+                  href={PRESIDENT_MESSAGE.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={presidentLabel}
+                  className="group relative block min-h-[11rem] flex-1 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                >
                   <img
                     src="/images/heroes/rahmon-official.jpg"
                     alt={presidentAlt}
@@ -104,21 +110,27 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     <span className="h-1 w-1 rounded-full bg-theme-gold" aria-hidden="true" />
                     {leaderLabel}
                   </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-theme-text transition-colors group-hover:text-theme-gold sm:text-sm">
-                      {presidentLabel}
-                    </p>
-                    <span className="mt-0.5 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-theme-textMuted">
-                      president.tj
-                    </span>
+                </a>
+                <div className="px-3 py-2.5">
+                  <p className="truncate text-xs font-semibold text-theme-text sm:text-sm">
+                    {presidentLabel}
+                  </p>
+                  <div className="mt-2 grid grid-cols-3 gap-1.5">
+                    {presidentLinks.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg border border-theme-border px-1 py-1 text-center font-mono text-[9px] uppercase tracking-wider text-theme-textSec outline-none transition-colors hover:border-theme-gold hover:text-theme-gold focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                      >
+                        <span className="leading-tight">{link.label}</span>
+                        <ArrowUpRight size={10} className="shrink-0 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                      </a>
+                    ))}
                   </div>
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-theme-gold/40 text-theme-gold transition-[background-color,color] duration-200 group-hover:bg-theme-gold group-hover:text-black">
-                    <ArrowUpRight size={12} />
-                  </span>
                 </div>
-              </a>
+              </div>
             </div>
           </div>
         </Reveal>
