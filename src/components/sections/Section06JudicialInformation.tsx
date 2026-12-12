@@ -54,70 +54,67 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
     >
 
       <div className="site-container relative z-10 space-y-16">
-        {/* Section Header with Liquid Glass UI Pod + Presidential Card */}
-
-        {/* Section Header with Liquid Glass UI Pod + Presidential Card side by side */}
+        {/* Section header pod and Presidential card: two separate glass surfaces, side by side */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-5xl mb-12">
-            <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-                  <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
-                  <span className="text-theme-textMuted">[ 001 / 008 ]</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
-                  <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
-                    {t('acts.badge')}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-12">
+            {/* Header pod */}
+            <div className="lg:col-span-8 liquid-glass-title-pod p-6 sm:p-8 md:p-10">
+              <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+                <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
+                <span className="text-theme-textMuted">[ 001 / 008 ]</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
+                <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
+                  {t('acts.badge')}
+                </span>
+              </div>
+
+              <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text hero-blur-in" style={{ animationDelay: '0.15s' }}>
+                {t('acts.title1')}{' '}
+                <span className="italic font-light text-theme-gold">
+                  {t('acts.title1Italic')}
+                </span>{' '}
+                {t('acts.title2')}
+              </h2>
+
+              <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-3xl hero-blur-in" style={{ animationDelay: '0.3s' }}>
+                {t('acts.description')}
+              </p>
+            </div>
+
+            {/* Presidential card — its own separate glass card */}
+            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+              <a
+                href={PRESIDENT_MESSAGE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={presidentLabel}
+                className="group block w-full max-w-[16rem] sm:max-w-[18rem] rounded-2xl glass p-3 sm:p-4 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              >
+                <div className="relative overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
+                  <img
+                    src="/images/heroes/rahmon.jpg"
+                    alt={presidentAlt}
+                    width={260}
+                    height={347}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                  <span className="absolute left-2 top-2 rounded border border-theme-gold/40 bg-black/35 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-theme-gold">
+                    {leaderLabel}
                   </span>
                 </div>
-
-                <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text hero-blur-in" style={{ animationDelay: '0.15s' }}>
-                  {t('acts.title1')}{' '}
-                  <span className="italic font-light text-theme-gold">
-                    {t('acts.title1Italic')}
-                  </span>{' '}
-                  {t('acts.title2')}
-                </h2>
-
-                <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-3xl hero-blur-in" style={{ animationDelay: '0.3s' }}>
-                  {t('acts.description')}
-                </p>
-              </div>
-
-              {/* Presidential card - right side of header */}
-              <div className="flex-shrink-0 shrink-0">
-                <a
-                  href={PRESIDENT_MESSAGE.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={presidentLabel}
-                  className="group block max-w-[14rem] sm:max-w-[18rem] shrink-0 rounded-xl outline-none transition-[border-color,color] mx-auto sm:mx-0"
-                >
-                  <div className="relative overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
-                    <img
-                      src="/images/heroes/rahmon.jpg"
-                      alt={presidentAlt}
-                      width={260}
-                      height={347}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-                    <span className="absolute left-2 top-2 rounded border border-theme-gold/40 bg-black/35 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-theme-gold">
-                      {leaderLabel}
-                    </span>
-                  </div>
-                  <div className="mt-3 px-2 text-center sm:text-left">
-                    <p className="text-sm font-semibold text-theme-text transition-colors group-hover:text-theme-gold">
-                      {presidentLabel}
-                    </p>
-                    <span className="mt-1 inline-flex items-center gap-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted transition-colors group-hover:text-theme-gold">
-                      president.tj
-                      <ArrowUpRight size={11} />
-                    </span>
-                  </div>
-                </a>
-              </div>
+                <div className="mt-3 px-1 text-center">
+                  <p className="text-sm font-semibold text-theme-text transition-colors group-hover:text-theme-gold">
+                    {presidentLabel}
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted transition-colors group-hover:text-theme-gold">
+                    president.tj
+                    <ArrowUpRight size={11} />
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
         </Reveal>
