@@ -56,7 +56,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
       <div className="site-container relative z-10 space-y-16">
         {/* Section header pod and Presidential card: two separate glass surfaces, side by side */}
         <Reveal delay={100}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-12">
             {/* Header pod */}
             <div className="lg:col-span-8 liquid-glass-title-pod p-6 sm:p-8 md:p-10">
               <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
@@ -81,16 +81,16 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
               </p>
             </div>
 
-            {/* Presidential card — its own separate glass card */}
-            <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            {/* Presidential card — its own separate glass card, fills its column */}
+            <div className="lg:col-span-4 flex">
               <a
                 href={PRESIDENT_MESSAGE.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={presidentLabel}
-                className="group block w-full max-w-[16rem] sm:max-w-[18rem] rounded-2xl glass p-3 sm:p-4 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                className="group flex w-full flex-col rounded-2xl glass p-3 sm:p-4 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
               >
-                <div className="relative overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
+                <div className="relative min-h-[12rem] flex-1 overflow-hidden rounded-xl border border-theme-gold/35 bg-theme-surface/40 shadow-lg transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
                   <img
                     src="/images/heroes/rahmon-hall.jpg"
                     alt={presidentAlt}
@@ -98,7 +98,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     height={768}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                   <span className="absolute left-2 top-2 rounded border border-theme-gold/40 bg-black/35 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-theme-gold">
@@ -130,7 +130,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     <FileText size={14} />
                     <span>{t('acts.badge')}</span>
                   </span>
-                  <span className="text-xs text-theme-textMuted">SUD.TJ // DATABASE</span>
+                  <span className="text-xs text-theme-textMuted hidden xl:inline">SUD.TJ // DATABASE</span>
                 </div>
 
                 <div className="flex-1 flex flex-col gap-3 mb-6">
@@ -192,7 +192,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     <Newspaper size={14} />
                     <span>{t('contacts.pressTitle')}</span>
                   </span>
-                  <span className="text-xs text-theme-textMuted">«МИЗОНИ ҚОНУН»</span>
+                  <span className="text-xs text-theme-textMuted hidden xl:inline">«МИЗОНИ ҚОНУН»</span>
                 </div>
 
                 <div className="flex-1 flex flex-col gap-3 mb-6">
