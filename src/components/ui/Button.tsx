@@ -71,7 +71,7 @@ export const Button: React.FC<ButtonProps> = ({
       disabled={isDisabled}
       className={`
         inline-flex items-center justify-center font-medium
-        transition-all duration-200 ease-out
+        transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out
         cursor-pointer select-none
         outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)]/60 focus-visible:ring-offset-1
         disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none

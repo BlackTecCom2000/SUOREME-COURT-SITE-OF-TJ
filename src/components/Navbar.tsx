@@ -321,9 +321,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               }
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 px-2 py-1 rounded-xl hover:bg-white/10 transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group"
+            className="flex items-center gap-3 px-2 py-1 rounded-xl hover:bg-white/10 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 border border-theme-gold/40 bg-theme-bg/80 shadow-md shadow-theme-gold/15 group-hover:scale-105 group-hover:border-theme-gold transition-all duration-300 flex items-center justify-center shrink-0">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 border border-theme-gold/40 bg-theme-bg/80 shadow-md shadow-theme-gold/15 group-hover:scale-105 group-hover:border-theme-gold transition duration-300 flex items-center justify-center shrink-0">
               <img
                 src={`/emblems/emblem-${language}.png`}
                 alt={
@@ -514,7 +514,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <button
                               type="button"
                               onClick={item.action}
-                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/10 border border-transparent hover:border-theme-gold/30 transition-all group cursor-pointer flex items-center justify-between"
+                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/10 border border-transparent hover:border-theme-gold/30 transition group cursor-pointer flex items-center justify-between"
                             >
                               <div className="min-w-0 pr-1">
                                 <div className="text-xs font-serif font-bold text-theme-text group-hover:text-theme-gold transition-colors truncate">
@@ -524,7 +524,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                   {desc}
                                 </div>
                               </div>
-                              <ChevronRight size={12} className="text-theme-textMuted group-hover:text-theme-gold group-hover:translate-x-0.5 transition-all shrink-0" />
+                              <ChevronRight size={12} className="text-theme-textMuted group-hover:text-theme-gold group-hover:translate-x-0.5 transition shrink-0" />
                             </button>
                           </li>
                         );
@@ -547,7 +547,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <button
                               type="button"
                               onClick={() => openServiceTab(service.tab)}
-                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/10 border border-transparent hover:border-emerald-500/30 transition-all group flex items-center gap-2"
+                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/10 border border-transparent hover:border-emerald-500/30 transition group flex items-center gap-2"
                             >
                               <Icon size={13} className="text-emerald-400 shrink-0 group-hover:scale-110 transition-transform" />
                               <span className="text-xs font-mono text-theme-textSec group-hover:text-theme-text transition-colors truncate">
@@ -598,7 +598,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           setMenuPopoverOpen(false);
                           if (onOpenESud) onOpenESud();
                         }}
-                        className="w-full py-2.5 px-3 rounded-xl bg-theme-gold/15 border border-theme-gold/40 text-theme-gold text-xs font-mono font-bold hover:bg-theme-gold/25 transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-3 rounded-xl bg-theme-gold/15 border border-theme-gold/40 text-theme-gold text-xs font-mono font-bold hover:bg-theme-gold/25 transition flex items-center justify-center gap-1.5 shadow-sm"
                       >
                         <Lock size={13} />
                         <span>{language === 'tj' ? 'Суди электронӣ' : language === 'en' ? 'E-Court Portal' : 'Электронный суд'}</span>

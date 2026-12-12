@@ -140,9 +140,10 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                 <div className="flex-1 flex flex-col gap-3 mb-6">
                   {JUDICIAL_ACTS.slice(0, 4).map((act, i) => (
                     <Reveal key={act.id} delay={200 + i * 50} className="flex-1">
-                      <div
+                      <button
+                        type="button"
                         onClick={onOpenActs}
-                        className="group p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 h-full"
+                        className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 h-full"
                       >
                         <div>
                           <div className="flex items-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">
@@ -162,7 +163,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                           </span>
                           <ArrowUpRight size={13} className="text-theme-textMuted group-hover:text-theme-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </div>
-                      </div>
+                      </button>
                     </Reveal>
                   ))}
                 </div>
@@ -200,22 +201,29 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                 </div>
 
                 <div className="flex-1 flex flex-col gap-3 mb-6">
-                  {news.length === 0 && <p className="text-sm text-theme-textSec">Нет новостей.</p>}
+                  {news.length === 0 && (
+                    <p className="text-sm text-theme-textSec">
+                      {language === 'tj' ? 'Хабарҳо нест.' : language === 'en' ? 'No news yet.' : 'Нет новостей.'}
+                    </p>
+                  )}
                   {news.slice(0, 3).map((item: any, idx: number) => (
                     <Reveal key={item.id} delay={250 + idx * 60} className="flex-1">
-                      <div
+                      <button
+                        type="button"
                         onClick={onOpenNews}
-                        className="group p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden h-full"
+                        className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden h-full"
                       >
                         <div className="flex items-center justify-between font-mono text-2xs text-theme-textMuted mb-1.5">
-                          <span className="text-theme-gold font-semibold">ПРЕСС-ЦЕНТР</span>
+                          <span className="text-theme-gold font-semibold">
+                            {language === 'tj' ? 'МАРКАЗИ МАТБУОТ' : language === 'en' ? 'PRESS CENTER' : 'ПРЕСС-ЦЕНТР'}
+                          </span>
                           <span>{new Date(item.published_at).toLocaleDateString()}</span>
                         </div>
                         <h4 className="text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors mb-1 line-clamp-2">
                           {language === 'en' ? (item.title_en || item.title_ru) : language === 'tj' ? (item.title_tj || item.title_ru) : item.title_ru}
                         </h4>
                         <p className="text-xs text-theme-textSec line-clamp-2 leading-relaxed">{stripHtml((language === 'en' ? (item.body_en || item.body_ru) : language === 'tj' ? (item.body_tj || item.body_ru) : item.body_ru) || '')}</p>
-                      </div>
+                      </button>
                     </Reveal>
                   ))}
                 </div>
