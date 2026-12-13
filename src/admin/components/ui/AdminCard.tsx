@@ -30,21 +30,13 @@ export const AdminCard: React.FC<AdminCardProps> = ({
     <Tag
       className={`
         relative rounded-2xl p-5 sm:p-6
-        text-left transition-all duration-300
+        text-left
         text-theme-text glass border border-theme-border
-        ${hoverEffect ? 'hover:border-theme-borderHover hover:-translate-y-0.5' : ''}
+        ${hoverEffect ? 'card-interactive' : ''}
         ${className}
       `}
       {...props}
     >
-      {/* Corner accent, themed instead of a fixed amber */}
-      <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none overflow-hidden rounded-tr-2xl">
-        <div
-          className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2"
-          style={{ borderColor: 'color-mix(in srgb, var(--accent-gold) 45%, transparent)' }}
-        />
-      </div>
-
       {(title || subtitle || headerAction) && (
         <div className="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-theme-border">
           <div className="min-w-0">
