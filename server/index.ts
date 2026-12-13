@@ -12,7 +12,7 @@ dns.setDefaultResultOrder('ipv4first');
 import { aiRouter } from './routes/ai';
 import { fetchCapped } from './utils/fetch';
 import { translateText, magicGenerate, magicImprove, magicTransform, detectLang } from './editorTools';
-import { loginLimiter, appealsLimiter, questionnaireLimiter, editorLimiter, dutyLimiter } from './middleware/rateLimit';
+import { loginLimiter, appealsLimiter, questionnaireLimiter, editorLimiter, dutyLimiter, subscribeLimiter } from './middleware/rateLimit';
 import { requirePerm, hasPerm, permissionsFor, permForContentStatus, roleOf } from './middleware/rbac';
 import { searchRouter } from './routes/search';
 import { systemRouter } from './routes/system';
@@ -88,6 +88,9 @@ try {
   if (!cols.some((c) => c.name === 'expires_at')) db.exec("ALTER TABLE content ADD COLUMN expires_at TEXT");
 } catch { /* already migrated */ }
 db.exec(`CREATE TABLE IF NOT EXISTS questionnaire_responses (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT, topic TEXT, rating INTEGER, message TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
+// P1 (audit §13): consenting newsletter addresses. Kept separate from appeals
+// so notification mail can never be mixed with legally significant requests.
+db.exec(`CREATE TABLE IF NOT EXISTS subscribers (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL COLLATE NOCASE, language TEXT, status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','unsubscribed')), created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
 try {
   const ucols = db.prepare("PRAGMA table_info(users)").all() as any[];
   if (!ucols.some((c) => c.name === 'site_id')) db.exec("ALTER TABLE users ADD COLUMN site_id TEXT");
@@ -838,7 +841,7 @@ app.use('/api/admin', (req, _res, next) => {
 // v2.33.0: provenance columns (source_url / original_date / keywords / seo /
 // gallery) travel with every item so an editor can trace a publication back
 // to the official site it was taken from.
-const CONTENT_PUBLIC_COLUMNS = `c.id,c.slug,c.title_ru,c.title_tj,c.title_en,c.excerpt_ru,c.excerpt_tj,c.excerpt_en,c.body_ru,c.body_tj,c.body_en,c.published_at,c.region,c.source_url,c.source_name,c.original_date,c.keywords,c.seo_title,c.seo_description,c.gallery, m.filename as cover_image`;
+const CONTENT_PUBLIC_COLUMNS = `c.id,c.slug,c.title_ru,c.title_tj,c.title_en,c.excerpt_ru,c.excerpt_tj,c.excerpt_en,c.body_ru,c.body_tj,c.body_en,c.published_at,c.updated_at,c.region,c.source_url,c.source_name,c.original_date,c.keywords,c.seo_title,c.seo_description,c.gallery, m.filename as cover_image`;
 app.get('/api/news', cache(60), (req,res) => {
   const region = String(req.query.region || 'all');
   if (region === 'all') return res.json(db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS} FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='news' AND c.status='published' AND c.deleted_at IS NULL ORDER BY c.published_at DESC`).all());
@@ -880,6 +883,28 @@ app.get('/api/content/:type/:slug/related', cache(60), (req,res) => {
 
 app.post('/api/questionnaire', questionnaireLimiter(), (req,res) => { const p=z.object({name:z.string().min(2).max(120),phone:z.string().max(40).optional(),topic:z.string().max(120).optional(),rating:z.number().int().min(1).max(5).optional(),message:z.string().max(2000).optional()}).safeParse(req.body); if(!p.success)return res.status(400).json({error:'Invalid questionnaire'}); const row=db.prepare('INSERT INTO questionnaire_responses(name,phone,topic,rating,message) VALUES(?,?,?,?,?)').run(p.data.name,p.data.phone||null,p.data.topic||null,p.data.rating??null,p.data.message||null); res.status(201).json({id:row.lastInsertRowid,status:'received'}); });
 app.post('/api/appeals', appealsLimiter(), (req,res) => { const p=z.object({fullName:z.string().min(2).max(160),phone:z.string().min(5).max(40),email:z.string().email().optional().or(z.literal('')),subject:z.string().max(200).optional(),message:z.string().min(10).max(5000)}).safeParse(req.body); if(!p.success)return res.status(400).json({error:'Invalid appeal'}); const row=db.prepare('INSERT INTO appeals(full_name,phone,email,subject,message) VALUES(?,?,?,?,?)').run(p.data.fullName,p.data.phone,p.data.email || null,p.data.subject || null,p.data.message); res.status(201).json({id:row.lastInsertRowid,status:'new'}); });
+// P1 (audit §13): a real subscription endpoint behind a limiter. Consent is a
+// literal true, not a default, and an address can be re-activated after an
+// explicit unsubscribe. 409 keeps repeat submissions idempotent for the UI.
+app.post('/api/subscribe', subscribeLimiter(), (req,res) => {
+  const p = z.object({
+    email: z.string().trim().email().max(200),
+    consent: z.literal(true),
+    language: z.enum(['tj','ru','en']).optional(),
+  }).safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid subscription' });
+  const email = p.data.email.toLowerCase();
+  const existing = db.prepare('SELECT id,status FROM subscribers WHERE email=?').get(email) as any;
+  if (existing) {
+    if (existing.status === 'unsubscribed') {
+      db.prepare("UPDATE subscribers SET status='active', updated_at=CURRENT_TIMESTAMP WHERE id=?").run(existing.id);
+      return res.status(201).json({ status: 'subscribed' });
+    }
+    return res.status(409).json({ error: 'Already subscribed' });
+  }
+  db.prepare('INSERT INTO subscribers(email,language) VALUES(?,?)').run(email, p.data.language || null);
+  res.status(201).json({ status: 'subscribed' });
+});
 // Editor helpers: auto-translation + magic judicial press composer (admin only)
 const getSetting = (key: string, fallback = '1'): string => {
   try {

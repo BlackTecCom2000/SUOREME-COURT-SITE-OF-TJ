@@ -18,6 +18,7 @@ import { SitemapPage } from './pages/SitemapPage';
 import { ArchivePage } from './pages/ArchivePage';
 import { SearchPage } from './pages/SearchPage';
 import { ContactPage } from './pages/ContactPage';
+import { FaqPage } from './pages/FaqPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { AccessibilityPage } from './pages/AccessibilityPage';
 import { HeroesPage } from './pages/HeroesPage';
@@ -51,6 +52,7 @@ export const App: React.FC = () => {
             <Route path="archive" element={<ArchivePage />} />
             <Route path="search" element={<SearchPage />} />
             <Route path="contact" element={<ContactPage />} />
+          <Route path="faq" element={<FaqPage />} />
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="accessibility" element={<AccessibilityPage />} />
             <Route path="sitemap" element={<SitemapPage />} />

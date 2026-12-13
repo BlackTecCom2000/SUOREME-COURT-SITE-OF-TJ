@@ -2297,3 +2297,16 @@ html[data-a11y="true"] .content-card::before {
 .sheen::after {
   content: none !important;
 }
+
+/* v2.100.0 FAQ accordion — native <details>, only the chevron moves. */
+.faq-item > summary .faq-chevron {
+  transition: transform 180ms ease;
+}
+.faq-item[open] > summary .faq-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item > summary .faq-chevron {
+    transition: none;
+  }
+}

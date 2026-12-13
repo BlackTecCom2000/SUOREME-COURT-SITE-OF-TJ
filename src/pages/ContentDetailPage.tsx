@@ -62,7 +62,18 @@ export const ContentDetailPage: React.FC = () => {
   const excerpt = item
     ? language === 'en' ? (item.excerpt_en || item.excerpt_ru) : language === 'tj' ? (item.excerpt_tj || item.excerpt_ru) : item.excerpt_ru
     : '';
-  usePageMeta(title || 'SUD.TJ', excerpt || undefined);
+  // P1 (audit 11.4): a publication that was edited after release shows the
+  // real revision date, and the same date goes to article:modified_time.
+  const publishedDate = item?.published_at ? new Date(item.published_at) : null;
+  const updatedDate = item?.updated_at ? new Date(item.updated_at) : null;
+  const showUpdated =
+    !!publishedDate && !!updatedDate &&
+    !Number.isNaN(publishedDate.getTime()) && !Number.isNaN(updatedDate.getTime()) &&
+    updatedDate.toDateString() !== publishedDate.toDateString();
+  const modified = updatedDate && !Number.isNaN(updatedDate.getTime())
+    ? updatedDate.toISOString().slice(0, 10)
+    : undefined;
+  usePageMeta(title || 'SUD.TJ', excerpt || undefined, modified ? { modified } : undefined);
 
   return (
     <div className="site-container px-4 sm:px-8 md:px-12 pt-24 sm:pt-28 lg:pt-24 pb-10 lg:pb-16 text-theme-text">
@@ -95,10 +106,20 @@ export const ContentDetailPage: React.FC = () => {
                 <span>{language === 'en' ? ALLOWED[type].en : language === 'tj' ? ALLOWED[type].tj : ALLOWED[type].ru}</span>
               </span>
               <h1 className="text-2xl sm:text-4xl font-medium tracking-tight mt-2 leading-tight">{title}</h1>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-theme-textMuted mt-3">
-                <Calendar size={12} />
-                <span>{item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}</span>
-              </span>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-theme-textMuted">
+                  <Calendar size={12} />
+                  <span>{item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}</span>
+                </span>
+                {showUpdated && updatedDate && (
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-theme-textMuted">
+                    <Calendar size={12} />
+                    <span>
+                      {language === 'en' ? 'Updated' : language === 'tj' ? 'Навсозӣ' : 'Обновлено'}: {updatedDate.toLocaleDateString()}
+                    </span>
+                  </span>
+                )}
+              </div>
             </div>
             {item.cover_image && (
               <img src={`/uploads/${item.cover_image}`} alt="" className="w-full max-h-[420px] object-cover rounded-xl border border-theme-border mb-5" loading="eager" />

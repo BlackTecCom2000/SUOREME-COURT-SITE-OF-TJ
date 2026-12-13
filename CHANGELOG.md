@@ -23,6 +23,36 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.100.0 - P1 audit items
+- Released: 2026-12-13 23:10
+- Previous: v2.99.0
+- Phone input: every form (contact page, questionnaire, appeal modal) now uses
+  a progressive `+992 (XX) XXX-XX-XX` mask with `inputMode="tel"`, a 9-digit
+  completeness check and a readable inline error. The legacy `+7` mask is gone.
+- Static hosting now sends HSTS, `nosniff`, `SAMEORIGIN`, Referrer-Policy,
+  Permissions-Policy and a CSP that mirrors the API origin. Inline styles stay
+  allowed because the glass system uses style attributes; framing stays
+  self-only. Bitrix-specific findings (`X-Powered-CMS`, `PHPSESSID`, the
+  `http` downgrade) do not exist in this stack and are documented as N/A.
+- New trilingual `/faq` page: 9 real questions, native `<details>` accordions,
+  `FAQPage` JSON-LD, breadcrumbs, and links from the footer, sitemap page,
+  sitemap.xml and the contact page.
+- Publication dates: the public content API exposes `updated_at`, the detail
+  page shows “Обновлено” only when it differs from the publication date, and
+  `article:modified_time` is emitted for machine readers. Static pages and
+  `sitemap.xml` carry honest lastmod dates.
+- Subscription: new `subscribers` table and `POST /api/subscribe` (zod schema,
+  5 requests/hour per IP, unique case-insensitive email, explicit consent,
+  reactivation after unsubscribe) behind a real form on the contact page.
+- Privacy policy expanded from one paragraph to what is actually collected,
+  why, who can access it, user rights and the localStorage-only cookie stance.
+- About page statistics are real and sourced: 76 courts and 4 regional
+  clusters from the court directory, 28 publications from the live news API,
+  3 interface languages. The fake `75+` and `24/7` counters are gone.
+- QA: `tsc 0`, client and server builds, axe 0 on FAQ and Contacts at 1366
+  and 390, `overflowX 0` at 320/390/1366, phone mask produced
+  `+992 (37) 233-14-15`, subscription returned 201/409/400 as designed,
+  smoke 200 on 11 routes.
 ## v2.99.0 - Compact page scale
 - Released: 2026-12-13 22:19
 - Previous: v2.98.1

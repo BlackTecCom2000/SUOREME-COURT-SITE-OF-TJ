@@ -39,6 +39,7 @@ import { SlidingNumber } from './animate-ui/primitives/texts/sliding-number';
 import { useLanguage } from '../context/LanguageContext';
 import { StateDutyCalculator } from './calculator/StateDutyCalculator';
 import { SupremeCourtStructureHub } from './judicial-ecosystem/SupremeCourtStructureHub';
+import { formatTjPhone, maskTjPhoneInput } from '../lib/phone';
 import { CourtNodeData } from '../data/sudTjData';
 
 export type ModalTab =
@@ -1592,10 +1593,13 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       className="w-full bg-theme-bg border border-theme-border rounded-xl px-4 py-2.5 text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold font-mono transition-colors"
                     />
                     <input
-                      type="text"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      maxLength={19}
                       value={questionnaireForm.phone}
-                      onChange={(e) => setQuestionnaireForm({ ...questionnaireForm, phone: e.target.value })}
-                      placeholder={language === 'en' ? 'Phone (optional)' : language === 'tj' ? 'Телефон (ихтиёрӣ)' : 'Телефон (необязательно)'}
+                      onChange={(e) => setQuestionnaireForm({ ...questionnaireForm, phone: formatTjPhone(e.target.value) })}
+                      placeholder={language === 'en' ? 'Phone +992 (XX) XXX-XX-XX' : language === 'tj' ? 'Телефон +992 (XX) XXX-XX-XX' : 'Телефон +992 (XX) XXX-XX-XX'}
                       className="w-full bg-theme-bg border border-theme-border rounded-xl px-4 py-2.5 text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold font-mono transition-colors"
                     />
                   </div>
@@ -1798,9 +1802,13 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       />
                       <input
                         required
-                        minLength={5}
+                        minLength={19}
+                        maxLength={19}
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         name="phone"
+                        onInput={maskTjPhoneInput}
                         placeholder={t('appeals.phone')}
                         className="bg-theme-bg border border-theme-border rounded-xl px-4 py-2.5 text-xs text-theme-text font-mono placeholder-theme-textMuted focus:outline-none focus:border-theme-gold"
                       />

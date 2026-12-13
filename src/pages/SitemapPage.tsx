@@ -79,6 +79,7 @@ export const SitemapPage: React.FC = () => {
       title: L(language, 'Шаҳрвандон', 'Гражданам', 'Citizens'),
       links: [
         { to: '/', label: `${L(language, 'Муроҷиатҳо', 'Обращения', 'Appeals')} → ${L(language, 'саҳифаи асосӣ', 'главная', 'home')}` },
+        { to: '/faq', label: L(language, 'Саволҳои зуд-зуд додашаванда', 'Частые вопросы', 'FAQ') },
         { to: '/library', label: `${L(language, 'Намунаи ҳуҷҷатҳо', 'Образцы документов', 'Sample documents')} → ${L(language, 'китобхона', 'библиотека', 'library')}` },
       ],
     },

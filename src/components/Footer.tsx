@@ -90,6 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
     { label: language === 'en' ? 'About' : language === 'tj' ? 'Дар бораи суд' : 'О суде', to: '/about' },
     { label: language === 'en' ? 'Leadership' : language === 'tj' ? 'Роҳбарият' : 'Руководство', to: '/leadership' },
     { label: language === 'en' ? 'E-Library' : language === 'tj' ? 'Китобхона' : 'Библиотека', to: '/library' },
+    { label: language === 'en' ? 'FAQ' : language === 'tj' ? 'Саволҳо' : 'Вопросы', to: '/faq' },
     { label: language === 'en' ? 'Sitemap' : language === 'tj' ? 'Харитаи сомона' : 'Карта сайта', to: '/sitemap' },
   ];
 

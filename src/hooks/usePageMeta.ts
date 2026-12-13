@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 export function usePageMeta(
   title: string,
   description?: string,
-  opts?: { canonical?: string; robots?: string }
+  opts?: { canonical?: string; robots?: string; modified?: string }
 ) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -72,5 +72,14 @@ export function usePageMeta(
       /* ignore malformed URL */
     }
     if (opts?.robots) setMeta('meta[name="robots"]', { name: 'robots' }, opts.robots);
-  }, [title, description, opts?.canonical, opts?.robots]);
+    // P1 (audit 11.4): machine-readable update date for every page that
+    // publishes one. Removed on pages that do not, so a stale date never
+    // travels with client-side navigation.
+    const modified = document.head.querySelector('meta[property="article:modified_time"]');
+    if (opts?.modified) {
+      setMeta('meta[property="article:modified_time"]', { property: 'article:modified_time' }, opts.modified);
+    } else if (modified) {
+      modified.remove();
+    }
+  }, [title, description, opts?.canonical, opts?.robots, opts?.modified]);
 }

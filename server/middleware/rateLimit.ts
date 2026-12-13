@@ -74,6 +74,8 @@ export const questionnaireLimiter = () =>
   rateLimit({ windowMs: 15 * 60 * 1000, max: 5, prefix: 'questionnaire' });
 export const dutyLimiter = () =>
   rateLimit({ windowMs: 15 * 60 * 1000, max: 30, prefix: 'duty' });
+export const subscribeLimiter = () =>
+  rateLimit({ windowMs: 60 * 60 * 1000, max: 5, prefix: 'subscribe' });
 export const aiChatLimiter = () =>
   rateLimit({ windowMs: 60 * 60 * 1000, max: 30, prefix: 'aichat' });
 export const editorLimiter = () =>
