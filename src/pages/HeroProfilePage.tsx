@@ -199,7 +199,7 @@ export const HeroProfilePage: React.FC = () => {
           <article className="grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         {/* Portrait / identity */}
         <aside className="space-y-4">
-          <div className="glass glass-card rounded-2xl border overflow-hidden">
+          <div className="surface surface-card rounded-2xl border overflow-hidden">
             <div className="relative aspect-[3/4] bg-theme-bg/40">
               {(portraitInfo?.src || hero.portrait_url) ? (
                 <HeroImage
@@ -281,8 +281,8 @@ export const HeroProfilePage: React.FC = () => {
 
         {/* Biography */}
         <div className="min-w-0 space-y-8">
-          <header data-cinematic-stage="page" className="liquid-glass-title-pod p-6 sm:p-8">
-            <h1 className="public-section-title type-glass text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
+          <header data-cinematic-stage="page" className="title-pod p-6 sm:p-8">
+            <h1 className="public-section-title type-halo text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
               {name}
             </h1>
             {profession && <p className="text-theme-textSec text-base sm:text-lg mt-3">{profession}</p>}
@@ -298,7 +298,7 @@ export const HeroProfilePage: React.FC = () => {
                   </span>
                   <h2 className="text-lg sm:text-xl font-medium">{b.label}</h2>
                 </div>
-                <div className="glass glass-card rounded-2xl border p-5 sm:p-6 space-y-3">
+                <div className="surface surface-card rounded-2xl border p-5 sm:p-6 space-y-3">
                   {paragraphs(pick(hero, b.key, language)).map((p, i) => (
                     <p key={i} className="text-sm sm:text-[15px] leading-relaxed text-theme-textSec">
                       {p}
@@ -319,7 +319,7 @@ export const HeroProfilePage: React.FC = () => {
               </div>
               <ul className="grid gap-4 sm:grid-cols-2">
                 {gallery.map((g: any, i: number) => (
-                  <li key={i} className="glass glass-card rounded-2xl border overflow-hidden">
+                  <li key={i} className="surface surface-card rounded-2xl border overflow-hidden">
                     <a href={g.file} target="_blank" rel="noopener noreferrer" className="block">
                       <HeroImage
                         src={g.file}
@@ -356,7 +356,7 @@ export const HeroProfilePage: React.FC = () => {
                 </span>
                 <h2 className="text-lg sm:text-xl font-medium">{L(language, 'Хронология', 'Хронология', 'Chronology')}</h2>
               </div>
-              <ol className="glass glass-card rounded-2xl border p-5 sm:p-6 space-y-3">
+              <ol className="surface surface-card rounded-2xl border p-5 sm:p-6 space-y-3">
                 {timeline.map((t, i) => (
                   <li key={i} className="flex gap-4">
                     <span className="font-mono text-xs text-theme-gold shrink-0 w-20 pt-0.5">{t.year || ''}</span>
@@ -375,7 +375,7 @@ export const HeroProfilePage: React.FC = () => {
                 </span>
                 <h2 className="text-lg sm:text-xl font-medium">{L(language, 'Манбаъҳо', 'Источники', 'Sources')}</h2>
               </div>
-              <ul className="glass glass-card rounded-2xl border p-5 sm:p-6 space-y-2">
+              <ul className="surface surface-card rounded-2xl border p-5 sm:p-6 space-y-2">
                 {sources.map((s, i) => (
                   <li key={i} className="text-sm">
                     {s.url ? (
@@ -411,7 +411,7 @@ export const HeroProfilePage: React.FC = () => {
                   <li key={r.id}>
                     <Link
                       to={`/heroes/${r.slug}`}
-                      className="block glass glass-card rounded-xl border p-4 hover:border-theme-gold/50 transition-[border-color]"
+                      className="block surface surface-card rounded-xl border p-4 hover:border-theme-gold/50 transition-[border-color]"
                     >
                       <p className="font-serif text-base text-theme-text">
                         {(language === 'tj' ? r.name_tj : language === 'en' ? r.name_en : r.name_ru) || r.name_ru}

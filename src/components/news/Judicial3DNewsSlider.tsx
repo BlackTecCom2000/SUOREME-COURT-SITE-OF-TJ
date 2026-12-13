@@ -304,7 +304,7 @@ const toReadableTitle = (text: string): string => {
         return isDark ? 'bg-[#040d1a]/90 border-cyan-500/50' : 'bg-[#081528]/90 text-white border-cyan-400/60';
       case 'glass':
       default:
-        return isDark ? 'bg-[#040813]/90 backdrop-blur-md' : 'bg-[var(--glass-surface-strong)] glass backdrop-blur-md';
+        return isDark ? 'bg-[#040813]/90 backdrop-blur-md' : 'bg-[var(--surface-fill-strong)] surface backdrop-blur-md';
     }
   };
 

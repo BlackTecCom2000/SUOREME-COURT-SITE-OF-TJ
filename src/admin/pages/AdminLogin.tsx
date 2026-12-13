@@ -64,7 +64,7 @@ export const AdminLogin: React.FC = () => {
 
         {/* Center Institutional Identity — same system */}
         <div className="relative z-10 my-auto py-8 text-left max-w-lg">
-          <div className="inline-flex p-3 rounded-2xl lg-material glass mx-auto mb-6 shadow-lg shadow-black/30">
+          <div className="inline-flex p-3 rounded-2xl lg-material surface mx-auto mb-6 shadow-lg shadow-black/30">
             <img src="/emblems/emblem-tj.png" alt="Эмблема Республики Таджикистан" className="w-16 h-16 sm:w-20 sm:h-20 object-contain select-none" />
           </div>
 
@@ -81,7 +81,7 @@ export const AdminLogin: React.FC = () => {
         </div>
 
         {/* Bottom Security Telemetry Status */}
-        <div className="relative z-10 flex items-center justify-between text-2xs font-mono text-theme-textMuted border-t border-[var(--glass-border)] pt-4">
+        <div className="relative z-10 flex items-center justify-between text-2xs font-mono text-theme-textMuted border-t border-[var(--surface-border)] pt-4">
           <div className="flex items-center gap-2 text-emerald-400">
             <ShieldCheck size={14} />
             <span className="uppercase tracking-wider">SECURE CONNECTION ENFORCED</span>
@@ -92,9 +92,9 @@ export const AdminLogin: React.FC = () => {
 
       {/* RIGHT — GlassAuthenticationPanel — same light glass, background synced */}
       <div className="w-full md:w-[45%] flex items-center justify-center p-5 sm:p-8 lg:p-12 relative bg-transparent">
-        <div className="w-full max-w-[440px] glass glass-panel glass-login-card p-6 sm:p-8 text-left">
+        <div className="w-full max-w-[440px] surface surface-panel surface-login-card p-6 sm:p-8 text-left">
           {/* Card Title — same header as public */}
-          <div className="pb-5 mb-6 border-b border-[var(--glass-border)]">
+          <div className="pb-5 mb-6 border-b border-[var(--surface-border)]">
             <div className="flex items-center gap-2 text-[var(--court-gold)] mb-1">
               <Lock size={15} />
               <span className="font-mono text-xs uppercase tracking-wider font-semibold">

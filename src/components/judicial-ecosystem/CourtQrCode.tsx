@@ -39,7 +39,7 @@ export const CourtQrCode: React.FC<CourtQrCodeProps> = ({
       target="_blank"
       rel="noopener noreferrer"
       title={host}
-      className={`inline-flex flex-col items-center justify-center gap-1 p-2 glass glass-chip text-theme-text transition-colors ${className}`}
+      className={`inline-flex flex-col items-center justify-center gap-1 p-2 surface surface-chip text-theme-text transition-colors ${className}`}
       style={{ width: size + 16, minHeight: size + 16 }}
     >
       <Globe size={Math.max(20, Math.round(size / 3))} aria-hidden="true" />

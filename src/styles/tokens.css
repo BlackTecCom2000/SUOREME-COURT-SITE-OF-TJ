@@ -25,58 +25,48 @@
   --radius-3xl: 32px;
   --radius-full: 9999px;
 
-  /* Glass surfaces (legacy aliases of the live theme surfaces) */
-  --glass-1: var(--surface-card);
-  --glass-2: var(--surface-card-hover);
-  --glass-blur-sm: 8px;
-  --glass-blur-md: 12px;
-  --glass-blur-xl: 20px;
-
-  /* ── BlackTecCom Liquid Glass Premium Ultra v2.0 (MASTER) ──
-     Single global family for Public Portal + Control Center + Login.
-     CLEAN semantics kept: low white haze so architectural background
-     stays visible; values match MASTER_TASK spec, dark theme overrides
-     in index.css keep density for admin continuity. */
-   --glass-opacity: 0.85;
-   --glass-opacity-hover: 0.92;
-   --glass-opacity-active: 0.96;
-   --glass-opacity-strong: 0.92;
+  /* ── Surface family (MASTER) ──
+     One global surface system for Public Portal + Control Center + Login.
+     Solid fill plus a real border; the background photograph stays visible
+     around the panels. Dark theme overrides in index.css keep density for
+     admin continuity. */
+   --surface-opacity: 0.85;
+   --surface-opacity-hover: 0.92;
+   --surface-opacity-active: 0.96;
+   --surface-opacity-strong: 0.92;
   /* v2.20.0 first-paint: cool silver-blue to match the light preset. */
-  --glass-surface: rgba(232, 240, 252, var(--glass-opacity));
-  --glass-surface-hover: rgba(230, 238, 250, var(--glass-opacity-hover));
-  --glass-surface-active: rgba(228, 236, 250, var(--glass-opacity-active));
-  --glass-surface-strong: rgba(226, 234, 249, var(--glass-opacity-strong));
-  --glass-surface-dark: rgba(5, 15, 30, 0.88);
-  --glass-surface-subtle: rgba(230, 238, 250, 0.80);
-  --glass-border-opacity: 0.22;
-  --glass-border-opacity-hover: 0.34;
-  --glass-border: rgba(255, 255, 255, var(--glass-border-opacity));
-  --glass-border-subtle: rgba(255, 255, 255, 0.14);
-  --glass-border-hover: rgba(255, 255, 255, var(--glass-border-opacity-hover));
-  --glass-border-active: rgba(212, 164, 45, 0.60);
-   --glass-blur: 16px;
-   --glass-blur-premium: 20px;
-   --glass-blur-ultra: 24px;
-   --glass-saturation: 130%;
-   --glass-saturation-premium: 130%;
+  --surface-fill: rgba(232, 240, 252, var(--surface-opacity));
+  --surface-fill-hover: rgba(230, 238, 250, var(--surface-opacity-hover));
+  --surface-fill-active: rgba(228, 236, 250, var(--surface-opacity-active));
+  --surface-fill-strong: rgba(226, 234, 249, var(--surface-opacity-strong));
+  --surface-fill-dark: rgba(5, 15, 30, 0.88);
+  --surface-fill-subtle: rgba(230, 238, 250, 0.80);
+  --surface-border-opacity: 0.22;
+  --surface-border-opacity-hover: 0.34;
+  --surface-border: rgba(255, 255, 255, var(--surface-border-opacity));
+  --surface-border-subtle: rgba(255, 255, 255, 0.14);
+  --surface-border-hover: rgba(255, 255, 255, var(--surface-border-opacity-hover));
+  --surface-border-active: rgba(212, 164, 45, 0.60);
+   --surface-blur: 16px;
+   --surface-saturation: 130%;
   --bg-overlay-opacity: 0.15;
   --bg-blur: 0px;
   --bg-saturation: 100%;
   --bg-brightness: 100%;
   --bg-contrast: 100%;
-  --glass-radius-xs: 12px;
-  --glass-radius-sm: 16px;
-  --glass-radius-md: 20px;
-  --glass-radius-card: 24px;
-  --glass-radius-panel: 28px;
-  --glass-radius-large: 30px;
-  --glass-radius-xl: 30px;
-  --glass-radius-small: 16px;
-   --glass-shadow: inset 2px -2px 1px -1px rgba(255, 255, 255, 0.42), inset -2px 2px 1px -1px rgba(255, 255, 255, 0.42), inset 0 0 2px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.2);
-   --glass-shadow-hover: inset 2px -2px 1px -1px rgba(255, 255, 255, 0.56), inset -2px 2px 1px -1px rgba(255, 255, 255, 0.56), inset 0 0 2px rgba(0, 0, 0, 0.38), 0 7px 18px rgba(0, 0, 0, 0.24);
-   --glass-shadow-floating: inset 2px -2px 1px -1px rgba(255, 255, 255, 0.5), inset -2px 2px 1px -1px rgba(255, 255, 255, 0.5), inset 0 0 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.24);
-   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-   --glass-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --surface-radius-xs: 12px;
+  --surface-radius-sm: 16px;
+  --surface-radius-md: 20px;
+  --surface-radius-card: 24px;
+  --surface-radius-panel: 28px;
+  --surface-radius-large: 30px;
+  --surface-radius-xl: 30px;
+  --surface-radius-small: 16px;
+   --surface-shadow: inset 2px -2px 1px -1px rgba(255, 255, 255, 0.42), inset -2px 2px 1px -1px rgba(255, 255, 255, 0.42), inset 0 0 2px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.2);
+   --surface-shadow-hover: inset 2px -2px 1px -1px rgba(255, 255, 255, 0.56), inset -2px 2px 1px -1px rgba(255, 255, 255, 0.56), inset 0 0 2px rgba(0, 0, 0, 0.38), 0 7px 18px rgba(0, 0, 0, 0.24);
+   --surface-shadow-floating: inset 2px -2px 1px -1px rgba(255, 255, 255, 0.5), inset -2px 2px 1px -1px rgba(255, 255, 255, 0.5), inset 0 0 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.24);
+   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+   --surface-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   --court-gold: #d4a42d;
   --court-navy: #050f1e;
   --status-success: #10b981;
@@ -85,12 +75,12 @@
 
   /* Cross-browser deterministic fallback — used when backdrop-filter unsupported.
      Spec fallback_surface 0.88 keeps card readable without milky veil on clean bg. */
-  --glass-fallback-surface: rgba(245, 248, 252, 0.88);
-  --glass-fallback-border: rgba(255, 255, 255, 0.70);
-  --glass-fallback-shadow: 0 12px 40px rgba(15, 30, 50, 0.12);
-  --glass-fallback-surface-dark: rgba(14, 22, 38, 0.88);
-  --glass-fallback-border-dark: rgba(255, 255, 255, 0.14);
-  --glass-fallback-shadow-dark: 0 12px 40px rgba(0, 0, 0, 0.32);
+  --surface-fallback-surface: rgba(245, 248, 252, 0.88);
+  --surface-fallback-border: rgba(255, 255, 255, 0.70);
+  --surface-fallback-shadow: 0 12px 40px rgba(15, 30, 50, 0.12);
+  --surface-fallback-surface-dark: rgba(14, 22, 38, 0.88);
+  --surface-fallback-border-dark: rgba(255, 255, 255, 0.14);
+  --surface-fallback-shadow-dark: 0 12px 40px rgba(0, 0, 0, 0.32);
 
   /* Focus ring (a11y, single definition) */
   --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-gold);

@@ -99,7 +99,7 @@ export const JudiciaryHeader: React.FC<JudiciaryHeaderProps> = ({
 
   return (
     <div className="w-full flex flex-col items-center gap-4">
-      <div className="liquid-glass-title-pod px-5 py-3.5 sm:px-6 sm:py-4 flex items-center gap-3 sm:gap-5 shadow-lg">
+      <div className="title-pod px-5 py-3.5 sm:px-6 sm:py-4 flex items-center gap-3 sm:gap-5 shadow-lg">
         <img
           src={`/emblems/emblem-${language}.png`}
           alt=""
@@ -108,7 +108,7 @@ export const JudiciaryHeader: React.FC<JudiciaryHeaderProps> = ({
           loading="lazy"
         />
         <div className="text-left sm:text-center">
-          <h2 className="type-glass font-bold text-xl sm:text-2xl tracking-[0.08em] uppercase text-[var(--jm-text)] leading-tight">
+          <h2 className="type-halo font-bold text-xl sm:text-2xl tracking-[0.08em] uppercase text-[var(--jm-text)] leading-tight">
             {title}
           </h2>
           <div className="font-semibold text-xs sm:text-sm tracking-[0.08em] uppercase text-[var(--jm-gold)] leading-tight">

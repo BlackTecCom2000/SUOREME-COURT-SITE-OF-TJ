@@ -87,7 +87,7 @@ export const Dashboard: React.FC = () => {
     <div className="space-y-8 text-left">
       {/* 1. TOP WELCOME BANNER — same glass as public site */}
       <Reveal priority>
-      <div className="relative glass glass-premium rounded-3xl p-6 sm:p-8 overflow-hidden">
+      <div className="relative surface surface-premium rounded-3xl p-6 sm:p-8 overflow-hidden">
         <div
           className="absolute -right-10 -bottom-10 w-80 h-80 rounded-full opacity-10 pointer-events-none"
           style={{ background: 'radial-gradient(circle, #dfbe7e 0%, transparent 70%)' }}
@@ -282,7 +282,7 @@ export const Dashboard: React.FC = () => {
                 data.activity.slice(0, 6).map((log: any) => (
                   <div
                     key={log.id}
-                    className="flex items-start gap-2.5 text-xs p-2 rounded-lg glass border border-theme-border"
+                    className="flex items-start gap-2.5 text-xs p-2 rounded-lg surface border border-theme-border"
                   >
                     <Activity size={14} className="text-theme-gold mt-0.5 shrink-0" />
                     <div className="flex-1 overflow-hidden">

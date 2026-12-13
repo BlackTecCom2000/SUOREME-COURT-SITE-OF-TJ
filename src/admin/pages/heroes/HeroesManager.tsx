@@ -266,7 +266,7 @@ export const HeroesManager: React.FC = () => {
       <AdminCard title="Список записей" subtitle="имя, категория, официальный титул, подтверждение, статус, порядок">
         <div className="space-y-2">
           {items.map((h) => (
-            <div key={h.id} className="flex items-center gap-3 p-3 rounded-xl border border-theme-border glass">
+            <div key={h.id} className="flex items-center gap-3 p-3 rounded-xl border border-theme-border surface">
               {h.portrait_url ? (
                 <img src={h.portrait_url} alt="" className="w-10 h-12 rounded object-cover object-top" loading="lazy" />
               ) : (
@@ -296,7 +296,7 @@ export const HeroesManager: React.FC = () => {
                 href={`/heroes/${h.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tap-target w-9 h-9 rounded-lg glass-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold"
+                className="tap-target w-9 h-9 rounded-lg surface-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold"
                 aria-label="Открыть на сайте"
               >
                 <ExternalLink size={14} />
@@ -304,7 +304,7 @@ export const HeroesManager: React.FC = () => {
               <button
                 type="button"
                 onClick={() => edit(h)}
-                className="tap-target w-9 h-9 rounded-lg glass-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold"
+                className="tap-target w-9 h-9 rounded-lg surface-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold"
                 aria-label="Изменить"
               >
                 <Pencil size={14} />
@@ -312,7 +312,7 @@ export const HeroesManager: React.FC = () => {
               <button
                 type="button"
                 onClick={() => del(h)}
-                className="tap-target w-9 h-9 rounded-lg glass-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold"
+                className="tap-target w-9 h-9 rounded-lg surface-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold"
                 aria-label="Удалить"
               >
                 <Trash2 size={14} />

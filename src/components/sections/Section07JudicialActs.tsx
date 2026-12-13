@@ -24,7 +24,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
 
       {/* Section Header with Liquid Glass UI Pod */}
       <Reveal delay={100}>
-        <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
+        <div className="title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
           <div className="flex items-center gap-3 font-mono text-theme-textSec text-xs mb-4">
             <span className="tracking-widest text-theme-gold font-semibold">( G )</span>
             <span className="text-theme-textMuted">[ 007 / 010 ]</span>
@@ -58,7 +58,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
           <Reveal key={act.id} delay={200 + i * 50}>
             <div
               onClick={onOpenActs}
-              className="group p-5 glass glass-card hover:border-theme-gold transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              className="group p-5 surface surface-card hover:border-theme-gold transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-theme-textMuted mb-3">

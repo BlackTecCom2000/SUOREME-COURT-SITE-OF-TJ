@@ -66,7 +66,7 @@ export const LegislativeLibrary: React.FC = () => {
       <div className="site-container relative z-10 space-y-8">
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-6">
+          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-[11px] font-bold uppercase tracking-wider mb-4">
               <LibraryBig size={13} />
               <span>{t('leglib.badge')}</span>
@@ -92,7 +92,7 @@ export const LegislativeLibrary: React.FC = () => {
         <Reveal delay={200}>
           <Link
             to="/library"
-            className="group inline-flex items-center gap-3 glass glass-card px-4 py-3 border-theme-gold/50 hover:bg-[var(--glass-surface-hover)] transition-colors"
+            className="group inline-flex items-center gap-3 surface surface-card px-4 py-3 border-theme-gold/50 hover:bg-[var(--surface-fill-hover)] transition-colors"
           >
             <LibraryBig size={20} className="text-theme-gold" />
             <span className="text-left">

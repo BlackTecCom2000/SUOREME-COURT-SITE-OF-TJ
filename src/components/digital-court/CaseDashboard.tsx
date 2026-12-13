@@ -25,7 +25,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
     <section id="my-cases" className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none overflow-x-clip">
       <Reveal delay={50}>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-          <div className="liquid-glass-title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
+          <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
             <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
               <FolderKanban size={14} />
               <span>
@@ -66,7 +66,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {myActiveCases.map((caseItem, idx) => (
           <Reveal key={caseItem.id} delay={100 + idx * 70}>
-            <div className="glass glass-card p-5 sm:p-6 flex flex-col justify-between h-full hover:border-theme-borderHover transition-all duration-300">
+            <div className="surface surface-card p-5 sm:p-6 flex flex-col justify-between h-full hover:border-theme-borderHover transition-all duration-300">
               
               {/* Header */}
               <div>
@@ -94,7 +94,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
                 </p>
 
                 {/* Micro Timeline in Card */}
-                <div className="rounded-2xl glass-nest border p-4 mb-6">
+                <div className="rounded-2xl surface-nest border p-4 mb-6">
                   <div className="text-2xs font-mono uppercase text-theme-textMuted mb-3 flex items-center justify-between">
                     <span>{language === 'tj' ? 'ТАЪРИХИ РАВАНД' : language === 'en' ? 'CASE PROGRESS' : 'ХОД ДЕЛА'}</span>
                     <span className="text-theme-gold">

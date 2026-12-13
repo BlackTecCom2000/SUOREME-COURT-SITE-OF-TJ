@@ -2,7 +2,7 @@
 .leglib-showcase-shell {
   background: rgba(7, 18, 31, 0.18);
   border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: var(--glass-shadow), var(--glass-highlight), inset 0 0 34px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--surface-shadow), var(--surface-highlight), inset 0 0 34px rgba(0, 0, 0, 0.1);
 }
 
 .leglib-stage {
@@ -693,12 +693,12 @@
   transform: translateX(-50%) translateY(4px);
   width: 200px;
   padding: 10px 12px;
-  border-radius: var(--glass-radius-small);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-surface-strong);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  border-radius: var(--surface-radius-small);
+  border: 1px solid var(--surface-border);
+  background: var(--surface-fill-strong);
+  backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+  -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+  box-shadow: var(--surface-shadow), var(--surface-highlight);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;

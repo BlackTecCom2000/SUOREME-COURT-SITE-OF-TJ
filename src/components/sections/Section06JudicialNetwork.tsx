@@ -41,7 +41,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
       {/* 1. Header — with Liquid Glass UI Pod */}
       <div className="relative px-5 sm:px-8 md:px-12 mb-6">
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-5xl">
+          <div className="title-pod p-6 sm:p-8 md:p-10 max-w-5xl">
             <div className="flex items-center justify-between font-mono text-theme-text max-w-xs sm:max-w-none text-xs mb-4">
               <div className="flex items-center gap-3">
                 <span className="tracking-widest text-theme-gold font-semibold">( F )</span>
@@ -56,7 +56,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
                 type="button"
                 onClick={() => setIsImmersiveOpen(true)}
                 aria-label={t('network.fullscreenBtn')}
-                className="flex items-center gap-1.5 font-mono text-xs text-theme-gold hover:text-theme-text px-3.5 py-1.5 rounded-full glass border-theme-gold/40 hover:border-theme-gold transition-all"
+                className="flex items-center gap-1.5 font-mono text-xs text-theme-gold hover:text-theme-text px-3.5 py-1.5 rounded-full surface border-theme-gold/40 hover:border-theme-gold transition-all"
               >
                 <Maximize2 size={13} />
                 <span className="hidden sm:inline">
@@ -83,7 +83,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
       {/* 2. Search — заметный, glass, live update без перезагрузки */}
       <div className="px-5 sm:px-8 md:px-12 mb-4">
         <Reveal delay={320}>
-          <div className="p-3 glass glass-panel flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="p-3 surface surface-panel flex flex-col md:flex-row items-center justify-between gap-3">
             {/* Prominent search — full width on mobile */}
             <div className="relative w-full md:w-[420px] shrink-0">
               <Search
@@ -96,7 +96,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={language === 'tj' ? 'Ҷустуҷӯи суд аз рӯи ном, минтақа, шаҳр...' : language === 'en' ? 'Search court by name, region, city...' : 'Поиск суда по названию, региону, городу...'}
                 aria-label={t('network.searchPlaceholder')}
-                className="w-full h-11 glass-input lg-material lg-button pl-10 pr-10 text-md text-theme-text"
+                className="w-full h-11 surface-input lg-material lg-button pl-10 pr-10 text-md text-theme-text"
               />
               {searchQuery && (
                 <button
@@ -148,7 +148,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
       {/* 3. Main Canvas — reduced empty space between levels */}
       <div className="px-5 sm:px-8 md:px-12 flex-1 flex flex-col justify-center my-2">
         <Reveal delay={380}>
-          <div className="relative w-full sm:aspect-[16/10] min-h-[360px] md:min-h-[520px] max-h-[740px] glass glass-panel overflow-hidden">
+          <div className="relative w-full sm:aspect-[16/10] min-h-[360px] md:min-h-[520px] max-h-[740px] surface surface-panel overflow-hidden">
             
               <JudicialTreeView
                 searchQuery={searchQuery}
@@ -158,7 +158,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
               />
 
             {/* Floating Quick Legend in Canvas Bottom Left */}
-            <div className="absolute left-4 bottom-4 z-20 hidden md:flex items-center gap-3 glass glass-chip px-3.5 py-2 font-mono text-2xs text-theme-textSec">
+            <div className="absolute left-4 bottom-4 z-20 hidden md:flex items-center gap-3 surface surface-chip px-3.5 py-2 font-mono text-2xs text-theme-textSec">
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[var(--court-gold)] shadow-[0_0_8px_rgba(212,164,45,0.55)]" />
                 <span>{t('network.legendSupreme')}</span>
@@ -178,7 +178,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
             </div>
 
             {/* Hint in Canvas Bottom Right */}
-            <div className="absolute right-4 bottom-4 z-20 font-mono text-2xs text-theme-textMuted glass glass-chip px-3 py-1.5 hidden sm:block">
+            <div className="absolute right-4 bottom-4 z-20 font-mono text-2xs text-theme-textMuted surface surface-chip px-3 py-1.5 hidden sm:block">
               {t('network.legendHint')}
             </div>
           </div>

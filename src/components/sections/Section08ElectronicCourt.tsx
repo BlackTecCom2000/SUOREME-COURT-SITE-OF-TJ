@@ -89,7 +89,7 @@ export const Section08ElectronicCourt: React.FC<Section08ElectronicCourtProps> =
         </div>
 
         <Reveal delay={350}>
-          <div className="max-w-lg glass glass-panel p-4 sm:p-5">
+          <div className="max-w-lg surface surface-panel p-4 sm:p-5">
             <p className="text-sm text-theme-text leading-relaxed">
               {t('eservices.description')}
             </p>
@@ -105,14 +105,14 @@ export const Section08ElectronicCourt: React.FC<Section08ElectronicCourtProps> =
             <Reveal key={item.id} delay={200 + idx * 70}>
               <div
                 onClick={() => onOpenService(item.id)}
-                className="group p-6 sm:p-7 glass glass-card hover:border-theme-borderHover transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[190px] relative overflow-hidden"
+                className="group p-6 sm:p-7 surface surface-card hover:border-theme-borderHover transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[190px] relative overflow-hidden"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="p-2.5 glass glass-chip">
+                    <div className="p-2.5 surface surface-chip">
                       <Icon size={22} className={item.colorClass} />
                     </div>
-                    <span className="font-mono text-2xs px-2.5 py-1 rounded-full glass glass-chip text-theme-textMuted uppercase tracking-wider">
+                    <span className="font-mono text-2xs px-2.5 py-1 rounded-full surface surface-chip text-theme-textMuted uppercase tracking-wider">
                       {t(item.badgeKey)}
                     </span>
                   </div>

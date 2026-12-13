@@ -14,7 +14,7 @@ export const NotFoundPage: React.FC = () => {
   return (
     <div className="site-container px-4 py-20 text-center text-theme-text">
       <Reveal delay={100}>
-        <div className="mx-auto max-w-md glass glass-panel p-10">
+        <div className="mx-auto max-w-md surface surface-panel p-10">
           <span className="mx-auto mb-4 flex w-14 h-14 items-center justify-center rounded-2xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold">
             <Scale size={26} />
           </span>

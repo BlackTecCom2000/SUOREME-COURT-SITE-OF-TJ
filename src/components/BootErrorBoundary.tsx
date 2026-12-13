@@ -96,7 +96,7 @@ export class BootErrorBoundary extends React.Component<Props, State> {
 
     return (
       <div className="min-h-screen flex items-center justify-center px-5 bg-theme-bg text-theme-text">
-        <div className="glass glass-card rounded-3xl p-8 sm:p-10 max-w-md text-center">
+        <div className="surface surface-card rounded-3xl p-8 sm:p-10 max-w-md text-center">
           <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-theme-gold mb-3">
             Ошибка загрузки
           </div>

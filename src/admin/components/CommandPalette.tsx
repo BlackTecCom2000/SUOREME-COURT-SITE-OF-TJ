@@ -178,9 +178,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 p-4 bg-black/35 animate-fadeIn select-none">
-      <div className="relative w-full max-w-xl glass-menu rounded-2xl border border-theme-border overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-xl surface-menu rounded-2xl border border-theme-border overflow-hidden flex flex-col">
         {/* Search Header — same as public */}
-        <div className="flex items-center px-4 py-3.5 border-b border-[var(--glass-border)] gap-3">
+        <div className="flex items-center px-4 py-3.5 border-b border-[var(--surface-border)] gap-3">
           <Search size={18} className="text-theme-gold shrink-0" />
           <input
             autoFocus
@@ -192,14 +192,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
           />
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-[var(--glass-surface-hover)] border border-transparent hover:border-[var(--glass-border-hover)]"
+            className="p-1 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-[var(--surface-fill-hover)] border border-transparent hover:border-[var(--surface-border-hover)]"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Results Stream */}
-        <div className="max-h-96 overflow-y-auto p-2 divide-y divide-[var(--glass-border)]/40">
+        <div className="max-h-96 overflow-y-auto p-2 divide-y divide-[var(--surface-border)]/40">
           {filteredGroups.length === 0 ? (
             <div className="py-8 text-center text-theme-textMuted font-mono text-xs">
               Ничего не найдено по запросу "{query}"

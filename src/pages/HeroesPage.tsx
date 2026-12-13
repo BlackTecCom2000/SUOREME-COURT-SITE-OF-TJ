@@ -149,13 +149,13 @@ export const HeroesPage: React.FC = () => {
       />
 
       <Reveal delay={100}>
-        <div data-cinematic-stage="page" className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-8">
+        <div data-cinematic-stage="page" className="title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-8">
           <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
             <span className="tracking-widest text-theme-gold font-semibold">( 09 )</span>
             <span className="text-theme-textMuted">[ 009 / 009 ]</span>
             <span className="w-1.5 h-1.5 rounded-full bg-theme-gold ml-1" aria-hidden="true" />
           </div>
-          <h1 className="public-section-title type-glass text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
+          <h1 className="public-section-title type-halo text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
             {L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan')}
           </h1>
           <p className="text-theme-textSec text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
@@ -171,7 +171,7 @@ export const HeroesPage: React.FC = () => {
 
       {/* Filters */}
       <Reveal delay={200}>
-        <div className="glass glass-card rounded-2xl border p-4 sm:p-5 mb-8 space-y-4">
+        <div className="surface surface-card rounded-2xl border p-4 sm:p-5 mb-8 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
           <label className="relative flex-1">
             <span className="sr-only">
@@ -263,7 +263,7 @@ export const HeroesPage: React.FC = () => {
 
       {error && (
         <Reveal delay={300}>
-          <p role="status" className="glass glass-card rounded-xl border border-theme-gold/30 p-4 text-sm text-theme-textSec mb-6">
+          <p role="status" className="surface surface-card rounded-xl border border-theme-gold/30 p-4 text-sm text-theme-textSec mb-6">
             {error}
           </p>
         </Reveal>
@@ -279,7 +279,7 @@ export const HeroesPage: React.FC = () => {
 
       {!loading && visibleRows.length === 0 && (
         <Reveal delay={400}>
-          <div className="glass glass-card rounded-2xl border p-10 text-center">
+          <div className="surface surface-card rounded-2xl border p-10 text-center">
             <Landmark size={26} className="mx-auto text-theme-gold mb-3" aria-hidden="true" />
             <p className="text-theme-textSec text-sm">
               {L(
@@ -310,7 +310,7 @@ export const HeroesPage: React.FC = () => {
              (that jump was worth 0.42 CLS). */}
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
             {Array.from({ length: 8 }).map((_, i) => (
-              <li key={i} className="glass glass-card rounded-2xl border overflow-hidden animate-pulse">
+              <li key={i} className="surface surface-card rounded-2xl border overflow-hidden animate-pulse">
                 <div className="aspect-[3/4] bg-theme-surface/40" />
                 <div className="p-5 space-y-2">
                   <div className="h-3 w-2/3 rounded bg-theme-surface/50" />
@@ -358,7 +358,7 @@ export const HeroesPage: React.FC = () => {
               <li key={row.id} className="min-w-0">
                 <Link
                   to={`/heroes/${row.slug}`}
-                  className="group block h-full glass glass-card rounded-2xl border overflow-hidden hover:border-theme-gold/50 transition-[border-color]"
+                  className="group block h-full surface surface-card rounded-2xl border overflow-hidden hover:border-theme-gold/50 transition-[border-color]"
                 >
                 {/* Portraits are mostly 3:4 (photographs, banknote crops); a
                     short wide frame would zoom them into the top of a head. */}

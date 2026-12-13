@@ -184,12 +184,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     <aside
       className={`
         admin-sidebar ${isCollapsed ? 'is-collapsed' : ''}
-        glass-navigation select-none z-40 border-r !rounded-none
+        surface-navigation select-none z-40 border-r !rounded-none
       `}
-      style={{ borderColor: 'var(--glass-border)', boxShadow: 'var(--glass-shadow)' }}
+      style={{ borderColor: 'var(--surface-border)', boxShadow: 'var(--surface-shadow)' }}
     >
       {/* Header — same GlassNavigation as public site */}
-      <div className="p-4 border-b border-[var(--glass-border)] flex items-center justify-between">
+      <div className="p-4 border-b border-[var(--surface-border)] flex items-center justify-between">
         <div className="flex items-center gap-3 overflow-hidden">
           <div className="shrink-0 drop-shadow-[0_0_10px_rgba(223,190,126,0.35)]">
             <img
@@ -244,8 +244,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   transition-all duration-200 group relative
                   ${
                     isActive
-                      ? 'bg-theme-gold/15 text-theme-gold border border-theme-gold/30 shadow-[var(--glass-shadow)] font-bold'
-                      : 'text-theme-text hover:bg-theme-bg/60 dark:hover:bg-[var(--glass-surface-hover)] border border-transparent font-medium'
+                      ? 'bg-theme-gold/15 text-theme-gold border border-theme-gold/30 shadow-[var(--surface-shadow)] font-bold'
+                      : 'text-theme-text hover:bg-theme-bg/60 dark:hover:bg-[var(--surface-fill-hover)] border border-transparent font-medium'
                   }
                   ${isCollapsed ? 'justify-center px-0' : ''}
                 `}
@@ -263,7 +263,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       </div>
 
       {/* Footer — same glass, no dark */}
-      <div className="p-3 border-t border-[var(--glass-border)] bg-transparent">
+      <div className="p-3 border-t border-[var(--surface-border)] bg-transparent">
         {!isCollapsed ? (
           <div className="flex items-center justify-between text-2xs font-mono text-theme-textMuted font-bold px-1">
             <div className="flex items-center gap-1.5">

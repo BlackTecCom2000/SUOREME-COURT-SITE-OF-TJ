@@ -18,7 +18,7 @@ interface TabsProps {
 export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className = '' }) => (
   <div
     role="tablist"
-    className={`inline-flex max-w-full items-center gap-1 p-1 glass glass-chip overflow-x-auto ${className}`}
+    className={`inline-flex max-w-full items-center gap-1 p-1 surface surface-chip overflow-x-auto ${className}`}
   >
     {tabs.map((t) => {
       const active = t.id === activeTab;

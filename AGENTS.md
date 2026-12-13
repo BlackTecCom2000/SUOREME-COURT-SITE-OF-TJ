@@ -65,18 +65,25 @@ powershell -File scripts\rollback.ps1 -To 2.9.6 -Reason "..." -WhatIf
 `rollback.ps1` reverts to the tagged tree, verifies the build, and publishes a
 new `v<new>` tag, so history stays linear and any version remains reachable.
 
-## Design system rules (v2.9+)
+## Design system rules (v2.9+, surfaces since v2.101.0)
 
-- **One background, one glass system.** `GlobalBackground` renders the image +
-  atmospheric overlay. Glass lives only on cards/buttons/inputs/modals/nav.
-  `backdrop-filter` must NOT be on `body`, `main`, page halves or the login
-  split — it caused a hard seam and blank pages.
-- Background tokens (`--bg-*`) are independent from glass tokens (`--glass-*`).
-  Overlay is weak (≤0.15) so the architecture stays visible and saturated.
+- **One background, one surface system.** `GlobalBackground` renders the image +
+  atmospheric overlay. Surface styling (`.surface`, `.surface-card`,
+  `.surface-panel`, `.surface-input`, `.surface-navigation`, …) lives only on
+  cards/buttons/inputs/modals/nav. No `backdrop-filter` in the surface layer —
+  the material is opaque by design (solid fill + real border).
+- Background tokens (`--bg-*`) are independent from surface tokens
+  (`--surface-*`). Overlay is weak (≤0.15) so the architecture stays visible and
+  saturated.
 - Public Portal, Admin and Login must read the same tokens. No separate admin
-  dark theme, no opaque dark cards, no `#030712`/`bg-black/80` full-screen layers.
-- Every glass surface needs a `@supports not (backdrop-filter: blur(1px))`
-  fallback with enough opacity to stay readable.
+  dark theme and no full-screen `#030712`/`bg-black/80` layers; surfaces use
+  `--surface-solid` with `--border-primary`.
+- **Never reintroduce `glass*` classes or `--glass-*` tokens.** They were the
+  dead liquid-glass material: the v2.85 opaque rule always overrode them, so the
+  names lied. Internal CMS theme keys (`theme.glass`, `glass_*` design-settings
+  rows) keep their names for database compatibility only.
+- `--surface-*` tokens are the only surface API. Every surface is readable
+  without `backdrop-filter`, so no `@supports` fallback is needed for it.
 - No stray white hairlines: avoid one-off `border-t border-theme-border/30` on
   sections. Section separation is done with spacing and background, not borders.
 - Touch targets ≥ 44px. No horizontal overflow at 320px.

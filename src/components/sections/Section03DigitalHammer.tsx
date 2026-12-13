@@ -35,7 +35,7 @@ export const Section03DigitalHammer: React.FC<Section03DigitalHammerProps> = ({
         {/* 2-Column Asymmetric Layout: Left Text, Right Interactive Hammer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <div className="liquid-glass-title-pod p-6 sm:p-8 mb-8">
+            <div className="title-pod p-6 sm:p-8 mb-8">
               <Reveal delay={150}>
                 <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text">
                   {t('digitalJustice.title1')}{' '}

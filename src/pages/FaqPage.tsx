@@ -161,7 +161,7 @@ export const FaqPage: React.FC = () => {
       <div className="space-y-3 max-w-4xl">
         {items.map((item, idx) => (
           <Reveal key={idx} delay={120 + idx * 30}>
-            <details className="faq-item glass glass-card rounded-xl border border-theme-border overflow-hidden">
+            <details className="faq-item surface surface-card rounded-xl border border-theme-border overflow-hidden">
               <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-4 sm:px-5 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 [&::-webkit-details-marker]:hidden">
                 <h2 className="text-sm sm:text-base font-medium leading-snug">{item.q}</h2>
                 <ChevronDown size={18} className="faq-chevron shrink-0 text-theme-gold" aria-hidden="true" />
@@ -180,7 +180,7 @@ export const FaqPage: React.FC = () => {
       </div>
 
       <Reveal delay={400}>
-        <div className="mt-8 glass glass-card rounded-xl border border-theme-border p-5 max-w-4xl">
+        <div className="mt-8 surface surface-card rounded-xl border border-theme-border p-5 max-w-4xl">
           <h2 className="text-sm font-semibold mb-2">{L(language, 'Ҷавоб наёфтед?', 'Не нашли ответ?', 'Still have questions?')}</h2>
           <p className="text-xs text-theme-textSec mb-3">
             {L(

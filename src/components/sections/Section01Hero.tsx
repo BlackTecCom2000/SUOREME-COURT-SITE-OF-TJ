@@ -66,7 +66,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
           {/* LEFT: Institutional Authority & Direct Primary CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             
-            <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-7 mb-5">
+            <div className="title-pod p-5 sm:p-6 md:p-7 mb-5">
               <Reveal delay={120}>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-xs mb-4">
                   <Sparkles size={13} />
@@ -76,15 +76,15 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                 </div>
               </Reveal>
 
-              {/* The page's only h1. It was a <div>, so the document outline
-                  started at h2 and assistive technology had no top-level
-                  heading to navigate to. Size is unaffected: the unlayered
-                  .md:text-6xl utility outranks the element-level h1 rule. */}
-              <h1 className="public-section-title type-glass text-3xl font-medium leading-[1.08] tracking-tight text-theme-text sm:text-5xl md:text-6xl hero-blur-in" style={{ animationDelay: '0.15s' }}>
+              {/* The first screen carries the page h1 (contacts); this narrative
+                  chapter is a section heading, so it is an h2. Size is
+                  unaffected: the unlayered .md:text-6xl utility outranks the
+                  element-level heading rule. */}
+              <h2 className="public-section-title type-halo text-3xl font-medium leading-[1.08] tracking-tight text-theme-text sm:text-5xl md:text-6xl hero-blur-in" style={{ animationDelay: '0.15s' }}>
                 <Reveal delay={0} priority={true}>
                   <div>
                     {t('hero.line1')}{' '}
-                    <span className="italic font-light text-theme-gold">
+                    <span className="italic font-light text-theme-textSec">
                       {t('hero.line1Italic')}
                     </span>
                   </div>
@@ -94,7 +94,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                     {t('hero.line2')}
                   </div>
                 </Reveal>
-              </h1>
+              </h2>
 
               <Reveal delay={300}>
                 <p className="mt-5 text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-lg">
@@ -113,7 +113,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                 v2.48.0: the block now sits on a glass pod like every other
                 surface on the page. */}
             <Reveal delay={380}>
-              <div className="mt-6 glass glass-card rounded-2xl p-4 flex flex-col items-start gap-3 max-w-full">
+              <div className="mt-6 surface surface-card rounded-2xl p-4 flex flex-col items-start gap-3 max-w-full">
                 <div className="flex flex-wrap items-center gap-between-1">
                   <button
                     type="button"
@@ -228,7 +228,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
               desc: language === 'tj' ? 'Парвандаҳоро дар ҳама вақт баррасӣ кунед' : language === 'en' ? 'Track cases anytime, anywhere' : 'Отслеживайте дела в любое время',
             },
           ].map((card) => (
-            <div key={card.title} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+            <div key={card.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
               <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
                 <card.icon size={18} />
               </div>
@@ -241,7 +241,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
 
       {/* Bottom Scroll Down trigger — glass pill, same edges as the grid */}
       <div className="px-4 sm:px-8 md:px-12 site-container mt-6">
-        <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted glass glass-card rounded-full px-5 sm:px-6 py-2.5">
+        <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted surface surface-card rounded-full px-5 sm:px-6 py-2.5">
           <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
           <button
             type="button"

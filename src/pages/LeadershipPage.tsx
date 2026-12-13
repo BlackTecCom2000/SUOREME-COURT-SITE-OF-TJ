@@ -123,9 +123,9 @@ export const LeadershipPage: React.FC = () => {
                 {/* Spotlight effect */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-theme-gold/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-[opacity] duration-700" />
                 
-                <div className="flex flex-col md:flex-row gap-10 p-8 sm:p-10 glass glass-card relative z-10 h-full">
+                <div className="flex flex-col md:flex-row gap-10 p-8 sm:p-10 surface surface-card relative z-10 h-full">
                   
-                  <div className="w-56 h-72 sm:w-64 sm:h-80 glass glass-card flex items-center justify-center flex-shrink-0">
+                  <div className="w-56 h-72 sm:w-64 sm:h-80 surface surface-card flex items-center justify-center flex-shrink-0">
                     <div className="flex flex-col items-center gap-3">
                       <span className="font-serif font-bold text-theme-gold text-5xl">{leader.initials || 'РО'}</span>
                       <span className="text-2xs font-mono tracking-widest uppercase text-theme-textMuted">СУДИ ОЛӢ</span>
@@ -176,7 +176,7 @@ export const LeadershipPage: React.FC = () => {
                 accent: 'text-emerald-600 dark:text-emerald-400',
               },
             ].map((s) => (
-              <div key={s.label} className="glass glass-card p-6 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+              <div key={s.label} className="surface surface-card p-6 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
               </div>

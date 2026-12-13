@@ -151,8 +151,8 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
           }
         }}
         className={`
-          relative w-full py-2.5 px-4 rounded-full cursor-pointer glass glass-card group flex items-center justify-center gap-2
-          ${isRegionSelected ? 'glass-active !border-[var(--court-gold)] text-theme-text' : 'hover:border-[var(--court-gold)]/40 text-theme-text'}
+          relative w-full py-2.5 px-4 rounded-full cursor-pointer surface surface-card group flex items-center justify-center gap-2
+          ${isRegionSelected ? 'surface-active !border-[var(--court-gold)] text-theme-text' : 'hover:border-[var(--court-gold)]/40 text-theme-text'}
         `}
         aria-pressed={isRegionSelected}
       >
@@ -168,8 +168,8 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
       {/* 2. Region card — unified Global GlassSurface 24px, accent only via top line */}
       <div
         className={`
-          relative w-full glass glass-card p-3.5 mt-2.5 flex flex-col items-center
-          ${isRegionSelected ? 'glass-active' : ''}
+          relative w-full surface surface-card p-3.5 mt-2.5 flex flex-col items-center
+          ${isRegionSelected ? 'surface-active' : ''}
         `}
       >
         {/* Tiny accent line — region color as small identifier */}
@@ -198,7 +198,7 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
             A single justify-between row clipped its labels to "Городские су…"
             in a 4-up grid. A wrapping grid keeps the numbers and lets the
             labels break on their own instead of being cut. */}
-        <div className="w-full grid grid-cols-2 gap-1.5 px-2.5 py-2 rounded-xl glass border border-white/10 u-meta">
+        <div className="w-full grid grid-cols-2 gap-1.5 px-2.5 py-2 rounded-xl surface border border-white/10 u-meta">
           <span className="flex items-center gap-1 min-w-0">
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: cluster.colorHex }} aria-hidden="true" />
             <span className="font-semibold text-theme-text">{cityCount}</span>
@@ -245,7 +245,7 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="mt-2 w-full py-1.5 rounded-xl glass border border-white/10 hover:border-[var(--court-gold)]/40 text-2xs font-mono uppercase tracking-wider text-theme-textMuted hover:text-theme-text transition-colors flex items-center justify-center gap-1.5 min-h-[32px]"
+            className="mt-2 w-full py-1.5 rounded-xl surface border border-white/10 hover:border-[var(--court-gold)]/40 text-2xs font-mono uppercase tracking-wider text-theme-textMuted hover:text-theme-text transition-colors flex items-center justify-center gap-1.5 min-h-[32px]"
             aria-expanded={expanded}
           >
             <ChevronDown size={12} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
@@ -268,9 +268,9 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
               }
             }}
             className={`
-              relative w-full max-w-[340px] py-1.5 px-3 glass glass-card flex items-center justify-center gap-2 transition-all duration-200
+              relative w-full max-w-[340px] py-1.5 px-3 surface surface-card flex items-center justify-center gap-2 transition-all duration-200
               ${isDimmed(militaryCourt) ? 'opacity-30' : 'opacity-100'}
-              ${selectedCourtId === militaryCourt.id || isMatched(militaryCourt) ? 'glass-active' : ''}
+              ${selectedCourtId === militaryCourt.id || isMatched(militaryCourt) ? 'surface-active' : ''}
             `}
           >
             <Shield

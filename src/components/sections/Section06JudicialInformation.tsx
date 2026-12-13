@@ -25,7 +25,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
             header and the news feed has its own second chapter, so this pod
             stands alone. */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
+          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 03 )</span>
               <span className="text-theme-textMuted">[ 003 / 008 ]</span>
@@ -67,7 +67,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                   <button
                     type="button"
                     onClick={onOpenActs}
-                    className="group w-full text-left p-4 glass glass-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col gap-3 h-full outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                    className="group w-full text-left p-4 surface surface-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col gap-3 h-full outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                   >
                     <div>
                       <div className="flex items-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">

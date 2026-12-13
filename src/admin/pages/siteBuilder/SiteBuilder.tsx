@@ -480,7 +480,7 @@ export const SiteBuilder: React.FC = () => {
           <AdminCard title="Компоненты" subtitle="Перетащите или нажмите +">
             <div className="grid grid-cols-3 gap-2">
               {palette.map(p=> (
-                <button key={p.key} onClick={()=> add(p.key)} className="p-3 rounded-xl glass border border-theme-border hover:border-theme-gold flex flex-col items-center gap-1 text-xs text-theme-textSec hover:text-theme-text transition-colors">
+                <button key={p.key} onClick={()=> add(p.key)} className="p-3 rounded-xl surface border border-theme-border hover:border-theme-gold flex flex-col items-center gap-1 text-xs text-theme-textSec hover:text-theme-text transition-colors">
                   <span className="w-6 h-6 rounded-full border border-theme-border flex items-center justify-center text-theme-textMuted"><p.icon size={13} strokeWidth={1.5} /></span>
                   <span className="text-2xs leading-tight text-center">{p.label}</span>
                 </button>
@@ -507,7 +507,7 @@ export const SiteBuilder: React.FC = () => {
                   <SortableContext items={sections.map(s=>s.id)} strategy={verticalListSortingStrategy}>
                     {sections.map(s=> (
                       <SortableItem key={s.id} id={s.id}>
-                        <div onClick={()=> setSelected(s.id)} className={`p-1.5 rounded-lg glass border flex items-center justify-between gap-1.5 cursor-pointer ${selected===s.id?'border-theme-gold':'border-theme-border hover:border-theme-borderHover'} ${s.visible? 'opacity-100':'opacity-40'}`}>
+                        <div onClick={()=> setSelected(s.id)} className={`p-1.5 rounded-lg surface border flex items-center justify-between gap-1.5 cursor-pointer ${selected===s.id?'border-theme-gold':'border-theme-border hover:border-theme-borderHover'} ${s.visible? 'opacity-100':'opacity-40'}`}>
                           <div className="flex items-center gap-2">
                             <GripVertical size={10} className="text-theme-textMuted cursor-grab" />
                             <span className="font-mono text-2xs text-theme-text">{s.key}</span>

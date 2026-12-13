@@ -60,7 +60,7 @@ export const RegionalBranch: React.FC<RegionalBranchProps> = ({
       >
         <div
           className="
-            w-full h-full glass glass-chip
+            w-full h-full surface surface-chip
             flex items-center justify-between px-5
             transition-all duration-300
           "

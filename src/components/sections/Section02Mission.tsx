@@ -66,7 +66,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
       <div className="site-container relative z-10">
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
+          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 04 )</span>
               <span className="text-theme-textMuted">[ 004 / 008 ]</span>
@@ -90,7 +90,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
         <Reveal delay={250}>
           <div
             onClick={onOpenAbout}
-            className="mb-8 p-5 sm:p-6 glass glass-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color]"
+            className="mb-8 p-5 sm:p-6 surface surface-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color]"
           >
             <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-theme-gold/5 rounded-full blur-2xl pointer-events-none" />
             <div className="font-mono text-xs text-theme-gold uppercase tracking-wider mb-2">
@@ -124,7 +124,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
             ].map((s) => (
               <div
                 key={s.label}
-                className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1"
+                className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1"
               >
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">
@@ -149,11 +149,11 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
               <Reveal key={item.id} delay={350 + idx * 60}>
                 <div
                   onClick={() => onOpenCollegium(item.id)}
-                  className="group p-4 glass glass-card sheen press-tactile hover:border-theme-borderHover transition-[border-color] cursor-pointer relative overflow-hidden flex flex-col justify-between h-full min-h-[140px]"
+                  className="group p-4 surface surface-card sheen press-tactile hover:border-theme-borderHover transition-[border-color] cursor-pointer relative overflow-hidden flex flex-col justify-between h-full min-h-[140px]"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="p-2 rounded-lg glass">
+                      <div className="p-2 rounded-lg surface">
                         <Icon size={18} className={item.colorClass} />
                       </div>
                       <ArrowUpRight

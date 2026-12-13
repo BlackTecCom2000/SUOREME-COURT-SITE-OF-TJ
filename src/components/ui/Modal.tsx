@@ -47,7 +47,7 @@ export const Modal: React.FC<ModalProps> = ({
       }}
     >
       <div
-        className={`w-full ${maxWidth} my-auto max-h-[90dvh] flex flex-col glass glass-premium overflow-hidden`}
+        className={`w-full ${maxWidth} my-auto max-h-[90dvh] flex flex-col surface surface-premium overflow-hidden`}
       >
         <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-theme-border/60">
           <div className="min-w-0">

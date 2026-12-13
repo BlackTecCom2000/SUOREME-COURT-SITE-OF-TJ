@@ -115,7 +115,7 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
     <section className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none">
       <Reveal delay={50}>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-          <div className="liquid-glass-title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
+          <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
             <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-theme-gold" />
               <span>
@@ -146,7 +146,7 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onAction(action.id)}
-                className={`w-full h-full text-left p-4 sm:p-5 glass glass-card sheen press-tactile relative overflow-hidden transition-[border-color,background-color,box-shadow,color] duration-300 flex flex-col justify-between min-h-[150px] group ${action.bgGlow}`}
+                className={`w-full h-full text-left p-4 sm:p-5 surface surface-card sheen press-tactile relative overflow-hidden transition-[border-color,background-color,box-shadow,color] duration-300 flex flex-col justify-between min-h-[150px] group ${action.bgGlow}`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3.5">

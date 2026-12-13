@@ -23,16 +23,16 @@
 :root .admin-shell,
 :root .admin-portal-modal {
   color: var(--text-primary);
-  --glass-surface: var(--glass-surface-strong);
-  --glass-surface-hover: var(--glass-surface-strong);
-  --glass-surface-active: var(--glass-surface-strong);
-  --glass-shadow: var(--theme-shadow-lg);
+  --surface-fill: var(--surface-fill-strong);
+  --surface-fill-hover: var(--surface-fill-strong);
+  --surface-fill-active: var(--surface-fill-strong);
+  --surface-shadow: var(--theme-shadow-lg);
   /* Kill the 88%-opaque card: every `bg-theme-surface` inside the admin reads
      this, so the whole panel body, form wells and previews drop onto the same
      translucent veil the public portal runs on. Dropdowns/menus override with
      the glass material directly. */
-  --surface-card: var(--glass-surface);
-  --surface-card-hover: var(--glass-surface-hover);
+  --surface-card: var(--surface-fill);
+  --surface-card-hover: var(--surface-fill-hover);
   /* Desk density without cramped type: lift every token-driven size one step
      (11→12.4px, 12→13.6px, 13→14.7px, 15→16.9px). Headings keep --type-heading-scale.
      The store writes --type-body-scale inline on <html>, hence !important here. */
@@ -99,20 +99,20 @@
   color-scheme: dark;
 }
 
-/* Floating menus/dropdowns (profile, notifications): the .glass card material
+/* Floating menus/dropdowns (profile, notifications): the .surface card material
    is tuned for content surfaces sitting on the sky — over dense data it reads
    as too see-through. A menu is an overlay: it must occlude what is behind it,
    so it gets a near-solid theme veil with the same blur/rim family. Both
    schemes included via the shared tokens. AGENTS.md: no opaque full-screen
    layers — this is only the small floating surface. */
-.glass-menu {
+.surface-menu {
   background: color-mix(in srgb, var(--bg-primary) 84%, transparent);
   backdrop-filter: blur(22px) saturate(1.1);
   -webkit-backdrop-filter: blur(22px) saturate(1.1);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), var(--lg-highlight, none);
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .glass-menu {
+  .surface-menu {
     background: var(--bg-primary);
   }
 }

@@ -53,7 +53,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
 
       {/* Section Header with Liquid Glass UI Pod */}
       <Reveal delay={100}>
-        <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
+        <div className="title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
           <div className="flex items-center gap-3 font-mono text-theme-textSec text-xs mb-4">
             <span className="tracking-widest text-theme-gold font-semibold">( J )</span>
             <span className="text-theme-textMuted">[ 010 / 010 ]</span>
@@ -99,7 +99,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                 </div>
 
                 <div className="space-y-4 font-mono text-xs text-theme-textSec mb-6">
-                  <div className="p-4 rounded-xl glass-nest border flex items-start gap-3">
+                  <div className="p-4 rounded-xl surface-nest border flex items-start gap-3">
                     <MapPin size={18} className="text-theme-gold shrink-0 mt-0.5" />
                     <div>
                       <span className="text-2xs text-theme-textMuted uppercase block">
@@ -112,7 +112,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-4 rounded-xl glass-nest border flex items-start gap-3">
+                    <div className="p-4 rounded-xl surface-nest border flex items-start gap-3">
                       <Phone size={18} className="text-cyan-400 shrink-0 mt-0.5" />
                       <div>
                         <span className="text-2xs text-theme-textMuted uppercase block">
@@ -124,7 +124,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl glass-nest border flex items-start gap-3">
+                    <div className="p-4 rounded-xl surface-nest border flex items-start gap-3">
                       <Mail size={18} className="text-emerald-400 shrink-0 mt-0.5" />
                       <div>
                         <span className="text-2xs text-theme-textMuted uppercase block">
@@ -143,7 +143,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                 <button
                   type="button"
                   onClick={onOpenContacts}
-                  className="w-full py-3.5 rounded-full glass border-theme-border hover:border-theme-gold hover:text-theme-text font-mono text-xs uppercase tracking-wider text-theme-textSec flex items-center justify-center gap-2 transition-[border-color,color]"
+                  className="w-full py-3.5 rounded-full surface border-theme-border hover:border-theme-gold hover:text-theme-text font-mono text-xs uppercase tracking-wider text-theme-textSec flex items-center justify-center gap-2 transition-[border-color,color]"
                 >
                   <span>{t('contacts.ctaAllContacts')}</span>
                   <ArrowUpRight size={14} />
@@ -182,7 +182,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                       <div
                         key={item.id}
                         onClick={onOpenNews}
-                        className="group p-4 rounded-xl glass-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs"
+                        className="group p-4 rounded-xl surface-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs"
                       >
                         <div className="flex items-center justify-between text-2xs font-mono text-theme-textMuted mb-1">
                           <span>{new Date(item.published_at).toLocaleDateString()}</span>
@@ -228,7 +228,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                 accent: 'text-cyan-600 dark:text-cyan-400',
               },
             ].map((s) => (
-              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+              <div key={s.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
               </div>
@@ -239,7 +239,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
 
       {/* Final Institutional Statement */}
       <Reveal delay={400}>
-        <div className="p-8 glass glass-panel text-center relative overflow-hidden">
+        <div className="p-8 surface surface-panel text-center relative overflow-hidden">
           <div className="max-w-2xl mx-auto">
             <h3 className="text-xl sm:text-2xl font-serif tracking-tight text-theme-text mb-2">
               {t('contacts.title1')} {t('contacts.title2')}

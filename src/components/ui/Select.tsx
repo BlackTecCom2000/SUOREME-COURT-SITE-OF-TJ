@@ -27,7 +27,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           id={inputId}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-hint` : undefined}
-          className={`glass-input lg-material lg-button text-md pl-4 pr-10 appearance-none cursor-pointer ${
+          className={`surface-input lg-material lg-button text-md pl-4 pr-10 appearance-none cursor-pointer ${
             error ? 'border-[var(--status-error)]' : ''
           }`}
           {...rest}

@@ -127,7 +127,7 @@ export const InteractiveProcessFlow: React.FC = () => {
 
   return (
     <div 
-      className="relative flex h-full flex-col glass glass-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
+      className="relative flex h-full flex-col surface surface-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setHasFocusInside(true)}
@@ -251,7 +251,7 @@ export const InteractiveProcessFlow: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.25 }}
-          className="rounded-xl border glass-nest p-4 sm:p-5 relative overflow-hidden"
+          className="rounded-xl border surface-nest p-4 sm:p-5 relative overflow-hidden"
         >
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-3">

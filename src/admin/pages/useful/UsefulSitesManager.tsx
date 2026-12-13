@@ -90,7 +90,7 @@ export const UsefulSitesManager: React.FC = () => {
       <AdminCard title="Список — управление" subtitle="создавать, редактировать, удалять, активировать, перемещать, сортировать, дублировать, публиковать, drag & drop">
         <div className="space-y-2">
           {items.map((it, idx)=> (
-            <div key={it.id} className="flex items-center gap-2 p-2 rounded-xl border border-theme-border glass">
+            <div key={it.id} className="flex items-center gap-2 p-2 rounded-xl border border-theme-border surface">
               <button className="cursor-grab p-1 text-theme-textMuted" draggable onDragStart={e=> e.dataTransfer.setData('idx', String(idx))} onDragOver={e=> e.preventDefault()} onDrop={e=> { const from=Number(e.dataTransfer.getData('idx')); if(!isNaN(from)) reorder(from, idx); }}> <GripVertical size={14}/> </button>
               <img src={it.image || `https://www.google.com/s2/favicons?domain=${(() => { try { return new URL(it.url).hostname } catch { return 'example.com' } })()}&sz=32`} alt="" className="w-6 h-6 rounded object-contain bg-theme-bg/10" loading="lazy" />
               <div className="flex-1 min-w-0">

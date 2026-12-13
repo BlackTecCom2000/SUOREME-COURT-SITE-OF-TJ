@@ -30,11 +30,11 @@ const clamp01 = (n: number): number => Math.min(1, Math.max(0, n));
  * writes BOTH token families on purpose:
  *
  *   --theme-*  the canonical names the task specifies
- *   --glass-*  the legacy family that most component rules already read
+ *   --surface-*  the legacy family that most component rules already read
  *   --lg-*     the family the primary `.glass` material actually reads
  *
  * Writing all three is what closes the gap the audit found: Site Builder wrote
- * `--glass-opacity` and `--glass-border-opacity`, whose only consumers were
+ * `--surface-opacity` and `--surface-border-opacity`, whose only consumers were
  * themselves overridden by a later rule, while nothing ever wrote `--lg-*` that
  * the real material depends on. One generator, no shadowed tokens, and every
  * existing surface becomes driven by the same configuration.
@@ -72,12 +72,12 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--theme-danger': c.danger,
     '--theme-info': c.info,
 
-    '--theme-glass-blur': g.blur,
-    '--theme-glass-saturation': g.saturation,
-    '--theme-glass-transparency': String(g.transparency),
-    '--theme-glass-border-opacity': String(g.borderOpacity),
-    '--theme-glass-shadow-opacity': String(g.shadowOpacity),
-    '--theme-glass-highlight-opacity': String(g.highlightOpacity),
+    '--theme-surface-blur': g.blur,
+    '--theme-surface-saturation': g.saturation,
+    '--theme-surface-transparency': String(g.transparency),
+    '--theme-surface-border-opacity': String(g.borderOpacity),
+    '--theme-surface-shadow-opacity': String(g.shadowOpacity),
+    '--theme-surface-highlight-opacity': String(g.highlightOpacity),
 
     '--theme-radius-sm': r.small,
     '--theme-radius-md': r.medium,
@@ -111,39 +111,39 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--theme-hover-glow': e.hoverGlow,
     '--theme-transition-duration': e.transitionDuration,
 
-    /* ── legacy --glass-* family, still read by many rules ───────────── */
-    '--glass-opacity': String(g.transparency),
-    '--glass-opacity-hover': String(clamp01(g.transparency + 0.05)),
-    '--glass-opacity-active': String(clamp01(g.transparency - 0.04)),
-    '--glass-opacity-strong': String(clamp01(g.transparency + 0.05)),
-    '--glass-surface': withAlpha(glassSurface, g.transparency),
-    '--glass-surface-hover': withAlpha(c.surfaceSecondary, clamp01(g.transparency + 0.06)),
-    '--glass-surface-active': withAlpha(c.surfaceSecondary, clamp01(g.transparency - 0.04)),
-    '--glass-surface-strong': withAlpha(glassStrong, clamp01(g.transparency + 0.08)),
-    '--glass-surface-dark': c.background,
-    '--glass-surface-subtle': c.surfaceSecondary,
-    '--glass-surface-tint': c.accentSecondary,
-    '--glass-surface-scene': withAlpha(glassSurface, g.transparency),
-    '--glass-border': c.border,
-    '--glass-border-subtle': c.border,
-    '--glass-border-opacity': String(g.borderOpacity),
-    '--glass-border-hover': c.borderStrong,
-    '--glass-blur': g.blur,
-    '--glass-saturation': g.saturation,
-    '--glass-shadow': s.glass,
-    '--glass-shadow-hover': `${e.hoverGlow}, ${s.large}, ${glassHighlight}`,
-    '--glass-shadow-active': s.medium,
-    '--glass-highlight': glassHighlight,
-    '--glass-highlight-inner': `inset 0 0 0 1px ${glassRim}`,
-    '--glass-highlight-edge': `inset 0 1px 0 rgba(255, 255, 255, ${g.highlightOpacity + 0.12})`,
-    '--glass-radius': r.medium,
-    '--glass-radius-xs': r.small,
-    '--glass-radius-sm': r.small,
-    '--glass-radius-small': r.small,
-    '--glass-radius-card': r.large,
-    '--glass-radius-panel': r.xl,
-    '--glass-radius-large': r.xl,
-    '--glass-radius-xl': r.xl,
+    /* ── legacy --surface-* family, still read by many rules ───────────── */
+    '--surface-opacity': String(g.transparency),
+    '--surface-opacity-hover': String(clamp01(g.transparency + 0.05)),
+    '--surface-opacity-active': String(clamp01(g.transparency - 0.04)),
+    '--surface-opacity-strong': String(clamp01(g.transparency + 0.05)),
+    '--surface-fill': withAlpha(glassSurface, g.transparency),
+    '--surface-fill-hover': withAlpha(c.surfaceSecondary, clamp01(g.transparency + 0.06)),
+    '--surface-fill-active': withAlpha(c.surfaceSecondary, clamp01(g.transparency - 0.04)),
+    '--surface-fill-strong': withAlpha(glassStrong, clamp01(g.transparency + 0.08)),
+    '--surface-fill-dark': c.background,
+    '--surface-fill-subtle': c.surfaceSecondary,
+    '--surface-fill-tint': c.accentSecondary,
+    '--surface-fill-scene': withAlpha(glassSurface, g.transparency),
+    '--surface-border': c.border,
+    '--surface-border-subtle': c.border,
+    '--surface-border-opacity': String(g.borderOpacity),
+    '--surface-border-hover': c.borderStrong,
+    '--surface-blur': g.blur,
+    '--surface-saturation': g.saturation,
+    '--surface-shadow': s.glass,
+    '--surface-shadow-hover': `${e.hoverGlow}, ${s.large}, ${glassHighlight}`,
+    '--surface-shadow-active': s.medium,
+    '--surface-highlight': glassHighlight,
+    '--surface-highlight-inner': `inset 0 0 0 1px ${glassRim}`,
+    '--surface-highlight-edge': `inset 0 1px 0 rgba(255, 255, 255, ${g.highlightOpacity + 0.12})`,
+    '--surface-radius': r.medium,
+    '--surface-radius-xs': r.small,
+    '--surface-radius-sm': r.small,
+    '--surface-radius-small': r.small,
+    '--surface-radius-card': r.large,
+    '--surface-radius-panel': r.xl,
+    '--surface-radius-large': r.xl,
+    '--surface-radius-xl': r.xl,
 
     /* ── --lg-* family: the material that actually renders ───────────── */
     '--lg-tint': withAlpha(glassSurface, g.transparency),

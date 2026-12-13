@@ -86,7 +86,7 @@ export function StateDutyCalculator({ language }: { language: 'ru' | 'tj' | 'en'
   const getName = (obj: any) => obj[`name_${language}`] || obj[`title_${language}`];
 
   return (
-    <div className="glass glass-panel p-6 lg:p-12 font-serif text-theme-text">
+    <div className="surface surface-panel p-6 lg:p-12 font-serif text-theme-text">
       <h2 className="text-3xl font-bold mb-8 text-[#1a2b49] dark:text-[#b88a24]">
         {t.title[language]}
       </h2>
@@ -97,7 +97,7 @@ export function StateDutyCalculator({ language }: { language: 'ru' | 'tj' | 'en'
           <div>
             <label className="block text-sm font-semibold mb-2">{t.selectAction[language]}</label>
             <select 
-              className="glass-input font-sans"
+              className="surface-input font-sans"
               value={selectedCategory || ''}
               onChange={e => {
                 setSelectedCategory(Number(e.target.value));
@@ -118,7 +118,7 @@ export function StateDutyCalculator({ language }: { language: 'ru' | 'tj' | 'en'
                 type="number"
                 min="0"
                 step="0.01"
-                className="glass-input font-sans"
+                className="surface-input font-sans"
                 value={amount}
                 onChange={e => setAmount(e.target.value === '' ? '' : Number(e.target.value))}
               />
@@ -129,7 +129,7 @@ export function StateDutyCalculator({ language }: { language: 'ru' | 'tj' | 'en'
             <div>
               <label className="block text-sm font-semibold mb-2">{t.exemptionLabel[language]}</label>
               <select 
-                className="glass-input font-sans"
+                className="surface-input font-sans"
                 value={selectedExemption || ''}
                 onChange={e => setSelectedExemption(Number(e.target.value) || null)}
               >
@@ -160,7 +160,7 @@ export function StateDutyCalculator({ language }: { language: 'ru' | 'tj' | 'en'
         </div>
 
         {/* Right Column: Results */}
-        <div className="glass glass-card p-8 flex flex-col justify-between">
+        <div className="surface surface-card p-8 flex flex-col justify-between">
           <div>
             <h3 className="text-sm uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">
               {t.resultTitle[language]}
@@ -175,14 +175,14 @@ export function StateDutyCalculator({ language }: { language: 'ru' | 'tj' | 'en'
                 <div className="space-y-6">
                   <div>
                     <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-1">{t.formulaTitle[language]}</h4>
-                    <pre className="glass-nest font-mono text-sm p-3 rounded whitespace-pre-wrap text-gray-600 dark:text-gray-400">
+                    <pre className="surface-nest font-mono text-sm p-3 rounded whitespace-pre-wrap text-gray-600 dark:text-gray-400">
                       {result.formula}
                     </pre>
                   </div>
                   
                   <div>
                     <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-1">{t.legalBasisTitle[language]}</h4>
-                    <p className="glass-nest text-sm text-gray-600 dark:text-gray-400 p-3 rounded">
+                    <p className="surface-nest text-sm text-gray-600 dark:text-gray-400 p-3 rounded">
                       {result.exemption ? result.exemption.legal_basis : result.rule.legal_basis}
                     </p>
                   </div>

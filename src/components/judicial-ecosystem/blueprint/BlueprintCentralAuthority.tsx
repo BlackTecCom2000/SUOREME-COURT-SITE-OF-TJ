@@ -55,7 +55,7 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
               onOpenCouncil?.();
             }
           }}
-          className="relative w-[220px] h-[92px] glass glass-card p-3 cursor-pointer flex flex-col items-center justify-center text-center group hover:border-[var(--court-gold)]/30"
+          className="relative w-[220px] h-[92px] surface surface-card p-3 cursor-pointer flex flex-col items-center justify-center text-center group hover:border-[var(--court-gold)]/30"
         >
           <div className="p-1.5 rounded-full border border-white/10 bg-white/5 text-theme-textMuted mb-1 group-hover:scale-105 transition-transform">
             <Network size={14} />
@@ -85,8 +85,8 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
             }
           }}
           className={`
-            relative w-[420px] h-[96px] glass glass-card px-5 py-3 cursor-pointer flex items-center justify-center gap-4
-            ${isSelected ? 'glass-active !border-[var(--court-gold)]' : 'hover:border-[var(--court-gold)]/30'}
+            relative w-[420px] h-[96px] surface surface-card px-5 py-3 cursor-pointer flex items-center justify-center gap-4
+            ${isSelected ? 'surface-active !border-[var(--court-gold)]' : 'hover:border-[var(--court-gold)]/30'}
           `}
         >
           {pulseActive && (
@@ -124,7 +124,7 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
               onOpenAdministration?.();
             }
           }}
-          className="relative w-[220px] h-[92px] glass glass-card p-3 cursor-pointer flex flex-col items-center justify-center text-center group hover:border-[var(--court-gold)]/30"
+          className="relative w-[220px] h-[92px] surface surface-card p-3 cursor-pointer flex flex-col items-center justify-center text-center group hover:border-[var(--court-gold)]/30"
         >
           <div className="p-1.5 rounded-full border border-white/10 bg-white/5 text-theme-textMuted mb-1 group-hover:scale-105 transition-transform">
             <Scale size={14} />

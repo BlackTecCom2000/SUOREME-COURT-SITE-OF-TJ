@@ -94,7 +94,7 @@ export const LiquidGlassKit: React.FC<LiquidGlassKitProps> = ({
     >
       <div className="space-y-4">
         <div
-          className="relative overflow-hidden rounded-[var(--glass-radius-card)] border border-theme-border p-4 sm:p-5"
+          className="relative overflow-hidden rounded-[var(--surface-radius-card)] border border-theme-border p-4 sm:p-5"
           style={{ background: 'color-mix(in srgb, var(--bg-secondary) 45%, transparent)' }}
         >
 
@@ -121,21 +121,21 @@ export const LiquidGlassKit: React.FC<LiquidGlassKitProps> = ({
           </div>
 
           <div className={`relative mt-4 grid gap-3 transition-opacity sm:grid-cols-2 ${enabled ? 'opacity-100' : 'opacity-45'}`}>
-            <button type="button" className="glass glass-card lg-material lg-card flex min-h-16 items-center justify-between gap-3 p-4 text-left text-theme-text transition-colors">
+            <button type="button" className="surface surface-card lg-material lg-card flex min-h-16 items-center justify-between gap-3 p-4 text-left text-theme-text transition-colors">
               <span><Sparkles size={16} className="mb-1 text-theme-gold" /><span className="block text-sm font-semibold">Start project</span></span>
               <span
                 className="grid h-9 w-9 place-items-center rounded-full"
                 style={{ background: 'color-mix(in srgb, var(--bg-primary) 55%, transparent)', color: 'var(--text-primary)' }}
               ><Check size={16} /></span>
             </button>
-            <div className="glass glass-card lg-material lg-card flex min-h-16 items-center gap-2 p-3">
+            <div className="surface surface-card lg-material lg-card flex min-h-16 items-center gap-2 p-3">
               <Search size={16} className="shrink-0 text-theme-textMuted" />
               <AdminInput aria-label="Preview text field" placeholder="Text field" className="!min-h-10 !rounded-full !border-0 !bg-transparent !shadow-none" />
             </div>
-            <button type="button" className="glass glass-card lg-material lg-card flex min-h-16 items-center justify-between p-4 text-left text-theme-text">
+            <button type="button" className="surface surface-card lg-material lg-card flex min-h-16 items-center justify-between p-4 text-left text-theme-text">
               <span className="text-sm font-semibold">Select</span><Check size={18} className="text-theme-gold" />
             </button>
-            <button type="button" onClick={() => setEnabled(!enabled)} className="glass glass-card lg-material lg-card flex min-h-16 items-center justify-between p-4 text-left text-theme-text">
+            <button type="button" onClick={() => setEnabled(!enabled)} className="surface surface-card lg-material lg-card flex min-h-16 items-center justify-between p-4 text-left text-theme-text">
               <span className="text-sm font-semibold">Switch</span>
               <span
                 className={`relative h-7 w-12 rounded-full border p-1 ${enabled ? 'border-theme-gold' : 'border-theme-border'}`}
@@ -153,7 +153,7 @@ export const LiquidGlassKit: React.FC<LiquidGlassKitProps> = ({
             {[['info', 'Основная'], ['gold', 'Блик'], ['accent', 'Акцент']].map(([tone, label]) => {
               const toneColor = tone === 'info' ? 'var(--theme-info)' : tone === 'gold' ? 'var(--accent-gold)' : 'var(--theme-accent-secondary)';
               return (
-                <div key={label} className="glass glass-card lg-material lg-card min-h-20 p-3" style={{ borderColor: `color-mix(in srgb, ${toneColor} 35%, transparent)` }}>
+                <div key={label} className="surface surface-card lg-material lg-card min-h-20 p-3" style={{ borderColor: `color-mix(in srgb, ${toneColor} 35%, transparent)` }}>
                   <div className="text-xs font-semibold text-theme-text">{label}</div>
                   <div className="mt-3 h-1.5 rounded-full" style={{ background: 'color-mix(in srgb, var(--text-muted) 35%, transparent)' }}>
                     <div className="h-full w-2/3 rounded-full" style={{ background: toneColor }} />
@@ -165,17 +165,17 @@ export const LiquidGlassKit: React.FC<LiquidGlassKitProps> = ({
 
           <div className="relative mt-4 flex flex-wrap gap-2">
             {(['tabs', 'cards'] as const).map(tab => (
-              <button type="button" key={tab} onClick={() => setActiveTab(tab)} className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${activeTab === tab ? 'glass-active text-theme-text' : 'glass text-theme-textMuted'}`}>
+              <button type="button" key={tab} onClick={() => setActiveTab(tab)} className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${activeTab === tab ? 'surface-active text-theme-text' : 'surface text-theme-textMuted'}`}>
                 {tab === 'tabs' ? 'Tabs' : 'Cards'}
               </button>
             ))}
-            <span className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs text-theme-textMuted"><Eye size={14} /> {activeTab === 'tabs' ? 'Find files...' : 'Focus states'}</span>
+            <span className="surface inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs text-theme-textMuted"><Eye size={14} /> {activeTab === 'tabs' ? 'Find files...' : 'Focus states'}</span>
           </div>
         </div>
 
         <div className="grid gap-2 sm:grid-cols-3">
           {Object.entries(weightPresets).map(([name, values]) => (
-            <button type="button" key={name} onClick={() => setPreset(values)} className="glass glass-card lg-material lg-card min-h-11 px-3 text-left text-xs font-semibold text-theme-text transition-colors">
+            <button type="button" key={name} onClick={() => setPreset(values)} className="surface surface-card lg-material lg-card min-h-11 px-3 text-left text-xs font-semibold text-theme-text transition-colors">
               {name}<span className="mt-1 block text-2xs font-normal text-theme-textMuted">Вес материала</span>
             </button>
           ))}

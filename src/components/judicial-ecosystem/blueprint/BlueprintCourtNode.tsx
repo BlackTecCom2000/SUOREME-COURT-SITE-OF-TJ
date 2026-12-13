@@ -73,9 +73,9 @@ export const BlueprintCourtNode: React.FC<BlueprintCourtNodeProps> = ({
         }
       }}
       className={`
-        relative glass glass-card min-h-[44px] p-2.5 flex items-center gap-2 cursor-pointer select-none text-left
+        relative surface surface-card min-h-[44px] p-2.5 flex items-center gap-2 cursor-pointer select-none text-left
         ${isDimmed ? 'opacity-30 grayscale' : 'opacity-100'}
-        ${isSelected ? 'glass-active !border-[var(--court-gold)]' : isHighlighted ? 'border-[var(--court-gold)]/40 bg-[var(--glass-surface-hover)]' : 'hover:border-white/20'}
+        ${isSelected ? 'surface-active !border-[var(--court-gold)]' : isHighlighted ? 'border-[var(--court-gold)]/40 bg-[var(--surface-fill-hover)]' : 'hover:border-white/20'}
         ${isRegionalHeaderNode ? 'py-3' : ''}
       `}
       style={{

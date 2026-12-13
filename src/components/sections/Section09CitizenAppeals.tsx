@@ -52,7 +52,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
 
       {/* Section Header with Liquid Glass UI Pod */}
       <Reveal delay={100}>
-        <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
+        <div className="title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
           <div className="flex items-center gap-3 font-mono text-theme-textSec text-xs mb-4">
             <span className="tracking-widest text-theme-gold font-semibold">( I )</span>
             <span className="text-theme-textMuted">[ 009 / 010 ]</span>
@@ -89,7 +89,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
             <div className="content-card flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl glass-nest border">
+                  <div className="p-2.5 rounded-xl surface-nest border">
                     <Send size={22} className="text-theme-gold" />
                   </div>
                   <span className="font-mono text-2xs text-emerald-400 border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -137,7 +137,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
             <div className="content-card flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl glass-nest border">
+                  <div className="p-2.5 rounded-xl surface-nest border">
                     <FileDown size={22} className="text-cyan-400" />
                   </div>
                   <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">
@@ -159,7 +159,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                       <div
                         key={doc.id}
                         onClick={onOpenDocs}
-                        className="group p-3.5 rounded-xl glass-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs flex items-center justify-between"
+                        className="group p-3.5 rounded-xl surface-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs flex items-center justify-between"
                       >
                         <div>
                           <div className="font-mono text-2xs text-theme-gold uppercase mb-0.5">
@@ -213,7 +213,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                 accent: 'text-theme-gold',
               },
             ].map((s) => (
-              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+              <div key={s.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value || s.detail}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
               </div>

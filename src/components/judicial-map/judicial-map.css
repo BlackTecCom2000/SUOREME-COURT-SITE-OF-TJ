@@ -6,7 +6,7 @@
 .judmap {
   --jm-surface: var(--surface-solid);
   --jm-surface-2: var(--surface-solid-alt);
-  --jm-border: var(--glass-border);
+  --jm-border: var(--surface-border);
   --jm-text: var(--text-primary);
   --jm-text-2: var(--text-secondary);
   --jm-muted: var(--text-muted);

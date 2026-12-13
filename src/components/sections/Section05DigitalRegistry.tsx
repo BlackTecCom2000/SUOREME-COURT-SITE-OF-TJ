@@ -124,7 +124,7 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
             <Reveal key={cluster.id} delay={450 + idx * 50}>
               <div
                 onClick={onExploreNetwork}
-                className="group p-5 glass glass-card hover:border-theme-borderHover transition-all cursor-pointer"
+                className="group p-5 surface surface-card hover:border-theme-borderHover transition-all cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-xs font-semibold" style={{ color: cluster.colorHex }}>

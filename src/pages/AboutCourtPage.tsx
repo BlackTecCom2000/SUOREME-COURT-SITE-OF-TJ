@@ -56,7 +56,7 @@ export const AboutCourtPage: React.FC = () => {
           </Reveal>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
             <Reveal delay={300} className="flex-1">
-              <div className="p-6 glass glass-chip">
+              <div className="p-6 surface surface-chip">
                 <h3 className="text-xl font-medium text-theme-text mb-4">
                   {language === 'en' ? 'Powers' : language === 'tj' ? 'Ваколатҳо' : 'Полномочия'}
                 </h3>
@@ -68,7 +68,7 @@ export const AboutCourtPage: React.FC = () => {
               </div>
             </Reveal>
             <Reveal delay={350} className="flex-1">
-              <div className="p-6 glass glass-chip">
+              <div className="p-6 surface surface-chip">
                 <h3 className="text-xl font-medium text-theme-text mb-4">
                   {language === 'en' ? 'Jurisdiction' : language === 'tj' ? 'Тобият' : 'Юрисдикция'}
                 </h3>
@@ -107,7 +107,7 @@ export const AboutCourtPage: React.FC = () => {
                 accent: 'text-amber-600 dark:text-amber-400',
               },
             ].map((s) => (
-              <div key={s.label} className="glass glass-card p-5 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+              <div key={s.label} className="surface surface-card p-5 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
               </div>

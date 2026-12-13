@@ -25,7 +25,7 @@ const UsefulFavicon: React.FC<{ url: string; label: string }> = ({ url, label })
   }
   return (
     <span
-      className="relative w-8 h-8 shrink-0 rounded-full glass-nest border border-theme-border flex items-center justify-center overflow-hidden"
+      className="relative w-8 h-8 shrink-0 rounded-full surface-nest border border-theme-border flex items-center justify-center overflow-hidden"
       aria-hidden="true"
     >
       {failed || !host ? (
@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                 href={PRESIDENT_MESSAGE.url}
                 target="_blank"
                 rel="noreferrer"
-                className="glass glass-card p-1.5 flex items-start gap-2 group hover:border-theme-gold/40 transition-colors"
+                className="surface surface-card p-1.5 flex items-start gap-2 group hover:border-theme-gold/40 transition-colors"
               >
                 <ExternalLink size={12} className="text-theme-gold shrink-0 mt-0.5" />
                 <span className="flex flex-wrap items-baseline gap-x-2 leading-snug">
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
             {/* 4-column premium footer — desktop 4 col, tablet 2 col, mobile stacked */}
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2 mb-2">
               {/* 1 — СУДИ ОЛИИ — GlassNavigationColumn */}
-              <nav aria-label={language === 'en' ? 'Supreme Court' : 'СУДИ ОЛИИ'} className="glass glass-card p-2.5 flex flex-col">
+              <nav aria-label={language === 'en' ? 'Supreme Court' : 'СУДИ ОЛИИ'} className="surface surface-card p-2.5 flex flex-col">
                 <div className="text-[10px] uppercase tracking-widest text-theme-gold mb-1 font-mono font-bold">СУДИ ОЛИИ</div>
                 <ul className="flex-1 flex flex-col justify-between gap-0.5" role="list">
                   {courtNav.map((l) => (
@@ -163,7 +163,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               </nav>
 
               {/* 2 — СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ — Courts directory GlassList, single source */}
-              <section aria-label="СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ" className="glass glass-card p-2.5 flex flex-col">
+              <section aria-label="СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ" className="surface surface-card p-2.5 flex flex-col">
                 <div className="text-[10px] uppercase tracking-widest text-theme-gold mb-1 font-mono font-bold">СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ</div>
                 <div className="flex-1 max-h-[132px] overflow-y-auto pr-1 space-y-0.5 custom-scrollbar">
                   {REGIONAL_CLUSTERS.map((rc) => (
@@ -196,7 +196,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
 
               {/* 3 — Interactive Tajikistan map — Liquid Glass map interface.
                   v2.22.0: stronger silhouette + visible markers (was pale). */}
-              <section aria-label="Карта" className="glass glass-card p-2.5 flex flex-col">
+              <section aria-label="Карта" className="surface surface-card p-2.5 flex flex-col">
                 <div className="text-[10px] uppercase tracking-widest text-theme-gold mb-1 font-mono flex items-center gap-2 font-bold">
                   <Map size={12} /> {language === 'en' ? 'Judicial Map' : language === 'tj' ? 'Харита' : 'Карта'}
                 </div>
@@ -228,31 +228,31 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               </section>
 
               {/* 4 — ТАМОС — GlassContactPanel, real contacts */}
-              <section aria-label="ТАМОС" className="glass glass-card p-2.5 flex flex-col">
+              <section aria-label="ТАМОС" className="surface surface-card p-2.5 flex flex-col">
                 <div className="text-[10px] uppercase tracking-widest text-theme-gold mb-1 font-mono font-bold">ТАМОС</div>
                 <address className="not-italic flex-1 flex flex-col justify-between gap-1 text-[11px]">
-                  <div className="flex gap-2 px-2.5 py-1.5 rounded-xl glass-nest border items-center">
+                  <div className="flex gap-2 px-2.5 py-1.5 rounded-xl surface-nest border items-center">
                     <MapPin size={13} className="text-theme-gold shrink-0" />
                     <div className="text-theme-textSec leading-snug text-[11px] min-w-0">
                       <span className="text-[9px] uppercase text-theme-textMuted mr-1.5">{t('contacts.legalAddressLabel')}</span>
                       {t('contacts.legalAddressValue')}
                     </div>
                   </div>
-                  <a href="mailto:info@sud.tj" className="flex gap-2 px-2.5 py-1.5 rounded-xl glass-nest border hover:border-theme-gold/40 transition-colors group items-center">
+                  <a href="mailto:info@sud.tj" className="flex gap-2 px-2.5 py-1.5 rounded-xl surface-nest border hover:border-theme-gold/40 transition-colors group items-center">
                     <Mail size={13} className="text-emerald-500 shrink-0" />
                     <div className="min-w-0">
                       <span className="text-[9px] uppercase text-theme-textMuted mr-1.5">E-mail</span>
                       <span className="text-theme-text group-hover:text-theme-gold text-[11px] font-medium">info@sud.tj</span>
                     </div>
                   </a>
-                  <a href="tel:+992372331415" className="flex gap-2 px-2.5 py-1.5 rounded-xl glass-nest border hover:border-theme-gold/40 transition-colors group items-center">
+                  <a href="tel:+992372331415" className="flex gap-2 px-2.5 py-1.5 rounded-xl surface-nest border hover:border-theme-gold/40 transition-colors group items-center">
                     <Phone size={13} className="text-cyan-500 shrink-0" />
                     <div className="min-w-0">
                       <span className="text-[9px] uppercase text-theme-textMuted mr-1.5">{t('contacts.hotlineLabel')}</span>
                       <span className="text-theme-text group-hover:text-theme-gold text-[11px] font-medium">+992 (37) 233-14-15</span>
                     </div>
                   </a>
-                  <div className="flex gap-2 px-2.5 py-1.5 rounded-xl glass-nest border items-center">
+                  <div className="flex gap-2 px-2.5 py-1.5 rounded-xl surface-nest border items-center">
                     <FileText size={13} className="text-theme-textMuted shrink-0" />
                     <div className="min-w-0">
                       <span className="text-[9px] uppercase text-theme-textMuted mr-1.5">Факс</span>
@@ -264,14 +264,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
             </div>
 
             {/* Useful Links — СОМОНАҲОИ МУФИД — infinite marquee, Liquid Glass, admin configurable */}
-            <section aria-label="СОМОНАҲОИ МУФИД" className="glass glass-card p-1.5 mb-1.5 overflow-hidden">
+            <section aria-label="СОМОНАҲОИ МУФИД" className="surface surface-card p-1.5 mb-1.5 overflow-hidden">
               <div className="flex items-center justify-between mb-1 gap-3">
                 <h2 className="text-[10px] uppercase tracking-widest text-theme-gold font-mono font-bold">СОМОНАҲОИ МУФИД</h2>
                 <div className="hidden sm:flex items-center gap-1.5">
-                  <button type="button" aria-label="Prev" onClick={() => setTickerDir('reverse')} className="w-7 h-7 rounded-full glass border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
+                  <button type="button" aria-label="Prev" onClick={() => setTickerDir('reverse')} className="w-7 h-7 rounded-full surface border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
                     <ChevronLeft size={14} />
                   </button>
-                  <button type="button" aria-label="Next" onClick={() => setTickerDir('normal')} className="w-7 h-7 rounded-full glass border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
+                  <button type="button" aria-label="Next" onClick={() => setTickerDir('normal')} className="w-7 h-7 rounded-full surface border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
                     <ChevronRight size={14} />
                   </button>
                 </div>
@@ -299,7 +299,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                           target="_blank"
                           rel="noreferrer"
                           tabIndex={copy === 1 ? -1 : undefined}
-                          className="ticker-item glass border border-theme-border hover:border-theme-gold rounded-2xl flex items-center gap-2.5 pl-2 pr-3.5 shrink-0 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold group"
+                          className="ticker-item surface border border-theme-border hover:border-theme-gold rounded-2xl flex items-center gap-2.5 pl-2 pr-3.5 shrink-0 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold group"
                           style={{ width: `${Math.max(168, Math.round(marquee.logo_size * 2.1))}px`, height: `${Math.max(48, Math.min(54, marquee.logo_size - 30))}px` } as React.CSSProperties}
                         >
                           <UsefulFavicon url={l.url} label={pickLink(l)} />
@@ -321,7 +321,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
             </section>
 
             {/* Bottom bar — GlassBottomBar */}
-            <div className="glass glass-card border border-theme-border px-3 sm:px-4 py-1.5 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] font-mono">
+            <div className="surface surface-card border border-theme-border px-3 sm:px-4 py-1.5 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] font-mono">
               <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
                 <span className="text-theme-text font-bold">SUD.TJ</span>
                 <span className="opacity-60">•</span>
@@ -333,7 +333,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               </div>
               <div className="flex items-center gap-2">
                 {/* IT branding — GlassBrandBadge compact, only if real official element present */}
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full glass border border-theme-gold/30 text-2xs font-mono text-theme-gold font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full surface border border-theme-gold/30 text-2xs font-mono text-theme-gold font-semibold">
                   <span style={{ fontSize: '12px' }} aria-hidden="true">⚖️</span> BlackTecCom
                 </span>
                 <span className="text-theme-textMuted hidden sm:inline" title={`Build ${APP_VERSION}`}>{APP_VERSION_LABEL}</span>
@@ -348,7 +348,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
         type="button"
         aria-label={language === 'en' ? 'Back to top' : language === 'tj' ? 'Ба боло' : 'Наверх'}
         onClick={scrollToTop}
-        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 w-11 h-11 rounded-full glass border border-theme-border flex items-center justify-center text-theme-textSec hover:text-theme-gold hover:border-theme-gold shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-[opacity,transform,color,border-color] duration-300 ${showTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
+        className={`fixed right-4 sm:right-6 bottom-4 sm:bottom-6 z-40 w-11 h-11 rounded-full surface border border-theme-border flex items-center justify-center text-theme-textSec hover:text-theme-gold hover:border-theme-gold shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-[opacity,transform,color,border-color] duration-300 ${showTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'}`}
       >
         <ArrowUp size={18} />
       </button>

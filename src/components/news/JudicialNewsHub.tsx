@@ -23,7 +23,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
       {/* 🌟 1. ВЕРХНИЙ БЛОК: 3D-СЛАЙДЕР ГЛАВНЫХ НОВОСТЕЙ + СВЕЖИЕ СОБЫТИЯ (ХАБАРҲОИ ОХИРИН) */}
       <div className="w-full">
         {/* Header Ribbon */}
-        <div className="flex items-center justify-between border-b border-[var(--glass-border)] mb-6 pb-2">
+        <div className="flex items-center justify-between border-b border-[var(--surface-border)] mb-6 pb-2">
           <div className="inline-flex items-center gap-2 lg-material lg-chip text-[var(--accent-gold)] font-semibold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-t-lg shadow-md">
             <Newspaper size={16} />
             <span>{language === 'tj' ? 'ХАБАРҲОИ ОХИРИН' : language === 'en' ? 'LATEST NEWS' : 'ПОСЛЕДНИЕ НОВОСТИ'}</span>
@@ -39,7 +39,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
         </div>
 
         {/* 3D Interactive News Slider Stage */}
-        <div className="w-full glass glass-panel p-4 sm:p-6 shadow-2xl">
+        <div className="w-full surface surface-panel p-4 sm:p-6 shadow-2xl">
           <Judicial3DNewsSlider
             onOpenNewsItem={() => onOpenNewsModal?.('news')}
             onOpenAllNews={() => onOpenNewsModal?.('news')}
@@ -50,7 +50,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
       {/* 🌟 2. СРЕДНИЙ БЛОК: ХАБАРҲОИ МИНТАҚАВӢ (РЕГИОНАЛЬНЫЕ НОВОСТИ) С ФИЛЬТРОМ ОБЛАСТЕЙ */}
       <div className="w-full">
         {/* Regional Header Ribbon with Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--glass-border)] mb-6 pb-2 gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--surface-border)] mb-6 pb-2 gap-3">
           <div className="inline-flex items-center gap-2 lg-material lg-chip text-[var(--accent-gold)] font-semibold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-t-lg shadow-md">
             <MapPin size={16} />
             <span>{language === 'tj' ? 'ХАБАРҲОИ МИНТАҚАВӢ' : language === 'en' ? 'REGIONAL COURT NEWS' : 'РЕГИОНАЛЬНЫЕ НОВОСТИ'}</span>
@@ -87,7 +87,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
             <Reveal key={item.id} delay={100 + idx * 30}>
               <div
                 onClick={() => onOpenNewsModal?.('news')}
-                className="group p-4 glass glass-card sheen press-tactile hover:border-[var(--lg-rim-top)] transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
+                className="group p-4 surface surface-card sheen press-tactile hover:border-[var(--lg-rim-top)] transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
                   <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-gold transition-colors leading-snug mb-3 line-clamp-3">
@@ -112,7 +112,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
       {/* 🌟 3. НИЖНИЙ БЛОК: ЭЪЛОНҲО (ОФИЦИАЛЬНЫЕ ОБЪЯВЛЕНИЯ И ОЗМУНҲО) */}
       <div className="w-full">
         {/* Announcements Ribbon */}
-        <div className="flex items-center justify-between border-b border-[var(--glass-border)] mb-6 pb-2">
+        <div className="flex items-center justify-between border-b border-[var(--surface-border)] mb-6 pb-2">
           <div className="inline-flex items-center gap-2 lg-material lg-chip text-[var(--accent-gold)] font-semibold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-t-lg shadow-md">
             <Bell size={16} />
             <span>{language === 'tj' ? 'ЭЪЛОНҲО ВА ОЗМУНҲО' : language === 'en' ? 'OFFICIAL ANNOUNCEMENTS' : 'ОБЪЯВЛЕНИЯ И КОНКУРСЫ'}</span>
@@ -133,7 +133,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
             <Reveal key={ann.id} delay={120 + idx * 30}>
               <div
                 onClick={() => onOpenNewsModal?.('news')}
-                className="group p-4 glass glass-card sheen press-tactile hover:border-theme-gold transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
+                className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
                   <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-gold transition-colors leading-relaxed mb-3">

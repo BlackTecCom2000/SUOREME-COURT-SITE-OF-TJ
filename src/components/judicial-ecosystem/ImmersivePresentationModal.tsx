@@ -56,7 +56,7 @@ export const ImmersivePresentationModal: React.FC<ImmersivePresentationModalProp
       className="fixed inset-0 z-50 flex flex-col bg-theme-bg text-theme-text overflow-hidden animate-in fade-in duration-300 pointer-events-auto"
     >
       {/* 1. Immersive Top HUD Navigation Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-4 sm:p-6 border-b border-theme-border/60 glass z-20">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-4 sm:p-6 border-b border-theme-border/60 surface z-20">
         
         {/* Title & Live Status */}
         <div className="flex items-center gap-4">

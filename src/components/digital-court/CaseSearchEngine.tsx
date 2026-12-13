@@ -200,7 +200,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
 
   return (
     <section id="case-search" className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none">
-      <div className="glass glass-panel p-5 sm:p-6 md:p-7 shadow-2xl relative overflow-hidden">
+      <div className="surface surface-panel p-5 sm:p-6 md:p-7 shadow-2xl relative overflow-hidden">
         
         {/* Subtle decorative glow */}
         <div className="absolute top-0 right-1/4 w-72 h-72 rounded-full bg-theme-gold/10 blur-3xl pointer-events-none" />
@@ -208,7 +208,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
         {/* Section Header */}
         <Reveal delay={50}>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-            <div className="liquid-glass-title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
+            <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
               <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
                 <Search size={14} />
                 <span>
@@ -383,7 +383,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
                 key={caseItem.id}
                 whileHover={{ scale: 1.006 }}
                 onClick={() => onSelectCase(caseItem)}
-                className="p-4 sm:p-5 rounded-2xl border glass-nest hover:bg-theme-surfaceHover hover:border-theme-borderHover transition-all duration-200 cursor-pointer shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+                className="p-4 sm:p-5 rounded-2xl border surface-nest hover:bg-theme-surfaceHover hover:border-theme-borderHover transition-all duration-200 cursor-pointer shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 group"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-2">

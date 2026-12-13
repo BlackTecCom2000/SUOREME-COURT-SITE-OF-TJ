@@ -48,17 +48,17 @@
 
     /* Light Theme Liquid Glass Surfaces - guaranteed readable contrast.
        v2.20.0: cool silver-blue veils (were neutral white). */
-    --glass-surface: rgba(231, 239, 251, 0.86);
-    --glass-surface-strong: rgba(226, 235, 250, 0.94);
-    --glass-surface-hover: rgba(229, 238, 251, 0.97);
-    --glass-surface-active: #f2f6fd;
-    --glass-border: rgba(23, 43, 77, 0.14);
-    --glass-border-subtle: rgba(23, 43, 77, 0.09);
-    --glass-border-hover: rgba(154, 107, 18, 0.55);
-    --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --glass-shadow-hover: 0 14px 40px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
-    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    --glass-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    --surface-fill: rgba(231, 239, 251, 0.86);
+    --surface-fill-strong: rgba(226, 235, 250, 0.94);
+    --surface-fill-hover: rgba(229, 238, 251, 0.97);
+    --surface-fill-active: #f2f6fd;
+    --surface-border: rgba(23, 43, 77, 0.14);
+    --surface-border-subtle: rgba(23, 43, 77, 0.09);
+    --surface-border-hover: rgba(154, 107, 18, 0.55);
+    --surface-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --surface-shadow-hover: 0 14px 40px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    --surface-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 
     /* Focus ring offset must match the surface it sits on, otherwise the
        default white halo inverts the indicator on dark glass. */
@@ -74,12 +74,11 @@
     --btn-gold-fg: var(--gold-800);
     --btn-gold-fg-hover: var(--gold-900);
 
-    /* Tinted glass for the login card and the justice viewport. These used to
-       be hard-coded, which meant they ignored the theme and the CMS. */
-    --glass-surface-tint: rgba(8, 18, 32, 0.46);
-    --glass-border-tint: rgba(255, 255, 255, 0.22);
-    --glass-surface-scene: rgba(7, 18, 31, 0.28);
-    --glass-border-scene: rgba(255, 255, 255, 0.24);
+    /* Tinted surfaces for the login card and the justice viewport. These used
+       to be hard-coded, which meant they ignored the theme and the CMS. */
+    --surface-fill-tint: rgba(8, 18, 32, 0.46);
+    --surface-fill-scene: rgba(7, 18, 31, 0.28);
+    --surface-border-scene: rgba(255, 255, 255, 0.24);
   }
 
   /* DARK THEME ([data-theme="dark"] / .dark — Pure Crisp White Typography) */
@@ -113,22 +112,22 @@
        unchanged; only the hue drift is gone. Liquid glass only looks like
        glass when light passes through it, so alphas stay low. White body
        text keeps a large contrast margin over a dark photograph. */
-    --glass-surface: rgba(255, 255, 255, 0.11);
-    --glass-surface-strong: rgba(255, 255, 255, 0.16);
-    --glass-surface-hover: rgba(255, 255, 255, 0.22);
-    --glass-surface-active: rgba(255, 255, 255, 0.18);
-    --glass-surface-dark: rgba(9, 16, 32, 0.72);
-    --glass-surface-subtle: rgba(255, 255, 255, 0.07);
-    --glass-surface-tint: rgba(223, 190, 126, 0.12);
-    --glass-surface-scene: rgba(255, 255, 255, 0.14);
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --glass-border-subtle: rgba(255, 255, 255, 0.10);
-    --glass-border-hover: rgba(223, 190, 126, 0.55);
-    --glass-shadow: 0 16px 44px rgba(2, 6, 14, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    --surface-fill: rgba(255, 255, 255, 0.11);
+    --surface-fill-strong: rgba(255, 255, 255, 0.16);
+    --surface-fill-hover: rgba(255, 255, 255, 0.22);
+    --surface-fill-active: rgba(255, 255, 255, 0.18);
+    --surface-fill-dark: rgba(9, 16, 32, 0.72);
+    --surface-fill-subtle: rgba(255, 255, 255, 0.07);
+    --surface-fill-tint: rgba(223, 190, 126, 0.12);
+    --surface-fill-scene: rgba(255, 255, 255, 0.14);
+    --surface-border: rgba(255, 255, 255, 0.16);
+    --surface-border-subtle: rgba(255, 255, 255, 0.10);
+    --surface-border-hover: rgba(223, 190, 126, 0.55);
+    --surface-shadow: 0 16px 44px rgba(2, 6, 14, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16),
       inset 0 -1px 0 rgba(0, 0, 0, 0.22);
-    --glass-shadow-hover: 0 22px 56px rgba(2, 6, 14, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.20);
-    --glass-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    --surface-shadow-hover: 0 22px 56px rgba(2, 6, 14, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    --surface-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
 
     /* The dark material tints slightly more than the light one so it separates
        from the night sky instead of dissolving into it. Neutral white since
@@ -163,10 +162,9 @@
     --btn-gold-fg: var(--gold-100);
     --btn-gold-fg-hover: #ffffff;
 
-    --glass-surface-tint: rgba(8, 18, 32, 0.46);
-    --glass-border-tint: rgba(255, 255, 255, 0.22);
-    --glass-surface-scene: rgba(7, 18, 31, 0.28);
-    --glass-border-scene: rgba(255, 255, 255, 0.24);
+    --surface-fill-tint: rgba(8, 18, 32, 0.46);
+    --surface-fill-scene: rgba(7, 18, 31, 0.28);
+    --surface-border-scene: rgba(255, 255, 255, 0.24);
   }
 
   /* Unified Supreme Court Container Max-Width */
@@ -264,7 +262,7 @@
      card it sits on breaks the material instantly, so the base layer gives
      every native control the same size, rhythm and font, and any explicit
      utility class still wins (utilities live in a later layer).
-     The glass fill itself stays opt-in via .glass-input / .lg-material so this
+     The glass fill itself stays opt-in via .surface-input / .lg-material so this
      never overwrites a deliberate opaque admin table cell. */
   input,
   select,
@@ -489,9 +487,9 @@ html.is-morphing-theme ::view-transition-new(root) {
   }
 
   /* ── Liquid Glass UI Title Backdrop Pod ── */
-  .liquid-glass-title-pod {
+  .title-pod {
     position: relative;
-    border-radius: var(--glass-radius-panel, 28px);
+    border-radius: var(--surface-radius-panel, 28px);
     /* Was a hardcoded 0.86-alpha navy gradient, which is why the hero read as a
        black box on a beautiful night sky instead of glass: at that opacity
        there is nothing left of the background to refract. Now it uses the same
@@ -512,7 +510,7 @@ html.is-morphing-theme ::view-transition-new(root) {
     overflow: hidden;
   }
 
-  .liquid-glass-title-pod::before {
+  .title-pod::before {
     content: '';
     position: absolute;
     top: -40px;
@@ -524,7 +522,7 @@ html.is-morphing-theme ::view-transition-new(root) {
     pointer-events: none;
   }
 
-  [data-theme="light"] .liquid-glass-title-pod {
+  [data-theme="light"] .title-pod {
     /* v2.20.0: layered cool veil (was flat near-white 0.88/0.80). */
     background: linear-gradient(135deg, rgba(233, 241, 253, 0.90) 0%, rgba(212, 227, 246, 0.78) 100%);
     backdrop-filter: blur(24px) saturate(110%);
@@ -537,7 +535,7 @@ html.is-morphing-theme ::view-transition-new(root) {
       0 0 24px -2px color-mix(in srgb, var(--gold-500) 12%, transparent);
   }
 
-  [data-theme="light"] .liquid-glass-title-pod::before {
+  [data-theme="light"] .title-pod::before {
     background: radial-gradient(circle, color-mix(in srgb, var(--gold-500) 16%, transparent) 0%, transparent 70%);
     /* v2.19.2: the gold orb read as a dirty beige stain on the near-white
        light pod over a bright sky, so it is hidden in light mode only.
@@ -559,49 +557,49 @@ html.is-morphing-theme ::view-transition-new(root) {
 
   /* Matte-glass text contrast: a soft shadow below dark text on light
      glass, and a faint white halo for coloured labels on dark glass. */
-  :root { --glass-ink-shadow: 0 1px 0 rgba(255,255,255,0.9); }
-  [data-theme='dark'] { --glass-ink-shadow: 0 1px 2px rgba(0,0,0,0.45); }
-  .glass :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label),
-  .glass-card :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label),
+  :root { --surface-ink-shadow: 0 1px 0 rgba(255,255,255,0.9); }
+  [data-theme='dark'] { --surface-ink-shadow: 0 1px 2px rgba(0,0,0,0.45); }
+  .surface :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label),
+  .surface-card :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label),
   .content-card :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label),
-  .liquid-glass-title-pod :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label) {
-    text-shadow: var(--glass-ink-shadow);
+  .title-pod :is(h1,h2,h3,h4,h5,h6,p,span,a,button,label) {
+    text-shadow: var(--surface-ink-shadow);
   }
 
   /* ── Universal Public Site Text Readability & Contrast Engine ── */
   :root:not(.dark) {
     /* Guaranteed high contrast on any card/pod/panel in light mode */
-    .glass:not(.slide-dark-scrim *),
+    .surface:not(.slide-dark-scrim *),
     .content-card:not(.slide-dark-scrim *),
-    .liquid-glass-title-pod:not(.slide-dark-scrim *) {
+    .title-pod:not(.slide-dark-scrim *) {
       color: #000000;
     }
 
     /* Elevate faded utilities on light surfaces to high-contrast dark tones */
-    .glass:not(.slide-dark-scrim) .text-slate-400,
-    .glass:not(.slide-dark-scrim) .text-slate-500,
-    .glass:not(.slide-dark-scrim) .text-gray-400,
-    .glass:not(.slide-dark-scrim) .text-gray-500,
+    .surface:not(.slide-dark-scrim) .text-slate-400,
+    .surface:not(.slide-dark-scrim) .text-slate-500,
+    .surface:not(.slide-dark-scrim) .text-gray-400,
+    .surface:not(.slide-dark-scrim) .text-gray-500,
     .content-card:not(.slide-dark-scrim) .text-slate-400,
     .content-card:not(.slide-dark-scrim) .text-slate-500,
-    .liquid-glass-title-pod .text-slate-400,
-    .liquid-glass-title-pod .text-slate-500 {
+    .title-pod .text-slate-400,
+    .title-pod .text-slate-500 {
       color: #334155;
     }
 
-    .glass:not(.slide-dark-scrim) .text-slate-300,
-    .glass:not(.slide-dark-scrim) .text-slate-200,
-    .glass:not(.slide-dark-scrim) .text-gray-300,
+    .surface:not(.slide-dark-scrim) .text-slate-300,
+    .surface:not(.slide-dark-scrim) .text-slate-200,
+    .surface:not(.slide-dark-scrim) .text-gray-300,
     .content-card:not(.slide-dark-scrim) .text-slate-300,
     .content-card:not(.slide-dark-scrim) .text-slate-200,
-    .liquid-glass-title-pod .text-slate-300,
-    .liquid-glass-title-pod .text-slate-200 {
+    .title-pod .text-slate-300,
+    .title-pod .text-slate-200 {
       color: #0f172a;
     }
 
-    .glass:not(.slide-dark-scrim):not(.bg-slate-900):not(.bg-slate-950) > .text-white,
+    .surface:not(.slide-dark-scrim):not(.bg-slate-900):not(.bg-slate-950) > .text-white,
     .content-card:not(.slide-dark-scrim) > .text-white,
-    .liquid-glass-title-pod .text-white {
+    .title-pod .text-white {
       color: #000000;
     }
 
@@ -625,38 +623,38 @@ html.is-morphing-theme ::view-transition-new(root) {
 
   [data-theme="dark"], .dark {
     /* Guaranteed high contrast on any card/pod/panel in dark mode */
-    .glass,
+    .surface,
     .content-card,
-    .liquid-glass-title-pod {
+    .title-pod {
       color: #ffffff;
     }
 
     /* Elevate faded utilities on dark surfaces to luminous crisp tones */
-    .glass .text-slate-400,
-    .glass .text-slate-500,
-    .glass .text-gray-400,
-    .glass .text-gray-500,
+    .surface .text-slate-400,
+    .surface .text-slate-500,
+    .surface .text-gray-400,
+    .surface .text-gray-500,
     .content-card .text-slate-400,
     .content-card .text-slate-500,
-    .liquid-glass-title-pod .text-slate-400,
-    .liquid-glass-title-pod .text-slate-500 {
+    .title-pod .text-slate-400,
+    .title-pod .text-slate-500 {
       color: #cbd5e1;
     }
 
-    .glass .text-slate-300,
-    .glass .text-slate-200,
-    .glass .text-gray-300,
+    .surface .text-slate-300,
+    .surface .text-slate-200,
+    .surface .text-gray-300,
     .content-card .text-slate-300,
     .content-card .text-slate-200,
-    .liquid-glass-title-pod .text-slate-300,
-    .liquid-glass-title-pod .text-slate-200 {
+    .title-pod .text-slate-300,
+    .title-pod .text-slate-200 {
       color: #f1f5f9;
     }
 
-    .glass .text-slate-600,
-    .glass .text-slate-700,
-    .glass .text-slate-800,
-    .glass .text-slate-900,
+    .surface .text-slate-600,
+    .surface .text-slate-700,
+    .surface .text-slate-800,
+    .surface .text-slate-900,
     .content-card .text-slate-600,
     .content-card .text-slate-700,
     .content-card .text-slate-800,
@@ -747,15 +745,15 @@ html.is-morphing-theme ::view-transition-new(root) {
     min-height: 2.75rem;
     padding-left: 1rem;
     padding-right: 1rem;
-    border-radius: var(--glass-radius);
-    background: var(--glass-surface);
-    border: 1px solid var(--glass-border);
+    border-radius: var(--surface-radius);
+    background: var(--surface-fill);
+    border: 1px solid var(--surface-border);
     color: var(--text-secondary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.75rem;
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: var(--surface-shadow), var(--surface-highlight);
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 200ms ease,
                 color 200ms ease,
@@ -789,25 +787,25 @@ html.is-morphing-theme ::view-transition-new(root) {
      Layer order: tint -> backdrop -> rim (::before) -> sheen (::after).
      A flat 1px border is the clearest "fake glass" tell, so the rim is a
      masked gradient ring rather than a stroke. */
-  .glass,
+  .surface,
   .lg-material,
   .content-card,
-  .glass-card,
-  .glass-panel,
-  .glass-premium,
-  .glass-ultra,
-  .glass-navigation,
-  .glass-large,
-  .glass-chip,
-  .glass-admin,
-  .glass-admin-strong {
+  .surface-card,
+  .surface-panel,
+  .surface-premium,
+  .surface-ultra,
+  .surface-navigation,
+  .surface-large,
+  .surface-chip,
+  .surface-admin,
+  .surface-admin-strong {
     position: relative;
     isolation: isolate;
     background: var(--lg-tint);
     border: 0;
     backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
     -webkit-backdrop-filter: blur(var(--lg-blur-surface)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
-    box-shadow: var(--lg-shadow), var(--lg-highlight), var(--glass-highlight-inner), var(--lg-lens-inner);
+    box-shadow: var(--lg-shadow), var(--lg-highlight), var(--surface-highlight-inner), var(--lg-lens-inner);
     transition:
       background-color var(--lg-dur-hover) var(--lg-ease-out),
       box-shadow var(--lg-dur-hover) var(--lg-ease-out);
@@ -822,18 +820,18 @@ html.is-morphing-theme ::view-transition-new(root) {
      Bright where light catches the bevel, dark where the surface turns away,
      tracking the pointer through --lg-px/--lg-py. Masked to a hairline ring,
      so it never becomes a flat fake border. */
-  .glass::before,
+  .surface::before,
   .lg-material::before,
   .content-card::before,
-  .glass-card::before,
-  .glass-panel::before,
-  .glass-premium::before,
-  .glass-ultra::before,
-  .glass-navigation::before,
-  .glass-large::before,
-  .glass-chip::before,
-  .glass-admin::before,
-  .glass-admin-strong::before {
+  .surface-card::before,
+  .surface-panel::before,
+  .surface-premium::before,
+  .surface-ultra::before,
+  .surface-navigation::before,
+  .surface-large::before,
+  .surface-chip::before,
+  .surface-admin::before,
+  .surface-admin-strong::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -874,39 +872,39 @@ html.is-morphing-theme ::view-transition-new(root) {
     z-index: 1;
     transition: opacity var(--lg-dur-hover) var(--lg-ease-out);
   }
-  .glass-card:hover::before,
-  .glass-panel:hover::before,
-  .glass-premium:hover::before,
-  .glass-ultra:hover::before,
-  .glass-navigation:hover::before,
+  .surface-card:hover::before,
+  .surface-panel:hover::before,
+  .surface-premium:hover::before,
+  .surface-ultra:hover::before,
+  .surface-navigation:hover::before,
   .content-card:hover::before,
-  .glass:hover::before,
+  .surface:hover::before,
   .lg-material:hover::before {
     opacity: 1;
   }
-  .glass-navigation {
+  .surface-navigation {
     border-radius: var(--lg-radius-panel);
   }
-  .glass-large {
+  .surface-large {
     border-radius: var(--lg-radius-panel);
   }
-  .glass-chip {
+  .surface-chip {
     border-radius: var(--lg-radius-chip);
   }
-  .glass-panel {
+  .surface-panel {
     border-radius: var(--lg-radius-panel);
   }
-  .glass-premium {
+  .surface-premium {
     border-radius: var(--lg-radius-panel);
   }
-  .glass-ultra {
+  .surface-ultra {
     border-radius: var(--lg-radius-panel);
   }
 
   /* ── THE surface primitive ────────────────────────────────────────
      ONE material for the entire platform (v2.11.1).
-     `.glass` is not one option among several: it IS the liquid glass
-     material, so every existing `.glass` / `.glass-card` / `.glass-panel`
+     `.surface` is not one option among several: it IS the liquid glass
+     material, so every existing `.surface` / `.surface-card` / `.surface-panel`
      surface in the codebase becomes real glass without touching a single
      component. `.lg-material` stays as the alias used by LiquidGlassSurface.
 
@@ -914,7 +912,7 @@ html.is-morphing-theme ::view-transition-new(root) {
      follows the pointer through --lg-px/--lg-py) -> layer 4 sheen (::after).
      A flat 1px border is the clearest "fake glass" tell, so the rim is a
      masked gradient ring rather than a stroke. */
-  .glass,
+  .surface,
   .lg-material {
     position: relative;
     isolation: isolate;
@@ -931,9 +929,9 @@ html.is-morphing-theme ::view-transition-new(root) {
   /* Small controls and chips: same tint, rim, shadow and hierarchy — just a
      cheaper backdrop sample. Over a photo the difference between 24px and
      10px is imperceptible at chip size, but it is paid for every frame. */
-  .glass.glass-chip,
-  .glass.glass-input,
-  .glass.glass-control,
+  .surface.surface-chip,
+  .surface.surface-input,
+  .surface.surface-control,
   .lg-material.lg-chip,
   .lg-material.lg-button,
   .btn-primary,
@@ -948,7 +946,7 @@ html.is-morphing-theme ::view-transition-new(root) {
      the browser's autofill/clear affordance. Focus uses :focus-visible so a
      mouse click does not leave a ring, and the ring is a real 2px outline
      rather than a 1px colour-mix shadow that vanished on light glass. */
-  .glass-input {
+  .surface-input {
     position: relative;
     display: block;
     width: 100%;
@@ -957,69 +955,69 @@ html.is-morphing-theme ::view-transition-new(root) {
     font-family: var(--font-sans);
     font-size: var(--text-md);
     line-height: 1.4;
-    background: var(--glass-surface);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--glass-radius-small);
+    background: var(--surface-fill);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--surface-radius-small);
     color: var(--text-primary);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: var(--glass-highlight);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: var(--surface-highlight);
     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
   }
-  .glass-input::placeholder {
+  .surface-input::placeholder {
     color: var(--text-muted);
     opacity: 0.75;
   }
-  .glass-input:hover:not(:disabled):not(:focus) {
-    border-color: var(--glass-border-hover);
+  .surface-input:hover:not(:disabled):not(:focus) {
+    border-color: var(--surface-border-hover);
   }
-  .glass-input:focus {
-    background: var(--glass-surface-hover);
+  .surface-input:focus {
+    background: var(--surface-fill-hover);
     border-color: var(--accent-gold);
     outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
-    box-shadow: var(--glass-highlight);
+    box-shadow: var(--surface-highlight);
   }
-  .glass-input:focus:not(:focus-visible) {
+  .surface-input:focus:not(:focus-visible) {
     outline: none;
-    box-shadow: var(--glass-highlight), 0 0 0 1px color-mix(in srgb, var(--accent-gold) 45%, transparent);
+    box-shadow: var(--surface-highlight), 0 0 0 1px color-mix(in srgb, var(--accent-gold) 45%, transparent);
   }
-  .glass-input:disabled,
-  .glass-input[readonly] {
+  .surface-input:disabled,
+  .surface-input[readonly] {
     opacity: 0.55;
     cursor: not-allowed;
-    background: var(--glass-surface-subtle);
+    background: var(--surface-fill-subtle);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  .glass-input[aria-invalid="true"] {
+  .surface-input[aria-invalid="true"] {
     border-color: var(--status-error);
   }
-  .glass-input[aria-invalid="true"]:focus-visible {
+  .surface-input[aria-invalid="true"]:focus-visible {
     outline-color: var(--status-error);
   }
-  .glass-navigation {
+  .surface-navigation {
     position: relative;
-    background: var(--glass-surface-strong);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    background: var(--surface-fill-strong);
+    border: 1px solid var(--surface-border);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: var(--surface-shadow), var(--surface-highlight);
   }
   /* Style the auth card to the same liquid glass used across the public
      portal: white-translucent surfaces, gold rim hairline, not the accent. */
-  .glass-login-card {
+  .surface-login-card {
     background: var(--lg-tint) !important;
     border-color: var(--lg-rim-top) !important;
-    box-shadow: var(--lg-shadow), var(--glass-highlight) !important;
+    box-shadow: var(--lg-shadow), var(--surface-highlight) !important;
   }
   .justice-viewport {
-    background: var(--glass-surface-scene);
-    border-color: var(--glass-border-scene);
-    box-shadow: var(--glass-shadow), var(--glass-highlight), inset 0 0 40px rgba(0, 0, 0, 0.12);
+    background: var(--surface-fill-scene);
+    border-color: var(--surface-border-scene);
+    box-shadow: var(--surface-shadow), var(--surface-highlight), inset 0 0 40px rgba(0, 0, 0, 0.12);
   }
-  .glass-card {
-    border-radius: var(--glass-radius-card);
+  .surface-card {
+    border-radius: var(--surface-radius-card);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 180ms ease,
                 background-color 180ms ease;
@@ -1027,13 +1025,13 @@ html.is-morphing-theme ::view-transition-new(root) {
   /* Keep card feedback quiet: one small lift and a clearer edge, without
      animated shadow stacks or a second decorative sheen. */
   @media (hover: hover) and (pointer: fine) {
-    a.glass-card:hover, button.glass-card:hover, div.glass-card:hover, section.glass-card:hover, article.glass-card:hover {
-      background: var(--surface-solid-alt, var(--glass-surface-hover));
-      border-color: var(--glass-border-hover);
+    a.surface-card:hover, button.surface-card:hover, div.surface-card:hover, section.surface-card:hover, article.surface-card:hover {
+      background: var(--surface-solid-alt, var(--surface-fill-hover));
+      border-color: var(--surface-border-hover);
       transform: translateY(-2px);
     }
   }
-  a.glass-card:active, button.glass-card:active {
+  a.surface-card:active, button.surface-card:active {
     transform: translateY(0);
   }
   .card-interactive {
@@ -1043,53 +1041,53 @@ html.is-morphing-theme ::view-transition-new(root) {
   }
   @media (hover: hover) and (pointer: fine) {
     .card-interactive:hover {
-      background: var(--surface-solid-alt, var(--glass-surface-hover));
-      border-color: var(--glass-border-hover);
+      background: var(--surface-solid-alt, var(--surface-fill-hover));
+      border-color: var(--surface-border-hover);
       transform: translateY(-2px);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    a.glass-card:hover, button.glass-card:hover, div.glass-card:hover, section.glass-card:hover, article.glass-card:hover,
-    a.glass-card:active, button.glass-card:active,
+    a.surface-card:hover, button.surface-card:hover, div.surface-card:hover, section.surface-card:hover, article.surface-card:hover,
+    a.surface-card:active, button.surface-card:active,
     .card-interactive:hover {
       transform: none;
       transition: none;
     }
   }
-  .glass-panel {
-    border-radius: var(--glass-radius-panel);
+  .surface-panel {
+    border-radius: var(--surface-radius-panel);
   }
-  .glass-large {
-    border-radius: var(--glass-radius-large);
+  .surface-large {
+    border-radius: var(--surface-radius-large);
   }
-  .glass-chip {
-    border-radius: var(--glass-radius-small);
+  .surface-chip {
+    border-radius: var(--surface-radius-small);
   }
   /* v2.20.0: shared nested-row surface. One class replacing ~50 copies of
      `bg-theme-bg/60` / `bg-theme-surface` rows that rendered flat (token but
      no blur) inside glass cards. No padding/radius of its own, so it drops
      into existing `p-* rounded-* border` shells without layout shifts; alphas
      stay low so nesting never muddies. */
-  .glass-nest {
-    background: var(--glass-surface-subtle);
-    border: 1px solid var(--glass-border-subtle);
+  .surface-nest {
+    background: var(--surface-fill-subtle);
+    border: 1px solid var(--surface-border-subtle);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    box-shadow: var(--glass-highlight);
+    box-shadow: var(--surface-highlight);
   }
   /* Nesting inside an already-blurred card: a second sample of the same
      backdrop is invisible but still costs a full backdrop pass per frame.
      Tint, border and highlight stay, so the well keeps its depth. */
-  .glass.glass-nest,
-  .lg-material.glass-nest,
-  .glass-card .glass-nest,
-  .content-card .glass-nest {
+  .surface.surface-nest,
+  .lg-material.surface-nest,
+  .surface-card .surface-nest,
+  .content-card .surface-nest {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   @supports not (backdrop-filter: blur(1px)) {
-    .glass-nest {
-      background: var(--glass-surface);
+    .surface-nest {
+      background: var(--surface-fill);
     }
   }
   /* v2.23.0: real Tajikistan map units. Neutral fills (single gold accent
@@ -1205,52 +1203,52 @@ html.is-morphing-theme ::view-transition-new(root) {
   /* v2.28.0 soft display type — glass halo instead of harsh strokes.
      Apply only to large headings over photographs/hero (never body text:
      shadows on small type hurt legibility). Respects the theme via vars. */
-  .type-glass {
+  .type-halo {
     text-shadow: var(--type-halo-rim), var(--type-halo-veil);
   }
   /* Premium/ultra tiers: modals, dropdowns, popovers, nav shells. */
-  .glass-premium {
-    border-radius: var(--glass-radius-panel);
-    background: var(--glass-surface-strong);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  .surface-premium {
+    border-radius: var(--surface-radius-panel);
+    background: var(--surface-fill-strong);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
   }
-  .glass-ultra {
-    border-radius: var(--glass-radius-large);
-    background: var(--glass-surface-strong);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  .surface-ultra {
+    border-radius: var(--surface-radius-large);
+    background: var(--surface-fill-strong);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
   }
   /* Gold selected/active state: border + glow, NEVER a solid fill. */
-  .glass-active {
-    border: 1px solid var(--glass-border-active) !important;
-    box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 28px rgba(200, 150, 40, 0.22) !important;
+  .surface-active {
+    border: 1px solid var(--surface-border-active) !important;
+    box-shadow: var(--surface-shadow), var(--surface-highlight), 0 0 28px rgba(200, 150, 40, 0.22) !important;
   }
-  .glass:focus-visible {
+  .surface:focus-visible {
     outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
   }
 
   /* Admin density — same glass family but deep navy tint for functional continuity. */
-  .glass-admin {
+  .surface-admin {
     position: relative;
-    background: var(--glass-surface);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    background: var(--surface-fill);
+    border: 1px solid var(--surface-border);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: var(--surface-shadow), var(--surface-highlight);
   }
   /* Admin — same Global Glass, slightly denser (0.18 vs 0.14) for readability, no separate dark theme */
-  .admin-content .glass,
-  .admin-shell .glass {
-    --glass-opacity: 0.18;
+  .admin-content .surface,
+  .admin-shell .surface {
+    --surface-opacity: 0.18;
   }
-  .glass-admin-strong {
-    background: var(--glass-surface-strong);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: var(--glass-shadow-floating), var(--glass-highlight);
+  .surface-admin-strong {
+    background: var(--surface-fill-strong);
+    border: 1px solid var(--surface-border);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: var(--surface-shadow-floating), var(--surface-highlight);
   }
 }
 
@@ -1311,66 +1309,66 @@ html.is-morphing-theme ::view-transition-new(root) {
    Firefox/Safari without backdrop-filter. Kept OUTSIDE @layer so
    Tailwind JIT cannot purge it. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
+  .surface,
   .content-card {
-    background: var(--glass-fallback-surface) !important;
-    border-color: var(--glass-fallback-border) !important;
+    background: var(--surface-fallback-surface) !important;
+    border-color: var(--surface-fallback-border) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: var(--glass-fallback-shadow), var(--glass-highlight) !important;
+    box-shadow: var(--surface-fallback-shadow), var(--surface-highlight) !important;
   }
-  .glass-premium,
-  .glass-ultra {
-    background: var(--glass-fallback-surface) !important;
-    border-color: var(--glass-fallback-border) !important;
+  .surface-premium,
+  .surface-ultra {
+    background: var(--surface-fallback-surface) !important;
+    border-color: var(--surface-fallback-border) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: var(--glass-fallback-shadow), var(--glass-highlight) !important;
+    box-shadow: var(--surface-fallback-shadow), var(--surface-highlight) !important;
   }
-  [data-theme="dark"] .glass,
+  [data-theme="dark"] .surface,
   [data-theme="dark"] .content-card,
-  [data-theme="dark"] .glass-premium,
-  [data-theme="dark"] .glass-ultra {
-    background: var(--glass-fallback-surface-dark) !important;
-    border-color: var(--glass-fallback-border-dark) !important;
-    box-shadow: var(--glass-fallback-shadow-dark), var(--glass-highlight) !important;
+  [data-theme="dark"] .surface-premium,
+  [data-theme="dark"] .surface-ultra {
+    background: var(--surface-fallback-surface-dark) !important;
+    border-color: var(--surface-fallback-border-dark) !important;
+    box-shadow: var(--surface-fallback-shadow-dark), var(--surface-highlight) !important;
   }
 }
 
 /* Tablet: keep glass look, trim blur cost. */
 @media (max-width: 1024px) {
-  .glass-premium, .glass-ultra {
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  .surface-premium, .surface-ultra {
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
   }
 }
 /* Mobile: preserve transparency + hierarchy, even lighter to keep background clean. */
 @media (max-width: 768px) {
-  .glass, .content-card, .glass-premium, .glass-ultra {
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: 0 6px 20px rgba(15, 30, 50, 0.05), var(--glass-highlight);
+  .surface, .content-card, .surface-premium, .surface-ultra {
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: 0 6px 20px rgba(15, 30, 50, 0.05), var(--surface-highlight);
   }
 }
 /* Low-end devices: blur off globally (existing rule) + solid readable fallback. */
-html[data-device-tier="low-end"] .glass,
+html[data-device-tier="low-end"] .surface,
 html[data-device-tier="low-end"] .content-card,
-html[data-device-tier="low-end"] .glass-premium,
-html[data-device-tier="low-end"] .glass-ultra {
+html[data-device-tier="low-end"] .surface-premium,
+html[data-device-tier="low-end"] .surface-ultra {
   background: var(--surface-card);
   border-color: var(--border-primary);
 }
 /* Accessibility mode: opaque high-contrast surfaces win over glass. */
-html[data-a11y="true"] .glass,
+html[data-a11y="true"] .surface,
 html[data-a11y="true"] .content-card,
-html[data-a11y="true"] .glass-premium,
-html[data-a11y="true"] .glass-ultra {
+html[data-a11y="true"] .surface-premium,
+html[data-a11y="true"] .surface-ultra {
   background: var(--surface-card);
   border-color: var(--border-primary);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-html[data-a11y="true"] .glass::before,
+html[data-a11y="true"] .surface::before,
 html[data-a11y="true"] .content-card::before {
   display: none;
 }
@@ -1488,12 +1486,12 @@ html[data-a11y="true"] .content-card::before {
   .judicial-modal {
     background: color-mix(in srgb, var(--bg-primary) 92%, transparent) !important;
   }
-  .judicial-modal .glass-nest {
+  .judicial-modal .surface-nest {
     background: color-mix(in srgb, var(--bg-secondary) 88%, transparent) !important;
-    border-color: var(--glass-border) !important;
+    border-color: var(--surface-border) !important;
   }
-  .judicial-modal .glass-nest:hover {
-    border-color: var(--glass-border-hover) !important;
+  .judicial-modal .surface-nest:hover {
+    border-color: var(--surface-border-hover) !important;
   }
   /* One button base for the whole platform: 16px label, 44px touch target,
      a focus ring that keeps its offset on any surface, and a real disabled
@@ -1510,7 +1508,7 @@ html[data-a11y="true"] .content-card::before {
   .btn-base:focus-visible {
     outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px var(--ring-offset), var(--glass-shadow), var(--glass-highlight);
+    box-shadow: 0 0 0 4px var(--ring-offset), var(--surface-shadow), var(--surface-highlight);
   }
   /* Pointer users must not get a ring; keyboard users always do. */
   .btn-base:focus:not(:focus-visible) {
@@ -1532,19 +1530,19 @@ html[data-a11y="true"] .content-card::before {
      The press state compresses the material rather than only dimming it. */
   .btn-primary,
   .btn-gold {
-    @apply btn-base glass lg-material lg-button;
+    @apply btn-base surface lg-material lg-button;
     background: var(--btn-gold-bg);
     border: 1px solid var(--btn-gold-border);
     color: var(--btn-gold-fg);
     font-weight: var(--weight-semibold);
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    box-shadow: var(--surface-shadow), var(--surface-highlight);
   }
   .btn-primary:hover:not(:disabled),
   .btn-gold:hover:not(:disabled) {
     background: var(--btn-gold-bg-hover);
     border-color: var(--btn-gold-border-hover);
     color: var(--btn-gold-fg-hover);
-    box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+    box-shadow: var(--surface-shadow-hover), var(--surface-highlight);
     transform: translateY(-1px);
   }
   .btn-primary:active:not(:disabled),
@@ -1554,37 +1552,37 @@ html[data-a11y="true"] .content-card::before {
     transition-duration: var(--lg-dur-press);
   }
   .btn-secondary {
-    @apply btn-base glass lg-material lg-button;
+    @apply btn-base surface lg-material lg-button;
     color: var(--text-primary);
-    background: var(--glass-surface);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    background: var(--surface-fill);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--surface-shadow), var(--surface-highlight);
   }
   .btn-secondary:hover:not(:disabled) {
-    background: var(--glass-surface-hover);
-    border-color: var(--glass-border-hover);
-    box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+    background: var(--surface-fill-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: var(--surface-shadow-hover), var(--surface-highlight);
     transform: translateY(-1px);
   }
   .btn-secondary:active:not(:disabled) {
     transform: scale(0.97) translateY(0);
-    background: var(--glass-surface-active);
+    background: var(--surface-fill-active);
   }
   .btn-ghost {
-    @apply btn-base glass lg-material lg-button;
+    @apply btn-base surface lg-material lg-button;
     color: var(--text-muted);
-    background: var(--glass-surface);
-    border: 1px solid var(--glass-border-subtle);
-    box-shadow: var(--glass-highlight);
+    background: var(--surface-fill);
+    border: 1px solid var(--surface-border-subtle);
+    box-shadow: var(--surface-highlight);
   }
   .btn-ghost:hover:not(:disabled) {
     color: var(--text-primary);
-    background: var(--glass-surface-hover);
-    border-color: var(--glass-border-hover);
+    background: var(--surface-fill-hover);
+    border-color: var(--surface-border-hover);
   }
   .btn-ghost:active {
     transform: scale(0.97);
-    background: var(--glass-surface-active);
+    background: var(--surface-fill-active);
   }
 
   /* Accent tier: the single gold feature button on a screen. It exists so the
@@ -1592,17 +1590,17 @@ html[data-a11y="true"] .content-card::before {
      header mixed ghost, glass-chip, gold-fill and outline on one row and read
      as five unrelated controls. */
   .btn-accent {
-    @apply btn-base glass lg-material lg-button;
+    @apply btn-base surface lg-material lg-button;
     color: var(--gold-300, #dfbe7e);
     background: color-mix(in srgb, var(--gold-300, #dfbe7e) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--gold-300, #dfbe7e) 42%, transparent);
-    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    box-shadow: var(--surface-shadow), var(--surface-highlight);
   }
   .btn-accent:hover:not(:disabled) {
     color: var(--gold-200, #f0d9a8);
     background: color-mix(in srgb, var(--gold-300, #dfbe7e) 22%, transparent);
     border-color: color-mix(in srgb, var(--gold-300, #dfbe7e) 62%, transparent);
-    box-shadow: var(--glass-shadow-hover), var(--glass-highlight-edge);
+    box-shadow: var(--surface-shadow-hover), var(--surface-highlight-edge);
     transform: translateY(-1px);
   }
   .btn-accent:active:not(:disabled) {
@@ -1665,13 +1663,13 @@ html[data-a11y="true"] .content-card::before {
      so hierarchy survives. */
   @media (prefers-reduced-transparency: reduce) {
     .lg-material,
-    .glass,
-    .glass-card,
-    .glass-panel,
-    .glass-premium,
-    .glass-ultra,
-    .glass-navigation,
-    .glass-input,
+    .surface,
+    .surface-card,
+    .surface-panel,
+    .surface-premium,
+    .surface-ultra,
+    .surface-navigation,
+    .surface-input,
     .btn-base,
     .btn-primary,
     .btn-gold,
@@ -1680,7 +1678,7 @@ html[data-a11y="true"] .content-card::before {
     .btn-ghost {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      background: var(--glass-surface-strong) !important;
+      background: var(--surface-fill-strong) !important;
       --lg-tint: transparent;
       --lg-tint-hover: transparent;
       --lg-tint-press: transparent;
@@ -1691,7 +1689,7 @@ html[data-a11y="true"] .content-card::before {
   }
   @media (prefers-contrast: more) {
     .lg-material,
-    .glass,
+    .surface,
     .btn-base {
       background: var(--surface-card) !important;
       box-shadow: none !important;
@@ -1700,8 +1698,8 @@ html[data-a11y="true"] .content-card::before {
       --lg-rim-strength: 1;
       opacity: 1;
     }
-    .glass-input,
-    .glass-input:focus-visible {
+    .surface-input,
+    .surface-input:focus-visible {
       border-width: 2px;
     }
   }
@@ -1709,7 +1707,7 @@ html[data-a11y="true"] .content-card::before {
      rather than leaving near-transparent surfaces. */
   @media (forced-colors: active) {
     .lg-material,
-    .glass {
+    .surface {
       backdrop-filter: none;
       background: Canvas;
       border: 1px solid CanvasText;
@@ -1759,12 +1757,12 @@ html[data-a11y="true"] .content-card::before {
     clip-path: none;
     white-space: normal;
     padding: 0.75rem 1.25rem;
-    border-radius: var(--glass-radius-small);
+    border-radius: var(--surface-radius-small);
     border: 1px solid var(--accent-gold);
-    background: var(--glass-surface-strong);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-    box-shadow: var(--glass-shadow-hover);
+    background: var(--surface-fill-strong);
+    backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
+    box-shadow: var(--surface-shadow-hover);
     color: var(--text-primary);
     font-family: var(--font-sans);
     font-size: var(--text-sm);
@@ -2243,22 +2241,22 @@ html[data-a11y="true"] .content-card::before {
   --surface-solid-alt: #101f36;
 }
 
-.glass,
+.surface,
 .lg-material,
 .content-card,
-.glass-card,
-.glass-panel,
-.glass-premium,
-.glass-ultra,
-.glass-navigation,
-.glass-large,
-.glass-chip,
-.glass-admin,
-.glass-admin-strong,
-.glass-login-card,
-.glass-input,
-.glass-nest,
-.liquid-glass-title-pod,
+.surface-card,
+.surface-panel,
+.surface-premium,
+.surface-ultra,
+.surface-navigation,
+.surface-large,
+.surface-chip,
+.surface-admin,
+.surface-admin-strong,
+.surface-login-card,
+.surface-input,
+.surface-nest,
+.title-pod,
 .btn-secondary,
 .btn-ghost,
 .btn-outline,
@@ -2271,25 +2269,25 @@ html[data-a11y="true"] .content-card::before {
 
 /* Section heading surfaces share the full width of their content column;
    the heading text itself keeps its own readable measure. */
-.liquid-glass-title-pod {
+.title-pod {
   width: 100%;
   max-width: none;
 }
 
 /* Kill the decorative overlays that used to sit on top of the surface. */
-.glass::before,
+.surface::before,
 .lg-material::before,
 .content-card::before,
-.glass-card::before,
-.glass-panel::before,
-.glass-premium::before,
-.glass-ultra::before,
-.glass-navigation::before,
-.glass-large::before,
-.glass-chip::before,
-.glass-admin::before,
-.glass-admin-strong::before,
-.liquid-glass-title-pod::before {
+.surface-card::before,
+.surface-panel::before,
+.surface-premium::before,
+.surface-ultra::before,
+.surface-navigation::before,
+.surface-large::before,
+.surface-chip::before,
+.surface-admin::before,
+.surface-admin-strong::before,
+.title-pod::before {
   display: none !important;
 }
 

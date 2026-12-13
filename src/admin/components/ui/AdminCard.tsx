@@ -31,7 +31,7 @@ export const AdminCard: React.FC<AdminCardProps> = ({
       className={`
         relative rounded-2xl p-5 sm:p-6
         text-left
-        text-theme-text glass border border-theme-border
+        text-theme-text surface border border-theme-border
         ${hoverEffect ? 'card-interactive' : ''}
         ${className}
       `}

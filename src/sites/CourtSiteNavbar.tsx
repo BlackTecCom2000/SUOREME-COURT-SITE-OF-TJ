@@ -42,41 +42,41 @@ const { isDark, revealToggle } = useThemeReveal();
       ? [{
           id: 'court-leadership',
           icon: Users,
-          titleTj: 'Ро?барияти суд', titleRu: 'Руководство суда', titleEn: 'Court leadership',
-          descTj: 'Раис, муовинон ва судя?о', descRu: 'Председатель и судьи', descEn: 'Chair and judges',
+          titleTj: 'пїЅпїЅ?пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ', titleRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ', titleEn: 'Court leadership',
+          descTj: 'пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ?пїЅ', descRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ', descEn: 'Chair and judges',
         }]
       : []),
     ...(config.receptionSchedule.length > 0
       ? [{
           id: 'court-reception',
           icon: Clock,
-          titleTj: '?адвали ?абул', titleRu: 'График приёма', titleEn: 'Reception schedule',
-          descTj: 'Р?з?о ва ва?ти ?абул', descRu: 'Дни и время приёма', descEn: 'Reception days and hours',
+          titleTj: '?пїЅпїЅпїЅпїЅпїЅпїЅ ?пїЅпїЅпїЅпїЅ', titleRu: 'пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ', titleEn: 'Reception schedule',
+          descTj: 'пїЅ?пїЅ?пїЅ пїЅпїЅ пїЅпїЅ?пїЅпїЅ ?пїЅпїЅпїЅпїЅ', descRu: 'пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ', descEn: 'Reception days and hours',
         }]
       : []),
     {
       id: 'court-hearings',
       icon: Calendar,
-      titleTj: 'Р?йхати парванда?о', titleRu: 'Списки дел', titleEn: 'Hearing lists',
-      descTj: 'Ма?лис?ои таъиншуда', descRu: 'Назначенные заседания', descEn: 'Scheduled hearings',
+      titleTj: 'пїЅ?пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ?пїЅ', titleRu: 'пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ', titleEn: 'Hearing lists',
+      descTj: 'пїЅпїЅ?пїЅпїЅпїЅ?пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', descRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', descEn: 'Scheduled hearings',
     },
     {
       id: 'court-press',
       icon: Newspaper,
-      titleTj: 'Маркази матбуот', titleRu: 'Пресс-центр', titleEn: 'Press center',
-      descTj: 'Хабар?о ва эълон?о', descRu: 'Новости и объявления', descEn: 'News and notices',
+      titleTj: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ', titleRu: 'пїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅ', titleEn: 'Press center',
+      descTj: 'пїЅпїЅпїЅпїЅпїЅ?пїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ?пїЅ', descRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', descEn: 'News and notices',
     },
     {
       id: 'court-legislation',
       icon: Scale,
-      titleTj: '?онунгузор?', titleRu: 'Законодательство', titleEn: 'Legislation',
-      descTj: 'Кодекс?о ва ?онун?о', descRu: 'Кодексы и законы', descEn: 'Codes and laws',
+      titleTj: '?пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ?', titleRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', titleEn: 'Legislation',
+      descTj: 'пїЅпїЅпїЅпїЅпїЅпїЅ?пїЅ пїЅпїЅ ?пїЅпїЅпїЅпїЅ?пїЅ', descRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ', descEn: 'Codes and laws',
     },
     {
       id: 'court-contacts',
       icon: Phone,
-      titleTj: 'Тамос', titleRu: 'Контакты', titleEn: 'Contacts',
-      descTj: 'Суро?а ва телефон?о', descRu: 'Адрес и телефоны', descEn: 'Address and phones',
+      titleTj: 'пїЅпїЅпїЅпїЅпїЅ', titleRu: 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', titleEn: 'Contacts',
+      descTj: 'пїЅпїЅпїЅпїЅ?пїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ?пїЅ', descRu: 'пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', descEn: 'Address and phones',
     },
   ];
 
@@ -85,7 +85,7 @@ const { isDark, revealToggle } = useThemeReveal();
       <div className="site-container px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 flex items-center justify-between gap-2">
 
         {/* Left: back + emblem + title + controls */}
-        <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 glass glass-card p-1.5 sm:p-2 min-w-0">
+        <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 surface surface-card p-1.5 sm:p-2 min-w-0">
           <Link
             to="/"
             aria-label="SUD.TJ"
@@ -108,7 +108,7 @@ const { isDark, revealToggle } = useThemeReveal();
                 {pickTri(config.shortName, language)}
               </div>
               <div className="font-mono text-2xs text-theme-textMuted leading-none mt-0.5 truncate">
-                {language === 'en' ? 'COURTS OF THE REPUBLIC OF TAJIKISTAN' : language === 'tj' ? 'СУД?ОИ ?УМ?УРИИ ТО?ИКИСТОН' : 'СУДЫ РЕСПУБЛИКИ ТАДЖИКИСТАН'}
+                {language === 'en' ? 'COURTS OF THE REPUBLIC OF TAJIKISTAN' : language === 'tj' ? 'пїЅпїЅпїЅ?пїЅпїЅ ?пїЅпїЅ?пїЅпїЅпїЅпїЅ пїЅпїЅ?пїЅпїЅпїЅпїЅпїЅпїЅпїЅ' : 'пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ'}
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@ const { isDark, revealToggle } = useThemeReveal();
           <button
             type="button"
             onClick={() => revealToggle()}
-            className="tap-target p-1.5 glass glass-chip hover:text-theme-text transition-colors hidden sm:flex items-center justify-center"
+            className="tap-target p-1.5 surface surface-chip hover:text-theme-text transition-colors hidden sm:flex items-center justify-center"
             aria-label="theme"
           >
             {isDark ? <Sun size={13} className="text-amber-400" /> : <Moon size={13} className="text-indigo-600" />}
@@ -156,7 +156,7 @@ const { isDark, revealToggle } = useThemeReveal();
           <button
             type="button"
             onClick={toggleContrast}
-            className={'tap-target p-1.5 glass glass-chip transition-colors hidden sm:flex items-center ' + (isHighContrast ? 'border-yellow-400 text-yellow-400' : 'hover:text-theme-text')}
+            className={'tap-target p-1.5 surface surface-chip transition-colors hidden sm:flex items-center ' + (isHighContrast ? 'border-yellow-400 text-yellow-400' : 'hover:text-theme-text')}
             aria-label="accessibility"
           >
             <Eye size={13} />
@@ -168,34 +168,34 @@ const { isDark, revealToggle } = useThemeReveal();
           <button
             type="button"
             onClick={onOpenSearch}
-            title={language === 'tj' ? '?усту??' : language === 'en' ? 'Search' : 'Поиск'}
-            className="tap-target p-2 sm:px-3 sm:py-2 glass glass-chip text-theme-text hover:border-theme-gold hover:text-theme-gold transition-colors flex items-center gap-1.5 text-xs font-mono"
+            title={language === 'tj' ? '?пїЅпїЅпїЅпїЅ??' : language === 'en' ? 'Search' : 'пїЅпїЅпїЅпїЅпїЅ'}
+            className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-gold transition-colors flex items-center gap-1.5 text-xs font-mono"
           >
             <Search size={14} />
-            <span className="hidden md:inline">{language === 'tj' ? '?усту??' : language === 'en' ? 'Search' : 'Поиск'}</span>
+            <span className="hidden md:inline">{language === 'tj' ? '?пїЅпїЅпїЅпїЅ??' : language === 'en' ? 'Search' : 'пїЅпїЅпїЅпїЅпїЅ'}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenAiAssistant}
-            title={language === 'tj' ? 'Ёвари ?у?у??' : language === 'en' ? 'AI Legal Assistant' : 'Юридический AI-помощник'}
+            title={language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅ ?пїЅ?пїЅ??' : language === 'en' ? 'AI Legal Assistant' : 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ AI-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ'}
             className="tap-target p-2 sm:px-3 sm:py-2 rounded-2xl bg-theme-gold/15 backdrop-blur-xl border border-theme-gold/40 text-theme-gold hover:bg-theme-gold/25 transition-colors flex items-center gap-1.5 text-xs font-mono font-bold shadow-md"
           >
             <Sparkles size={14} />
-            <span className="hidden sm:inline">{language === 'tj' ? 'Ёвар' : language === 'en' ? 'AI Assistant' : 'AI-Помощник'}</span>
+            <span className="hidden sm:inline">{language === 'tj' ? 'пїЅпїЅпїЅпїЅ' : language === 'en' ? 'AI Assistant' : 'AI-пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ'}</span>
           </button>
 
           <div className="relative group hidden sm:block">
             <a
               href={'/courts/' + config.id + '/admin'}
-              className="tap-target p-2 sm:px-3 sm:py-2 glass glass-chip text-theme-text hover:border-theme-gold hover:text-theme-gold transition-colors flex items-center gap-1.5 text-xs font-mono"
+              className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-gold transition-colors flex items-center gap-1.5 text-xs font-mono"
             >
               <Settings size={14} />
-              <span className="hidden lg:inline">{language === 'tj' ? 'Админ' : language === 'en' ? 'Admin' : 'Админ'}</span>
+              <span className="hidden lg:inline">{language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅ' : language === 'en' ? 'Admin' : 'пїЅпїЅпїЅпїЅпїЅ'}</span>
             </a>
             <div className="absolute top-full right-0 mt-2 pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 z-50">
               <div className="bg-gray-900 border border-gray-700 text-white text-2xs font-mono py-1 px-2 rounded-lg shadow-lg whitespace-nowrap">
-                {language === 'tj' ? 'Админкаи суд' : language === 'en' ? 'Court admin' : 'Админка суда'}
+                {language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ' : language === 'en' ? 'Court admin' : 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ'}
               </div>
             </div>
           </div>
@@ -206,7 +206,7 @@ const { isDark, revealToggle } = useThemeReveal();
             className="btn-primary text-xs h-9 px-3 sm:px-4 hidden sm:inline-flex"
           >
             <Lock size={12} />
-            <span>{language === 'tj' ? 'Воридшав?' : language === 'en' ? 'Sign In' : 'Войти'}</span>
+            <span>{language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ?' : language === 'en' ? 'Sign In' : 'пїЅпїЅпїЅпїЅпїЅ'}</span>
           </button>
 
           {/* Navigation mega-menu */}
@@ -214,10 +214,10 @@ const { isDark, revealToggle } = useThemeReveal();
             <button
               type="button"
               onClick={() => setMenuPopoverOpen(!menuPopoverOpen)}
-              className={'tap-target p-2.5 glass glass-chip transition-colors flex items-center gap-1.5 text-xs font-mono ' + (menuPopoverOpen ? 'border-theme-gold text-theme-gold' : 'border-theme-border text-theme-text hover:border-theme-gold')}
+              className={'tap-target p-2.5 surface surface-chip transition-colors flex items-center gap-1.5 text-xs font-mono ' + (menuPopoverOpen ? 'border-theme-gold text-theme-gold' : 'border-theme-border text-theme-text hover:border-theme-gold')}
             >
               <Compass size={16} />
-              <span className="hidden md:inline">{language === 'tj' ? 'Мундари?а' : language === 'en' ? 'Explore' : 'Навигация'}</span>
+              <span className="hidden md:inline">{language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ?пїЅ' : language === 'en' ? 'Explore' : 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ'}</span>
             </button>
 
             {menuPopoverOpen && (
@@ -270,7 +270,7 @@ const { isDark, revealToggle } = useThemeReveal();
                         >
                           <Building2 size={13} className="text-theme-textSec group-hover:text-emerald-400 shrink-0" />
                           <span className="text-xs font-medium text-theme-text">
-                            {language === 'en' ? 'Main portal' : language === 'tj' ? 'Портали асос?' : 'Главный портал'}
+                            {language === 'en' ? 'Main portal' : language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ?' : 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ'}
                           </span>
                         </Link>
                       </li>
@@ -285,7 +285,7 @@ const { isDark, revealToggle } = useThemeReveal();
                           >
                             <ExternalLink size={13} className="text-theme-textSec group-hover:text-emerald-400 shrink-0" />
                             <span className="text-xs font-medium text-theme-text">
-                              {language === 'en' ? 'Old website' : language === 'tj' ? 'Сомонаи к??на' : 'Старый сайт'}
+                              {language === 'en' ? 'Old website' : language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ??пїЅпїЅ' : 'пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ'}
                             </span>
                           </a>
                         </li>
@@ -298,7 +298,7 @@ const { isDark, revealToggle } = useThemeReveal();
                         >
                           <Send size={13} className="text-theme-textSec group-hover:text-emerald-400 shrink-0" />
                           <span className="text-xs font-medium text-theme-text">
-                            {language === 'en' ? 'Online reception' : language === 'tj' ? 'Интернет-?абулго?' : 'Интернет-приёмная'}
+                            {language === 'en' ? 'Online reception' : language === 'tj' ? 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ-?пїЅпїЅпїЅпїЅпїЅпїЅ?' : 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅпїЅ'}
                           </span>
                         </button>
                       </li>

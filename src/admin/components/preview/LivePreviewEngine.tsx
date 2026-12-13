@@ -58,7 +58,7 @@ const { revealToggle } = useThemeReveal();
   const fitScale = viewport === 'desktop' || stageW <= 0 ? 1 : Math.min(1, (stageW - 4) / MODE_W);
 
   const BrowserChrome = ({ compact = false }: { compact?: boolean }) => (
-    <div className="glass-navigation flex items-center gap-2 px-3 border-b border-theme-border/60 shrink-0 !rounded-none" style={{ height: CHROME_H }}>
+    <div className="surface-navigation flex items-center gap-2 px-3 border-b border-theme-border/60 shrink-0 !rounded-none" style={{ height: CHROME_H }}>
       {!compact && (
         <span className="flex items-center gap-1.5 shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
@@ -81,7 +81,7 @@ const { revealToggle } = useThemeReveal();
   const isDark = theme === 'dark';
 
   const renderToolbar = () => (
-    <div className="glass-navigation flex items-center justify-between p-3 border-b border-theme-border/50 sticky top-0 z-50 !rounded-none">
+    <div className="surface-navigation flex items-center justify-between p-3 border-b border-theme-border/50 sticky top-0 z-50 !rounded-none">
       <div className="flex items-center gap-2">
         <span className="font-mono text-2xs text-theme-gold uppercase tracking-widest font-bold px-2">
           LIVE PREVIEW

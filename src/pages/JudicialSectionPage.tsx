@@ -60,7 +60,7 @@ export const JudicialSectionPage: React.FC = () => {
       ]} />
       <div data-cinematic-stage="page" className="mb-6 max-w-3xl">
         <p className="font-mono text-xs text-theme-gold mb-2">SUD.TJ / {language === 'en' ? 'THE COURT' : language === 'tj' ? 'СУДИ ОЛӢ' : 'ВЕРХОВНЫЙ СУД'}</p>
-        <h1 className="public-section-title type-glass text-3xl sm:text-4xl font-medium tracking-tight">{title}</h1>
+        <h1 className="public-section-title type-halo text-3xl sm:text-4xl font-medium tracking-tight">{title}</h1>
         <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-theme-textSec">{intro}</p>
       </div>
       <JudicialModal

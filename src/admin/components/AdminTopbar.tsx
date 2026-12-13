@@ -31,7 +31,7 @@ export const AdminTopbar: React.FC<AdminTopbarProps> = ({
   };
 
   return (
-    <header className="admin-topbar sticky top-0 px-4 sm:px-6 glass-navigation flex items-center justify-between gap-4 z-30 select-none !rounded-none border-b">
+    <header className="admin-topbar sticky top-0 px-4 sm:px-6 surface-navigation flex items-center justify-between gap-4 z-30 select-none !rounded-none border-b">
       {/* Left: Mobile Menu Trigger & Breadcrumb Title */}
       <div className="flex items-center gap-3 overflow-hidden text-left min-w-0 flex-1">
         <button

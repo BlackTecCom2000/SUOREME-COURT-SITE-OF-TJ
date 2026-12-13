@@ -219,6 +219,9 @@ export const HomePage: React.FC = () => {
         return isVisible('contacts') ? (
           <Section07Contacts
             onOpenContacts={() => handleOpenSectionModal('contacts')}
+            onOpenAppeal={() => handleOpenSectionModal('appeals')}
+            onFindCase={() => handleScrollToSection('case-search')}
+            onOpenActs={() => handleOpenSectionModal('acts')}
           />
         ) : null;
       case 'heroes':

@@ -96,7 +96,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         {/* Section Header Indicator */}
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 mb-8">
+          <div className="title-pod p-5 sm:p-6 md:p-8 mb-8">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 06 )</span>
               <span className="text-theme-textMuted">[ 006 / 008 ]</span>
@@ -133,11 +133,11 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       document.getElementById('legislative-library')?.scrollIntoView({ behavior: 'smooth' });
                     } else onOpenService(item.id);
                   }}
-                  className="group p-4 glass glass-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[160px] relative overflow-hidden"
+                  className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[160px] relative overflow-hidden"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="p-2 rounded-lg glass-nest border">
+                      <div className="p-2 rounded-lg surface-nest border">
                         <Icon size={20} className={item.colorClass} />
                       </div>
                       <span className="font-mono text-2xs px-2 py-0.5 rounded-full border border-theme-border bg-theme-bg/40 text-theme-textMuted uppercase tracking-wider">
@@ -192,7 +192,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                 detail: 'AI-free',
               },
             ].map((g) => (
-              <div key={g.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-start gap-1.5">
+              <div key={g.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-start gap-1.5">
                 <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
                   <g.icon size={16} />
                 </div>
@@ -230,7 +230,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       value={calcClaimSum}
                       onChange={(e) => calculateStateDuty(e.target.value)}
                       placeholder={language === 'en' ? 'Claim amount in TJS...' : language === 'tj' ? 'Маблағи даъво бо сомонӣ (TJS)...' : 'Сумма иска в сомони (TJS)...'}
-                      className="glass-input w-full px-4 py-2.5 text-xs font-mono placeholder-theme-textMuted focus:outline-none focus:border-theme-gold"
+                      className="surface-input w-full px-4 py-2.5 text-xs font-mono placeholder-theme-textMuted focus:outline-none focus:border-theme-gold"
                     />
 
                     {calculatedDuty !== null && (
@@ -270,7 +270,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                    <div className="p-3 rounded-xl border glass-nest text-xs">
+                    <div className="p-3 rounded-xl border surface-nest text-xs">
                       <div className="font-mono text-2xs text-theme-textSec uppercase mb-1">
                         {t('appeals.receptionPersonal')}
                       </div>
@@ -279,7 +279,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl border glass-nest text-xs">
+                    <div className="p-3 rounded-xl border surface-nest text-xs">
                       <div className="font-mono text-2xs text-theme-textSec uppercase mb-1">
                         {t('appeals.receptionNotice')}
                       </div>

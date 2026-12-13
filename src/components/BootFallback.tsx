@@ -10,7 +10,7 @@ import React from 'react';
  */
 export const BootFallback: React.FC = () => (
   <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-theme-bg text-theme-text select-none">
-    <div className="glass glass-card rounded-3xl px-8 py-6 flex flex-col items-center gap-3">
+    <div className="surface surface-card rounded-3xl px-8 py-6 flex flex-col items-center gap-3">
       <span
         className="w-9 h-9 rounded-full border-2 border-theme-gold/25 border-t-theme-gold animate-spin"
         aria-hidden="true"

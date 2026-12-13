@@ -407,7 +407,7 @@ export const LibraryPage: React.FC = () => {
               accent: 'text-emerald-600 dark:text-emerald-400',
             },
           ].map((s) => (
-            <div key={s.label} className="glass glass-card p-6 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+            <div key={s.label} className="surface surface-card p-6 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
               <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
               <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
             </div>

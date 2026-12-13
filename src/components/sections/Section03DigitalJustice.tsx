@@ -38,7 +38,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
         
         {/* Section Top Header Indicator & Title with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
+          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
             <div className="flex items-center justify-between font-mono text-xs text-theme-textSec mb-4">
               <div className="flex items-center gap-3">
                 <span className="tracking-widest text-theme-gold font-semibold">( 05 )</span>
@@ -77,7 +77,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           {/* LEFT: Stage Navigator */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-5">
             <Reveal delay={250}>
-              <div className="p-4 glass glass-card">
+              <div className="p-4 surface surface-card">
                 <span className="font-mono text-2xs text-theme-gold uppercase tracking-widest block font-bold mb-1">
                   [ 01 / 03 SYMBOLS ]
                 </span>
@@ -98,13 +98,13 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               />
             </Reveal>
 
-            <div className="hidden lg:block p-3 glass glass-chip text-[11px] font-mono text-theme-textMuted text-center">
+            <div className="hidden lg:block p-3 surface surface-chip text-[11px] font-mono text-theme-textMuted text-center">
               <span className="text-theme-gold font-semibold">↻ ПОВЕРНИТЕ ОБЪЕКТ</span>
             </div>
           </div>
 
           {/* CENTER: Dedicated 3D Viewport (60-75% visual prominence) */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center min-h-[320px] sm:min-h-[420px] lg:min-h-[470px] relative glass glass-panel justice-viewport overflow-hidden group">
+          <div className="lg:col-span-6 flex flex-col items-center justify-center min-h-[320px] sm:min-h-[420px] lg:min-h-[470px] relative surface surface-panel justice-viewport overflow-hidden group">
             
             {/* Ambient Background Glow Spot */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
@@ -123,7 +123,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           {/* RIGHT: Historical & Constitutional Context Panel */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-5">
             <Reveal delay={250}>
-              <div className="p-5 sm:p-6 glass glass-panel flex flex-col justify-between h-full">
+              <div className="p-5 sm:p-6 surface surface-panel flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-mono text-2xs text-theme-gold uppercase tracking-widest font-bold">
@@ -241,7 +241,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 symbol: 'Gavel',
               },
             ].map((p) => (
-              <div key={p.title} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+              <div key={p.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
                 <div className="font-mono text-[10px] text-theme-gold uppercase tracking-wider font-bold">
                   {p.symbol}
                 </div>
@@ -271,7 +271,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-2xl glass glass-premium p-6 sm:p-8 text-theme-text flex flex-col max-h-[85vh] overflow-hidden"
+              className="w-full max-w-2xl surface surface-premium p-6 sm:p-8 text-theme-text flex flex-col max-h-[85vh] overflow-hidden"
             >
               <div className="flex items-center justify-between pb-4 border-b border-theme-border">
                 <div className="flex items-center gap-2.5">
@@ -287,7 +287,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 <button
                   type="button"
                   onClick={() => setStoryModalOpen(false)}
-                  className="p-1.5 glass glass-chip text-theme-textMuted hover:text-theme-text"
+                  className="p-1.5 surface surface-chip text-theme-textMuted hover:text-theme-text"
                 >
                   <X size={18} />
                 </button>
@@ -296,19 +296,19 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               <div className="flex-1 overflow-y-auto py-5 space-y-4 text-xs sm:text-sm text-theme-textSec leading-relaxed">
                 {activeStage === 'themis' && (
                   <>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">1. Происхождение и развитие образа</h4>
                       <p>
                         Фемида (Темис) — древнегреческая богиня права и законного порядка. В античной традиции она олицетворяет не карательную силу, а божественный порядок, мудрость и беспристрастный суд.
                       </p>
                     </div>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">2. Значение повязки, весов и меча</h4>
                       <p>
                         <strong>Повязка на глазах</strong> появилась в XVI веке как символ беспристрастия — судья не должен взирать на богатство, статус или влияние сторон. <strong>Весы</strong> в правой руке символизируют точное взвешивание доказательств. <strong>Меч</strong> олицетворяет силу закона и неотвратимость защиты прав человека.
                       </p>
                     </div>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">3. Цифровая трансформация</h4>
                       <p>
                         В современной судебной системе Республики Таджикистан принципы Фемиды реализуются через объективное автоматическое распределение дел между судьями без человеческого фактора.
@@ -319,13 +319,13 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
 
                 {activeStage === 'scales' && (
                   <>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">1. Древнейший символ равновесия</h4>
                       <p>
                         Весы как символ правосудия восходят к Древнему Египту (суд Осириса) и символизируют баланс между добром и злом, виной и невиновностью, правами и обязанностями.
                       </p>
                     </div>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">2. Состязательность и равенство сторон</h4>
                       <p>
                         В судопроизводстве две чаши весов символизируют сторону истца и сторону ответчика (обвинения и защиты). Суд взвешивает юридическую силу доводов с абсолютной математической точностью.
@@ -336,13 +336,13 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
 
                 {activeStage === 'hammer' && (
                   <>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">1. Традиция и власть судебного вердикта</h4>
                       <p>
                         Судейский молот (гавел) происходит из старинных традиций средневековых судов и собраний. Удар молота символизирует тишину в зале суда, переход от прений сторон к вынесению решения и вступление акта в законную силу.
                       </p>
                     </div>
-                    <div className="p-4 glass glass-card space-y-2">
+                    <div className="p-4 surface surface-card space-y-2">
                       <h4 className="font-bold text-theme-text text-sm">2. Цифровая фиксация решения</h4>
                       <p>
                         В платформе «Электронный суд» момент вынесения решения заверяется судейской усиленной квалифицированной ЭЦП с криптографической временной меткой (TSA).

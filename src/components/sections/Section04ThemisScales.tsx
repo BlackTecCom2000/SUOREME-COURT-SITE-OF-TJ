@@ -28,7 +28,7 @@ export const Section04ThemisScales: React.FC = () => {
 
         {/* Section Title & Description with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
+          <div className="title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
             <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text">
               {t('themisScales.title1')}{' '}
               <span className="italic font-light text-theme-gold">
@@ -62,7 +62,7 @@ export const Section04ThemisScales: React.FC = () => {
 
             {/* Constitutional Pillar Card */}
             <Reveal delay={400}>
-              <div className="p-5 sm:p-6 glass glass-chip flex items-center justify-between gap-4">
+              <div className="p-5 sm:p-6 surface surface-chip flex items-center justify-between gap-4">
                 <div>
                   <div className="font-mono text-xs text-theme-gold uppercase tracking-wider mb-1">
                     {t('themisScales.constArticle5')}
@@ -99,7 +99,7 @@ export const Section04ThemisScales: React.FC = () => {
                 accent: 'text-emerald-600 dark:text-emerald-400',
               },
             ].map((s) => (
-              <div key={s.label} className="glass glass-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+              <div key={s.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
               </div>

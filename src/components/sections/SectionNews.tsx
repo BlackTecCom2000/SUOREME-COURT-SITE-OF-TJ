@@ -67,7 +67,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
     >
       <div className="site-container relative z-10 space-y-6">
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
+          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 02 )</span>
               <span className="text-theme-textMuted">[ 002 / 008 ]</span>
@@ -103,7 +103,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
                   <button
                     type="button"
                     onClick={onOpenNews}
-                    className="group flex h-full w-full flex-col rounded-2xl glass glass-card p-5 text-left press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                    className="group flex h-full w-full flex-col rounded-2xl surface surface-card p-5 text-left press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                   >
                     <div className="flex items-center justify-between gap-3 font-mono text-2xs text-theme-textMuted mb-2">
                       <span className="text-theme-gold font-semibold uppercase">

@@ -23,6 +23,33 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.101.0 - Design hierarchy cleanup
+- Released: 2026-12-13 23:00
+- Previous: v2.100.0
+- Heading hierarchy: contacts is the first screen again, so it now carries the
+  page's only `<h1>`; the hero chapter became `<h2>` instead of competing for
+  the top level. The unlayered `md:text-6xl` utility keeps both sizes identical.
+- The contact heading now leads with the three things citizens come for:
+  `Подать обращение` (gold), `Найти дело` (scrolls to case search) and
+  `Судебные акты`. All three reuse the existing modal/scroll actions.
+- Header hierarchy: Search, Appeal and Sign in are the only primary actions.
+  Theme, high contrast and blind mode merged into one `Доступность` popover
+  (Escape/outside click close it); the AI assistant and admin panel moved into
+  the navigation popover. The logo ring, badges, section index, icons and card
+  frames are neutral; gold stays for primary CTAs and active states only.
+- Dead glass removed: every `.glass*` class is now `.surface*`
+  (`.surface`, `.surface-card`, `.surface-panel`, `.surface-input`, ...),
+  `--glass-*` tokens became `--surface-*`, the unused `GlassSurface` component
+  and unreferenced `--surface-blur-*` / `--surface-1|2` / `--surface-border-tint`
+  definitions are deleted. Rendering is unchanged by design: solid
+  `--surface-solid` fill + 1px `--border-primary`, no backdrop-filter.
+  CMS keys (`theme.glass`, `glass_*`) keep their names for DB compatibility.
+- AGENTS.md design rules rewritten for the surface system, so a future change
+  cannot reintroduce the misleading glass vocabulary.
+- QA: `tsc 0`, client and server builds, smoke 200 on 11 routes, axe 0 on `/`
+  at 1366 and 390, one `<h1>` on the homepage (inside contacts), overflow 0 at
+  320/390/1366, 0 glass classes in the rendered DOM, admin login renders on the
+  same surface tokens.
 ## v2.100.0 - P1 audit items
 - Released: 2026-12-13 23:10
 - Previous: v2.99.0

@@ -38,7 +38,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           id={inputId}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-hint` : undefined}
-          className={`glass-input lg-material lg-button text-md ${
+          className={`surface-input lg-material lg-button text-md ${
             leftIcon ? 'pl-10' : 'px-4'
           } ${rightIcon ? 'pr-10' : ''} ${error ? 'border-[var(--status-error)]' : ''}`}
           {...rest}
