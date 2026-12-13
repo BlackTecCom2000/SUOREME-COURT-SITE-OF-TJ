@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { BlindModeBar } from './BlindModeBar';
 import { useA11y } from '../context/A11yContext';
 import { JudicialModal, ModalTab } from './JudicialModal';
 const NotificationCenterModal = React.lazy(() => import('./digital-court/NotificationCenterModal').then(m => ({ default: m.NotificationCenterModal })));
@@ -23,7 +24,7 @@ export const Layout: React.FC = () => {
   // must not appear there.
   const isCourtSite = location.pathname.startsWith('/courts/');
   const isStandalone = isCourtSite || location.pathname.startsWith('/library');
-  const { isHighContrast, toggleContrast } = useA11y();
+  const { isHighContrast, toggleContrast, announcement } = useA11y();
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<ModalTab>('about');
   const [courtContext, setCourtContext] = useState<CourtNodeData | null>(null);
@@ -83,16 +84,25 @@ export const Layout: React.FC = () => {
 
       {/* Keyboard users land here first and can jump past the long nav and the
           hero. Styles live in index.css as .skip-link because the utility
-          combination was being purged from the build. */}
-      <a href="#main-content" className="skip-link">
-        Перейти к содержанию
-      </a>
+          combination was being purged from the build. The link is wrapped in a
+          nav landmark so no content sits outside a landmark (axe: region). */}
+      <nav aria-label="Быстрый переход к содержимому">
+        <a href="#main-content" className="skip-link">
+          Перейти к содержанию
+        </a>
+      </nav>
 
       <main
         id="main-content"
         tabIndex={-1}
         className="public-readable relative z-10 flex flex-col space-y-0 min-h-screen focus:outline-none"
       >
+        {/* Blind mode announcements for screen readers. The text is injected by
+            BlindModeBar (chapter jumps, speech start/stop). It lives inside the
+            main landmark so no readable text sits outside a landmark. */}
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </div>
         <Outlet 
           context={{ 
             handleOpenSectionModal,
@@ -104,6 +114,8 @@ export const Layout: React.FC = () => {
         {!isStandalone && <Footer onOpenSectionModal={handleOpenSectionModal} />}
 
       </main>
+
+      <BlindModeBar />
 
       {/* Standard Section Modals */}
       <JudicialModal

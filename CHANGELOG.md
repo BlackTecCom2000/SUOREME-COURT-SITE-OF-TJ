@@ -23,6 +23,26 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.98.0 - Blind mode and full-page accessibility audit
+- Released: 2026-12-13 20:05
+- Previous: v2.97.1
+- New blind mode, separate from the low-vision contrast switch: speech
+  synthesis reads the page, a live region announces navigation, and focus
+  rings are enlarged. Alt+H opens the key list, Alt+1…9 jumps between
+  sections in reading order, Alt+0 returns to the top and Alt+Q exits.
+- Toggles in the desktop header and the mobile menu, plus a fixed toolbar
+  with read / stop / keys / exit, each a 44px target.
+- Homepage audit fixes: heading order in the hero, judicial acts, digital
+  justice and justice-story navigator; collapsed court panels made inert;
+  president card label matched to its visible text; GADM, reception and
+  service labels raised to readable contrast; hearing badge no longer
+  pulses.
+- Recommended head settings: canonical, robots, theme-color for dark and
+  light, Open Graph and Twitter card with og:image:alt.
+- The digital pipeline gained an explicit pause button (WCAG 2.2.2); hover
+  and keyboard focus now pause temporarily without overwriting that choice.
+- QA: `tsc 0`, client and server builds, axe 0 violations at 1296 and
+  320px, `overflowX 0`, 44px targets, smoke 200 on 11 routes.
 ## v2.97.1 - Static background and mobile display controls
 - Released: 2026-12-13 18:49
 - Previous: v2.97.0

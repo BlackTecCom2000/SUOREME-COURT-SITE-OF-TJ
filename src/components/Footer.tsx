@@ -215,7 +215,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                     <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-theme-gold animate-pulse" /> LIVE</span>
                   </div>
                 </div>
-                <div className="mt-1 text-right font-mono text-[10px] text-theme-textMuted opacity-70">
+                <div className="mt-1 text-right font-mono text-[10px] text-theme-textSec">
                   {language === 'en' ? 'Boundaries: GADM' : language === 'tj' ? 'Сарҳадҳо: GADM' : 'Границы: GADM'}
                 </div>
                 {/* Accessible alternative list for keyboard/screen reader */}
@@ -314,8 +314,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               </div>
               <div className="flex justify-between items-center mt-1 text-2xs font-mono text-theme-textMuted">
                 <span className="sm:hidden">← swipe / touch →</span>
-                <span className="hidden sm:inline opacity-60">{marquee.autoplay ? (language === 'en' ? 'Auto • hover to pause' : 'Авто • пауза при наведении') : (language === 'en' ? 'Paused' : 'Пауза')}</span>
-                <span className="hidden sm:inline opacity-60">{marquee.speed}s • {marquee.direction}</span>
+                <span className="hidden sm:inline">{marquee.autoplay ? (language === 'en' ? 'Auto • hover to pause' : 'Авто • пауза при наведении') : (language === 'en' ? 'Paused' : 'Пауза')}</span>
+                <span className="hidden sm:inline">{marquee.speed}s • {marquee.direction}</span>
               </div>
             </section>
 

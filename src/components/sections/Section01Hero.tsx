@@ -232,7 +232,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
               <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
                 <card.icon size={18} />
               </div>
-              <h4 className="text-sm font-semibold text-theme-text">{card.title}</h4>
+              <h3 className="text-sm font-semibold text-theme-text">{card.title}</h3>
               <p className="text-xs text-theme-textSec leading-relaxed">{card.desc}</p>
             </div>
           ))}

@@ -16,6 +16,7 @@ export const tj = {
     appeals: 'муроҷиат',
     contacts: 'тамос',
     accessibility: 'СЛАБОВИДЯЩИЕ',
+    blindMode: 'НОБИНОЁН',
     themeDark: 'Ҳолати торик',
     themeLight: 'Ҳолати равшан',
     langSelector: 'Забони сомона',

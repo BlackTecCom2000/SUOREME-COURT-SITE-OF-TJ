@@ -12,7 +12,9 @@ import {
   QrCode, 
   Cpu, 
   Sparkles,
-  Lock
+  Lock,
+  Pause,
+  Play
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -32,7 +34,14 @@ export const InteractiveProcessFlow: React.FC = () => {
   const { tier, isReducedMotion } = useDeviceCapability();
   const motionOff = tier === 'low-end' || isReducedMotion;
   const [activeStep, setActiveStep] = useState<number>(0);
+  /* `isAutoPlaying` is the visitor's preference, not the momentary state:
+     hovering or focusing the card pauses temporarily, and the explicit
+     button is the only thing that changes the preference. Mixing the two
+     made a click while hovering resume playback instead of pausing it. */
   const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(!motionOff);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocusInside, setHasFocusInside] = useState(false);
+  const isPlaying = isAutoPlaying && !isHovered && !hasFocusInside && !motionOff;
 
   const steps: ProcessStep[] = [
     {
@@ -109,18 +118,22 @@ export const InteractiveProcessFlow: React.FC = () => {
 
   // Auto-step progression
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isPlaying) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
     }, 4200);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, steps.length]);
+  }, [isPlaying, steps.length]);
 
   return (
     <div 
       className="relative flex h-full flex-col glass glass-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
-      onMouseEnter={() => setIsAutoPlaying(false)}
-      onMouseLeave={() => setIsAutoPlaying(true)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setHasFocusInside(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHasFocusInside(false);
+      }}
     >
       {/* Decorative Glow Spots */}
       {!motionOff && (
@@ -140,6 +153,26 @@ export const InteractiveProcessFlow: React.FC = () => {
           </span>
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] text-theme-textMuted">
+          {/* WCAG 2.2.2: the pipeline advances on its own and only paused on
+              hover, which keyboard and touch users could not do. */}
+          <button
+            type="button"
+            onClick={() => setIsAutoPlaying((playing) => !playing)}
+            aria-pressed={isAutoPlaying}
+            title={
+              isAutoPlaying
+                ? language === 'tj' ? 'Таваққуф' : language === 'en' ? 'Pause' : 'Пауза'
+                : language === 'tj' ? 'Идома' : language === 'en' ? 'Play' : 'Продолжить'
+            }
+            aria-label={
+              isAutoPlaying
+                ? language === 'tj' ? 'Таваққуф' : language === 'en' ? 'Pause' : 'Пауза'
+                : language === 'tj' ? 'Идома' : language === 'en' ? 'Play' : 'Продолжить'
+            }
+            className="tap-target flex shrink-0 items-center justify-center rounded-full border border-theme-border p-1.5 text-theme-textSec transition-colors hover:border-theme-gold/50 hover:text-theme-gold focus-visible:outline-none"
+          >
+            {isAutoPlaying ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+          </button>
           <span
             title={
               language === 'tj'

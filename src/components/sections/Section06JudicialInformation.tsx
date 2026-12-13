@@ -73,11 +73,11 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                       <div className="flex items-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">
                         <span className="text-theme-gold font-semibold uppercase">{act.id}</span>
                         <span>•</span>
-                        <span>{act.date}</span>
+                        <span className="text-theme-textSec">{act.date}</span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors line-clamp-2">
+                      <h3 className="text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors line-clamp-2">
                         {language === 'en' ? (act.titleEn || act.titleRu) : language === 'tj' ? (act.titleTj || act.titleRu) : act.titleRu}
-                      </h4>
+                      </h3>
                     </div>
 
                     <div className="mt-auto flex items-center justify-between gap-2 font-mono text-2xs">

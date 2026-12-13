@@ -16,6 +16,7 @@ export const ru = {
     appeals: 'обращения',
     contacts: 'контакты',
     accessibility: 'СЛАБОВИДЯЩИЕ',
+    blindMode: 'НЕЗРЯЧИМ',
     themeDark: 'Тёмная тема',
     themeLight: 'Светлая тема',
     langSelector: 'Язык интерфейса',

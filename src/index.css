@@ -1773,6 +1773,27 @@ html[data-a11y="true"] .content-card::before {
     outline-offset: 2px;
   }
 
+  /* ─── Blind mode ─────────────────────────────────────────────────
+     For visitors without a screen reader the toolbar supplies speech and
+     chapter jumps. The CSS does the one thing a screen reader cannot: make
+     the keyboard focus impossible to miss and remove decorative motion that
+     steals attention from the spoken output. It deliberately does not change
+     colours, size or layout - those belong to the low-vision mode. */
+  [data-a11y-blind='true'] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #ffd166;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.9);
+  }
+
+  [data-a11y-blind='true'] *,
+  [data-a11y-blind='true'] *::before,
+  [data-a11y-blind='true'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
   /* ─── Shared text utilities ──────────────────────────────────────
      Replaces the ad-hoc "8px ui-monospace uppercase" pattern that appeared
      across the 3D installation, map and table meta. One role, one size. */

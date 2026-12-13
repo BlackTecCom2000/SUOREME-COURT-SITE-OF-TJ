@@ -89,9 +89,9 @@ export const JusticeStoryNavigator: React.FC<JusticeStoryNavigatorProps> = ({
                 <div className="font-mono text-2xs text-theme-gold uppercase tracking-widest leading-none mb-1 font-bold">
                   {st.number} {st.subtitle}
                 </div>
-                <h4 className="font-serif font-bold text-sm text-theme-text leading-none tracking-wide">
+                <h3 className="font-serif font-bold text-sm text-theme-text leading-none tracking-wide">
                   {st.title}
-                </h4>
+                </h3>
               </div>
             </div>
 

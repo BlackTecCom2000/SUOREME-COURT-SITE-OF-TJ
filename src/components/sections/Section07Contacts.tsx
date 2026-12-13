@@ -83,7 +83,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                   href={PRESIDENT_MESSAGE.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={presidentLabel}
+                  aria-label={`${leaderLabel}: ${presidentLabel}`}
                   className="group relative block aspect-[5/6] w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[11rem] lg:flex-1"
                 >
                   {/* The official portrait is 5:6. Cropped into a short landscape
@@ -213,7 +213,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
 
                   <div className="space-y-3 font-mono text-xs text-theme-textSec mb-6">
                     <div className="p-3.5 rounded-xl glass-nest border">
-                      <div className="text-2xs text-theme-textMuted uppercase mb-1">
+                      <div className="text-2xs text-theme-textSec uppercase mb-1">
                         {language === 'en' ? 'Chief Justice' : language === 'tj' ? 'Раиси Суди Олии ҶТ' : 'Председатель Верховного суда'}
                       </div>
                       <div className="text-theme-text font-medium flex items-center justify-between">
@@ -223,7 +223,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                     </div>
 
                     <div className="p-3.5 rounded-xl glass-nest border">
-                      <div className="text-2xs text-theme-textMuted uppercase mb-1">
+                      <div className="text-2xs text-theme-textSec uppercase mb-1">
                         {language === 'en' ? 'Deputy Chairpersons' : language === 'tj' ? 'Муовинони Раиси Суди Олӣ' : 'Заместители Председателя'}
                       </div>
                       <div className="text-theme-text font-medium flex items-center justify-between">

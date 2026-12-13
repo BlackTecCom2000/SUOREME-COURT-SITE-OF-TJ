@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowUpRight, 
@@ -297,19 +297,19 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 {activeStage === 'themis' && (
                   <>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">1. Происхождение и развитие образа</h5>
+                      <h4 className="font-bold text-theme-text text-sm">1. Происхождение и развитие образа</h4>
                       <p>
                         Фемида (Темис) — древнегреческая богиня права и законного порядка. В античной традиции она олицетворяет не карательную силу, а божественный порядок, мудрость и беспристрастный суд.
                       </p>
                     </div>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">2. Значение повязки, весов и меча</h5>
+                      <h4 className="font-bold text-theme-text text-sm">2. Значение повязки, весов и меча</h4>
                       <p>
                         <strong>Повязка на глазах</strong> появилась в XVI веке как символ беспристрастия — судья не должен взирать на богатство, статус или влияние сторон. <strong>Весы</strong> в правой руке символизируют точное взвешивание доказательств. <strong>Меч</strong> олицетворяет силу закона и неотвратимость защиты прав человека.
                       </p>
                     </div>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">3. Цифровая трансформация</h5>
+                      <h4 className="font-bold text-theme-text text-sm">3. Цифровая трансформация</h4>
                       <p>
                         В современной судебной системе Республики Таджикистан принципы Фемиды реализуются через объективное автоматическое распределение дел между судьями без человеческого фактора.
                       </p>
@@ -320,13 +320,13 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 {activeStage === 'scales' && (
                   <>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">1. Древнейший символ равновесия</h5>
+                      <h4 className="font-bold text-theme-text text-sm">1. Древнейший символ равновесия</h4>
                       <p>
                         Весы как символ правосудия восходят к Древнему Египту (суд Осириса) и символизируют баланс между добром и злом, виной и невиновностью, правами и обязанностями.
                       </p>
                     </div>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">2. Состязательность и равенство сторон</h5>
+                      <h4 className="font-bold text-theme-text text-sm">2. Состязательность и равенство сторон</h4>
                       <p>
                         В судопроизводстве две чаши весов символизируют сторону истца и сторону ответчика (обвинения и защиты). Суд взвешивает юридическую силу доводов с абсолютной математической точностью.
                       </p>
@@ -337,13 +337,13 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 {activeStage === 'hammer' && (
                   <>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">1. Традиция и власть судебного вердикта</h5>
+                      <h4 className="font-bold text-theme-text text-sm">1. Традиция и власть судебного вердикта</h4>
                       <p>
                         Судейский молот (гавел) происходит из старинных традиций средневековых судов и собраний. Удар молота символизирует тишину в зале суда, переход от прений сторон к вынесению решения и вступление акта в законную силу.
                       </p>
                     </div>
                     <div className="p-4 glass glass-card space-y-2">
-                      <h5 className="font-bold text-theme-text text-sm">2. Цифровая фиксация решения</h5>
+                      <h4 className="font-bold text-theme-text text-sm">2. Цифровая фиксация решения</h4>
                       <p>
                         В платформе «Электронный суд» момент вынесения решения заверяется судейской усиленной квалифицированной ЭЦП с криптографической временной меткой (TSA).
                       </p>

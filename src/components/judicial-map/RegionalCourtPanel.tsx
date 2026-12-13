@@ -122,7 +122,7 @@ export const RegionalCourtPanel: React.FC<RegionalCourtPanelProps> = ({
       className={`w-full rounded-[18px] border judmap-panel p-3.5 sm:p-4 flex flex-col gap-2.5 transition-[transform,border-color,box-shadow] duration-300 jm-enter ${expanded ? '' : 'self-start'}`}
       style={{
         borderColor: selected ? accent : undefined,
-        opacity: muted ? 0.45 : 1,
+        opacity: muted ? 0.72 : 1,
         boxShadow: focused || selected ? `0 0 25px ${accent}1f` : undefined,
         '--jm-enter-delay': `${Math.min(index, 5) * 90}ms`,
       } as React.CSSProperties}
@@ -168,6 +168,15 @@ export const RegionalCourtPanel: React.FC<RegionalCourtPanelProps> = ({
 
       <div
         id={`judmap-courts-${cluster.id}`}
+        ref={(node) => {
+          // Collapsed panels are aria-hidden but still contain links and
+          // buttons; `inert` takes them out of the tab order and the
+          // accessibility tree until the panel is expanded (axe:
+          // aria-hidden-focus).
+          if (!node) return;
+          if (expanded) node.removeAttribute('inert');
+          else node.setAttribute('inert', '');
+        }}
         style={{
           opacity: expanded ? 1 : 0,
           filter: expanded ? 'blur(0)' : 'blur(6px)',

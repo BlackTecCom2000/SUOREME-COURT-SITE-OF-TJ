@@ -271,7 +271,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                     <div className="p-3 rounded-xl border glass-nest text-xs">
-                      <div className="font-mono text-2xs text-theme-textMuted uppercase mb-1">
+                      <div className="font-mono text-2xs text-theme-textSec uppercase mb-1">
                         {t('appeals.receptionPersonal')}
                       </div>
                       <div className="font-mono text-xs text-theme-text">
@@ -280,7 +280,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                     </div>
 
                     <div className="p-3 rounded-xl border glass-nest text-xs">
-                      <div className="font-mono text-2xs text-theme-textMuted uppercase mb-1">
+                      <div className="font-mono text-2xs text-theme-textSec uppercase mb-1">
                         {t('appeals.receptionNotice')}
                       </div>
                       <div className="font-mono text-xs text-emerald-400 flex items-center gap-1">

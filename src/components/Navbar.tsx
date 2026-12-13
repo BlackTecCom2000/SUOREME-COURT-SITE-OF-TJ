@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   ArrowUpRight, 
   Eye, 
+  Volume2,
   Moon, 
   Sun, 
   Globe2, 
@@ -26,6 +27,7 @@ import {
   Settings
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useA11y } from '../context/A11yContext';
 import { useThemeReveal } from '../hooks/useThemeReveal';
 import { Language } from '../i18n';
 import { motion } from 'motion/react';
@@ -61,6 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { language, setLanguage, t } = useLanguage();
   const { revealToggle, isDark } = useThemeReveal('circle', 'top-right', true);
+  const { isBlindMode, toggleBlindMode } = useA11y();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [menuPopoverOpen, setMenuPopoverOpen] = useState(false);
   const [supremeCourtOpen, setSupremeCourtOpen] = useState(false);
@@ -442,6 +445,23 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Eye size={13} />
           </button>
+
+          {/* Blind mode: speech, chapter jumps and keyboard help. Hidden on
+              phones from the top bar, where it lives in the menu instead. */}
+          <button
+            type="button"
+            onClick={toggleBlindMode}
+            aria-pressed={isBlindMode}
+            className={`hidden sm:flex tap-target p-1.5 rounded-xl border transition-colors items-center gap-1 shadow-xs ${
+              isBlindMode
+                ? 'border-theme-gold text-theme-gold bg-theme-gold/10'
+                : 'border-theme-border hover:border-theme-borderHover hover:text-theme-text bg-theme-bg/60 text-theme-textSec'
+            }`}
+            title={t('nav.blindMode')}
+            aria-label={t('nav.blindMode')}
+          >
+            <Volume2 size={13} aria-hidden="true" />
+          </button>
         </div>
 
         {/* Top Right: Compact Action Buttons & Menu Button */}
@@ -733,6 +753,24 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Eye size={15} aria-hidden="true" />
                 <span>{t('nav.accessibility')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  toggleBlindMode();
+                  // The toolbar is fixed to the bottom; leaving the drawer open
+                  // would put it on top of the last menu rows.
+                  setMobileMenuOpen(false);
+                }}
+                aria-pressed={isBlindMode}
+                className={`col-span-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-mono ${
+                  isBlindMode
+                    ? 'border-theme-gold bg-theme-gold/10 text-theme-gold'
+                    : 'border-theme-border bg-theme-surface/60 text-theme-textSec'
+                }`}
+              >
+                <Volume2 size={15} aria-hidden="true" />
+                <span>{t('nav.blindMode')}</span>
               </button>
             </div>
 

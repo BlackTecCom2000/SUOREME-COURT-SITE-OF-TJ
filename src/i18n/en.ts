@@ -16,6 +16,7 @@ export const en = {
     appeals: 'appeals',
     contacts: 'contacts',
     accessibility: 'ACCESSIBILITY',
+    blindMode: 'BLIND MODE',
     themeDark: 'Dark Theme',
     themeLight: 'Light Theme',
     langSelector: 'Language',
