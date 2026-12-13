@@ -1163,6 +1163,57 @@ html.is-morphing-theme ::view-transition-new(root) {
   .heroes-slide {
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  /* The heroes stage uses the portrait as the focal point and a single solid
+     reading surface. Keep the broad layers static so the crossfade stays cheap. */
+  .heroes-showcase {
+    background: #17283c;
+    border-color: rgb(211 173 91 / 0.42);
+    box-shadow: 0 24px 70px rgb(8 20 35 / 0.22);
+  }
+  .heroes-backdrop { opacity: 0.26; }
+  .heroes-scrim {
+    background: linear-gradient(90deg, rgb(10 24 40 / 0.96) 0%, rgb(10 24 40 / 0.82) 35%, rgb(10 24 40 / 0.18) 72%, transparent 100%);
+  }
+  .heroes-copy-panel {
+    background: rgb(12 27 44 / 0.9);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow: 0 18px 48px rgb(4 14 25 / 0.22);
+  }
+  .heroes-info-panel {
+    background: rgb(250 249 246 / 0.96);
+    color: #152238;
+    border-color: rgb(211 173 91 / 0.5);
+    box-shadow: 0 12px 35px rgb(4 14 25 / 0.18);
+  }
+  .heroes-info-panel .text-theme-textSec { color: #34445a; }
+  .heroes-info-panel .text-theme-textMuted { color: #596a80; }
+  .heroes-info-panel .glass-nest {
+    background: #fff;
+    border-color: rgb(21 34 56 / 0.18);
+  }
+  .heroes-info-panel .group { background-color: rgb(21 34 56 / 0.14); }
+  .heroes-info-panel .group span:not(.bg-theme-gold) { background-color: rgb(21 34 56 / 0.45); }
+  @media (max-width: 639px) {
+    .heroes-showcase { aspect-ratio: auto; min-height: 700px; }
+    .heroes-scrim {
+      background: linear-gradient(180deg, rgb(10 24 40 / 0.22) 0%, rgb(10 24 40 / 0.1) 30%, rgb(10 24 40 / 0.72) 58%, rgb(10 24 40 / 0.96) 100%);
+    }
+    .heroes-portrait {
+      top: 105px;
+      bottom: auto;
+      height: 48%;
+      object-position: center top;
+    }
+    .heroes-copy { top: auto; bottom: 280px; }
+    .heroes-copy-panel {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+    .heroes-info { bottom: 12px; }
+    .heroes-info-panel { padding: 14px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .judmap-card-enter,
     .sheen:hover::after,

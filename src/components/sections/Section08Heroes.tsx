@@ -108,7 +108,7 @@ export const Section08Heroes: React.FC = () => {
         {/* Showcase window */}
         <Reveal delay={200}>
           <div
-            className="relative rounded-[24px] overflow-hidden border border-theme-border glass shadow-lg aspect-video min-h-[440px] sm:min-h-0 flex flex-col"
+            className="heroes-showcase relative rounded-[24px] overflow-hidden border border-theme-border aspect-video min-h-[540px] sm:min-h-[500px] lg:min-h-[560px] flex flex-col"
             onTouchStart={(e) => {
               touchX.current = e.touches[0].clientX;
             }}
@@ -136,14 +136,14 @@ export const Section08Heroes: React.FC = () => {
                     zIndex: active ? 1 : 0,
                   }}
                 >
-                  {/* Backdrop: palace photo, portrait on top when the file exists */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-theme-bg via-theme-surface to-theme-bg" aria-hidden="true" />
+                  {/* A quiet architectural backdrop keeps attention on the person. */}
+                  <div className="absolute inset-0 bg-[#17283c]" aria-hidden="true" />
                   <img
                     src="/supreme-court-day.jpg"
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover opacity-40"
+                    className="heroes-backdrop absolute inset-0 w-full h-full object-cover"
                   />
                   <img
                     src={hero.portrait}
@@ -161,7 +161,7 @@ export const Section08Heroes: React.FC = () => {
                        window would zoom them into a forehead. Contained and
                        anchored to the right edge, the whole portrait is
                        visible and the palace backdrop fills the letterbox. */
-                    className="absolute inset-0 w-full h-full object-contain object-right-bottom"
+                    className="heroes-portrait absolute inset-y-0 right-0 h-full w-full sm:w-[72%] lg:w-[62%] object-contain object-right-bottom"
                     /* Hide on error but never unmount: a portrait removed
                        from the DOM could not recover from a transient
                        failure (origin restart, tunnel drop). */
@@ -179,33 +179,25 @@ export const Section08Heroes: React.FC = () => {
                     </div>
                   )}
                   {/* Scrims: readable name on top, readable card at bottom */}
-                  <div
-                    className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-black/55 via-black/15 to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/65 via-black/25 to-transparent"
-                    aria-hidden="true"
-                  />
+                  <div className="heroes-scrim absolute inset-0" aria-hidden="true" />
 
                   {/* Name block — type steps up only when the 16:9 window
                       is tall enough to hold it without collision. */}
-                  <div className="absolute top-6 left-6 sm:top-8 sm:left-10 max-w-[80%]">
-                    <div className="w-10 h-0.5 bg-theme-gold mb-3" aria-hidden="true" />
-                    <h3 className="type-glass font-serif font-medium leading-[1.04] tracking-tight text-3xl sm:text-4xl lg:text-6xl">
-                      <span className="text-white">{first}</span>{' '}
-                      <span className="text-theme-gold">{rest.join(' ')}</span>
-                    </h3>
-                    <div className="w-10 h-0.5 bg-theme-gold/70 mt-3 mb-2" aria-hidden="true" />
-                    <p className="text-white/85 text-sm sm:text-base font-medium">{L.title}</p>
-                    {L.years && (
-                      <p className="font-mono text-xs sm:text-sm text-white/60 mt-1 tracking-[0.2em]">{L.years}</p>
-                    )}
+                  <div className="heroes-copy absolute z-[2] left-4 right-4 top-4 sm:left-8 sm:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[min(48%,34rem)] lg:left-12">
+                    <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-9">
+                      <div className="w-10 h-0.5 bg-theme-gold mb-3" aria-hidden="true" />
+                      <h3 className="font-serif font-medium leading-[1.04] tracking-tight text-3xl sm:text-4xl lg:text-6xl">
+                        <span className="text-white">{first}</span>{' '}
+                        <span className="text-theme-gold">{rest.join(' ')}</span>
+                      </h3>
+                      <p className="text-white/85 text-sm sm:text-base font-medium mt-3">{L.title}</p>
+                      {L.years && <p className="font-mono text-xs sm:text-sm text-white/65 mt-2 tracking-[0.16em]">{L.years}</p>}
+                    </div>
                   </div>
 
                   {/* Glass info card */}
-                  <div className="absolute inset-x-3 bottom-3 sm:inset-x-8 sm:bottom-6">
-                    <div className="glass glass-card rounded-2xl p-4 sm:p-5 border">
+                  <div className="heroes-info absolute z-[3] inset-x-3 bottom-3 sm:inset-x-8 sm:bottom-6">
+                    <div className="heroes-info-panel rounded-2xl p-4 sm:p-5 border">
                       <div className="flex items-center justify-between gap-3 mb-2.5">
                         <div className="flex items-center gap-2 text-theme-gold">
                           <BookOpen size={15} />
