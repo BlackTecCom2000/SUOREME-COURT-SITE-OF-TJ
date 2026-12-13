@@ -23,6 +23,20 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.97.0 - News second, president beside contacts, smaller heroes card
+- Released: 2026-12-13 18:38
+- Previous: v2.96.0
+- News and the press center became their own chapter 02 right after contacts;
+  the judicial-acts bank follows as chapter 03.
+- The President's card moved out of the judicial-information block and now sits
+  beside the contacts title card, sharing its row and height on desktop.
+- The heroes carousel caption is smaller: 544px wide at 52px type instead of
+  688px at 72px, with 44px slide controls kept intact.
+- Built-in chapter order is canonical again and is no longer overridden by stale
+  `sort_order` values saved in `site_sections`; the API still controls visibility.
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.96.0 - Even hero cards and contacts first
 - Released: 2026-12-13 18:11
 - Previous: v2.95.1

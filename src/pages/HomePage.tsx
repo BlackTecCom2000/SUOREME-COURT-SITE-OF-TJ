@@ -8,6 +8,7 @@ import { Section02Mission } from '../components/sections/Section02Mission';
 import { Section04JudicialSystem } from '../components/sections/Section04JudicialSystem';
 import { Section05CourtServices } from '../components/sections/Section05CourtServices';
 import { Section06JudicialInformation } from '../components/sections/Section06JudicialInformation';
+import { SectionNews } from '../components/sections/SectionNews';
 import { Section07Contacts } from '../components/sections/Section07Contacts';
 import { Section08Heroes } from '../components/sections/Section08Heroes';
 import { InViewLoad } from '../components/InViewLoad';
@@ -33,20 +34,21 @@ interface SiteSection {
 
 // Default order matching original homepage
 const DEFAULT_SECTIONS: Array<{ key: string; order: number }> = [
-  // Contacts lead the page; the presidential section follows immediately so the
-  // president keeps his place right at the top. The rest keeps the original flow.
+  // Contacts lead the page, news is chapter two, and the presidential section
+  // follows right after. The rest keeps the original flow.
   { key: 'contacts', order: 0 },
-  { key: 'judicial_info', order: 1 },
-  { key: 'quick_actions', order: 2 },
-  { key: 'case_search', order: 3 },
-  { key: 'my_cases', order: 4 },
-  { key: 'mission', order: 5 },
-  { key: 'digital_justice', order: 6 },
-  { key: 'courts', order: 7 },
-  { key: 'court_services', order: 8 },
-  { key: 'library', order: 9 },
-  { key: 'hero', order: 10 },
-  { key: 'heroes', order: 11 },
+  { key: 'news', order: 1 },
+  { key: 'judicial_info', order: 2 },
+  { key: 'quick_actions', order: 3 },
+  { key: 'case_search', order: 4 },
+  { key: 'my_cases', order: 5 },
+  { key: 'mission', order: 6 },
+  { key: 'digital_justice', order: 7 },
+  { key: 'courts', order: 8 },
+  { key: 'court_services', order: 9 },
+  { key: 'library', order: 10 },
+  { key: 'hero', order: 11 },
+  { key: 'heroes', order: 12 },
 ];
 
 export const HomePage: React.FC = () => {
@@ -120,25 +122,20 @@ export const HomePage: React.FC = () => {
     setWorkspaceOpen(true);
   };
 
-  // Build visibility + order maps from published sections
+  // Build the visibility map from published sections. The chapter order below
+  // is canonical: stored sort_order values come from the old layout and would
+  // drag contacts and news back to the bottom of the page.
   const visibilityMap = new Map<string, boolean>();
-  const orderMap = new Map<string, number>();
 
   if (siteSections.length > 0) {
     for (const s of siteSections) {
       visibilityMap.set(s.key, s.visible === 1);
-      orderMap.set(s.key, s.sort_order);
     }
   }
 
   const isVisible = (key: string) => {
     if (visibilityMap.has(key)) return visibilityMap.get(key)!;
     return true; // default visible
-  };
-
-  const getOrder = (key: string, defaultOrder: number) => {
-    if (orderMap.has(key)) return orderMap.get(key)!;
-    return defaultOrder;
   };
 
   // Build renderable sections
@@ -209,12 +206,14 @@ export const HomePage: React.FC = () => {
         ) : null;
       case 'judicial_info':
       case 'legislation':
-      case 'news':
         return isVisible(key) ? (
           <Section06JudicialInformation
             onOpenActs={() => handleOpenSectionModal('acts')}
-            onOpenNews={() => handleOpenSectionModal('news')}
           />
+        ) : null;
+      case 'news':
+        return isVisible(key) ? (
+          <SectionNews onOpenNews={() => handleOpenSectionModal('news')} />
         ) : null;
       case 'contacts':
         return isVisible('contacts') ? (
@@ -229,22 +228,17 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  // Build the list of sections to render, sorted by order
-  let sectionsToRender: Array<{ key: string; order: number }> = DEFAULT_SECTIONS.map(s => ({
-    key: s.key,
-    order: getOrder(s.key, s.order),
-  }));
+  // Build the list of sections to render. Built-ins keep the canonical chapter
+  // order; extra sections published through the admin follow them.
+  const sectionsToRender: Array<{ key: string }> = DEFAULT_SECTIONS.map(s => ({ key: s.key }));
 
-  // If site_sections available, also include any sections not in defaults
   if (siteSections.length > 0) {
     const defaultKeys = new Set(DEFAULT_SECTIONS.map(s => s.key));
     for (const ss of siteSections) {
       if (!defaultKeys.has(ss.key) && ss.key !== 'useful' && ss.key !== 'footer') {
-        sectionsToRender.push({ key: ss.key, order: ss.sort_order });
+        sectionsToRender.push({ key: ss.key });
       }
     }
-    // Sort by order
-    sectionsToRender.sort((a, b) => a.order - b.order);
   }
 
   return (
