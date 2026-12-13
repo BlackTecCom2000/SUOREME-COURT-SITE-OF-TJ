@@ -68,6 +68,28 @@ export const Navbar: React.FC<NavbarProps> = ({
   const location = useLocation();
   const isHome = location.pathname === '/';
 
+  /* The mobile menu is a full-screen dialog, so the page behind it must stop
+     moving and Escape must close it. Previously neither was true: the overlay
+     covered the only close control and the page kept scrolling underneath. */
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
+  // A route change from any link must not leave the overlay open.
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
   // Scroll-spy: highlight the anchor section currently in view (home only).
   const [activeSection, setActiveSection] = useState<string | null>(null);
   useEffect(() => {
@@ -305,7 +327,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      <div className="site-container px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-y-2">
+      <div className="site-container relative z-[60] px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-y-2">
         
         {/* Top Left: Emblem, Title & Quick Controls */}
         <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-[calc(100vw-4.25rem)] sm:max-w-[calc(100vw-122px)] items-center gap-1 glass glass-card p-1 sm:gap-3 sm:p-2">
@@ -611,12 +633,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <div className="md:hidden">
+          {/* Mobile Hamburger Button — stays above the overlay (z-40) so it is
+              always the visible close control when the menu is open. */}
+          <div className="pointer-events-auto relative z-[60] md:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? t('nav.close') : 'Menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
               className="tap-target press-tactile p-2 glass glass-chip text-theme-text transition-colors"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -629,7 +654,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Slide-down Overlay Navigation */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 glass glass-premium p-5 pt-20 flex flex-col justify-between md:hidden pointer-events-auto animate-in fade-in duration-200 overflow-y-auto">
+        <div
+          id="mobile-nav"
+          role="dialog"
+          aria-modal="true"
+          aria-label={
+            language === 'tj' ? 'Менюи сомона' : language === 'en' ? 'Site menu' : 'Меню сайта'
+          }
+          className="fixed inset-0 z-40 md:hidden flex flex-col justify-between pointer-events-auto animate-in fade-in duration-200 overflow-y-auto overscroll-contain bg-[var(--bg-primary)] px-5 pt-24 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        >
           <div className="space-y-4">
             {/* Mobile Language Switcher */}
             <div className="flex items-center justify-between p-3 glass glass-card">
@@ -675,7 +708,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => setSupremeCourtOpen(!supremeCourtOpen)}
-                className="w-full flex items-center justify-between text-xs font-mono font-bold text-theme-gold uppercase tracking-wider"
+                className="w-full flex items-center justify-between text-xs font-mono font-bold text-amber-700 dark:text-theme-gold uppercase tracking-wider"
               >
                 <span className="flex items-center gap-1.5">
                   <Landmark size={14} />
@@ -740,7 +773,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                className="w-full flex items-center justify-between text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider"
+                className="w-full flex items-center justify-between text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider"
               >
                 <span className="flex items-center gap-1.5">
                   <Gavel size={14} />

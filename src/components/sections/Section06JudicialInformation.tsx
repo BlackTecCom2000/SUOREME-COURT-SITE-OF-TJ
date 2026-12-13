@@ -95,8 +95,12 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={presidentLabel}
-                  className="group relative block min-h-[11rem] flex-1 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                  className="group relative block aspect-[5/6] w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[11rem] lg:flex-1"
                 >
+                  {/* The official portrait is 5:6. Cropped into a short landscape
+                      strip it lost the subject at the chest, so a phone gets the
+                      portrait almost whole; the wide window keeps the head
+                      centred instead of slicing it. */}
                   <img
                     src="/images/heroes/rahmon-official.jpg"
                     alt={presidentAlt}
@@ -104,7 +108,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     height={2048}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_12%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className="absolute inset-0 h-full w-full object-cover object-[50%_16%] transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:object-[50%_12%]"
                   />
                   <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md bg-black/80 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-200 ring-1 ring-white/20">
                     <span className="h-1 w-1 rounded-full bg-theme-gold" aria-hidden="true" />
