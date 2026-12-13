@@ -272,11 +272,20 @@ export const LibraryPage: React.FC = () => {
 
   return (
     <div className="elib">
+      {/* The subsite had no level-one heading at all (axe: page-has-heading-one).
+          It is for screen readers only: the visual brand line stays as designed. */}
+      <h1 className="sr-only">
+        {L(language, 'Китобхонаи электронии суд', 'Электронная библиотека суда', 'Electronic Court Library')}
+      </h1>
       {/* Top bar */}
       <header className="elib-topbar">
         <Reveal delay={100}>
           <div className="elib-topbar-inner">
-          <Link to="/" className="elib-back" aria-label={L(language, 'Ба саҳифаи асосӣ', 'На главную', 'Back to home')}>
+          <Link
+            to="/"
+            className="elib-back"
+            aria-label={`SUD.TJ — ${L(language, 'ба саҳифаи асосӣ', 'на главную', 'back to home')}`}
+          >
             <ArrowLeft size={15} />
             <span className="elib-back-text">SUD.TJ</span>
           </Link>
@@ -408,7 +417,7 @@ export const LibraryPage: React.FC = () => {
 
       {/* Body — diamond catalog like CodePen */}
       <Reveal delay={400}>
-        <div className="elib-body !max-w-none !p-0 !overflow-hidden" style={{ display: 'block', height: 'calc(100dvh - 112px)' }}>
+        <div className="elib-body !max-w-none !p-0">
         {/* Mobile doc picker */}
         <div className="elib-mobilepick !block sm:!hidden">
           <select

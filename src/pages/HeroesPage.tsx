@@ -355,7 +355,7 @@ export const HeroesPage: React.FC = () => {
                   ? row.portrait_note_en
                   : row.portrait_note_ru) || '';
             return (
-              <li key={row.id}>
+              <li key={row.id} className="min-w-0">
                 <Link
                   to={`/heroes/${row.slug}`}
                   className="group block h-full glass glass-card rounded-2xl border overflow-hidden hover:border-theme-gold/50 transition-[border-color]"
@@ -389,7 +389,7 @@ export const HeroesPage: React.FC = () => {
                   )}
                 </div>
                 <div className="p-5">
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-theme-textMuted mb-2">
+                  <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-theme-textMuted mb-2">
                     <ScrollText size={12} aria-hidden="true" />
                     <span className="truncate">{heroCategoryLabel(row.category || 'other', language)}</span>
                   </div>

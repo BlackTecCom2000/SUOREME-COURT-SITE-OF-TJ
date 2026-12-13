@@ -2,10 +2,14 @@
    All selectors are `elib-*` prefixed to avoid collisions. */
 
 .elib {
-  height: 100dvh;
+  /* v2.98.1: the page scrolls like every other route. The old hard shell
+     (height:100dvh + overflow:hidden) plus `calc(100dvh - 112px)` on the body
+     clipped the bottom of the catalog at any viewport wider than 900px: at
+     1024x768 the list ended 210px below the screen with no way to reach it. */
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   background: var(--bg-primary);
   color: var(--text-primary);
 }
@@ -226,13 +230,23 @@
 
 /* ── Body: sidebar + reader ──────────────────────────── */
 .elib-body {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   display: flex;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
   max-width: 1680px;
   width: 100%;
   margin: 0 auto;
+}
+
+/* The diamond catalog was a fixed-height scroll pane inside the shell. Now
+   that the document scrolls, it grows with its books instead of nesting a
+   second scrollbar and hiding the last rows. */
+.elib .codepen-catalog {
+  height: auto;
+  overflow: visible;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .elib-mobilepick {

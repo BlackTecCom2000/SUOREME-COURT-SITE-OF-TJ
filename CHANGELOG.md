@@ -23,6 +23,25 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.98.1 - Scrollable pages and 320px overflow fix
+- Released: 2026-12-13 21:59
+- Previous: v2.98.0
+- The electronic library (`/library`) was locked to `100dvh` with
+  `overflow:hidden`, while its body was given `calc(100dvh - 112px)`. The
+  statistics strip pushed the real body start to ~322px, so at 1024x768 the
+  catalog ended 210px below the screen and the last rows of books could not
+  be reached at any scroll position. The catalogue is now part of the normal
+  document flow: every viewport scrolls to its end, the book grid shows all
+  titles, and there is no second nested scrollbar.
+- The library gained the missing `h1` (screen-reader only) and its back link
+  now includes the visible `SUD.TJ` text in its accessible name.
+- Heroes archive: a nowrap category label forced the card grid to 307px at
+  320px viewports, producing a 3px horizontal overflow; the grid item and the
+  label row now shrink and truncate instead.
+- Checked all 19 public routes at 320, 768, 1024, 1366 and 1920px: final
+  scroll position reaches the document end on every one, `overflowX 0`.
+- QA: `tsc 0`, client and server builds, axe 0 on `/library` at 1366/390/320,
+  smoke 200 on 11 routes.
 ## v2.98.0 - Blind mode and full-page accessibility audit
 - Released: 2026-12-13 20:05
 - Previous: v2.97.1
