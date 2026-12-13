@@ -33,17 +33,19 @@ interface SiteSection {
 
 // Default order matching original homepage
 const DEFAULT_SECTIONS: Array<{ key: string; order: number }> = [
-  { key: 'judicial_info', order: 0 },
-  { key: 'quick_actions', order: 1 },
-  { key: 'case_search', order: 2 },
-  { key: 'my_cases', order: 3 },
-  { key: 'mission', order: 4 },
-  { key: 'digital_justice', order: 5 },
-  { key: 'courts', order: 6 },
-  { key: 'court_services', order: 7 },
-  { key: 'library', order: 8 },
-  { key: 'hero', order: 9 },
-  { key: 'contacts', order: 10 },
+  // Contacts lead the page; the presidential section follows immediately so the
+  // president keeps his place right at the top. The rest keeps the original flow.
+  { key: 'contacts', order: 0 },
+  { key: 'judicial_info', order: 1 },
+  { key: 'quick_actions', order: 2 },
+  { key: 'case_search', order: 3 },
+  { key: 'my_cases', order: 4 },
+  { key: 'mission', order: 5 },
+  { key: 'digital_justice', order: 6 },
+  { key: 'courts', order: 7 },
+  { key: 'court_services', order: 8 },
+  { key: 'library', order: 9 },
+  { key: 'hero', order: 10 },
   { key: 'heroes', order: 11 },
 ];
 

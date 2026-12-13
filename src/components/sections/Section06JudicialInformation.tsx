@@ -66,8 +66,8 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
             {/* Header pod */}
             <div className="lg:col-span-8 xl:col-span-9 liquid-glass-title-pod p-6 sm:p-8 md:p-10">
               <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-                <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
-                <span className="text-theme-textMuted">[ 001 / 008 ]</span>
+                <span className="tracking-widest text-theme-gold font-semibold">( 02 )</span>
+                <span className="text-theme-textMuted">[ 002 / 008 ]</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
                 <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                   {t('acts.badge')}

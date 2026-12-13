@@ -35,8 +35,8 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
         <Reveal delay={100}>
           <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-              <span className="tracking-widest text-theme-gold font-semibold">( 07 )</span>
-              <span className="text-theme-textMuted">[ 007 / 008 ]</span>
+              <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
+              <span className="text-theme-textMuted">[ 001 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                 {t('contacts.badge')}
@@ -65,7 +65,9 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
             <Reveal delay={200}>
               <div className="p-6 content-card flex flex-col justify-between h-full">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  {/* Stacked on phones: the title and the city label used to
+                      collide on one row at 390px. They sit side by side from sm. */}
+                  <div className="flex flex-col gap-1 mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <span className="font-mono text-xs text-theme-gold uppercase tracking-wider font-semibold flex items-center gap-2">
                       <MapPin size={16} />
                       <span>{t('contacts.headquarterTitle')}</span>

@@ -23,6 +23,19 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.96.0 - Even hero cards and contacts first
+- Released: 2026-12-13 18:11
+- Previous: v2.95.1
+- The three trust cards and the bottom pill now sit in the same site container
+  as the hero grid, so every card shares one left and right edge at 320–1920px.
+- The hero's two big cards end on the same line: the process card stretches to
+  the text card's height and its chain centres in the spare space.
+- Contacts lead the page, the presidential section follows right after; the
+  chapter ladder was renumbered 01–08 and the headquarters header no longer
+  collides with the city label on phones.
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.95.1 - Mobile menu close, heroes caption and president portrait
 - Released: 2026-12-13 17:43
 - Previous: v2.95.0

@@ -118,7 +118,7 @@ export const InteractiveProcessFlow: React.FC = () => {
 
   return (
     <div 
-      className="relative glass glass-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
+      className="relative flex h-full flex-col glass glass-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
@@ -159,7 +159,10 @@ export const InteractiveProcessFlow: React.FC = () => {
       </div>
 
       {/* Step Buttons Chain */}
-      <div className="grid grid-cols-5 gap-1.5 sm:gap-2 mb-6 relative">
+      {/* `flex-1 content-center`: in the stretched hero column the chain takes the
+          spare height and stays centred, so the card is not a short panel in a
+          tall glass frame. */}
+      <div className="grid grid-cols-5 gap-1.5 sm:gap-2 mb-6 relative flex-1 content-center">
         {steps.map((step, idx) => {
           const Icon = step.icon;
           const isActive = idx === activeStep;

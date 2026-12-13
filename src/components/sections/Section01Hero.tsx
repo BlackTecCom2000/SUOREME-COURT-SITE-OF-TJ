@@ -40,8 +40,8 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
         <Reveal delay={100}>
           <div className="flex items-center justify-between font-mono text-theme-textSec text-xs">
             <div className="flex items-center gap-3">
-              <span className="tracking-widest text-theme-gold font-semibold">( 06 )</span>
-              <span className="text-theme-textMuted">[ 006 / 008 ]</span>
+              <span className="tracking-widest text-theme-gold font-semibold">( 07 )</span>
+              <span className="text-theme-textMuted">[ 007 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                 {language === 'tj' ? 'ПЛАТФОРМАИ РАҚАМИИ АДОЛАТИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE PLATFORM' : 'ЦИФРОВАЯ СУДЕБНАЯ ПЛАТФОРМА'}
@@ -61,7 +61,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
 
       {/* Main Split Grid: Left Authority & CTA + Right Live Process Visualizer */}
       <div className="px-4 sm:px-8 md:px-12 site-container my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 lg:items-stretch">
           
           {/* LEFT: Institutional Authority & Direct Primary CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
@@ -194,9 +194,11 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
             </Reveal>
           </div>
 
-          {/* RIGHT: Live Interactive Court Process Visualizer */}
-          <div className="lg:col-span-6">
-            <Reveal delay={200}>
+          {/* RIGHT: Live Interactive Court Process Visualizer.
+              The column stretches to the left column's height so the two big
+              cards end on the same line instead of a tall card beside a short one. */}
+          <div className="lg:col-span-6 flex flex-col">
+            <Reveal delay={200} className="flex h-full w-full flex-col">
               <InteractiveProcessFlow />
             </Reveal>
           </div>
@@ -204,9 +206,11 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
         </div>
       </div>
 
-      {/* Hero advantage cards — three trust signals under the counters */}
-      <Reveal delay={520}>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+      {/* Hero advantage cards — three trust signals under the counters.
+          They used to sit outside the site container, so the row ran from edge
+          to edge while every other block was inset. Same container, same edges. */}
+      <Reveal delay={520} className="px-4 sm:px-8 md:px-12 site-container mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             {
               icon: ShieldCheck,
@@ -235,17 +239,19 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
         </div>
       </Reveal>
 
-      {/* Bottom Scroll Down trigger — glass pill */}
-      <div className="px-5 sm:px-8 md:px-12 max-w-7xl mx-auto w-full mt-8 flex justify-between items-center text-xs font-mono text-theme-textMuted glass glass-card rounded-full px-5 sm:px-6 py-2.5">
-        <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
-        <button
-          type="button"
-          onClick={onScrollNext}
-          className="tap-target flex items-center gap-1.5 text-theme-textSec hover:text-theme-gold transition-colors"
-        >
-          <span>{language === 'tj' ? 'Ба пеш' : language === 'en' ? 'Explore' : 'Исследовать'}</span>
-          <ArrowDown size={13} className={`text-theme-gold ${motionOff ? '' : 'animate-bounce'}`} />
-        </button>
+      {/* Bottom Scroll Down trigger — glass pill, same edges as the grid */}
+      <div className="px-4 sm:px-8 md:px-12 site-container mt-8">
+        <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted glass glass-card rounded-full px-5 sm:px-6 py-2.5">
+          <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
+          <button
+            type="button"
+            onClick={onScrollNext}
+            className="tap-target flex items-center gap-1.5 text-theme-textSec hover:text-theme-gold transition-colors"
+          >
+            <span>{language === 'tj' ? 'Ба пеш' : language === 'en' ? 'Explore' : 'Исследовать'}</span>
+            <ArrowDown size={13} className={`text-theme-gold ${motionOff ? '' : 'animate-bounce'}`} />
+          </button>
+        </div>
       </div>
       </div>
     </section>

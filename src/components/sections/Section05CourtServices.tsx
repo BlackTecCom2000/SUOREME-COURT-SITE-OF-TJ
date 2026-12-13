@@ -98,8 +98,8 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         <Reveal delay={100}>
           <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 mb-12">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-              <span className="tracking-widest text-theme-gold font-semibold">( 05 )</span>
-              <span className="text-theme-textMuted">[ 005 / 008 ]</span>
+              <span className="tracking-widest text-theme-gold font-semibold">( 06 )</span>
+              <span className="text-theme-textMuted">[ 006 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-cyan-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
               <span className="text-2xs text-theme-textMuted tracking-wider uppercase hidden sm:inline">
                 {t('eservices.badge')}
