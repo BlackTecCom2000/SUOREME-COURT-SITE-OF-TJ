@@ -111,7 +111,16 @@ const langBlock = (row: HeroRow, lang: 'tj' | 'ru' | 'en', years: string): HeroL
 /** DB row → the shape the showcase component renders. */
 export const normalizeHero = (row: HeroRow): Hero => {
   const years = yearsOf(row);
-  const showcase = FALLBACK_HEROES.find((hero) => hero.id === row.slug)?.showcase;
+  // Resolve known identities from their names as well as the CMS slug. This
+  // prevents a stale or misassigned slug from putting Ayni's portrait on
+  // Bobojon Gafurov's slide (or the reverse).
+  const name = `${text(row.name_ru)} ${text(row.name_tj)} ${text(row.name_en)}`.toLocaleLowerCase();
+  const namedFallback = name.includes('гафур') || name.includes('gafurov')
+    ? FALLBACK_HEROES.find((hero) => hero.id === 'gafurov')
+    : name.includes('айни') || name.includes('айнӣ') || name.includes('ayni')
+      ? FALLBACK_HEROES.find((hero) => hero.id === 'ayni')
+      : undefined;
+  const showcase = (namedFallback ?? FALLBACK_HEROES.find((hero) => hero.id === row.slug))?.showcase;
   return {
     id: row.slug,
     portrait: text(row.portrait_url) || `/images/heroes/${row.slug}.jpg`,
