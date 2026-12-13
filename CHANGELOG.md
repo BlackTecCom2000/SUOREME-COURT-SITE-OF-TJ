@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.91.0 - Improve heroes archive resilience and discovery
+- Released: 2026-12-13 14:29
+- Previous: v2.90.2
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.90.2 - Gafurov portrait looking at camera
 - Released: 2026-12-13 14:18
 - Previous: v2.90.1

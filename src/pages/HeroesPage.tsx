@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Landmark, Search, ScrollText, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Landmark, Search, ScrollText, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { HeroImage } from '../components/HeroImage';
 import { HERO_CATEGORIES, heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
+import { HEROES } from '../data/heroes';
 import { Reveal } from '../components/Reveal';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
@@ -29,6 +30,34 @@ const yearsOf = (row: HeroRow) => {
   if (b && d) return `${b[1]} – ${d[1]}`;
   return b ? b[1] : '';
 };
+
+const fallbackRows: HeroRow[] = HEROES.map((hero, index) => {
+  const [birth, death] = hero.ru.years.split(/\s*[–—-]\s*/);
+  const category = hero.id === 'ayni' || hero.id === 'tursunzoda' ? 'writer'
+    : hero.id === 'gafurov' ? 'scientist' : 'statesman';
+  return {
+    id: index + 1,
+    slug: hero.id,
+    name_ru: hero.ru.name,
+    name_tj: hero.tj.name,
+    name_en: hero.en.name,
+    profession_ru: hero.ru.title,
+    profession_tj: hero.tj.title,
+    profession_en: hero.en.title,
+    category,
+    is_official_hero: 1,
+    birth_date: birth || null,
+    death_date: death || null,
+    bio_ru: hero.ru.bio.join('\n\n'),
+    bio_tj: hero.tj.bio.join('\n\n'),
+    bio_en: hero.en.bio.join('\n\n'),
+    hero_decree_ru: hero.ru.decree,
+    hero_decree_tj: hero.tj.decree,
+    hero_decree_en: hero.en.decree,
+    portrait_url: hero.portrait,
+    confidence: 'verified',
+  };
+});
 
 /**
  * Қаҳрамонони Тоҷикистон — the archive of historical personalities.
@@ -54,12 +83,16 @@ export const HeroesPage: React.FC = () => {
   const [officialOnly, setOfficialOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [usingFallback, setUsingFallback] = useState(false);
 
   useEffect(() => {
     fetch('/api/heroes/categories')
-      .then((r) => (r.ok ? r.json() : []))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('request failed'))))
       .then((c: CategoryCount[]) => setCounts(Array.isArray(c) ? c : []))
-      .catch(() => setCounts([]));
+      .catch(() => setCounts(HERO_CATEGORIES.filter((c) => c.id !== 'official-hero').map((c) => ({
+        category: c.id,
+        n: fallbackRows.filter((row) => row.category === c.id).length,
+      }))));
   }, []);
 
   useEffect(() => {
@@ -75,11 +108,14 @@ export const HeroesPage: React.FC = () => {
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('request failed'))))
         .then((data: HeroRow[]) => {
           setRows(Array.isArray(data) ? data : []);
+          setUsingFallback(false);
           setLoading(false);
         })
         .catch((e) => {
           if (e?.name === 'AbortError') return;
-          setError(L(language, 'Маълумот бор карда нашуд', 'Не удалось загрузить данные', 'Could not load the data'));
+          setRows(fallbackRows);
+          setUsingFallback(true);
+          setError(L(language, 'Нусхаи маҳаллӣ нишон дода мешавад.', 'Показана сохранённая версия каталога.', 'Showing the saved catalog.'));
           setLoading(false);
         });
     }, q ? 250 : 0);
@@ -90,6 +126,18 @@ export const HeroesPage: React.FC = () => {
   }, [category, officialOnly, q, language]);
 
   const total = useMemo(() => counts.reduce((acc, c) => acc + (c.n || 0), 0), [counts]);
+  const visibleRows = useMemo(() => {
+    if (!usingFallback) return rows;
+    const term = q.trim().toLocaleLowerCase();
+    return rows.filter((row) => {
+      if (category && row.category !== category) return false;
+      if (officialOnly && !row.is_official_hero) return false;
+      if (!term || term.length < 2) return true;
+      const haystack = [row.name_ru, row.name_tj, row.name_en, row.profession_ru, row.profession_tj,
+        row.profession_en, row.bio_ru, row.bio_tj, row.bio_en].filter(Boolean).join(' ').toLocaleLowerCase();
+      return haystack.includes(term);
+    });
+  }, [rows, usingFallback, category, officialOnly, q]);
 
   const heroBadge = L(language, 'Қаҳрамони Тоҷикистон', 'Герой Таджикистана', 'Hero of Tajikistan');
 
@@ -135,6 +183,8 @@ export const HeroesPage: React.FC = () => {
             />
             <input
               type="search"
+              name="hero-search"
+              autoComplete="off"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={L(
@@ -143,14 +193,14 @@ export const HeroesPage: React.FC = () => {
                 'Имя, профессия или достижения...',
                 'Name, profession or achievements...'
               )}
-              className="w-full h-11 pl-10 pr-10 rounded-xl bg-theme-surface/60 border border-theme-border text-sm text-theme-text placeholder:text-theme-textMuted focus:border-theme-gold/60 focus:outline-none"
+              className="w-full h-11 pl-10 pr-12 rounded-xl bg-theme-surface/60 border border-theme-border text-sm text-theme-text placeholder:text-theme-textMuted focus-visible:border-theme-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/50"
             />
             {q && (
               <button
                 type="button"
                 onClick={() => setQ('')}
                 aria-label={L(language, 'Тоза кардан', 'Очистить', 'Clear')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-theme-textMuted hover:text-theme-gold transition-colors"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-theme-textMuted hover:text-theme-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
               >
                 <X size={14} />
               </button>
@@ -226,7 +276,7 @@ export const HeroesPage: React.FC = () => {
         </Reveal>
       )}
 
-      {!loading && rows.length === 0 && (
+      {!loading && visibleRows.length === 0 && (
         <Reveal delay={400}>
           <div className="glass glass-card rounded-2xl border p-10 text-center">
             <Landmark size={26} className="mx-auto text-theme-gold mb-3" aria-hidden="true" />
@@ -238,6 +288,16 @@ export const HeroesPage: React.FC = () => {
                 'No entries in this base yet.'
               )}
             </p>
+            {(q || category || officialOnly) && (
+              <button
+                type="button"
+                onClick={() => { setQ(''); setCategory(''); setOfficialOnly(false); }}
+                className="tap-target mt-4 inline-flex items-center justify-center gap-2 rounded-lg px-4 text-sm text-theme-gold hover:bg-theme-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+              >
+                <X size={14} aria-hidden="true" />
+                {L(language, 'Пок кардан', 'Сбросить фильтры', 'Clear filters')}
+              </button>
+            )}
           </div>
         </Reveal>
       )}
@@ -263,8 +323,23 @@ export const HeroesPage: React.FC = () => {
       )}
 
       <Reveal delay={500}>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-h-[60vh] content-start">
-          {rows.map((row) => {
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4" aria-live="polite">
+          <p className="text-sm text-theme-textSec">
+            {L(language, 'Шахсиятҳо', 'Личности', 'People')}: <span className="font-mono tabular-nums text-theme-gold">{visibleRows.length}</span>
+          </p>
+          {(q || category || officialOnly) && (
+            <button
+              type="button"
+              onClick={() => { setQ(''); setCategory(''); setOfficialOnly(false); }}
+              className="tap-target inline-flex items-center gap-2 rounded-lg px-3 text-sm text-theme-gold hover:bg-theme-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+            >
+              <X size={14} aria-hidden="true" />
+              {L(language, 'Пок кардан', 'Сбросить фильтры', 'Clear filters')}
+            </button>
+          )}
+        </div>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 content-start" aria-label={L(language, 'Герои Таджикистана', 'Герои Таджикистана', 'Heroes of Tajikistan')}>
+          {visibleRows.map((row) => {
             const name =
               (language === 'tj' ? row.name_tj : language === 'en' ? row.name_en : row.name_ru) || row.name_ru;
             const profession =
@@ -320,14 +395,25 @@ export const HeroesPage: React.FC = () => {
                     {name}
                   </h2>
                   {profession && <p className="text-sm text-theme-textSec mt-1.5 leading-snug">{profession}</p>}
+                  {(() => {
+                    const bio = language === 'tj' ? row.bio_tj : language === 'en' ? row.bio_en : row.bio_ru;
+                    const excerpt = (bio || '').replace(/\s+/g, ' ').trim();
+                    if (!excerpt) return null;
+                    const short = excerpt.length > 132 ? `${excerpt.slice(0, 129).replace(/\s+\S*$/, '')}…` : excerpt;
+                    return <p className="text-xs text-theme-textMuted mt-3 leading-relaxed line-clamp-3">{short}</p>;
+                  })()}
                   {years && (
                     <p className="font-mono text-xs text-theme-textMuted mt-2 tracking-[0.2em]">{years}</p>
                   )}
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-theme-gold">
+                    {L(language, 'Тарҷумаи ҳолро хондан', 'Читать биографию', 'Read biography')}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             </li>
           );
-        })}
+          })}
         </ul>
       </Reveal>
     </div>

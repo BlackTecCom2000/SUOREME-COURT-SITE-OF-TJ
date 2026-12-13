@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 /**
  * Archive images arrive in every aspect ratio: a 1940s photograph is portrait,
@@ -17,6 +17,7 @@ export function HeroImage({
   alt: string;
   className: string;
 }) {
+  const [failed, setFailed] = useState(false);
   const adapt = useCallback((el: HTMLImageElement | null) => {
     if (!el || !el.complete || !el.naturalWidth) return;
     if (el.naturalWidth > el.naturalHeight) {
@@ -25,17 +26,28 @@ export function HeroImage({
     }
   }, []);
 
+  if (failed) {
+    const initials = alt.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('');
+    return (
+      <div className={`${className} flex items-center justify-center bg-theme-bg/70`} role="img" aria-label={alt}>
+        <span className="font-serif text-4xl font-semibold text-theme-gold/80">{initials || '—'}</span>
+      </div>
+    );
+  }
+
   return (
     <img
       src={src}
       alt={alt}
+      width={800}
+      height={1000}
       loading="lazy"
       decoding="async"
       className={className}
       ref={adapt}
       onLoad={(e) => adapt(e.currentTarget)}
-      onError={(e) => {
-        (e.currentTarget as HTMLImageElement).style.display = 'none';
+      onError={() => {
+        setFailed(true);
       }}
     />
   );

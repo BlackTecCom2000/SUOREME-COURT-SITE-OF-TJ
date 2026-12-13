@@ -7,6 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import { HeroImage } from '../components/HeroImage';
 import { heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
+import { HEROES } from '../data/heroes';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
   language === 'tj' ? tj : language === 'en' ? en : ru;
@@ -76,7 +77,36 @@ export const HeroProfilePage: React.FC = () => {
       })
       .catch(() => {
         if (cancelled) return;
-        setMissing(true);
+        const fallback = HEROES.find((item) => item.id === slug);
+        if (fallback) {
+          const [birth, death] = fallback.ru.years.split(/\s*[–—-]\s*/);
+          const category = fallback.id === 'ayni' || fallback.id === 'tursunzoda' ? 'writer'
+            : fallback.id === 'gafurov' ? 'scientist' : 'statesman';
+          setHero({
+            id: 0,
+            slug: fallback.id,
+            name_ru: fallback.ru.name,
+            name_tj: fallback.tj.name,
+            name_en: fallback.en.name,
+            profession_ru: fallback.ru.title,
+            profession_tj: fallback.tj.title,
+            profession_en: fallback.en.title,
+            category,
+            is_official_hero: 1,
+            birth_date: birth || null,
+            death_date: death || null,
+            portrait_url: fallback.portrait,
+            bio_ru: fallback.ru.bio.join('\n\n'),
+            bio_tj: fallback.tj.bio.join('\n\n'),
+            bio_en: fallback.en.bio.join('\n\n'),
+            hero_decree_ru: fallback.ru.decree,
+            hero_decree_tj: fallback.tj.decree,
+            hero_decree_en: fallback.en.decree,
+            confidence: 'verified',
+          });
+        } else {
+          setMissing(true);
+        }
         setLoading(false);
       });
     return () => {
