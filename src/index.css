@@ -1189,16 +1189,17 @@ html.is-morphing-theme ::view-transition-new(root) {
     .heroes-arrow { background: rgb(12 27 44 / 0.94); }
   }
   @media (max-width: 639px) {
-    .heroes-showcase { aspect-ratio: auto; min-height: 700px; }
+    .heroes-showcase { aspect-ratio: 3 / 4; min-height: 0; max-height: 680px; }
     .heroes-scrim {
-      background: linear-gradient(180deg, transparent 5%, rgb(10 24 40 / 0.12) 45%, rgb(10 24 40 / 0.75) 75%, rgb(10 24 40 / 0.96) 100%);
+      background: linear-gradient(180deg, transparent 22%, rgb(10 24 40 / 0.08) 42%, rgb(10 24 40 / 0.72) 72%, rgb(10 24 40 / 0.96) 100%);
     }
     .heroes-portrait {
-      object-position: 72% center;
+      object-position: center;
     }
-    .heroes-copy { top: auto; bottom: 92px; }
-    .heroes-copy-panel { padding: 20px; }
-    .heroes-controls { left: 12px; right: 12px; bottom: 12px; justify-content: flex-end; gap: 10px; }
+    .heroes-copy { top: auto; bottom: 64px; left: 12px; right: 12px; }
+    .heroes-copy-panel { padding: 16px; }
+    .heroes-copy-panel h3 { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+    .heroes-controls { left: 8px; right: 8px; bottom: 8px; justify-content: flex-end; gap: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .heroes-slide { transition: none !important; }

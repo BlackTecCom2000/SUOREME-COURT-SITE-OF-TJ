@@ -343,7 +343,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="font-display text-xs sm:text-sm font-semibold text-theme-text leading-tight group-hover:text-theme-gold transition-colors line-clamp-2">
                 {t('nav.title')}
               </div>
-              <div className="u-meta leading-none mt-1 line-clamp-1">
+              <div className="u-meta leading-none mt-1 line-clamp-1 hidden sm:block">
                 {t('nav.subtitle')}
               </div>
             </div>

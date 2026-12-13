@@ -8,7 +8,7 @@ interface TopCourtNavigationProps {
 }
 
 const cardBase =
-  'relative rounded-[18px] glass glass-card border p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2 transition-[transform,border-color,box-shadow] duration-200 min-h-[118px] judmap-card-enter sheen press-tactile overflow-hidden';
+  'relative rounded-[18px] glass glass-card border p-3 sm:p-5 flex flex-row items-center justify-start text-left gap-3 sm:flex-col sm:items-center sm:justify-center sm:text-center sm:gap-2 transition-[transform,border-color,box-shadow] duration-200 min-h-[88px] sm:min-h-[118px] judmap-card-enter sheen press-tactile overflow-hidden';
 
 export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
   onSelectSupreme,
@@ -65,11 +65,13 @@ export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
         <span className="p-2 rounded-full border border-[var(--jm-cyan)]/40 bg-[var(--jm-cyan)]/10 text-[var(--jm-cyan)]">
           <Landmark size={17} strokeWidth={1.75} />
         </span>
-        <span className="font-bold text-[13px] sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
-          {strings.constitutional.title}
-        </span>
-        <span className="font-mono text-2xs tracking-[0.08em] uppercase text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors leading-snug">
-          {strings.constitutional.sub}
+        <span className="min-w-0 sm:block">
+          <span className="block font-bold text-[13px] sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
+            {strings.constitutional.title}
+          </span>
+          <span className="block font-mono text-2xs tracking-[0.08em] uppercase text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors leading-snug mt-1">
+            {strings.constitutional.sub}
+          </span>
         </span>
         <ExternalLink size={11} className="absolute top-2.5 right-2.5 text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors" />
       </a>
@@ -88,14 +90,16 @@ export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
           src={`/emblems/emblem-${language}.png`}
           alt=""
           aria-hidden="true"
-          className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(232,199,106,0.5)]"
+          className="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-[0_0_10px_rgba(232,199,106,0.5)] shrink-0"
           loading="lazy"
         />
-        <span className="font-bold text-[15px] sm:text-base tracking-[0.08em] uppercase text-[var(--jm-text)] leading-snug">
-          {strings.supreme.title}
-        </span>
-        <span className="font-mono text-2xs tracking-[0.14em] uppercase text-[var(--jm-gold)] leading-snug">
-          {strings.supreme.sub}
+        <span className="min-w-0 sm:block">
+          <span className="block font-bold text-[15px] sm:text-base tracking-[0.08em] uppercase text-[var(--jm-text)] leading-snug">
+            {strings.supreme.title}
+          </span>
+          <span className="block font-mono text-2xs tracking-[0.14em] uppercase text-[var(--jm-gold)] leading-snug mt-1">
+            {strings.supreme.sub}
+          </span>
         </span>
       </button>
 
@@ -110,11 +114,13 @@ export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
         <span className="p-2 rounded-full border border-[var(--jm-cyan)]/40 bg-[var(--jm-cyan)]/10 text-[var(--jm-cyan)]">
           <TrendingUp size={17} strokeWidth={1.75} />
         </span>
-        <span className="font-bold text-[13px] sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
-          {strings.economic.title}
-        </span>
-        <span className="font-mono text-2xs tracking-[0.08em] uppercase text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors leading-snug">
-          {strings.economic.sub}
+        <span className="min-w-0 sm:block">
+          <span className="block font-bold text-[13px] sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
+            {strings.economic.title}
+          </span>
+          <span className="block font-mono text-2xs tracking-[0.08em] uppercase text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors leading-snug mt-1">
+            {strings.economic.sub}
+          </span>
         </span>
         <ExternalLink size={11} className="absolute top-2.5 right-2.5 text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors" />
       </a>

@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.93.4 - Fix mobile layouts and hero media
+- Released: 2026-12-13 16:38
+- Previous: v2.93.3
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.93.3 - Use homepage portraits in hero archive
 - Released: 2026-12-13 15:44
 - Previous: v2.93.2

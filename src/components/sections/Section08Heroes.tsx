@@ -5,6 +5,7 @@ import { Reveal } from '../Reveal';
 import { useHeroes } from '../../hooks/useHeroes';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
+import { heroPortraitFor } from '../../data/heroPortraits';
 
 const AUTOPLAY_MS = 9000;
 const SWIPE_PX = 50;
@@ -89,7 +90,7 @@ export const Section08Heroes: React.FC = () => {
         {/* Showcase window */}
         <Reveal delay={200}>
           <div
-            className="heroes-showcase relative rounded-[24px] overflow-hidden border border-theme-border aspect-video min-h-[540px] sm:min-h-[500px] lg:min-h-[560px] flex flex-col"
+            className="heroes-showcase relative rounded-[24px] overflow-hidden border border-theme-border aspect-[3/4] sm:aspect-video min-h-0 sm:min-h-[500px] lg:min-h-[560px] flex flex-col"
             onTouchStart={(e) => {
               touchX.current = e.touches[0].clientX;
             }}
@@ -104,6 +105,7 @@ export const Section08Heroes: React.FC = () => {
               const L = hero[language];
               const active = i === index;
               const [first, ...rest] = L.name.split(' ');
+              const mobilePortrait = heroPortraitFor(hero.id, [L.name])?.src;
               return (
                 <article
                   key={hero.id}
@@ -119,22 +121,20 @@ export const Section08Heroes: React.FC = () => {
                 >
                   {/* A quiet architectural backdrop keeps attention on the person. */}
                   <div className="absolute inset-0 bg-[#17283c]" aria-hidden="true" />
-                  <img
-                    src={hero.showcase || hero.portrait}
-                    alt=""
-                    aria-hidden="true"
-                    /* Load the active hero immediately; defer hidden slides. */
-                    loading={active ? 'eager' : 'lazy'}
-                    onLoad={() => setPhotoOk((p) => ({ ...p, [hero.id]: true }))}
-                    onError={() => setPhotoOk((p) => ({ ...p, [hero.id]: false }))}
-                    /* The generated showcase image uses the stage's wide
-                       format, so cover keeps its composition edge to edge. */
-                    className="heroes-portrait absolute inset-0 h-full w-full object-cover"
-                    /* Hide on error but never unmount: a portrait removed
-                       from the DOM could not recover from a transient
-                       failure (origin restart, tunnel drop). */
-                    style={{ opacity: photoOk[hero.id] === false ? 0 : 1, transition: 'opacity 0.8s ease' }}
-                  />
+                  <picture className="absolute inset-0 block h-full w-full">
+                    {mobilePortrait && <source media="(max-width: 639px)" srcSet={mobilePortrait} type="image/webp" />}
+                    <img
+                      src={hero.showcase || hero.portrait}
+                      alt=""
+                      aria-hidden="true"
+                      /* Load the active hero immediately; defer hidden slides. */
+                      loading={active ? 'eager' : 'lazy'}
+                      onLoad={() => setPhotoOk((p) => ({ ...p, [hero.id]: true }))}
+                      onError={() => setPhotoOk((p) => ({ ...p, [hero.id]: false }))}
+                      className="heroes-portrait absolute inset-0 h-full w-full object-cover"
+                      style={{ opacity: photoOk[hero.id] === false ? 0 : 1, transition: 'opacity 0.8s ease' }}
+                    />
+                  </picture>
                   {/* Fallback monogram while the portrait file is missing */}
                   {photoOk[hero.id] === false && (
                     <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
@@ -154,12 +154,12 @@ export const Section08Heroes: React.FC = () => {
                   <div className="heroes-copy absolute z-[2] left-4 right-4 top-4 sm:left-8 sm:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[min(58%,43rem)] lg:left-12">
                     <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-6 sm:p-9 lg:p-12">
                       <div className="w-12 h-0.5 bg-theme-gold mb-4 sm:mb-6" aria-hidden="true" />
-                      <h3 className="font-serif font-medium leading-[1.02] tracking-tight text-4xl sm:text-5xl lg:text-7xl">
+                      <h3 className="font-serif font-medium leading-[1.02] tracking-tight text-3xl sm:text-5xl lg:text-7xl">
                         <span className="text-white">{first}</span>{' '}
                         <span className="text-theme-gold">{rest.join(' ')}</span>
                       </h3>
-                      <p className="text-white/90 text-base sm:text-lg lg:text-xl leading-relaxed font-medium mt-4 sm:mt-6">{L.title}</p>
-                      {L.years && <p className="font-mono text-sm sm:text-base text-white/70 mt-3 tracking-[0.16em]">{L.years}</p>}
+                      <p className="text-white/90 text-sm sm:text-lg lg:text-xl leading-relaxed font-medium mt-3 sm:mt-6">{L.title}</p>
+                      {L.years && <p className="font-mono text-xs sm:text-base text-white/70 mt-2 sm:mt-3 tracking-[0.16em]">{L.years}</p>}
                     </div>
                   </div>
 

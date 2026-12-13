@@ -3,6 +3,7 @@ import { regionAccent } from './regionAccent';
 
 interface DigitalConnectorNetworkProps {
   activeRegionId?: string | null;
+  language?: 'ru' | 'tj' | 'en';
 }
 
 const BRANCHES = [
@@ -12,12 +13,16 @@ const BRANCHES = [
   { id: 'dushanbe_rrp', x: 1050 },
 ];
 
-const MOBILE_STUBS = [80, 140, 200, 260];
-
 export const DigitalConnectorNetwork: React.FC<DigitalConnectorNetworkProps> = ({
   activeRegionId = null,
+  language = 'ru',
 }) => {
   const dim = (id: string) => (activeRegionId && activeRegionId !== id ? 0.28 : 1);
+  const regionLabels = language === 'tj'
+    ? ['ВМКБ', 'Хатлон', 'Суғд', 'Душанбе + НТҶ']
+    : language === 'en'
+      ? ['GBAO', 'Khatlon', 'Sughd', 'Dushanbe + RRP']
+      : ['ВМКБ', 'Хатлон', 'Согд', 'Душанбе + РРП'];
 
   return (
     <div className="w-full select-none" aria-hidden="true">
@@ -59,17 +64,19 @@ export const DigitalConnectorNetwork: React.FC<DigitalConnectorNetworkProps> = (
       </svg>
 
       {/* Mobile: simplified vertical digital tree */}
-      <svg viewBox="0 0 400 300" className="md:hidden w-full h-[240px] overflow-visible" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox="0 0 400 220" className="md:hidden w-full h-[190px] overflow-visible" preserveAspectRatio="xMidYMid meet">
         <line x1="200" y1="0" x2="200" y2="30" stroke="var(--jm-gold)" strokeWidth="3" strokeLinecap="round" opacity="0.9" />
         <rect x="194" y="30" width="12" height="12" rx="2" fill="var(--jm-gold)" />
-        <line x1="200" y1="42" x2="200" y2="286" stroke="var(--jm-gold)" strokeWidth="1.5" opacity="0.4" />
-        {MOBILE_STUBS.map((y, i) => {
+        <line x1="200" y1="42" x2="200" y2="210" stroke="var(--jm-gold)" strokeWidth="1.5" opacity="0.4" />
+        {[48, 94, 140, 186].map((y, i) => {
           const id = BRANCHES[i].id;
           const color = regionAccent(id);
+          const left = i % 2 === 0;
           return (
             <g key={id} opacity={dim(id)} style={{ transition: 'opacity 0.3s ease' }}>
-              <line x1="200" y1={y} x2={i % 2 === 0 ? 150 : 250} y2={y} stroke={color} strokeWidth="2.5" strokeDasharray="5 4" opacity="1" className="jm-flow" />
-              <rect x={(i % 2 === 0 ? 150 : 250) - 4} y={y - 4} width="8" height="8" rx="1.5" fill={color} />
+              <line x1="200" y1={y} x2={left ? 150 : 250} y2={y} stroke={color} strokeWidth="2.5" strokeDasharray="5 4" opacity="1" className="jm-flow" />
+              <rect x={(left ? 150 : 250) - 4} y={y - 4} width="8" height="8" rx="1.5" fill={color} />
+              <text x={left ? 138 : 262} y={y + 4} textAnchor={left ? 'end' : 'start'} fill="var(--jm-muted)" fontSize="11" fontFamily="var(--font-mono)">{regionLabels[i]}</text>
             </g>
           );
         })}
