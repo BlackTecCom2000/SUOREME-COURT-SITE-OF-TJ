@@ -1854,11 +1854,11 @@ html[data-a11y="true"] .content-card::before {
      collapsed into a dark slab no matter how translucent the material was.
 
      This layer sits above the photograph and below the content: it keeps the
-     top of the viewport clear so the building and the live clouds stay crisp
-     in the hero, then dissolves the image into a calm, softly coloured field
-     towards the bottom where the reading content lives. The two large radial
-     washes give the frosted panels something colourful to refract, which is
-     exactly what turns a grey rectangle into glass. */
+     top of the viewport clear so the building stays crisp in the hero, then
+     gently settles the image towards the bottom where the reading content
+     lives. The two large radial washes give the frosted panels something
+     colourful to refract, which is exactly what turns a grey rectangle into
+     glass. */
   /* Scoped to the dark theme on purpose. The day photograph is already bright
      and well balanced; a field on top of it measurably drained the sky to a
      dull slate, so light mode gets the photograph untouched. Verified by
@@ -1881,13 +1881,18 @@ html[data-a11y="true"] .content-card::before {
       ),
       var(--theme-field-gradient, none),
       radial-gradient(120% 55% at 50% -6%, var(--field-wash-top) 0%, transparent 58%),
+      /* The photograph is shown whole (the static background has no masked
+         sky), so the dissolve only settles the busy lower half instead of
+         painting the night sky out. At the old 62/88/100% strengths it buried
+         the illuminated facade completely - the architecture has to stay
+         visible. */
       linear-gradient(
         180deg,
         transparent 0%,
-        color-mix(in srgb, var(--field-base) 12%, transparent) 16%,
-        color-mix(in srgb, var(--field-base) 62%, transparent) 42%,
-        color-mix(in srgb, var(--field-base) 88%, transparent) 68%,
-        var(--field-base-deep) 100%
+        color-mix(in srgb, var(--field-base) 16%, transparent) 26%,
+        color-mix(in srgb, var(--field-base) 44%, transparent) 58%,
+        color-mix(in srgb, var(--field-base) 72%, transparent) 82%,
+        color-mix(in srgb, var(--field-base-deep) 92%, transparent) 100%
       );
   }
 
@@ -2102,9 +2107,9 @@ html[data-a11y="true"] .content-card::before {
 }
 
 /* ---------------------------------------------------------------------------
-   STABLE GLOBAL BACKGROUND
-   The whole stack (sky, photographs, haze, vignette, grade) lives in one fixed
-   layer. Two details matter for phones:
+   STATIC GLOBAL BACKGROUND
+   The whole stack (photographs, field, haze, vignette) lives in one fixed
+   layer and never moves. Two details matter for phones:
 
    1. Height is `lvh`, not `inset: 0`. A fixed box with `inset: 0` follows the
       layout viewport, and on Chrome/Safari Android the layout viewport grows
@@ -2135,40 +2140,19 @@ html[data-a11y="true"] .content-card::before {
   inset: 0;
   width: 100%;
   height: 100%;
-  /* Slightly above centre: the building stays in frame as the plate grows. */
-  transform-origin: 50% 42%;
   /* Configurable from Design → Background. Affordable on a desktop GPU, and
-     removed on touch devices further down. */
+     removed on touch devices further down. No transform is ever written: the
+     plate is static by design. */
   filter: blur(var(--bg-blur, 0px));
 }
 
-.global-background__grade {
-  opacity: 0;
-  will-change: opacity;
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgba(0, 0, 0, 0.6) 100%),
-    radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-/* The scroll-linked background is a desktop affordance. On touch it is a
-   static plate for three reasons:
-   - a per-frame scale/translate on a full-screen photograph is re-rastered by
-     the GPU while the compositor is already scrolling, which drops frames;
-   - the eased lag made the plate trail the finger and overshoot whenever the
-     direction changed, which is the "jerky" background people reported;
-   - the speed grade changes the brightness of the entire screen with scroll
-     velocity, and on a phone that reads as flicker.
+/* On touch the full-screen blur is pure cost and buys nothing.
    The film grain also loses its blend mode here: `mix-blend-mode: overlay` over
    a fixed full-screen layer forces the browser to composite the whole page per
    frame. */
 @media (pointer: coarse), (max-width: 768px) {
   .global-background__parallax {
     filter: none !important;
-    transform: none !important;
-  }
-
-  .global-background__grade {
-    display: none;
   }
 
   .bg-field::after {
@@ -2176,16 +2160,10 @@ html[data-a11y="true"] .content-card::before {
   }
 }
 
-/* Reduced motion gets the same static background as touch, independent of
-   what GlobalBackground's own media queries decide. */
+/* Reduced motion is already static; only the decorative grain blend changes. */
 @media (prefers-reduced-motion: reduce) {
   .global-background__parallax {
     filter: none !important;
-    transform: none !important;
-  }
-
-  .global-background__grade {
-    display: none;
   }
 
   .bg-field::after {

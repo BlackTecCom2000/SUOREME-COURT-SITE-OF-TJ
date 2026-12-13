@@ -23,6 +23,17 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.97.1 - Static background and mobile display controls
+- Released: 2026-12-13 18:49
+- Previous: v2.97.0
+- The global background is now a static plate: the WebGL clouds, scroll
+  parallax and scroll-velocity grade were removed, and the day photograph is
+  shown whole instead of being cut open for the live sky.
+- Theme and accessibility switches, previously `hidden sm:flex`, are now in the
+  mobile menu as two labelled 44px controls.
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.97.0 - News second, president beside contacts, smaller heroes card
 - Released: 2026-12-13 18:38
 - Previous: v2.96.0

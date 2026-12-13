@@ -431,6 +431,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onToggleContrast}
+            aria-pressed={isHighContrast}
             className={`hidden sm:flex tap-target p-1.5 rounded-xl border transition-colors items-center gap-1 shadow-xs ${
               isHighContrast
                 ? 'border-yellow-400 text-yellow-400 bg-black/60'
@@ -701,6 +702,38 @@ export const Navbar: React.FC<NavbarProps> = ({
                   );
                 })}
               </div>
+            </div>
+
+            {/* Display settings. The theme and accessibility switches used to
+                be `hidden sm:flex` in the top bar, so phones had no way to
+                reach either. Both live here as full-width 44px targets with
+                readable labels. */}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => revealToggle()}
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-theme-border bg-theme-surface/60 px-3 py-2 text-xs font-mono text-theme-textSec"
+              >
+                {isDark ? (
+                  <Sun size={15} className="text-amber-400" aria-hidden="true" />
+                ) : (
+                  <Moon size={15} className="text-indigo-600" aria-hidden="true" />
+                )}
+                <span>{isDark ? t('nav.themeLight') : t('nav.themeDark')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onToggleContrast}
+                aria-pressed={isHighContrast}
+                className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-mono ${
+                  isHighContrast
+                    ? 'border-yellow-400 bg-black/60 text-yellow-400'
+                    : 'border-theme-border bg-theme-surface/60 text-theme-textSec'
+                }`}
+              >
+                <Eye size={15} aria-hidden="true" />
+                <span>{t('nav.accessibility')}</span>
+              </button>
             </div>
 
             {/* Supreme Court Accordion Section */}
