@@ -199,16 +199,16 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
   };
 
   return (
-    <section id="case-search" className="relative py-12 sm:py-16 px-4 sm:px-8 md:px-12 site-container select-none">
-      <div className="glass glass-panel p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
+    <section id="case-search" className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none">
+      <div className="glass glass-panel p-5 sm:p-6 md:p-7 shadow-2xl relative overflow-hidden">
         
         {/* Subtle decorative glow */}
         <div className="absolute top-0 right-1/4 w-72 h-72 rounded-full bg-theme-gold/10 blur-3xl pointer-events-none" />
 
         {/* Section Header */}
         <Reveal delay={50}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-            <div className="liquid-glass-title-pod px-5 py-5 sm:px-6 sm:py-6 max-w-3xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+            <div className="liquid-glass-title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
               <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
                 <Search size={14} />
                 <span>

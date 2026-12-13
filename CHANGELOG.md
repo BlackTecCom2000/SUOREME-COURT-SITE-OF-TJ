@@ -23,6 +23,34 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.99.0 - Compact page scale
+- Released: 2026-12-13 22:19
+- Previous: v2.98.1
+- The homepage and every shared page were oversized: at 1366px a section
+  headline resolved to the 96px ceiling of `text-6xl`, so one headline was
+  taller than a phone screen and a single section filled the viewport. The
+  display steps are recapped (`6xl` 96→68px, `5xl` 72→56px, `4xl` 52→44px,
+  `3xl` 38→34px); mobile floors are unchanged, so small screens keep their
+  current size.
+- Spacing ladder tightened (section 96/64/48 → 64/48/36px, mobile
+  64→40px) and the card gap 24→20px. Nothing moves in the hierarchy:
+  sections still out-space cards, cards out-space their content.
+- Title pods `p-6 sm:p-8 md:p-10` → `p-5 sm:p-6 md:p-8`; section header
+  `mb-12` → `mb-8`; card paddings 24→20px; section-level `space-y-8/12`
+  → `6/8`.
+- Hero: min-height 85/92vh → 78/84vh, tighter top/bottom padding, shorter
+  CTAs and shortcut row.
+- Courts dashboard: internal `py-6 sm:py-8` → `py-4 sm:py-5`, cluster gap
+  and panel padding reduced, top-court cards 118→96px tall.
+- Footer: card padding 12→10px, map 138→112px, court list 150→132px,
+  ticker cards 64→52px, bottom bar 8→6px vertical padding.
+- Measured at 1366×768: document 15 787→13 680px (-13%), hero 1 338→1 040
+  (-22%), contacts 1 135→859 (-24%), services 1 412→1 232, heroes
+  1 452→1 283, footer 104→92. `overflowX 0` and full scroll reach at 320,
+  768, 1024, 1440 and 1920.
+- QA: `tsc 0`, client and server builds, axe 0 on the homepage at 1366 and
+  390, 16 secondary routes scroll and stay inside the viewport, smoke
+  200 on 11 routes.
 ## v2.98.1 - Scrollable pages and 320px overflow fix
 - Released: 2026-12-13 21:59
 - Previous: v2.98.0

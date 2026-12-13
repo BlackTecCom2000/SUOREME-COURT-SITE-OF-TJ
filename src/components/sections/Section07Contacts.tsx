@@ -48,12 +48,12 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
       className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
     >
 
-      <div className="site-container relative z-10 space-y-8">
+      <div className="site-container relative z-10 space-y-6">
         {/* Section header and the President share one row: the head of state
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-12">
-            <div className="lg:col-span-8 xl:col-span-9 liquid-glass-title-pod p-6 sm:p-8 md:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-8">
+            <div className="lg:col-span-8 xl:col-span-9 liquid-glass-title-pod p-5 sm:p-6 md:p-8">
               <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
                 <span className="tracking-widest text-theme-gold font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
@@ -129,12 +129,12 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
         </Reveal>
 
         {/* 2-Column Split: Headquarters Contacts & Personal Reception Schedule */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
           
           {/* Left: Official Headquarters Dossier */}
           <div className="lg:col-span-7">
             <Reveal delay={200}>
-              <div className="p-6 content-card flex flex-col justify-between h-full">
+              <div className="p-5 content-card flex flex-col justify-between h-full">
                 <div>
                   {/* Stacked on phones: the title and the city label used to
                       collide on one row at 390px. They sit side by side from sm. */}
@@ -204,7 +204,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
           {/* Right: Citizens Personal Reception Schedule */}
           <div className="lg:col-span-5">
             <Reveal delay={250}>
-              <div className="p-6 content-card flex flex-col justify-between h-full">
+              <div className="p-5 content-card flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center gap-2 font-mono text-xs text-theme-gold uppercase tracking-wider font-semibold mb-4">
                     <Calendar size={16} />
@@ -246,7 +246,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
 
         {/* Quick-contact chips — fast paths to the court */}
         <Reveal delay={450}>
-          <div className="mt-8 flex flex-wrap gap-3 max-w-full">
+          <div className="mt-6 flex flex-wrap gap-2 max-w-full">
             {[
               {
                 icon: MapPin,

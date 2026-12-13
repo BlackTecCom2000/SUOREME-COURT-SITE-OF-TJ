@@ -66,7 +66,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
       <div className="site-container relative z-10">
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-10">
+          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 04 )</span>
               <span className="text-theme-textMuted">[ 004 / 008 ]</span>
@@ -90,7 +90,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
         <Reveal delay={250}>
           <div
             onClick={onOpenAbout}
-            className="mb-12 p-6 sm:p-8 glass glass-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color]"
+            className="mb-8 p-5 sm:p-6 glass glass-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color]"
           >
             <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-theme-gold/5 rounded-full blur-2xl pointer-events-none" />
             <div className="font-mono text-xs text-theme-gold uppercase tracking-wider mb-2">
@@ -104,7 +104,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
 
         {/* Collegium purpose stats row */}
         <Reveal delay={340}>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-full">
             {[
               {
                 label: t('mission.statAccess'),
@@ -149,7 +149,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
               <Reveal key={item.id} delay={350 + idx * 60}>
                 <div
                   onClick={() => onOpenCollegium(item.id)}
-                  className="group p-5 glass glass-card sheen press-tactile hover:border-theme-borderHover transition-[border-color] cursor-pointer relative overflow-hidden flex flex-col justify-between h-full min-h-[160px]"
+                  className="group p-4 glass glass-card sheen press-tactile hover:border-theme-borderHover transition-[border-color] cursor-pointer relative overflow-hidden flex flex-col justify-between h-full min-h-[140px]"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">

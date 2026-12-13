@@ -92,11 +92,11 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
       className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
     >
 
-      <div className="site-container relative z-10 space-y-8">
+      <div className="site-container relative z-10 space-y-6">
         {/* Section Header Indicator */}
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 mb-12">
+          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 mb-8">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 06 )</span>
               <span className="text-theme-textMuted">[ 006 / 008 ]</span>
@@ -121,7 +121,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         </Reveal>
 
         {/* 5 Primary Interactive Service Portals */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 auto-rows-fr gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 auto-rows-fr gap-4 mb-8">
           {services.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -133,7 +133,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       document.getElementById('legislative-library')?.scrollIntoView({ behavior: 'smooth' });
                     } else onOpenService(item.id);
                   }}
-                  className="group p-5 glass glass-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[180px] relative overflow-hidden"
+                  className="group p-4 glass glass-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[160px] relative overflow-hidden"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -169,7 +169,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
 
         {/* Service Guarantees row — trust signals under the service cards */}
         <Reveal delay={520}>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-full">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-full">
             {[
               {
                 icon: ShieldCheck,
@@ -204,7 +204,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         </Reveal>
 
         {/* Integrated Lower Block: Live State Duty Calculator & Internet Reception */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           {/* Left: State Duty Live Calculator */}
           <div className="lg:col-span-5">

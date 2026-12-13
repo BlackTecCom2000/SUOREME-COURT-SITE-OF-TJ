@@ -99,7 +99,7 @@ export const JudiciaryHeader: React.FC<JudiciaryHeaderProps> = ({
 
   return (
     <div className="w-full flex flex-col items-center gap-4">
-      <div className="liquid-glass-title-pod px-6 py-4 sm:px-8 sm:py-5 flex items-center gap-3 sm:gap-5 shadow-lg">
+      <div className="liquid-glass-title-pod px-5 py-3.5 sm:px-6 sm:py-4 flex items-center gap-3 sm:gap-5 shadow-lg">
         <img
           src={`/emblems/emblem-${language}.png`}
           alt=""

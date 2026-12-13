@@ -27,7 +27,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
     <section
       id="hero"
       aria-label={t('nav.home')}
-      className="relative min-h-[85vh] lg:min-h-[92vh] flex flex-col justify-between pt-20 lg:pt-28 pb-10 lg:pb-16 text-theme-text overflow-hidden select-none"
+      className="relative min-h-[78vh] lg:min-h-[84vh] flex flex-col justify-between pt-16 lg:pt-20 pb-8 lg:pb-12 text-theme-text overflow-hidden select-none"
     >
       <div
         className="relative flex flex-1 flex-col justify-between"
@@ -61,12 +61,12 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
 
       {/* Main Split Grid: Left Authority & CTA + Right Live Process Visualizer */}
       <div className="px-4 sm:px-8 md:px-12 site-container my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 lg:items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
           
           {/* LEFT: Institutional Authority & Direct Primary CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             
-            <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-9 mb-6">
+            <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-7 mb-5">
               <Reveal delay={120}>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-xs mb-4">
                   <Sparkles size={13} />
@@ -113,7 +113,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                 v2.48.0: the block now sits on a glass pod like every other
                 surface on the page. */}
             <Reveal delay={380}>
-              <div className="mt-8 glass glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-start gap-3 max-w-full">
+              <div className="mt-6 glass glass-card rounded-2xl p-4 flex flex-col items-start gap-3 max-w-full">
                 <div className="flex flex-wrap items-center gap-between-1">
                   <button
                     type="button"
@@ -178,7 +178,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                     key={item.tab}
                     type="button"
                     onClick={() => onOpenSection(item.tab)}
-                    className="hero-shortcut group flex min-h-[76px] items-center gap-3 rounded-xl border border-theme-border bg-[var(--surface-solid-alt)] px-3 py-3 text-left outline-none transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                    className="hero-shortcut group flex min-h-[64px] items-center gap-3 rounded-xl border border-theme-border bg-[var(--surface-solid-alt)] px-3 py-2.5 text-left outline-none transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-theme-gold/10 text-theme-gold">
                       <item.icon size={17} aria-hidden="true" />
@@ -209,7 +209,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
       {/* Hero advantage cards — three trust signals under the counters.
           They used to sit outside the site container, so the row ran from edge
           to edge while every other block was inset. Same container, same edges. */}
-      <Reveal delay={520} className="px-4 sm:px-8 md:px-12 site-container mt-8">
+      <Reveal delay={520} className="px-4 sm:px-8 md:px-12 site-container mt-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             {
@@ -240,7 +240,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
       </Reveal>
 
       {/* Bottom Scroll Down trigger — glass pill, same edges as the grid */}
-      <div className="px-4 sm:px-8 md:px-12 site-container mt-8">
+      <div className="px-4 sm:px-8 md:px-12 site-container mt-6">
         <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted glass glass-card rounded-full px-5 sm:px-6 py-2.5">
           <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
           <button

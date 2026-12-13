@@ -38,7 +38,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
         
         {/* Section Top Header Indicator & Title with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-10">
+          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
             <div className="flex items-center justify-between font-mono text-xs text-theme-textSec mb-4">
               <div className="flex items-center gap-3">
                 <span className="tracking-widest text-theme-gold font-semibold">( 05 )</span>
@@ -72,7 +72,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
         </Reveal>
 
         {/* Main 3-Column Unified Composition: LEFT CONTROLS ➔ CENTER 3D VIEWPORT ➔ RIGHT HISTORICAL CONTEXT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-8">
           
           {/* LEFT: Stage Navigator */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-5">
@@ -104,7 +104,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           </div>
 
           {/* CENTER: Dedicated 3D Viewport (60-75% visual prominence) */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[500px] lg:min-h-[560px] relative glass glass-panel justice-viewport overflow-hidden group">
+          <div className="lg:col-span-6 flex flex-col items-center justify-center min-h-[320px] sm:min-h-[420px] lg:min-h-[470px] relative glass glass-panel justice-viewport overflow-hidden group">
             
             {/* Ambient Background Glow Spot */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">

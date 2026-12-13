@@ -151,10 +151,14 @@
   --text-lg: calc(clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem) * var(--type-heading-scale));
   --text-xl: calc(clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem) * var(--type-heading-scale));
   --text-2xl: calc(clamp(1.375rem, 1.2rem + 0.85vw, 1.75rem) * var(--type-heading-scale));
-  --text-3xl: calc(clamp(1.625rem, 1.35rem + 1.4vw, 2.375rem) * var(--type-heading-scale));
-  --text-4xl: calc(clamp(2rem, 1.5rem + 2.4vw, 3.25rem) * var(--type-heading-scale));
-  --text-5xl: calc(clamp(2.5rem, 1.7rem + 3.8vw, 4.5rem) * var(--type-heading-scale));
-  --text-6xl: calc(clamp(3rem, 1.8rem + 5.6vw, 6rem) * var(--type-heading-scale));
+  /* v2.99.0: display caps cut ~30%. At 1366px the old 6xl step resolved to its
+     96px ceiling, so every section headline was taller than a phone screen and
+     a single section filled a desktop viewport. The mobile floors are kept;
+     only the desktop half of each ramp and the ceiling are tightened. */
+  --text-3xl: calc(clamp(1.625rem, 1.35rem + 1.4vw, 2.125rem) * var(--type-heading-scale));
+  --text-4xl: calc(clamp(2rem, 1.5rem + 2.1vw, 2.75rem) * var(--type-heading-scale));
+  --text-5xl: calc(clamp(2.25rem, 1.7rem + 2.9vw, 3.5rem) * var(--type-heading-scale));
+  --text-6xl: calc(clamp(2.5rem, 1.8rem + 3.9vw, 4.25rem) * var(--type-heading-scale));
 
   /* Display headings need negative tracking; body copy needs positive.
      Eyebrow labels sit at 11px so they need generous tracking to stay legible. */
@@ -228,15 +232,19 @@
   --space-inside-4: 16px;
 
   --space-between-1: 16px;
-  --space-between-2: 24px;
-  --space-between-3: 32px;
+  --space-between-2: 20px;
+  --space-between-3: 28px;
 
-  --space-section-1: 48px;
-  --space-section-2: 64px;
-  --space-section-3: 96px;
+  /* v2.99.0 compact rhythm: the previous ladder (48/64/96) put 96px of empty
+     air above and below every section. Section blocks are now up to a quarter
+     shorter without changing the hierarchy: sections still out-space cards,
+     cards out-space their own content. */
+  --space-section-1: 36px;
+  --space-section-2: 48px;
+  --space-section-3: 64px;
 
   /* Vertical rhythm of the main content column. Sections breathe on this. */
-  --section-pad-y: var(--space-section-2);
+  --section-pad-y: 40px;
   --section-pad-x: var(--sp-5);
   --card-gap: var(--space-between-2);
   --field-gap: var(--space-between-1);

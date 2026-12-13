@@ -62,9 +62,9 @@ export const Section08Heroes: React.FC = () => {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="site-container relative z-10 space-y-8">
+      <div className="site-container relative z-10 space-y-6">
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl mb-12">
+          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-8">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 08 )</span>
               <span className="text-theme-textMuted">[ 008 / 008 ]</span>
@@ -90,7 +90,7 @@ export const Section08Heroes: React.FC = () => {
         {/* Showcase window */}
         <Reveal delay={200}>
           <div
-            className="heroes-showcase relative rounded-[24px] overflow-hidden border border-theme-border aspect-[3/4] sm:aspect-video min-h-0 sm:min-h-[500px] lg:min-h-[560px] flex flex-col"
+            className="heroes-showcase relative rounded-[24px] overflow-hidden border border-theme-border aspect-[3/4] sm:aspect-video min-h-0 sm:min-h-[420px] lg:min-h-[470px] flex flex-col"
             onTouchStart={(e) => {
               touchX.current = e.touches[0].clientX;
             }}
@@ -138,7 +138,7 @@ export const Section08Heroes: React.FC = () => {
                   {/* Fallback monogram while the portrait file is missing */}
                   {photoOk[hero.id] === false && (
                     <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                      <div className="w-40 h-40 sm:w-56 sm:h-56 rounded-full border-2 border-theme-gold/60 bg-theme-bg/40 backdrop-blur-xl flex flex-col items-center justify-center gap-2 shadow-xl">
+                      <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-full border-2 border-theme-gold/60 bg-theme-bg/40 backdrop-blur-xl flex flex-col items-center justify-center gap-2 shadow-xl">
                         <Landmark size={30} className="text-theme-gold" />
                         <span className="font-serif font-bold text-3xl sm:text-4xl text-theme-gold tracking-widest">
                           {hero.initials}
@@ -156,7 +156,7 @@ export const Section08Heroes: React.FC = () => {
                       `top-4` utility, so the name landed across the face; the
                       hero is a portrait first and a caption second. */}
                   <div className="heroes-copy absolute z-[2] left-3 right-3 bottom-16 sm:bottom-auto sm:left-8 sm:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[min(50%,34rem)] lg:left-12">
-                    <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-4 sm:p-7 lg:p-9">
+                    <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-7">
                       <div className="w-9 h-0.5 bg-theme-gold mb-3 sm:w-12 sm:mb-5" aria-hidden="true" />
                       <h3 className="font-serif font-medium leading-[1.06] tracking-tight text-[clamp(1.4rem,6vw,1.8rem)] sm:text-3xl sm:leading-[1.1] lg:text-4xl">
                         <span className="text-white">{first}</span>{' '}
@@ -209,7 +209,7 @@ export const Section08Heroes: React.FC = () => {
 
         {/* Heroes stats row — scale and reach signals */}
         <Reveal delay={450}>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Қаҳрамонон' : language === 'en' ? 'Heroes' : 'Герои',

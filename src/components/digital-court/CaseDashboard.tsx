@@ -22,10 +22,10 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
   const myActiveCases = MOCK_CASES.slice(0, 2);
 
   return (
-    <section id="my-cases" className="relative py-12 sm:py-16 px-4 sm:px-8 md:px-12 site-container select-none overflow-x-clip">
+    <section id="my-cases" className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none overflow-x-clip">
       <Reveal delay={50}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div className="liquid-glass-title-pod px-5 py-5 sm:px-6 sm:py-6 max-w-3xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+          <div className="liquid-glass-title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
             <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
               <FolderKanban size={14} />
               <span>
@@ -63,10 +63,10 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
       </Reveal>
 
       {/* Case Timeline Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {myActiveCases.map((caseItem, idx) => (
           <Reveal key={caseItem.id} delay={100 + idx * 70}>
-            <div className="glass glass-card p-6 sm:p-7 flex flex-col justify-between h-full hover:border-theme-borderHover transition-all duration-300">
+            <div className="glass glass-card p-5 sm:p-6 flex flex-col justify-between h-full hover:border-theme-borderHover transition-all duration-300">
               
               {/* Header */}
               <div>

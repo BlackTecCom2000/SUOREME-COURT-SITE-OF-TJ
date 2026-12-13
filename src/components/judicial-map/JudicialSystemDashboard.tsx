@@ -137,7 +137,7 @@ export const JudicialSystemDashboard: React.FC<JudicialSystemDashboardProps> = (
         }}
       />
 
-      <div className="relative w-full max-w-[1500px] mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-5 sm:gap-6">
+      <div className="relative w-full max-w-[1500px] mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
         <Reveal priority delay={50}>
           <JudiciaryHeader
             searchQuery={searchQuery}
@@ -156,7 +156,7 @@ export const JudicialSystemDashboard: React.FC<JudicialSystemDashboardProps> = (
           </div>
         </Reveal>
 
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-start">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-start">
           {hydratedClusters.map((cluster, idx) => (
             <RegionalCourtPanel
               key={cluster.id}

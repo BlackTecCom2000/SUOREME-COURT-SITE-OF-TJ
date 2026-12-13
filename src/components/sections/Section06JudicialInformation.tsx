@@ -20,12 +20,12 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
       className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
     >
 
-      <div className="site-container relative z-10 space-y-12">
+      <div className="site-container relative z-10 space-y-8">
         {/* Section header pod. The President now lives beside the contacts
             header and the news feed has its own second chapter, so this pod
             stands alone. */}
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl">
+          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 03 )</span>
               <span className="text-theme-textMuted">[ 003 / 008 ]</span>

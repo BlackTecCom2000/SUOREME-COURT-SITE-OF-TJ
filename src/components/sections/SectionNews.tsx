@@ -65,9 +65,9 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
       aria-label={t('contacts.pressTitle')}
       className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
     >
-      <div className="site-container relative z-10 space-y-8">
+      <div className="site-container relative z-10 space-y-6">
         <Reveal delay={100}>
-          <div className="liquid-glass-title-pod p-6 sm:p-8 md:p-10 max-w-4xl">
+          <div className="liquid-glass-title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 02 )</span>
               <span className="text-theme-textMuted">[ 002 / 008 ]</span>
@@ -92,7 +92,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
 
         <Reveal delay={200}>
           {news.length === 0 ? (
-            <div className="content-card p-6 flex items-center gap-3 text-sm text-theme-textSec">
+            <div className="content-card p-5 flex items-center gap-3 text-sm text-theme-textSec">
               <Newspaper size={18} className="text-theme-gold shrink-0" />
               <span>{emptyLabel}</span>
             </div>
