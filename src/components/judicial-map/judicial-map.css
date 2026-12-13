@@ -4,8 +4,8 @@
    mode all render this block identically in voice to the rest of the site.
    The aliases stay so consumers don't churn. */
 .judmap {
-  --jm-surface: var(--glass-surface);
-  --jm-surface-2: var(--glass-surface-strong);
+  --jm-surface: var(--surface-solid);
+  --jm-surface-2: var(--surface-solid-alt);
   --jm-border: var(--glass-border);
   --jm-text: var(--text-primary);
   --jm-text-2: var(--text-secondary);
@@ -16,11 +16,9 @@
   --jm-purple: #7e22ce;
 }
 .judmap-panel {
-  background: var(--glass-surface);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  background: var(--surface-solid-alt, #f8fafc);
+  border: 1px solid var(--border-primary);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
 }
 @keyframes jm-dash-flow {
   0% { stroke-dashoffset: 120; }

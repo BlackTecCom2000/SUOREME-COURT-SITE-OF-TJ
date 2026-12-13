@@ -2101,6 +2101,13 @@ html[data-a11y="true"] .content-card::before {
   border: 1px solid var(--border-primary);
 }
 
+/* Section heading surfaces share the full width of their content column;
+   the heading text itself keeps its own readable measure. */
+.liquid-glass-title-pod {
+  width: 100%;
+  max-width: none;
+}
+
 /* Kill the decorative overlays that used to sit on top of the surface. */
 .glass::before,
 .lg-material::before,

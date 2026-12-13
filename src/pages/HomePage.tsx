@@ -146,6 +146,7 @@ export const HomePage: React.FC = () => {
         return isVisible('hero') ? (
           <Section01Hero
             onOpenESud={() => handleOpenSectionModal('esud')}
+            onOpenSection={handleOpenSectionModal}
             onOpenFiling={() => setNewFilingOpen(true)}
             onScrollNext={() => handleScrollToSection('contacts')}
           />

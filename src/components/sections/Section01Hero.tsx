@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ShieldCheck, Sparkles, FileText, Clock } from 'lucide-react';
+import React from 'react';
+import { ArrowDown, ArrowUpRight, ShieldCheck, Sparkles, FileText, Clock, Building2, CalendarDays } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
@@ -7,12 +7,14 @@ import { InteractiveProcessFlow } from '../digital-court/InteractiveProcessFlow'
 
 interface Section01HeroProps {
   onOpenESud: () => void;
+  onOpenSection: (tab: 'courts' | 'acts' | 'hearings') => void;
   onOpenFiling?: () => void;
   onScrollNext: () => void;
 }
 
 export const Section01Hero: React.FC<Section01HeroProps> = ({
   onOpenESud,
+  onOpenSection,
   onOpenFiling,
   onScrollNext,
 }) => {
@@ -21,26 +23,6 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
   const motionOff = tier === 'low-end' || isReducedMotion;
   // Glass surfaces stay in normal document flow so their backdrop remains
   // stable while the page scrolls.
-  // Live portal counters — real /api/stats only, never hardcoded.
-  const [liveStats, setLiveStats] = useState<{ courts?: number; acts?: number; hearings?: number } | null>(null);
-  useEffect(() => {
-    let alive = true;
-    fetch('/api/stats', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!alive || !d) return;
-        setLiveStats({
-          courts: Number(d.courts) || 0,
-          acts: Number(d.acts) || 0,
-          hearings: Number(d.hearings) || 0,
-        });
-      })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   return (
     <section
       id="hero"
@@ -169,49 +151,45 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
               </div>
             </Reveal>
 
-            {/* Live portal counters (real /api/stats; skeleton until loaded) — each
-                counter opens the e-Sud platform, so the strip is informative AND actionable. */}
+            {/* Quick destinations remain useful when the live API is unavailable. */}
             <Reveal delay={450}>
-              <div className="mt-6 glass glass-card rounded-2xl px-5 sm:px-6 py-4 grid grid-cols-3 gap-4 text-left font-mono max-w-full">
-                <button
-                  type="button"
-                  onClick={onOpenESud}
-                  aria-label={language === 'tj' ? 'Кушодани низоми суди электронӣ' : language === 'en' ? 'Open the e-justice system' : 'Открыть систему электронного суда'}
-                  className="group text-left rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
-                >
-                  <span className="text-xs text-theme-textMuted uppercase block group-hover:text-theme-gold transition-colors">
-                    {language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды'}
-                  </span>
-                  <span className="text-lg font-bold text-theme-text stat-value" aria-live="polite">
-                    {liveStats ? liveStats.courts : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenESud}
-                  aria-label={language === 'tj' ? 'Кушодани низоми суди электронӣ' : language === 'en' ? 'Open the e-justice system' : 'Открыть систему электронного суда'}
-                  className="group text-left rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
-                >
-                  <span className="text-xs text-theme-textMuted uppercase block group-hover:text-theme-gold transition-colors">
-                    {language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Acts' : 'Акты'}
-                  </span>
-                  <span className="text-lg font-bold text-theme-gold stat-value" aria-live="polite">
-                    {liveStats ? liveStats.acts : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenESud}
-                  aria-label={language === 'tj' ? 'Кушодани низоми суди электронӣ' : language === 'en' ? 'Open the e-justice system' : 'Открыть систему электронного суда'}
-                  className="group text-left rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
-                >
-                  <span className="text-xs text-theme-textMuted uppercase block group-hover:text-theme-gold transition-colors">
-                    {language === 'tj' ? 'Маҷлисҳо' : language === 'en' ? 'Hearings' : 'Заседания'}
-                  </span>
-                  <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400 stat-value" aria-live="polite">
-                    {liveStats ? liveStats.hearings : <span className="skeleton stat-skeleton w-12 h-6 rounded" />}
-                  </span>
-                </button>
+              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {[
+                  {
+                    tab: 'courts' as const,
+                    icon: Building2,
+                    label: language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды',
+                    detail: language === 'tj' ? 'Сохтори судӣ' : language === 'en' ? 'Court system' : 'Судебная система',
+                  },
+                  {
+                    tab: 'acts' as const,
+                    icon: FileText,
+                    label: language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Court acts' : 'Судебные акты',
+                    detail: language === 'tj' ? 'Феҳристи санадҳо' : language === 'en' ? 'Acts register' : 'Реестр актов',
+                  },
+                  {
+                    tab: 'hearings' as const,
+                    icon: CalendarDays,
+                    label: language === 'tj' ? 'Маҷлисҳо' : language === 'en' ? 'Hearings' : 'Заседания',
+                    detail: language === 'tj' ? 'Ҷадвали маҷлисҳо' : language === 'en' ? 'Hearing schedule' : 'Расписание заседаний',
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.tab}
+                    type="button"
+                    onClick={() => onOpenSection(item.tab)}
+                    className="hero-shortcut group flex min-h-[76px] items-center gap-3 rounded-xl border border-theme-border bg-[var(--surface-solid-alt)] px-3 py-3 text-left outline-none transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-theme-gold/10 text-theme-gold">
+                      <item.icon size={17} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-tight text-theme-text">{item.label}</span>
+                      <span className="mt-1 block text-[11px] leading-tight text-theme-textMuted">{item.detail}</span>
+                    </span>
+                    <ArrowUpRight size={14} className="shrink-0 text-theme-textMuted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-theme-gold" aria-hidden="true" />
+                  </button>
+                ))}
               </div>
             </Reveal>
           </div>
