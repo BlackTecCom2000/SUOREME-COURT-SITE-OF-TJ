@@ -111,9 +111,11 @@ const langBlock = (row: HeroRow, lang: 'tj' | 'ru' | 'en', years: string): HeroL
 /** DB row → the shape the showcase component renders. */
 export const normalizeHero = (row: HeroRow): Hero => {
   const years = yearsOf(row);
+  const showcase = FALLBACK_HEROES.find((hero) => hero.id === row.slug)?.showcase;
   return {
     id: row.slug,
     portrait: text(row.portrait_url) || `/images/heroes/${row.slug}.jpg`,
+    ...(showcase ? { showcase } : {}),
     initials: initialsOf(text(row.name_ru)),
     tj: langBlock(row, 'tj', years),
     ru: langBlock(row, 'ru', years),

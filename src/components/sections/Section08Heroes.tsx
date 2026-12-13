@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, ChevronLeft, ChevronRight, X, Landmark, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Landmark, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../Reveal';
 import { useHeroes } from '../../hooks/useHeroes';
@@ -17,7 +17,6 @@ export const Section08Heroes: React.FC = () => {
   const HEROES = useHeroes();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
   const [photoOk, setPhotoOk] = useState<Record<string, boolean>>({});
   const touchX = useRef<number | null>(null);
   // Manual navigation silences autoplay for a while: a carousel must never
@@ -37,39 +36,21 @@ export const Section08Heroes: React.FC = () => {
     setIndex(d);
   }, []);
 
-  // Gentle autoplay: paused on hover, focus, open modal, reduced motion,
+  // Gentle autoplay: paused on hover, focus and reduced motion,
   // and for 30s after any manual navigation. The timer itself advances
   // silently (no quiet reset) so the 9s cadence resumes afterwards.
   useEffect(() => {
-    if (paused || modalOpen || motionOff) return;
+    if (paused || motionOff) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const wait = Math.max(0, quietUntil.current - Date.now());
     const t = window.setTimeout(function tick() {
       setIndex((i) => (i + 1) % total);
     }, wait + AUTOPLAY_MS);
     return () => window.clearTimeout(t);
-  }, [paused, modalOpen, index, total]);
-
-  // Esc closes the biography modal.
-  useEffect(() => {
-    if (!modalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [modalOpen]);
+  }, [paused, motionOff, index, total]);
 
   const kicker =
     language === 'tj' ? 'ҚАҲРАМОНОНИ ТОҶИКИСТОН' : language === 'en' ? 'HEROES OF TAJIKISTAN' : 'ГЕРОИ ТАДЖИКИСТАНА';
-  const tabLabel =
-    language === 'tj' ? 'ТАРҶУМАИ ҲОЛ' : language === 'en' ? 'BIOGRAPHY' : 'БИОГРАФИЯ';
-  const moreLabel =
-    language === 'tj' ? 'Муфассал' : language === 'en' ? 'Read more' : 'Подробнее';
-  const decreeLabel =
-    language === 'tj' ? 'Унвони олӣ' : language === 'en' ? 'Supreme title' : 'Высшее звание';
-  const ofLabel = language === 'en' ? 'of' : '/';
-
   const pad = (n: number) => String(n + 1).padStart(2, '0');
 
   return (
@@ -139,29 +120,16 @@ export const Section08Heroes: React.FC = () => {
                   {/* A quiet architectural backdrop keeps attention on the person. */}
                   <div className="absolute inset-0 bg-[#17283c]" aria-hidden="true" />
                   <img
-                    src="/supreme-court-day.jpg"
+                    src={hero.showcase || hero.portrait}
                     alt=""
                     aria-hidden="true"
-                    loading="lazy"
-                    className="heroes-backdrop absolute inset-0 w-full h-full object-cover"
-                  />
-                  <img
-                    src={hero.portrait}
-                    alt=""
-                    aria-hidden="true"
-                    /* The cinematic scroll stage wraps this section in
-                       transformed ancestors and Chrome never fires the
-                       lazy-load intersection inside them, so the active
-                       portrait must load eagerly — otherwise the photo
-                       simply never appears. Hidden slides stay lazy. */
+                    /* Load the active hero immediately; defer hidden slides. */
                     loading={active ? 'eager' : 'lazy'}
                     onLoad={() => setPhotoOk((p) => ({ ...p, [hero.id]: true }))}
                     onError={() => setPhotoOk((p) => ({ ...p, [hero.id]: false }))}
-                    /* The portraits are 3:4 photographs; covering this wide
-                       window would zoom them into a forehead. Contained and
-                       anchored to the right edge, the whole portrait is
-                       visible and the palace backdrop fills the letterbox. */
-                    className="heroes-portrait absolute inset-y-0 right-0 h-full w-full sm:w-[72%] lg:w-[62%] object-contain object-right-bottom"
+                    /* The generated showcase image uses the stage's wide
+                       format, so cover keeps its composition edge to edge. */
+                    className="heroes-portrait absolute inset-0 h-full w-full object-cover"
                     /* Hide on error but never unmount: a portrait removed
                        from the DOM could not recover from a transient
                        failure (origin restart, tunnel drop). */
@@ -183,83 +151,51 @@ export const Section08Heroes: React.FC = () => {
 
                   {/* Name block — type steps up only when the 16:9 window
                       is tall enough to hold it without collision. */}
-                  <div className="heroes-copy absolute z-[2] left-4 right-4 top-4 sm:left-8 sm:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[min(48%,34rem)] lg:left-12">
-                    <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-9">
-                      <div className="w-10 h-0.5 bg-theme-gold mb-3" aria-hidden="true" />
-                      <h3 className="font-serif font-medium leading-[1.04] tracking-tight text-3xl sm:text-4xl lg:text-6xl">
+                  <div className="heroes-copy absolute z-[2] left-4 right-4 top-4 sm:left-8 sm:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[min(58%,43rem)] lg:left-12">
+                    <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-6 sm:p-9 lg:p-12">
+                      <div className="w-12 h-0.5 bg-theme-gold mb-4 sm:mb-6" aria-hidden="true" />
+                      <h3 className="font-serif font-medium leading-[1.02] tracking-tight text-4xl sm:text-5xl lg:text-7xl">
                         <span className="text-white">{first}</span>{' '}
                         <span className="text-theme-gold">{rest.join(' ')}</span>
                       </h3>
-                      <p className="text-white/85 text-sm sm:text-base font-medium mt-3">{L.title}</p>
-                      {L.years && <p className="font-mono text-xs sm:text-sm text-white/65 mt-2 tracking-[0.16em]">{L.years}</p>}
+                      <p className="text-white/90 text-base sm:text-lg lg:text-xl leading-relaxed font-medium mt-4 sm:mt-6">{L.title}</p>
+                      {L.years && <p className="font-mono text-sm sm:text-base text-white/70 mt-3 tracking-[0.16em]">{L.years}</p>}
                     </div>
                   </div>
 
-                  {/* Glass info card */}
-                  <div className="heroes-info absolute z-[3] inset-x-3 bottom-3 sm:inset-x-8 sm:bottom-6">
-                    <div className="heroes-info-panel rounded-2xl p-4 sm:p-5 border">
-                      <div className="flex items-center justify-between gap-3 mb-2.5">
-                        <div className="flex items-center gap-2 text-theme-gold">
-                          <BookOpen size={15} />
-                          <span className="font-mono text-2xs sm:text-xs font-bold uppercase tracking-[0.18em]">
-                            {tabLabel}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-2xs text-theme-textMuted mr-1">
-                            {pad(index)} {ofLabel} {pad(total - 1)}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => go(-1)}
-                            aria-label={language === 'tj' ? 'Қаҳрамони қаблӣ' : language === 'en' ? 'Previous hero' : 'Предыдущий герой'}
-                            className="tap-target press-tactile w-9 h-9 rounded-full glass-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold hover:border-theme-gold/50 transition-colors"
-                          >
-                            <ChevronLeft size={16} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => go(1)}
-                            aria-label={language === 'tj' ? 'Қаҳрамони баъдӣ' : language === 'en' ? 'Next hero' : 'Следующий герой'}
-                            className="tap-target press-tactile w-9 h-9 rounded-full glass-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold hover:border-theme-gold/50 transition-colors"
-                          >
-                            <ChevronRight size={16} />
-                          </button>
-                        </div>
-                      </div>
-                      <p className="text-xs sm:text-sm leading-relaxed text-theme-textSec line-clamp-2 lg:line-clamp-3 mb-3">
-                        {L.excerpt}
-                      </p>
-                      <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <div className="heroes-controls absolute z-[3] bottom-4 right-4 sm:bottom-7 sm:right-8 flex items-center gap-3 sm:gap-4">
+                    <span className="font-mono text-sm sm:text-base tracking-widest text-white/80">{pad(index)} / {pad(total - 1)}</span>
+                    <div className="flex items-center gap-1" role="tablist" aria-label={kicker}>
+                      {HEROES.map((h, d) => (
                         <button
+                          key={h.id}
                           type="button"
-                          onClick={() => setModalOpen(true)}
-                          className="tap-target press-tactile inline-flex items-center gap-2 px-5 h-11 rounded-full bg-theme-gold text-theme-bg font-bold text-sm shadow-md hover:brightness-110 transition"
+                          role="tab"
+                          aria-selected={d === index}
+                          aria-label={`${h[language].name} — ${pad(d)}`}
+                          onClick={() => jump(d)}
+                          className="tap-target group flex h-11 w-5 items-center justify-center"
                         >
-                          {moreLabel}
-                          <ChevronRight size={15} />
+                          <span className={`block h-1.5 w-full rounded-full transition-colors duration-300 ${d === index ? 'bg-theme-gold' : 'bg-white/45 group-hover:bg-white/80'}`} />
                         </button>
-                        <div className="flex items-center gap-1.5" role="tablist" aria-label={kicker}>
-                          {HEROES.map((h, d) => (
-                            <button
-                              key={h.id}
-                              type="button"
-                              role="tab"
-                              aria-selected={d === index}
-                              aria-label={`${L.name} — ${pad(d)}`}
-                              onClick={() => jump(d)}
-                              className="tap-target group h-2 w-7 rounded-full bg-theme-textMuted/20 overflow-hidden"
-                            >
-                              <span
-                                className={`block h-full w-full rounded-full origin-left transition-[transform,background-color] duration-300 ${
-                                  d === index ? 'scale-x-100 bg-theme-gold' : 'scale-x-[0.29] bg-theme-textMuted/50 group-hover:bg-theme-textMuted'
-                                }`}
-                              />
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                      ))}
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => go(-1)}
+                      aria-label={language === 'tj' ? 'Қаҳрамони қаблӣ' : language === 'en' ? 'Previous hero' : 'Предыдущий герой'}
+                      className="tap-target press-tactile w-11 h-11 rounded-full heroes-arrow flex items-center justify-center"
+                    >
+                      <ChevronLeft size={19} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go(1)}
+                      aria-label={language === 'tj' ? 'Қаҳрамони баъдӣ' : language === 'en' ? 'Next hero' : 'Следующий герой'}
+                      className="tap-target press-tactile w-11 h-11 rounded-full heroes-arrow flex items-center justify-center"
+                    >
+                      <ChevronRight size={19} />
+                    </button>
                   </div>
                 </article>
               );
@@ -296,86 +232,6 @@ export const Section08Heroes: React.FC = () => {
         </Reveal>
       </div>
 
-      {/* Biography modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={HEROES[index][language].name}
-        >
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setModalOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="relative glass glass-premium rounded-2xl border max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setModalOpen(false)}
-              aria-label={language === 'tj' ? 'Пӯшидан' : language === 'en' ? 'Close' : 'Закрыть'}
-              className="tap-target press-tactile absolute top-4 right-4 w-10 h-10 rounded-full glass-nest border flex items-center justify-center text-theme-textSec hover:text-theme-gold transition-colors"
-            >
-              <X size={17} />
-            </button>
-            {(() => {
-              const hero = HEROES[index];
-              const L = hero[language];
-              const [first, ...rest] = L.name.split(' ');
-              return (
-                <>
-                  <div className="flex items-center gap-4 mb-5">
-                    {photoOk[hero.id] ? (
-                      <img
-                        src={hero.portrait}
-                        alt=""
-                        aria-hidden="true"
-                        className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top border border-theme-gold/50 shadow-md shrink-0"
-                      />
-                    ) : (
-                      <div className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl border border-theme-gold/50 bg-theme-bg/60 flex items-center justify-center shrink-0">
-                        <span className="font-serif font-bold text-2xl text-theme-gold">{hero.initials}</span>
-                      </div>
-                    )}
-                    <div>
-                      <h3 className="font-serif font-medium text-2xl sm:text-3xl leading-tight">
-                        <span className="text-theme-text">{first}</span>{' '}
-                        <span className="text-theme-gold">{rest.join(' ')}</span>
-                      </h3>
-                      <p className="text-xs sm:text-sm text-theme-textSec mt-1">{L.title}</p>
-                      {L.years && (
-                        <p className="font-mono text-xs text-theme-textMuted mt-1 tracking-[0.2em]">{L.years}</p>
-                      )}
-                    </div>
-                  </div>
-                  <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed text-theme-textSec">
-                    {L.bio.map((p, k) => (
-                      <p key={k}>{p}</p>
-                    ))}
-                  </div>
-                  <div className="mt-5 p-4 rounded-xl border border-theme-gold/40 bg-theme-gold/10">
-                    <div className="font-mono text-2xs font-bold uppercase tracking-[0.18em] text-theme-gold mb-1.5">
-                      {decreeLabel}
-                    </div>
-                    <p className="text-xs sm:text-sm leading-relaxed text-theme-text">{L.decree}</p>
-                  </div>
-                  <Link
-                    to={`/heroes/${hero.id}`}
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-theme-gold hover:underline underline-offset-4"
-                  >
-                    {language === 'tj'
-                      ? 'Пурраи биография'
-                      : language === 'en'
-                        ? 'Full biography'
-                        : 'Полная биография'}
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </>
-              );
-            })()}
-          </div>
-        </div>
-      )}
     </section>
   );
 };

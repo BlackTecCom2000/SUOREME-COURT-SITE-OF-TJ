@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.90.0 - Refresh heroes carousel and portraits
+- Released: 2026-12-13 13:59
+- Previous: v2.89.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.89.0 - Redesign heroes showcase
 - Released: 2026-12-13 13:34
 - Previous: v2.88.0

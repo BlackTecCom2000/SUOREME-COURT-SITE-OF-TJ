@@ -1163,58 +1163,45 @@ html.is-morphing-theme ::view-transition-new(root) {
   .heroes-slide {
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  /* The heroes stage uses the portrait as the focal point and a single solid
-     reading surface. Keep the broad layers static so the crossfade stays cheap. */
+  /* The heroes stage uses a wide cinematic portrait with clear copy space. */
   .heroes-showcase {
     background: #17283c;
     border-color: rgb(211 173 91 / 0.42);
     box-shadow: 0 24px 70px rgb(8 20 35 / 0.22);
   }
-  .heroes-backdrop { opacity: 0.26; }
   .heroes-scrim {
-    background: linear-gradient(90deg, rgb(10 24 40 / 0.96) 0%, rgb(10 24 40 / 0.82) 35%, rgb(10 24 40 / 0.18) 72%, transparent 100%);
+    background: linear-gradient(90deg, rgb(10 24 40 / 0.18) 0%, rgb(10 24 40 / 0.08) 42%, transparent 70%);
   }
   .heroes-copy-panel {
-    background: rgb(12 27 44 / 0.9);
-    border: 1px solid rgb(255 255 255 / 0.16);
-    box-shadow: 0 18px 48px rgb(4 14 25 / 0.22);
+    background: rgb(12 27 44 / 0.88);
+    border: 1px solid rgb(211 173 91 / 0.38);
+    box-shadow: 0 20px 54px rgb(4 14 25 / 0.28);
   }
-  .heroes-info-panel {
-    background: rgb(250 249 246 / 0.96);
-    color: #152238;
-    border-color: rgb(211 173 91 / 0.5);
-    box-shadow: 0 12px 35px rgb(4 14 25 / 0.18);
+  .heroes-arrow {
+    color: #f6ebd3;
+    background: rgb(12 27 44 / 0.72);
+    border: 1px solid rgb(211 173 91 / 0.55);
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
   }
-  .heroes-info-panel .text-theme-textSec { color: #34445a; }
-  .heroes-info-panel .text-theme-textMuted { color: #596a80; }
-  .heroes-info-panel .glass-nest {
-    background: #fff;
-    border-color: rgb(21 34 56 / 0.18);
+  .heroes-arrow:hover { color: #17283c; background: #d3ad5b; }
+  @supports not (backdrop-filter: blur(1px)) {
+    .heroes-copy-panel { background: rgb(12 27 44 / 0.96); }
+    .heroes-arrow { background: rgb(12 27 44 / 0.94); }
   }
-  .heroes-info-panel .group { background-color: rgb(21 34 56 / 0.14); }
-  .heroes-info-panel .group span:not(.bg-theme-gold) { background-color: rgb(21 34 56 / 0.45); }
   @media (max-width: 639px) {
     .heroes-showcase { aspect-ratio: auto; min-height: 700px; }
     .heroes-scrim {
-      background: linear-gradient(180deg, rgb(10 24 40 / 0.22) 0%, rgb(10 24 40 / 0.1) 30%, rgb(10 24 40 / 0.72) 58%, rgb(10 24 40 / 0.96) 100%);
+      background: linear-gradient(180deg, transparent 5%, rgb(10 24 40 / 0.12) 45%, rgb(10 24 40 / 0.75) 75%, rgb(10 24 40 / 0.96) 100%);
     }
     .heroes-portrait {
-      top: 105px;
-      bottom: auto;
-      height: 48%;
-      object-position: center top;
+      object-position: 72% center;
     }
-    .heroes-copy { top: auto; bottom: 280px; }
-    .heroes-copy-panel {
-      padding: 0;
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-    }
-    .heroes-info { bottom: 12px; }
-    .heroes-info-panel { padding: 14px; }
+    .heroes-copy { top: auto; bottom: 92px; }
+    .heroes-copy-panel { padding: 20px; }
+    .heroes-controls { left: 12px; right: 12px; bottom: 12px; justify-content: flex-end; gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .heroes-slide { transition: none !important; }
     .judmap-card-enter,
     .sheen:hover::after,
     .heroes-slide,

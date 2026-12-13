@@ -10,6 +10,7 @@ export interface HeroLang {
 export interface Hero {
   id: string;
   portrait: string;
+  showcase?: string;
   initials: string;
   tj: HeroLang;
   ru: HeroLang;
@@ -17,6 +18,7 @@ export interface Hero {
 }
 
 const PORTRAIT = (id: string) => `/images/heroes/${id}.jpg`;
+const SHOWCASE = (id: string) => `/images/heroes/cinematic/${id}.webp`;
 
 /**
  * Қаҳрамонони Тоҷикистон — Heroes of Tajikistan.
@@ -29,6 +31,7 @@ export const HEROES: Hero[] = [
   {
     id: 'ayni',
     portrait: PORTRAIT('ayni'),
+    showcase: SHOWCASE('ayni'),
     initials: 'СА',
     tj: {
       name: 'Садриддин Айнӣ',
@@ -73,6 +76,7 @@ export const HEROES: Hero[] = [
   {
     id: 'gafurov',
     portrait: PORTRAIT('gafurov'),
+    showcase: SHOWCASE('gafurov'),
     initials: 'БҒ',
     tj: {
       name: 'Бобоҷон Ғафуров',
@@ -117,6 +121,7 @@ export const HEROES: Hero[] = [
   {
     id: 'tursunzoda',
     portrait: PORTRAIT('tursunzoda'),
+    showcase: SHOWCASE('tursunzoda'),
     initials: 'МТ',
     tj: {
       name: 'Мирзо Турсунзода',
@@ -161,6 +166,7 @@ export const HEROES: Hero[] = [
   {
     id: 'rahmon',
     portrait: PORTRAIT('rahmon'),
+    showcase: SHOWCASE('rahmon'),
     initials: 'ЭР',
     tj: {
       name: 'Эмомалӣ Раҳмон',
@@ -205,6 +211,7 @@ export const HEROES: Hero[] = [
   {
     id: 'makhsum',
     portrait: PORTRAIT('makhsum'),
+    showcase: SHOWCASE('makhsum'),
     initials: 'НМ',
     tj: {
       name: 'Нусратулло Махсум',
@@ -246,6 +253,7 @@ export const HEROES: Hero[] = [
   {
     id: 'shotemur',
     portrait: PORTRAIT('shotemur'),
+    showcase: SHOWCASE('shotemur'),
     initials: 'ШШ',
     tj: {
       name: 'Шириншоҳ Шоҳтемур',
