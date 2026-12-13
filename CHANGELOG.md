@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.93.0 - Refresh five hero portraits
+- Released: 2026-12-13 15:14
+- Previous: v2.92.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.92.0 - Refresh hero portraits and add court section pages
 - Released: 2026-12-13 14:50
 - Previous: v2.91.0
