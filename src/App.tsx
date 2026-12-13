@@ -22,6 +22,7 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { AccessibilityPage } from './pages/AccessibilityPage';
 import { HeroesPage } from './pages/HeroesPage';
 import { HeroProfilePage } from './pages/HeroProfilePage';
+import { JudicialSectionPage } from './pages/JudicialSectionPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export const App: React.FC = () => {
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
             <Route index element={<HomePage />} />
             <Route path="about" element={<AboutCourtPage />} />
             <Route path="leadership" element={<LeadershipPage />} />
+            <Route path="court-info/:tab" element={<JudicialSectionPage />} />
             <Route path="news/:slug" element={<ContentDetailPage />} />
             <Route path="announcements/:slug" element={<ContentDetailPage />} />
             <Route path="vacancies/:slug" element={<ContentDetailPage />} />

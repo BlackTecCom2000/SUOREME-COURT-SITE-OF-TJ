@@ -71,6 +71,7 @@ interface JudicialModalProps {
   isOpen: boolean;
   activeTab: ModalTab;
   courtContext?: CourtNodeData | null;
+  displayMode?: 'modal' | 'page';
   onClose: () => void;
   onSelectTab: (tab: ModalTab) => void;
 }
@@ -79,6 +80,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   isOpen,
   activeTab,
   courtContext,
+  displayMode = 'modal',
   onClose,
   onSelectTab,
 }) => {
@@ -240,6 +242,18 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
     setTimeout(() => setDownloadedDocId(null), 3000);
   };
 
+  const standaloneTabs = ['plenum', 'structure', 'collegiums', 'presidium', 'history', 'training', 'legislation', 'reception'];
+  const standaloneTitle: Partial<Record<ModalTab, { ru: string; tj: string; en: string }>> = {
+    plenum: { ru: 'Пленум Верховного суда', tj: 'Пленуми Суди Олӣ', en: 'Supreme Court Plenum' },
+    structure: { ru: 'Структура Верховного суда', tj: 'Сохтори Суди Олӣ', en: 'Supreme Court structure' },
+    collegiums: { ru: 'Судебные коллегии', tj: 'Коллегияҳои судӣ', en: 'Judicial collegiums' },
+    presidium: { ru: 'Президиум Верховного суда', tj: 'Раёсати Суди Олӣ', en: 'Supreme Court Presidium' },
+    history: { ru: 'История Верховного суда', tj: 'Таърихи Суди Олӣ', en: 'History of the Supreme Court' },
+    training: { ru: 'Учебный центр судей', tj: 'Маркази таълимии судяҳо', en: 'Judicial Training Center' },
+    legislation: { ru: 'Законодательные акты', tj: 'Санадҳои қонунгузорӣ', en: 'Legislation' },
+    reception: { ru: 'Приём граждан', tj: 'Қабули шаҳрвандон', en: 'Citizen reception' },
+  };
+
   if (!isOpen) return null;
 
   // Filter Judicial Acts
@@ -280,18 +294,20 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
+      role={displayMode === 'modal' ? 'dialog' : undefined}
+      aria-modal={displayMode === 'modal' ? 'true' : undefined}
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 transition-opacity duration-300 pointer-events-auto"
-      onClick={onClose}
+      className={displayMode === 'page'
+        ? 'relative z-10 w-full transition-opacity duration-300'
+        : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 transition-opacity duration-300 pointer-events-auto'}
+      onClick={displayMode === 'modal' ? onClose : undefined}
     >
       {/* The backdrop is a separate layer: it darkens only the site behind the
           dialog. The panel below keeps its Liquid Glass rim/shadow but no longer
           samples the dark overlay through its own translucent background. */}
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" aria-hidden="true" />
+      {displayMode === 'modal' && <div className="absolute inset-0 bg-black/70 backdrop-blur-md" aria-hidden="true" />}
       <div
-        className="judicial-modal relative z-10 w-full max-w-5xl max-h-[92vh] flex flex-col glass glass-premium overflow-hidden text-theme-text"
+        className={`judicial-modal relative z-10 w-full flex flex-col glass glass-premium overflow-hidden text-theme-text ${displayMode === 'page' ? 'min-h-[70vh]' : 'max-w-5xl max-h-[92vh]'}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -310,23 +326,27 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 )}
               </div>
               <h2 id="modal-title" className="font-mono text-sm sm:text-base font-medium tracking-tight text-theme-text">
-                {t('contacts.title1')} {t('contacts.title2')}
+                {displayMode === 'page'
+                  ? (language === 'en' ? standaloneTitle[activeTab]?.en : language === 'tj' ? standaloneTitle[activeTab]?.tj : standaloneTitle[activeTab]?.ru)
+                  : <>{t('contacts.title1')} {t('contacts.title2')}</>}
               </h2>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('nav.close')}
-            className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-theme-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
-          >
-            <X size={18} />
-          </button>
+          {displayMode === 'modal' && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t('nav.close')}
+              className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-theme-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         {/* Horizontal Navigation Tab Bar */}
         <div className="shrink-0 flex flex-wrap items-center gap-1 sm:gap-1.5 px-6 py-2.5 border-b border-theme-border/60 text-xs font-mono">
-          {[
+          {[ 
             { id: 'about', labelRu: 'О суде', labelTj: 'Маълумот', labelEn: 'About Court' },
             { id: 'leadership', labelRu: 'Руководство', labelTj: 'Роҳбарият', labelEn: 'Leadership' },
             { id: 'plenum', labelRu: 'Пленум', labelTj: 'Пленум', labelEn: 'Plenum' },
@@ -351,12 +371,12 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
             { id: 'esud', labelRu: 'Электронный суд', labelTj: 'Суди электронӣ', labelEn: 'E-Court' },
             { id: 'appeals', labelRu: 'Обращения', labelTj: 'Муроҷиат', labelEn: 'Appeals' },
             { id: 'contacts', labelRu: 'Контакты', labelTj: 'Тамос', labelEn: 'Contacts' },
-          ].map((tab) => (
+          ].filter((tab) => displayMode === 'modal' || standaloneTabs.includes(tab.id)).map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => onSelectTab(tab.id as ModalTab)}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors ${
+              className={`${displayMode === 'page' ? 'min-h-11 px-3 py-2' : 'px-3 py-1.5'} rounded-lg whitespace-nowrap transition-colors ${
                 activeTab === tab.id
                   ? 'bg-theme-gold text-black font-bold shadow-sm'
                   : 'text-theme-textSec hover:text-theme-text hover:bg-theme-surface'

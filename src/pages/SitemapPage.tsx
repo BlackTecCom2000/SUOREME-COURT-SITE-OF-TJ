@@ -34,8 +34,22 @@ export const SitemapPage: React.FC = () => {
         { to: '/', label: L(language, 'Саҳифаи асосӣ', 'Главная', 'Home') },
         { to: '/about', label: L(language, 'Дар бораи Суди Олӣ', 'О Верховном суде', 'About the Court') },
         { to: '/leadership', label: L(language, 'Роҳбарият', 'Руководство', 'Leadership') },
+        { to: '/heroes', label: L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan') },
         { to: '/library', label: L(language, 'Китобхонаи электронӣ', 'Электронная библиотека', 'E-Library') },
         { to: '/sitemap', label: L(language, 'Харитаи сомона', 'Карта сайта', 'Sitemap') },
+      ],
+    },
+    {
+      title: L(language, 'Суди Олӣ', 'Верховный суд', 'Supreme Court'),
+      links: [
+        { to: '/court-info/plenum', label: L(language, 'Пленум', 'Пленум', 'Plenum') },
+        { to: '/court-info/structure', label: L(language, 'Сохтор', 'Структура', 'Structure') },
+        { to: '/court-info/collegiums', label: L(language, 'Коллегияҳои судӣ', 'Судебные коллегии', 'Judicial collegiums') },
+        { to: '/court-info/presidium', label: L(language, 'Раёсат', 'Президиум', 'Presidium') },
+        { to: '/court-info/history', label: L(language, 'Таърих', 'История', 'History') },
+        { to: '/court-info/training', label: L(language, 'Маркази таълимӣ', 'Учебный центр судей', 'Judicial Training Center') },
+        { to: '/court-info/legislation', label: L(language, 'Қонунгузорӣ', 'Законодательные акты', 'Legislation') },
+        { to: '/court-info/reception', label: L(language, 'Қабули шаҳрвандон', 'Приём граждан', 'Citizen reception') },
       ],
     },
     {

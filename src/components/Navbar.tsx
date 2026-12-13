@@ -129,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        window.location.href = '/leadership';
+        navigate('/leadership');
       },
     },
     {
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        window.location.href = '/heroes';
+        navigate('/heroes');
       },
     },
     {
@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('plenum');
+        navigate('/court-info/plenum');
       },
     },
     {
@@ -171,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('structure');
+        navigate('/court-info/structure');
       },
     },
     {
@@ -186,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('collegiums');
+        navigate('/court-info/collegiums');
       },
     },
     {
@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('presidium');
+        navigate('/court-info/presidium');
       },
     },
     {
@@ -214,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('history');
+        navigate('/court-info/history');
       },
     },
     {
@@ -228,7 +228,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('training');
+        navigate('/court-info/training');
       },
     },
     {
@@ -242,7 +242,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('legislation');
+        navigate('/court-info/legislation');
       },
     },
     {
@@ -256,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       action: () => {
         setMenuPopoverOpen(false);
         setMobileMenuOpen(false);
-        if (onOpenSectionModal) onOpenSectionModal('reception');
+        navigate('/court-info/reception');
       },
     },
   ];

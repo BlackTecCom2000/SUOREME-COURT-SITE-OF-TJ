@@ -7,6 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { HeroImage } from '../components/HeroImage';
 import { HERO_CATEGORIES, heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
 import { HEROES } from '../data/heroes';
+import { HERO_PORTRAITS, heroPortraitNote } from '../data/heroPortraits';
 import { Reveal } from '../components/Reveal';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
@@ -310,7 +311,7 @@ export const HeroesPage: React.FC = () => {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
             {Array.from({ length: 8 }).map((_, i) => (
               <li key={i} className="glass glass-card rounded-2xl border overflow-hidden animate-pulse">
-                <div className="aspect-[4/5] bg-theme-surface/40" />
+                <div className="aspect-[3/4] bg-theme-surface/40" />
                 <div className="p-5 space-y-2">
                   <div className="h-3 w-2/3 rounded bg-theme-surface/50" />
                   <div className="h-3 w-full rounded bg-theme-surface/40" />
@@ -346,7 +347,7 @@ export const HeroesPage: React.FC = () => {
               (language === 'tj' ? row.profession_tj : language === 'en' ? row.profession_en : row.profession_ru) || '';
             const years = yearsOf(row);
             const official = !!row.is_official_hero;
-            const portraitNote =
+            const portraitNote = heroPortraitNote(row.slug, language) ||
               (language === 'tj'
                 ? row.portrait_note_tj
                 : language === 'en'
@@ -360,10 +361,10 @@ export const HeroesPage: React.FC = () => {
                 >
                 {/* Portraits are mostly 3:4 (photographs, banknote crops); a
                     short wide frame would zoom them into the top of a head. */}
-                <div className="relative aspect-[4/5] overflow-hidden bg-theme-bg/40">
-                  {row.portrait_url ? (
+                <div className="relative aspect-[3/4] overflow-hidden bg-theme-bg/40">
+                  {(HERO_PORTRAITS[row.slug]?.src || row.portrait_url) ? (
                     <HeroImage
-                      src={row.portrait_url}
+                      src={HERO_PORTRAITS[row.slug]?.src || row.portrait_url || ''}
                       alt={name}
                       className="w-full h-full object-cover object-top"
                     />

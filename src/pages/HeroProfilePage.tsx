@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Award, BookOpen, Calendar, Images, Landmark, MapPin, ScrollText, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Award, BookOpen, Calendar, Images, Landmark, MapPin, ScrollText, ShieldCheck, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -8,6 +8,7 @@ import { Reveal } from '../components/Reveal';
 import { HeroImage } from '../components/HeroImage';
 import { heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
 import { HEROES } from '../data/heroes';
+import { HERO_PORTRAITS, heroPortraitNote } from '../data/heroPortraits';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
   language === 'tj' ? tj : language === 'en' ? en : ru;
@@ -95,7 +96,7 @@ export const HeroProfilePage: React.FC = () => {
             is_official_hero: 1,
             birth_date: birth || null,
             death_date: death || null,
-            portrait_url: fallback.portrait,
+            portrait_url: HERO_PORTRAITS[fallback.id]?.src || fallback.portrait,
             bio_ru: fallback.ru.bio.join('\n\n'),
             bio_tj: fallback.tj.bio.join('\n\n'),
             bio_en: fallback.en.bio.join('\n\n'),
@@ -156,7 +157,8 @@ export const HeroProfilePage: React.FC = () => {
   const death = hero.death_date || '';
   const years = birth && death ? `${birth} — ${death}` : birth;
   const birthPlace = pick(hero, 'birth_place', language);
-  const portraitNote =
+  const portraitInfo = HERO_PORTRAITS[hero.slug];
+  const portraitNote = heroPortraitNote(hero.slug, language) ||
     (language === 'tj'
       ? hero.portrait_note_tj
       : language === 'en'
@@ -197,10 +199,10 @@ export const HeroProfilePage: React.FC = () => {
         {/* Portrait / identity */}
         <aside className="space-y-4">
           <div className="glass glass-card rounded-2xl border overflow-hidden">
-            <div className="relative aspect-[4/5] bg-theme-bg/40">
-              {hero.portrait_url ? (
+            <div className="relative aspect-[3/4] bg-theme-bg/40">
+              {(portraitInfo?.src || hero.portrait_url) ? (
                 <HeroImage
-                  src={hero.portrait_url}
+                  src={portraitInfo?.src || hero.portrait_url || ''}
                   alt={name}
                   className="w-full h-full object-cover object-top"
                 />
@@ -226,6 +228,17 @@ export const HeroProfilePage: React.FC = () => {
               )}
               {portraitNote && (
                 <p className="text-[11px] leading-snug text-theme-textMuted">{portraitNote}</p>
+              )}
+              {portraitInfo?.credit && (
+                <a
+                  href={portraitInfo.credit.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-xs text-theme-gold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold rounded"
+                >
+                  {portraitInfo.credit.label}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
               )}
               <p className="text-sm text-theme-textSec">{heroCategoryLabel(hero.category || 'other', language)}</p>
               {years && (
