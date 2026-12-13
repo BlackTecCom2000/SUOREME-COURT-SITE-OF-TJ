@@ -47,8 +47,26 @@ export const HERO_PORTRAITS: Record<string, HeroPortraitInfo> = {
   },
 };
 
-export const heroPortraitNote = (slug: string, language: string): string => {
-  const info = HERO_PORTRAITS[slug];
+const IDENTITY_ALIASES: Record<string, string[]> = {
+  ayni: ['айни', 'айнӣ', 'ayni'],
+  gafurov: ['гафур', 'ғафур', 'gafurov', 'ghafurov'],
+  tursunzoda: ['турсунзода', 'tursunzoda'],
+  rahmon: ['рахмон', 'раҳмон', 'rahmon'],
+  makhsum: ['махсум', 'makhsum'],
+  shotemur: ['шотемур', 'шоҳтемур', 'shotemur'],
+};
+
+/** Resolve curated portraits by the person's name if the CMS slug is stale. */
+export const heroPortraitFor = (slug: string, names: Array<string | null | undefined> = []): HeroPortraitInfo | undefined => {
+  const identity = names.filter(Boolean).join(' ').toLocaleLowerCase();
+  const nameMatch = Object.entries(IDENTITY_ALIASES).find(([, aliases]) =>
+    aliases.some((alias) => identity.includes(alias))
+  )?.[0];
+  return HERO_PORTRAITS[nameMatch || slug];
+};
+
+export const heroPortraitNote = (slug: string, language: string, names: Array<string | null | undefined> = []): string => {
+  const info = heroPortraitFor(slug, names);
   if (!info) return '';
   return language === 'tj' ? info.note.tj : language === 'en' ? info.note.en : info.note.ru;
 };

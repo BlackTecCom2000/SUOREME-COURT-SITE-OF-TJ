@@ -8,7 +8,7 @@ import { Reveal } from '../components/Reveal';
 import { HeroImage } from '../components/HeroImage';
 import { heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
 import { HEROES } from '../data/heroes';
-import { HERO_PORTRAITS, heroPortraitNote } from '../data/heroPortraits';
+import { heroPortraitFor, heroPortraitNote } from '../data/heroPortraits';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
   language === 'tj' ? tj : language === 'en' ? en : ru;
@@ -96,7 +96,7 @@ export const HeroProfilePage: React.FC = () => {
             is_official_hero: 1,
             birth_date: birth || null,
             death_date: death || null,
-            portrait_url: HERO_PORTRAITS[fallback.id]?.src || fallback.portrait,
+            portrait_url: heroPortraitFor(fallback.id, [fallback.ru.name, fallback.tj.name, fallback.en.name])?.src || fallback.portrait,
             bio_ru: fallback.ru.bio.join('\n\n'),
             bio_tj: fallback.tj.bio.join('\n\n'),
             bio_en: fallback.en.bio.join('\n\n'),
@@ -157,8 +157,9 @@ export const HeroProfilePage: React.FC = () => {
   const death = hero.death_date || '';
   const years = birth && death ? `${birth} — ${death}` : birth;
   const birthPlace = pick(hero, 'birth_place', language);
-  const portraitInfo = HERO_PORTRAITS[hero.slug];
-  const portraitNote = heroPortraitNote(hero.slug, language) ||
+  const portraitNames = [hero.name_ru, hero.name_tj, hero.name_en];
+  const portraitInfo = heroPortraitFor(hero.slug, portraitNames);
+  const portraitNote = heroPortraitNote(hero.slug, language, portraitNames) ||
     (language === 'tj'
       ? hero.portrait_note_tj
       : language === 'en'

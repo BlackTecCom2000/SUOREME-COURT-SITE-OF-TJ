@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { HeroImage } from '../components/HeroImage';
 import { HERO_CATEGORIES, heroCategoryLabel, type HeroRow } from '../hooks/useHeroes';
 import { HEROES } from '../data/heroes';
-import { HERO_PORTRAITS, heroPortraitNote } from '../data/heroPortraits';
+import { heroPortraitFor, heroPortraitNote } from '../data/heroPortraits';
 import { Reveal } from '../components/Reveal';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
@@ -343,11 +343,12 @@ export const HeroesPage: React.FC = () => {
           {visibleRows.map((row) => {
             const name =
               (language === 'tj' ? row.name_tj : language === 'en' ? row.name_en : row.name_ru) || row.name_ru;
+            const portraitInfo = heroPortraitFor(row.slug, [row.name_ru, row.name_tj, row.name_en]);
             const profession =
               (language === 'tj' ? row.profession_tj : language === 'en' ? row.profession_en : row.profession_ru) || '';
             const years = yearsOf(row);
             const official = !!row.is_official_hero;
-            const portraitNote = heroPortraitNote(row.slug, language) ||
+            const portraitNote = heroPortraitNote(row.slug, language, [row.name_ru, row.name_tj, row.name_en]) ||
               (language === 'tj'
                 ? row.portrait_note_tj
                 : language === 'en'
@@ -362,9 +363,9 @@ export const HeroesPage: React.FC = () => {
                 {/* Portraits are mostly 3:4 (photographs, banknote crops); a
                     short wide frame would zoom them into the top of a head. */}
                 <div className="relative aspect-[3/4] overflow-hidden bg-theme-bg/40">
-                  {(HERO_PORTRAITS[row.slug]?.src || row.portrait_url) ? (
+                  {(portraitInfo?.src || row.portrait_url) ? (
                     <HeroImage
-                      src={HERO_PORTRAITS[row.slug]?.src || row.portrait_url || ''}
+                      src={portraitInfo?.src || row.portrait_url || ''}
                       alt={name}
                       className="w-full h-full object-cover object-top"
                     />
