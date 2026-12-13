@@ -308,7 +308,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="site-container px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-y-2">
         
         {/* Top Left: Emblem, Title & Quick Controls */}
-        <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-full sm:max-w-[calc(100vw-122px)] items-center gap-2 glass glass-card p-1.5 sm:gap-3 sm:p-2">
+        <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-[calc(100vw-4.25rem)] sm:max-w-[calc(100vw-122px)] items-center gap-1 glass glass-card p-1 sm:gap-3 sm:p-2">
           <a
             href="/"
             onClick={(e) => {
@@ -321,9 +321,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               }
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3 px-2 py-1 rounded-xl hover:bg-white/10 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group"
+            className="flex min-w-0 items-center gap-1 px-1 py-1 rounded-xl hover:bg-white/10 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group sm:gap-3 sm:px-2"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full p-0.5 border border-theme-gold/40 bg-theme-bg/80 shadow-md shadow-theme-gold/15 group-hover:scale-105 group-hover:border-theme-gold transition duration-300 flex items-center justify-center shrink-0">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full p-0.5 border border-theme-gold/40 bg-theme-bg/80 shadow-md shadow-theme-gold/15 group-hover:scale-105 group-hover:border-theme-gold transition duration-300 flex items-center justify-center shrink-0">
               <img
                 src={`/emblems/emblem-${language}.png`}
                 alt={
@@ -336,7 +336,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full h-full object-contain rounded-full drop-shadow-sm"
               />
             </div>
-            <div className="w-[104px] sm:w-[210px] md:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
+            <div className="w-[68px] min-[380px]:w-[92px] sm:w-[210px] md:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
               {/* The court name is an identity, not a paragraph. Truncating it
                   to "(ВЕРХОВНЫЙ СУД)" with an ellipsis looked like a bug, so it
                   wraps to a second line instead. */}
@@ -353,7 +353,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Multilingual Selector with Smooth Sliding Morph Indicator */}
           <div className="relative flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
-            <span className="pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
+            <span className="hidden sm:inline pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
               <Globe2 size={11} />
             </span>
             {(['ru', 'tj', 'en'] as Language[]).map((l) => {
@@ -366,7 +366,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => setLanguage(l)}
                   // 29x20 visually; tap-target expands the hit area to 44px
                   // without changing the compact look of the switcher.
-                  className={`tap-target relative px-2 py-0.5 rounded-lg text-2xs font-mono font-medium transition-colors z-10 ${
+                  className={`tap-target relative px-1.5 sm:px-2 py-0.5 rounded-lg text-2xs font-mono font-medium transition-colors z-10 ${
                     isActive
                       ? 'text-black font-bold'
                       : 'text-theme-textMuted hover:text-theme-text'
@@ -430,7 +430,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenSearch}
               title={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
-              className="btn-ghost tap-target px-2.5 sm:px-3 text-xs font-mono"
+              className="btn-ghost tap-target hidden md:flex px-2.5 sm:px-3 text-xs font-mono"
             >
               <Search size={14} />
               <span className="hidden md:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
@@ -443,7 +443,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenAiAssistant}
               title={language === 'tj' ? 'Ёвари ҳуқуқӣ' : language === 'en' ? 'AI Legal Assistant' : 'Юридический AI-помощник'}
-              className="btn-accent tap-target px-2.5 sm:px-3 text-xs font-mono font-semibold"
+              className="btn-accent tap-target hidden md:flex px-2.5 sm:px-3 text-xs font-mono font-semibold"
             >
               <Sparkles size={14} />
               <span className="hidden sm:inline">{language === 'tj' ? 'Ёвар' : language === 'en' ? 'AI Assistant' : 'AI-Помощник'}</span>
@@ -451,7 +451,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           {/* Admin Panel trigger */}
-          <div className="relative group">
+          <div className="relative group hidden md:block">
             <a
               href="/admin"
               className="btn-ghost tap-target px-2.5 sm:px-3 text-xs font-mono"
@@ -474,7 +474,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenESud}
-              className="btn-primary tap-target text-xs px-3 sm:px-4 hidden sm:inline-flex"
+              className="btn-primary tap-target text-xs px-3 sm:px-4 hidden md:inline-flex"
             >
               <Lock size={12} />
               <span>{language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}</span>

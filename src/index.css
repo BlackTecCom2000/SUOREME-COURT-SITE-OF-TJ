@@ -1191,13 +1191,18 @@ html.is-morphing-theme ::view-transition-new(root) {
   @media (max-width: 639px) {
     .heroes-showcase { aspect-ratio: 3 / 4; min-height: 0; max-height: 680px; }
     .heroes-scrim {
-      background: linear-gradient(180deg, transparent 22%, rgb(10 24 40 / 0.08) 42%, rgb(10 24 40 / 0.72) 72%, rgb(10 24 40 / 0.96) 100%);
+      background: linear-gradient(180deg, transparent 30%, rgb(10 24 40 / 0.04) 48%, rgb(10 24 40 / 0.5) 76%, rgb(10 24 40 / 0.82) 100%);
     }
     .heroes-portrait {
-      object-position: center;
+      object-position: center 28%;
     }
     .heroes-copy { top: auto; bottom: 64px; left: 12px; right: 12px; }
-    .heroes-copy-panel { padding: 16px; }
+    .heroes-copy-panel {
+      padding: 14px;
+      background: rgb(12 27 44 / 0.76);
+      border-color: rgb(211 173 91 / 0.3);
+      box-shadow: 0 12px 32px rgb(4 14 25 / 0.2);
+    }
     .heroes-copy-panel h3 { font-size: clamp(1.75rem, 8vw, 2.4rem); }
     .heroes-controls { left: 8px; right: 8px; bottom: 8px; justify-content: flex-end; gap: 4px; }
   }
