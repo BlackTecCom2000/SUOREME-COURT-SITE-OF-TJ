@@ -61,6 +61,8 @@ interface Stage {
   el: HTMLElement;
   profile: Profile;
   active: boolean;
+  /** Last written style string, so an unchanged frame never touches the DOM. */
+  applied: string;
 }
 
 export const useCinematicScroll = (routeKey = '') => {
@@ -71,8 +73,20 @@ export const useCinematicScroll = (routeKey = '') => {
     const root = document.documentElement;
     if (root.dataset.a11y === 'true') return;
 
+    /* Phones and tablets do not get the full camera move.
+       A scroll-linked `scale` + `translate` written from rAF has to catch up
+       with the compositor on every frame; when the main thread is busy the
+       content visibly rubber-bands against the background. On touch the header
+       keeps only the opacity fade, which is compositor-only and cannot jitter;
+       the home hero (fade: 0) stays completely static. The desktop camera is
+       unchanged. */
+    const coarseQuery = window.matchMedia('(pointer: coarse)');
+    const compactQuery = window.matchMedia('(max-width: 768px)');
+    const touch = () => coarseQuery.matches || compactQuery.matches;
+
     let stages: Stage[] = [];
     let raf = 0;
+    let idleTimer = 0;
 
     const disabled = () =>
       prefersReducedMotion() ||
@@ -86,6 +100,7 @@ export const useCinematicScroll = (routeKey = '') => {
       stage.el.style.removeProperty('opacity');
       stage.el.style.removeProperty('will-change');
       stage.active = false;
+      stage.applied = '';
     };
 
     const clearAll = () => {
@@ -103,7 +118,7 @@ export const useCinematicScroll = (routeKey = '') => {
       stages = found.map((el) => {
         const known = stages.find((s) => s.el === el);
         const profile = PROFILES[el.dataset.cinematicStage || 'page'] || PROFILES.page;
-        return known ? { ...known, profile } : { el, profile, active: false };
+        return known ? { ...known, profile } : { el, profile, active: false, applied: '' };
       });
     };
 
@@ -121,7 +136,7 @@ export const useCinematicScroll = (routeKey = '') => {
       if (!stages.length) return;
 
       const vh = window.innerHeight || 1;
-      let moving = false;
+      const light = touch();
 
       // --- read phase ---
       const metrics = stages.map((stage) => {
@@ -136,30 +151,59 @@ export const useCinematicScroll = (routeKey = '') => {
 
       // --- write phase ---
       for (const m of metrics) {
-        if (!m.visible) {
+        if (!m.visible || m.progress <= 0) {
           clear(m.stage);
           continue;
         }
-        if (m.progress <= 0) {
+
+        const { fade } = m.stage.profile;
+        const shift = light ? 0 : m.stage.profile.shift;
+        const shrink = light ? 0 : m.stage.profile.shrink;
+
+        // Touch hero stages have nothing left to animate; they must not keep a
+        // transform or a promoted layer alive.
+        if (!shift && !shrink && fade <= 0) {
           clear(m.stage);
           continue;
         }
-        const { shift, shrink, fade } = m.stage.profile;
+
         const dy = m.progress * shift;
         const scale = 1 - m.progress * shrink;
-        m.stage.el.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-        if (fade > 0) m.stage.el.style.opacity = (1 - m.progress * fade).toFixed(3);
+        const opacity = fade > 0 ? 1 - m.progress * fade : 1;
+        const value = `${dy.toFixed(2)}|${scale.toFixed(4)}|${opacity.toFixed(3)}`;
+        if (m.stage.applied === value) continue;
+        m.stage.applied = value;
+
+        if (shift || shrink) {
+          m.stage.el.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        } else {
+          m.stage.el.style.removeProperty('transform');
+        }
+        if (fade > 0) m.stage.el.style.opacity = opacity.toFixed(3);
         else m.stage.el.style.removeProperty('opacity');
-        m.stage.el.style.willChange = 'transform, opacity';
+        m.stage.el.style.willChange = shift || shrink ? 'transform, opacity' : 'opacity';
         m.stage.active = true;
-        moving = true;
       }
 
-      if (moving) raf = requestAnimationFrame(update);
+      /* No self-perpetuating loop: every value is a pure function of the
+         current scroll position, so the next scroll event schedules the next
+         frame. The old loop re-read every rect 60 times a second even with the
+         page at rest, which made the first scroll gesture on a phone start
+         late. */
     };
 
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
+
+      // Promotion is a gesture-time hint: once the page has been still for a
+      // moment the layers are released, so an idle page holds no extra
+      // compositor memory (which matters on a phone).
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        for (const stage of stages) {
+          if (stage.active) stage.el.style.removeProperty('will-change');
+        }
+      }, 320);
     };
 
     const onScroll = () => {
@@ -179,6 +223,15 @@ export const useCinematicScroll = (routeKey = '') => {
       else schedule();
     };
     motionQuery.addEventListener('change', onMotionChange);
+    // Switching between a mouse and a touch viewport (tablet keyboard, DevTools
+    // device mode) must not leave a scale transform written by the other mode.
+    const onInputChange = () => {
+      clearAll();
+      scan();
+      schedule();
+    };
+    coarseQuery.addEventListener('change', onInputChange);
+    compactQuery.addEventListener('change', onInputChange);
 
     // The page content is mounted after the route change, so the stages are
     // scanned once the new tree is in place.
@@ -191,10 +244,13 @@ export const useCinematicScroll = (routeKey = '') => {
 
     return () => {
       window.clearTimeout(settle);
+      window.clearTimeout(idleTimer);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onResize);
       motionQuery.removeEventListener('change', onMotionChange);
+      coarseQuery.removeEventListener('change', onInputChange);
+      compactQuery.removeEventListener('change', onInputChange);
       if (raf) cancelAnimationFrame(raf);
       clearAll();
     };

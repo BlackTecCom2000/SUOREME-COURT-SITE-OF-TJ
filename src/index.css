@@ -2068,6 +2068,98 @@ html[data-a11y="true"] .content-card::before {
   );
 }
 
+/* ---------------------------------------------------------------------------
+   STABLE GLOBAL BACKGROUND
+   The whole stack (sky, photographs, haze, vignette, grade) lives in one fixed
+   layer. Two details matter for phones:
+
+   1. Height is `lvh`, not `inset: 0`. A fixed box with `inset: 0` follows the
+      layout viewport, and on Chrome/Safari Android the layout viewport grows
+      when the URL bar collapses during a scroll. `object-fit: cover` then
+      re-crops both photographs and the building jumps under the content —
+      which reads as the background "jerking" on every gesture. The tall
+      viewport unit is stable for the whole scroll. `100vh` is the fallback and
+      is already the tall viewport on browsers without viewport-units level 4.
+   2. The layer owns its paint. Without containment these oversized gradients
+      are re-checked whenever anything else on the page invalidates.
+   --------------------------------------------------------------------------- */
+.global-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--bg-primary);
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+}
+
+.global-background__parallax {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Slightly above centre: the building stays in frame as the plate grows. */
+  transform-origin: 50% 42%;
+  /* Configurable from Design → Background. Affordable on a desktop GPU, and
+     removed on touch devices further down. */
+  filter: blur(var(--bg-blur, 0px));
+}
+
+.global-background__grade {
+  opacity: 0;
+  will-change: opacity;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgba(0, 0, 0, 0.6) 100%),
+    radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* The scroll-linked background is a desktop affordance. On touch it is a
+   static plate for three reasons:
+   - a per-frame scale/translate on a full-screen photograph is re-rastered by
+     the GPU while the compositor is already scrolling, which drops frames;
+   - the eased lag made the plate trail the finger and overshoot whenever the
+     direction changed, which is the "jerky" background people reported;
+   - the speed grade changes the brightness of the entire screen with scroll
+     velocity, and on a phone that reads as flicker.
+   The film grain also loses its blend mode here: `mix-blend-mode: overlay` over
+   a fixed full-screen layer forces the browser to composite the whole page per
+   frame. */
+@media (pointer: coarse), (max-width: 768px) {
+  .global-background__parallax {
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .global-background__grade {
+    display: none;
+  }
+
+  .bg-field::after {
+    display: none;
+  }
+}
+
+/* Reduced motion gets the same static background as touch, independent of
+   what GlobalBackground's own media queries decide. */
+@media (prefers-reduced-motion: reduce) {
+  .global-background__parallax {
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .global-background__grade {
+    display: none;
+  }
+
+  .bg-field::after {
+    mix-blend-mode: normal;
+  }
+}
+
 /* Scroll jelly lives entirely in useJellyScroll(): it writes an inline
    `translate` on visible .site-container blocks. No CSS custom properties —
    they inherit, so a per-frame variable invalidated every descendant's style

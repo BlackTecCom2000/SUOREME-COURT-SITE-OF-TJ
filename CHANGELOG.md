@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.95.0 - Smooth mobile background and scroll
+- Released: 2026-12-13 17:23
+- Previous: v2.94.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.94.0 - Improve mobile navigation and hero contrast
 - Released: 2026-12-13 16:58
 - Previous: v2.93.4

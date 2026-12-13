@@ -289,8 +289,6 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
   paused = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sizeRef = useRef({ w: 0, h: 0 });
-  sizeRef.current = { w: 0, h: 0 };
 
   /* A <canvas> cannot exist during SSR, so the server emitted no element here
      while the client produced one. That single difference made React discard
@@ -368,7 +366,27 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
 
     let raf = 0;
     let running = true;
-    let last = performance.now();
+
+    /* Mobile budget.
+       The sky used to redraw every frame, on every device, and read
+       `canvas.clientWidth/clientHeight` inside the draw. That forced a layout
+       in the middle of the scroll and fought the compositor for the GPU, so
+       the page stuttered while momentum scrolling. The canvas size is now
+       cached and only re-read when it actually changes, touch devices draw at
+       half rate, and the loop parks itself completely during a scroll gesture
+       (soft clouds with no motion for 180 ms are invisible). */
+    const coarseQuery = window.matchMedia('(pointer: coarse)');
+    const cssSize = { w: 0, h: 0 };
+    let scrolling = false;
+    let idleTimer = 0;
+    let resizeFrame = 0;
+    let lastDraw = performance.now();
+
+    const readSize = () => {
+      cssSize.w = canvas.clientWidth || window.innerWidth;
+      cssSize.h = canvas.clientHeight || window.innerHeight;
+    };
+    readSize();
 
     let nearX = 0;
     let farX = 0;
@@ -377,12 +395,11 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
     let leanY = 0;
 
     const draw = () => {
-      raf = 0;
       const v = vRef.current;
 
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR) * scaleRef.current;
-      const cw = canvas.clientWidth || window.innerWidth;
-      const ch = canvas.clientHeight || window.innerHeight;
+      const cw = cssSize.w || window.innerWidth;
+      const ch = cssSize.h || window.innerHeight;
       const bw = Math.max(1, Math.round(cw * dpr));
       const bh = Math.max(1, Math.round(ch * dpr));
       if (canvas.width !== bw || canvas.height !== bh) {
@@ -420,8 +437,18 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
     };
 
     const render = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
+      raf = 0;
+      if (!running || scrolling) return;
+
+      // 30 fps on touch instead of 60: the sky is soft scenery, and every
+      // second frame handed back to the compositor keeps the scroll smooth.
+      if (coarseQuery.matches && now - lastDraw < 1000 / 30) {
+        raf = requestAnimationFrame(render);
+        return;
+      }
+
+      const dt = Math.min(0.05, (now - lastDraw) / 1000);
+      lastDraw = now;
       const v = vRef.current;
       const p = ptrRef.current;
 
@@ -448,8 +475,8 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
     };
 
     const loop = () => {
-      if (raf) return;
-      last = performance.now();
+      if (raf || !running || scrolling) return;
+      lastDraw = performance.now();
       raf = requestAnimationFrame(render);
     };
 
@@ -471,11 +498,15 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
       ptrRef.current.inside = false;
     };
 
-    // honour reduced motion: render one static frame, then idle
+    // honour reduced motion: render one static frame, then idle. The low-end
+    // device tier (set on <html> by DeviceCapabilityContext) gets the same
+    // treatment: a frozen sky is a far better experience than a scrolling page
+    // that cannot keep up.
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const reduce = () => mq.matches;
+    const lowEnd = () => document.documentElement.dataset.deviceTier === 'low-end';
     const syncRunState = () => {
-      if (pausedRef.current || reduce() || document.hidden) {
+      if (pausedRef.current || reduce() || lowEnd() || document.hidden) {
         stop();
         draw();
       } else {
@@ -483,11 +514,40 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
         loop();
       }
     };
+
     const onVisibility = () => {
       if (document.hidden) stop();
       else syncRunState();
     };
-    const onResize = () => draw();
+
+    /* Stop drawing while the page is being scrolled on a touch device. The
+       clouds are behind the photograph and drift slowly; a 180 ms pause is
+       invisible, and it guarantees the scroll itself has the GPU. */
+    const onScroll = () => {
+      if (!coarseQuery.matches) return;
+      scrolling = true;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        scrolling = false;
+        syncRunState();
+      }, 180);
+    };
+
+    // Coalesce resizes (the mobile URL bar fires a burst of them while it
+    // collapses) into one size read, instead of a synchronous WebGL draw per
+    // event.
+    const onResize = () => {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        readSize();
+        if (!running) draw();
+      });
+    };
 
     // Pointer listeners are only attached when interaction is explicitly
     // enabled, so the default clouds are completely inert to the cursor.
@@ -495,19 +555,38 @@ export const CloudSky: React.FC<CloudSkyProps> = ({
       window.addEventListener('pointermove', track, { passive: true });
       window.addEventListener('pointerleave', onLeave, { passive: true });
     }
-    window.addEventListener('resize', onResize);
+    if (coarseQuery.matches) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    const sizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    if (sizeObserver) sizeObserver.observe(canvas);
+    else window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibility);
     if (mq.addEventListener) mq.addEventListener('change', syncRunState);
     else if (mq.addListener) mq.addListener(syncRunState);
+
+    // DeviceCapabilityContext writes the tier after this effect has run, so
+    // the switch is observed rather than read once.
+    const tierObserver = new MutationObserver(syncRunState);
+    tierObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-device-tier'],
+    });
 
     syncRunState();
 
     return () => {
       stop();
+      window.clearTimeout(idleTimer);
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
       if (interactive) window.removeEventListener('pointermove', track);
       if (interactive) window.removeEventListener('pointerleave', onLeave);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+      if (sizeObserver) sizeObserver.disconnect();
+      else window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
+      tierObserver.disconnect();
       if (mq.removeEventListener) mq.removeEventListener('change', syncRunState);
       else if (mq.removeListener) mq.removeListener(syncRunState);
       gl.deleteProgram(prog);
