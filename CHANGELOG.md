@@ -23,6 +23,34 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.106.0 - Accent ink and halos
+- Released: 2026-12-14 18:27
+- Previous: v2.105.0
+- Gold fills: `--text-on-gold` (`text-theme-onGold`) is now the ink for solid
+  gold buttons, chips and badges — white in the light scheme (4.68:1 on
+  `#9a6b12`) and the near-black field in the dark scheme. `text-theme-bg`
+  looked semantic but is light in the light theme, so the login CTA measured
+  4.36:1. Admin primary, the shared public Button's gold variant, hero badges,
+  search chips and the login CTA read the new token.
+- Small gold link: the login's "Забыли пароль?" used `text-theme-gold/80`
+  (3.25:1 at 12px); it reads `text-theme-goldText` (5.4:1).
+- Digital fills: the light `--accent-digital` is `#0369a1` (was `#0284c7`), so
+  the field ink used on digital fills reaches 5.5:1 instead of 4.1:1 with
+  white; `text-theme-digital` labels on the light field gain the same step.
+  The dark scheme keeps its bright `#38bdf8` and the field ink (9.3:1).
+- Halo: the public text shadow is reset on solid-fill ink. The white halo under
+  white type on gold measured 4.13:1 and read as a glow; the ink now measures
+  its true 4.68:1. The reset follows `text-theme-onGold` and `text-theme-bg`
+  everywhere, so cards and admin surfaces behave like the field.
+- Shared Button: primary and gold variants read theme roles instead of
+  `bg-[var(--...)]`, `text-white`, `bg-sky-500` and two rgba hover shadows.
+  Palette ceiling 400 -> 398.
+- Ratchet: arbitrary 98, palette 398, hex 483.
+- QA: `tsc 0`, client and server builds, `check:colors` OK (98 / 398 / 483),
+  smoke 200 on 11 routes, axe 0 on `/admin` light, `/heroes` light, `/search`
+  light and dark at 1366, `/` dark and light; overflow 0; halo measured
+  `none`; version 2.106.0 served.
+
 ## v2.105.0 - Admin layers on tokens
 - Released: 2026-12-14 18:52
 - Previous: v2.104.0

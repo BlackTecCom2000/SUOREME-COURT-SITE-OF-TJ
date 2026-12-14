@@ -108,9 +108,13 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   `src/theme/cssVars.ts`. Change the preset, not the components.
 - **Gold.** `--accent-gold` is for fills, borders and icons. Small gold text
   (11–13px) uses `--accent-gold-text` (`text-theme-goldText`): the plain accent
-  is 4.9:1 on the light field, which is too tight for a label.
+  is 4.9:1 on the light field, which is too tight for a label. Ink on a solid
+  gold fill is `--text-on-gold` (`text-theme-onGold`), never `--bg-primary`:
+  the light scheme's field is light, so "background" ink on gold measures
+  4.36:1. White measures 4.68:1 there; the dark scheme flips to the field.
 - **Digital cyan** is a brand accent (`--accent-digital` / `text-theme-digital`),
-  not a status.
+  not a status. Its light value is `#0369a1` so `text-theme-bg` on a digital
+  fill clears AA; the old `#0284c7` with white measured 4.1:1.
 - **Region identity is not status.** The four court clusters carry a data-level
   `colorHex` (`src/data/sudTjData.ts`) used for dots and branch strokes, plus a
   lifted twin for the dark map canvas (`src/components/judicial-map/regionAccent.ts`).

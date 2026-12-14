@@ -98,6 +98,12 @@
      bright accent. */
   --accent-gold-text: var(--accent-gold-dark);
 
+  /* Ink on a solid gold fill. Light needs white: black on #9a6b12 is 4.49:1,
+     just under AA, while white is 4.68:1. The dark scheme's bright gold flips
+     it to the near-black field. Never use --bg-primary here: it is light in
+     the light theme, which is exactly the unreadable case this token fixes. */
+  --text-on-gold: #ffffff;
+
   /* Cross-browser deterministic fallback — used when backdrop-filter unsupported.
      Spec fallback_surface 0.88 keeps card readable without milky veil on clean bg. */
   --surface-fallback-surface: rgba(245, 248, 252, 0.88);

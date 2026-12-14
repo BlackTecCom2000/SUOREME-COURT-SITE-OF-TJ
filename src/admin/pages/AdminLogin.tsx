@@ -165,7 +165,7 @@ export const AdminLogin: React.FC = () => {
                   e.preventDefault();
                   alert('Для восстановления доступа обратитесь в Административное управление Верховного суда РТ.');
                 }}
-                className="font-mono text-theme-gold/80 hover:text-theme-gold hover:underline"
+                className="font-mono text-theme-goldText hover:underline"
               >
                 Забыли пароль?
               </a>

@@ -34,7 +34,7 @@ export const AdminButton: React.FC<AdminButtonProps> = ({
      tints, danger is the danger token. No local slate/amber palette. */
   const variantClasses = {
     primary:
-      'bg-theme-gold text-theme-bg font-semibold shadow-md hover:brightness-110 border border-transparent active:scale-[0.98]',
+      'bg-theme-gold text-theme-onGold font-semibold shadow-md hover:brightness-110 border border-transparent active:scale-[0.98]',
     secondary:
       'bg-theme-surface text-theme-text font-medium border border-theme-border hover:bg-theme-surfaceHover active:scale-[0.98]',
     digital:

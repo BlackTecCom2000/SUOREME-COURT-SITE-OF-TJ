@@ -222,7 +222,7 @@ export const HeroProfilePage: React.FC = () => {
             </div>
             <div className="p-5 space-y-2">
               {official && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-bg text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-[11px] font-semibold">
                   <Sparkles size={12} aria-hidden="true" />
                   {L(language, 'Қаҳрамони Тоҷикистон', 'Герой Таджикистана', 'Hero of Tajikistan')}
                 </span>

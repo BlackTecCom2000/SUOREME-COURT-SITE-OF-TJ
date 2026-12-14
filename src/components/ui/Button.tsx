@@ -14,9 +14,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: `
-    bg-[var(--accent-digital)] text-white border border-[var(--accent-digital)]
-    hover:bg-sky-500 hover:border-sky-500
-    hover:shadow-[0_4px_20px_rgba(2,132,199,0.35)]
+    bg-theme-digital text-theme-bg border border-theme-digital
+    hover:brightness-110
+    hover:shadow-lg
     active:scale-[0.97]
   `,
   secondary: `
@@ -26,9 +26,9 @@ const variantClasses: Record<ButtonVariant, string> = {
     active:scale-[0.97]
   `,
   gold: `
-    bg-[var(--accent-gold)] text-white border border-[var(--accent-gold)]
-    hover:bg-[var(--accent-gold-dark)] hover:border-[var(--accent-gold-dark)]
-    hover:shadow-[0_4px_20px_rgba(184,138,36,0.40)]
+    bg-theme-gold text-theme-onGold border border-theme-gold
+    hover:bg-theme-goldDark hover:border-theme-goldDark
+    hover:shadow-lg
     active:scale-[0.97]
   `,
   ghost: `

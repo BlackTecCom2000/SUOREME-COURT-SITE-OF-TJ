@@ -94,6 +94,7 @@ export default {
           gold: role('--accent-gold'),
           goldDark: role('--accent-gold-dark'),
           goldText: role('--accent-gold-text'),
+          onGold: role('--text-on-gold'),
           digital: role('--accent-digital'),
         },
         // Four status meanings, one palette (v2.102.0). The values are the

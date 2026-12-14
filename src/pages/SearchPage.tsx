@@ -135,7 +135,7 @@ export const SearchPage: React.FC = () => {
             onClick={() => setFilter(t)}
             className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-[background-color,border-color,color] ${
               type === t || (t === 'all' && !params.get('type'))
-                ? 'bg-theme-gold text-theme-bg border-theme-gold'
+                ? 'bg-theme-gold text-theme-onGold border-theme-gold'
                 : 'border-theme-border text-theme-textSec hover:border-theme-gold/50'
             }`}
           >

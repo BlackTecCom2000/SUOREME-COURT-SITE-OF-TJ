@@ -16,7 +16,7 @@
     --border-hover: rgba(154, 107, 18, 0.75);
     --accent-gold: #9a6b12;
     --accent-gold-dark: #7a550c;
-    --accent-digital: #0284c7;
+    --accent-digital: #0369a1;
     --glow-gold: 0 0 30px rgba(184, 138, 36, 0.18);
     --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     --video-overlay: rgba(245, 247, 251, 0.92);
@@ -97,6 +97,7 @@
     --border-hover: rgba(223, 190, 126, 0.65);
     --accent-gold: #dfbe7e;
     --accent-gold-dark: #c5a059;
+    --text-on-gold: #05080f;
     --accent-gold-text: var(--accent-gold);
     --accent-digital: #38bdf8;
     /* Status semantics on the dark field: the light ends of the same four
@@ -701,6 +702,18 @@ html.is-morphing-theme ::view-transition-new(root) {
 
   .public-readable :is(h1, h2, h3, h4, h5, h6, p, span, a, button, label) {
     text-shadow: var(--public-text-shadow);
+  }
+
+  /* The public halo belongs to text over the photographic field. On an opaque
+     accent fill it turns into a rim of near-background colour around the
+     glyphs: a white halo under white type on gold measured 4.13:1 instead of
+     4.68:1. Any element that sets the solid-fill ink drops the halo, wherever
+     it sits (public field, card or admin surface). */
+  [class*="text-theme-onGold"],
+  [class*="text-theme-onGold"] *,
+  [class*="text-theme-bg"],
+  [class*="text-theme-bg"] * {
+    text-shadow: none !important;
   }
 
   /* ─── Readable measure ───────────────────────────────────────────

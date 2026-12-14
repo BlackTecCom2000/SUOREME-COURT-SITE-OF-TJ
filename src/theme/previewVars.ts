@@ -23,5 +23,10 @@ export const previewThemeVars = (scheme: 'dark' | 'light'): CSSProperties => {
   const accent = preset.config.colors.accent;
   vars['--accent-gold-text'] =
     scheme === 'dark' ? accent : `color-mix(in srgb, ${accent} 80%, black)`;
+  // Ink on a solid gold fill follows the same split as the token sheet: the
+  // bright dark-scheme accent takes the dark field, the light scheme's deep
+  // gold takes white. Without it a gold button inside a preview inherits the
+  // page ink and can land under AA in the simulated scheme.
+  vars['--text-on-gold'] = scheme === 'dark' ? preset.config.colors.background : 'white';
   return vars as CSSProperties;
 };

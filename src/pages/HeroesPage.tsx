@@ -230,7 +230,7 @@ export const HeroesPage: React.FC = () => {
             aria-pressed={category === ''}
             className={`tap-target px-3.5 h-9 rounded-full border text-xs font-medium transition-colors ${
               category === ''
-                ? 'bg-theme-gold text-theme-bg border-theme-gold font-semibold'
+                ? 'bg-theme-gold text-theme-onGold border-theme-gold font-semibold'
                 : 'bg-theme-surface/50 border-theme-border text-theme-textSec hover:border-theme-gold/40'
             }`}
           >
@@ -248,7 +248,7 @@ export const HeroesPage: React.FC = () => {
                 aria-pressed={active}
                 className={`tap-target px-3.5 h-9 rounded-full border text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-theme-gold text-theme-bg border-theme-gold font-semibold'
+                    ? 'bg-theme-gold text-theme-onGold border-theme-gold font-semibold'
                     : 'bg-theme-surface/50 border-theme-border text-theme-textSec hover:border-theme-gold/40'
                 }`}
               >
@@ -377,7 +377,7 @@ export const HeroesPage: React.FC = () => {
                     </div>
                   )}
                   {official && (
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-bg text-[11px] font-semibold">
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-[11px] font-semibold">
                       <Sparkles size={12} aria-hidden="true" />
                       {heroBadge}
                     </span>
