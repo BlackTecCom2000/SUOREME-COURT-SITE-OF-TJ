@@ -125,7 +125,7 @@ export const RegionSummaryContextHub: React.FC<RegionSummaryContextHubProps> = (
             <span className="text-2xs text-theme-textMuted uppercase block">Гарнизон</span>
             <span className="text-lg font-bold text-theme-text">{military || 1}</span>
           </div>
-          <Shield size={18} className="text-violet-500" />
+          <Shield size={18} className="text-theme-gold" />
         </div>
       </div>
 

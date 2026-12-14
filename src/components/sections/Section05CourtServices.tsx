@@ -73,7 +73,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
       descKey: 'eservices.service4Desc',
       badgeKey: 'eservices.service4Badge',
       icon: FileDown,
-      colorClass: 'text-violet-600 dark:text-violet-400',
+      colorClass: 'text-theme-digital',
     },
     {
       id: 'legislation-library',

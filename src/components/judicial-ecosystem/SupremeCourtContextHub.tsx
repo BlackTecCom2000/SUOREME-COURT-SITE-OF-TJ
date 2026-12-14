@@ -150,9 +150,9 @@ export const SupremeCourtContextHub: React.FC<SupremeCourtContextHubProps> = ({
           <button
             type="button"
             onClick={() => onOpenService?.('esud')}
-            className="p-3.5 rounded-xl border border-theme-border bg-theme-bg/80 hover:border-violet-400 hover:bg-theme-surfaceHover text-theme-text transition-all flex flex-col items-center text-center gap-1.5 group"
+            className="p-3.5 rounded-xl border border-theme-border bg-theme-bg/80 hover:border-theme-gold hover:bg-theme-surfaceHover text-theme-text transition-all flex flex-col items-center text-center gap-1.5 group"
           >
-            <Landmark size={18} className="text-violet-500 group-hover:scale-110 transition-transform" />
+            <Landmark size={18} className="text-theme-gold group-hover:scale-110 transition-transform" />
             <span className="font-semibold">Структура и коллегии</span>
             <span className="text-2xs text-theme-textMuted">Судебные составы</span>
           </button>

@@ -51,7 +51,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
       titleKey: 'mission.militaryName',
       descKey: 'mission.militaryDesc',
       icon: Shield,
-      colorClass: 'text-violet-600 dark:text-violet-400',
+      colorClass: 'text-theme-gold',
     },
   ];
 

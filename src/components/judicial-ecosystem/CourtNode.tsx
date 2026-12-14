@@ -57,7 +57,7 @@ export const CourtNode: React.FC<CourtNodeProps> = ({
         </div>
 
         {court.type === 'military' && (
-          <Shield size={12} className="text-violet-400 shrink-0" />
+          <Shield size={12} className="text-theme-gold shrink-0" />
         )}
       </div>
 

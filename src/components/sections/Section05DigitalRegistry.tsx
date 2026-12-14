@@ -46,7 +46,7 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
       labelKey: 'registry.militaryCourts',
       subKey: 'registry.militaryCourtsSub',
       icon: Shield,
-      color: 'text-violet-400',
+      color: 'text-theme-gold',
     },
   ];
 

@@ -23,6 +23,42 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.103.0 - Region identity and quieter hover
+- Released: 2026-12-14 12:46
+- Previous: v2.102.0
+- Capital region: `Душанбе + РРП` was purple (`#a855f7`), the only hue in the
+  interface that exists in no reference institution. Checked judiciary.uk
+  (`#003388`), un.org (`#009edb`), gov.uk (`#1d70b8`) and supremecourt.gov
+  (green `#116600` with gold `#d9be65`): blue is the state/capital accent,
+  purple appears nowhere. The region is now institutional blue `#3b82f6` in
+  `sudTjData.colorHex` and `#3B82F6` in the map's lifted accent set, so both
+  sources agree on the hue. Gold stays reserved for the Supreme Court node, so
+  the capital does not compete with the top of the hierarchy.
+- Dead fields: `RegionCluster` carried `colorGlow`, `accentClass`,
+  `borderClass`, `textClass` and `bgGlowClass`, none of which any component
+  reads — only `colorHex` is consumed. The five fields are gone, which removed
+  the last 20 raw Tailwind palette classes from the data layer.
+- Remaining violet UI accents: military shields and military counters are gold
+  (institution), the state-fee calculator and video reception are digital cyan
+  (tools), and the mission/services icon lists lost their `dark:` violet
+  duplicates. Purple no longer appears anywhere in the rendered interface.
+- Hover: the dark surface step is deliberately quieter. The runtime projection
+  in `cssVars.ts` used `transparency + 0.06`; it is `+ 0.02` now, so the
+  published dark config measures 10% white on hover against an 8% base
+  (was 14%) and the pod tint matches. The stylesheet's haze-derived weights
+  follow the same intent (`--surface-fill-hover` 1.3 -> 1.15 x haze). A card
+  acknowledges the pointer without turning into a different material.
+- Background clamp: the published CMS config still carried the old fourth
+  value (`#070d1c`), which the store projected back onto `--bg-secondary` even
+  after the stylesheet dropped it. `cssVars.ts` now clamps a dark scheme's
+  secondary background to its background, so stale CMS data cannot reintroduce
+  the level; light keeps its `#e8eef8` soft band. Measured dark: primary and
+  secondary both `#05080f`.
+- Guard ratchet: palette ceiling 495 -> 462; arbitrary stays 109, hex 494.
+- QA: `tsc 0`, client and server builds, `check:colors` OK, smoke 200 on 11
+  routes, axe 0 on `/` at 1366 and 390 in both themes, overflow 0 at 320,
+  live region dot measured `rgb(59, 130, 246)`.
+
 ## v2.102.0 - Palette consolidation
 - Released: 2026-12-14 12:25
 - Previous: v2.101.0

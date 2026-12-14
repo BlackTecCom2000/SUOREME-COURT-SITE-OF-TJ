@@ -111,6 +111,13 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   is 4.9:1 on the light field, which is too tight for a label.
 - **Digital cyan** is a brand accent (`--accent-digital` / `text-theme-digital`),
   not a status.
+- **Region identity is not status.** The four court clusters carry a data-level
+  `colorHex` (`src/data/sudTjData.ts`) used for dots and branch strokes, plus a
+  lifted twin for the dark map canvas (`src/components/judicial-map/regionAccent.ts`).
+  Purple is not one of them: the capital is institutional blue, because every
+  reference court/government site we checked uses blue for the state and none
+  uses purple. Gold stays the Supreme Court's accent, so the capital cannot
+  outrank it.
 - **One source of colour.** No hex literals in components and no Tailwind
   arbitrary colour values (`text-[#...]`, `bg-purple-500/15`). Read a token.
   Review enforces it mechanically: `node scripts/check-colors.mjs` compares the

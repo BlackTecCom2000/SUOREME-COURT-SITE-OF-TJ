@@ -126,12 +126,15 @@
        white fills and 10/13/20% pod tints: nine numbers for one material,
        which is how a card and a chip ended up looking like different systems.
        --surface-haze is the only white in the surface layer; every weight
-       derives from it. Background, surface and raised are the three levels. */
+       derives from it. Background, surface and raised are the three levels.
+       Hover is deliberately one small step above strong (16.1% vs 14.7%),
+       not the old 22% jump: a card should acknowledge the pointer without
+       turning into a different material. */
     --surface-haze: 0.14;
     --surface-fill: rgba(255, 255, 255, calc(var(--surface-haze) * 0.8));
-    --surface-fill-strong: rgba(255, 255, 255, calc(var(--surface-haze) * 1.15));
-    --surface-fill-hover: rgba(255, 255, 255, calc(var(--surface-haze) * 1.3));
-    --surface-fill-active: rgba(255, 255, 255, calc(var(--surface-haze) * 1.2));
+    --surface-fill-strong: rgba(255, 255, 255, calc(var(--surface-haze) * 1.05));
+    --surface-fill-hover: rgba(255, 255, 255, calc(var(--surface-haze) * 1.15));
+    --surface-fill-active: rgba(255, 255, 255, calc(var(--surface-haze) * 1));
     --surface-fill-dark: rgba(9, 16, 32, 0.72);
     --surface-fill-subtle: rgba(255, 255, 255, calc(var(--surface-haze) * 0.5));
     --surface-fill-tint: rgba(223, 190, 126, 0.12);
@@ -149,7 +152,7 @@
        from the night sky instead of dissolving into it. Neutral white since
        v2.19.3 (was moonlight blue). */
     --lg-tint: rgba(255, 255, 255, var(--surface-haze));
-    --lg-tint-hover: rgba(255, 255, 255, calc(var(--surface-haze) * 1.4));
+    --lg-tint-hover: rgba(255, 255, 255, calc(var(--surface-haze) * 1.2));
     --lg-tint-press: rgba(255, 255, 255, calc(var(--surface-haze) * 0.7));
 
     /* Atmospheric field: cool moonlight and a warm court-gold bloom over deep

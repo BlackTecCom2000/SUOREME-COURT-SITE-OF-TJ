@@ -38,12 +38,13 @@ export interface RegionCluster {
   shortNameRu: string;
   shortNameTj: string;
   shortNameEn?: string;
+  /**
+   * Identity colour for this cluster's dots, rules and branch strokes.
+   * Identity, not status: it never means "ok"/"failed" and is never one of the
+   * four status tokens. Consumers append alpha suffixes (`${colorHex}60`), so
+   * this stays a hex literal rather than a var().
+   */
   colorHex: string;
-  colorGlow: string;
-  accentClass: string;
-  borderClass: string;
-  textClass: string;
-  bgGlowClass: string;
   courts: CourtNodeData[];
 }
 
@@ -131,7 +132,7 @@ export interface SampleDoc {
 }
 
 // Visual and hierarchical regional sequence required by design blueprint:
-// 1. ВМКБ (Cyan), 2. ХАТЛОН (Green), 3. СУҒД (Gold), 4. ДУШАНБЕ + РРП (Violet)
+// 1. ВМКБ (Cyan), 2. ХАТЛОН (Green), 3. СУҒД (Gold), 4. ДУШАНБЕ + РРП (Blue)
 export const VISUAL_REGION_ORDER: RegionId[] = [
   'gbao',
   'khatlon',
@@ -311,11 +312,6 @@ export const RAW_REGIONAL_CLUSTERS: RegionCluster[] = [
     shortNameRu: 'ВМКБ',
     shortNameTj: 'ВМКБ',
     colorHex: '#06b6d4',
-    colorGlow: 'rgba(6, 182, 212, 0.4)',
-    accentClass: 'text-cyan-400',
-    borderClass: 'border-cyan-500/40 hover:border-cyan-400',
-    textClass: 'text-cyan-300',
-    bgGlowClass: 'bg-cyan-500/10 shadow-[0_0_20px_rgba(6,182,212,0.25)]',
     courts: [
       {
         id: 'vmkb-court',
@@ -411,11 +407,6 @@ export const RAW_REGIONAL_CLUSTERS: RegionCluster[] = [
     shortNameRu: 'Хатлон',
     shortNameTj: 'Хатлон',
     colorHex: '#10b981',
-    colorGlow: 'rgba(16, 185, 129, 0.4)',
-    accentClass: 'text-emerald-400',
-    borderClass: 'border-emerald-500/40 hover:border-emerald-400',
-    textClass: 'text-emerald-300',
-    bgGlowClass: 'bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.25)]',
     courts: [
       {
         id: 'khatlon-court',
@@ -645,11 +636,6 @@ export const RAW_REGIONAL_CLUSTERS: RegionCluster[] = [
     shortNameRu: 'Суғд',
     shortNameTj: 'Суғд',
     colorHex: '#f59e0b',
-    colorGlow: 'rgba(245, 158, 11, 0.4)',
-    accentClass: 'text-amber-400',
-    borderClass: 'border-amber-500/40 hover:border-amber-400',
-    textClass: 'text-amber-300',
-    bgGlowClass: 'bg-amber-500/10 shadow-[0_0_20px_rgba(245,158,11,0.25)]',
     courts: [
       {
         id: 'sugd-court',
@@ -815,19 +801,14 @@ export const RAW_REGIONAL_CLUSTERS: RegionCluster[] = [
     ],
   },
 
-  // 4. Душанбе + РРП (Dushanbe + RRP) - Violet / Magenta
+  // 4. Душанбе + РРП (Dushanbe + RRP) - Institutional blue (capital seat)
   {
     id: 'dushanbe_rrp',
     nameRu: 'Город Душанбе и районы республиканского подчинения',
     nameTj: 'Шаҳри Душанбе ва ноҳияҳои тобеи ҷумҳурӣ',
     shortNameRu: 'Душанбе + РРП',
     shortNameTj: 'Душанбе + НТҶ',
-    colorHex: '#a855f7',
-    colorGlow: 'rgba(168, 85, 247, 0.4)',
-    accentClass: 'text-purple-400',
-    borderClass: 'border-purple-500/40 hover:border-purple-400',
-    textClass: 'text-purple-300',
-    bgGlowClass: 'bg-purple-500/10 shadow-[0_0_20px_rgba(168,85,247,0.25)]',
+    colorHex: '#3b82f6',
     courts: [
       {
         id: 'dushanbe-court',

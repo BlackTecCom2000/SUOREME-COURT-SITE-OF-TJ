@@ -118,7 +118,7 @@ export const ImmersivePresentationModal: React.FC<ImmersivePresentationModalProp
           <span className="text-theme-textMuted">{t('registry.districtCourts')}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-violet-400 font-bold">{totalMilitary}</span>
+          <span className="text-theme-gold font-bold">{totalMilitary}</span>
           <span className="text-theme-textMuted">{t('registry.militaryCourts')}</span>
         </div>
       </div>

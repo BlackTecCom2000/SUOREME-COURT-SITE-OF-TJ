@@ -70,10 +70,16 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
   const glassRim = `rgba(255, 255, 255, ${g.borderOpacity})`;
   const glassHighlight = `inset 0 1px 0 rgba(255, 255, 255, ${g.highlightOpacity})`;
 
+  // There is no fourth background level. A dark scheme's secondary background
+  // IS the background; only the light scheme has a soft band that is actually
+  // distinguishable. Legacy CMS configs still carry the old slate-blue fourth
+  // value, so the projection clamps it instead of trusting it.
+  const backgroundSecondary = theme.scheme === 'dark' ? c.background : c.backgroundSecondary;
+
   return {
     /* ── canonical --theme-* ─────────────────────────────────────────── */
     '--theme-background': c.background,
-    '--theme-background-secondary': c.backgroundSecondary,
+    '--theme-background-secondary': backgroundSecondary,
     '--theme-surface': c.surface,
     '--theme-surface-secondary': c.surfaceSecondary,
     '--theme-surface-glass': c.surfaceGlass,
@@ -144,7 +150,7 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--surface-opacity-active': String(clamp01(g.transparency - 0.04)),
     '--surface-opacity-strong': String(clamp01(g.transparency + 0.05)),
     '--surface-fill': withAlpha(glassSurface, g.transparency),
-    '--surface-fill-hover': withAlpha(c.surfaceSecondary, clamp01(g.transparency + 0.06)),
+    '--surface-fill-hover': withAlpha(c.surfaceSecondary, clamp01(g.transparency + 0.02)),
     '--surface-fill-active': withAlpha(c.surfaceSecondary, clamp01(g.transparency - 0.04)),
     '--surface-fill-strong': withAlpha(glassStrong, clamp01(g.transparency + 0.08)),
     '--surface-fill-dark': c.background,
@@ -174,7 +180,7 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
 
     /* ── --lg-* family: the material that actually renders ───────────── */
     '--lg-tint': withAlpha(glassSurface, g.transparency),
-    '--lg-tint-hover': withAlpha(c.surfaceSecondary, clamp01(g.transparency + 0.06)),
+    '--lg-tint-hover': withAlpha(c.surfaceSecondary, clamp01(g.transparency + 0.02)),
     '--lg-tint-press': withAlpha(c.surfaceSecondary, clamp01(g.transparency - 0.04)),
     '--lg-blur': g.blur,
     '--lg-saturate': g.saturation,
@@ -206,7 +212,7 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--court-gold': c.accent,
     '--accent-gold': c.accent,
     '--bg-primary': c.background,
-    '--bg-secondary': c.backgroundSecondary,
+    '--bg-secondary': backgroundSecondary,
     '--surface-card': c.surface,
     '--surface-card-hover': c.surfaceSecondary,
     '--text-primary': c.textPrimary,

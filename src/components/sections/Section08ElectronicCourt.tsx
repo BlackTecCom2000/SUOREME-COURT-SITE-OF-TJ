@@ -43,7 +43,7 @@ export const Section08ElectronicCourt: React.FC<Section08ElectronicCourtProps> =
       descKey: 'eservices.service4Desc',
       badgeKey: 'eservices.service4Badge',
       icon: Video,
-      colorClass: 'text-violet-400',
+      colorClass: 'text-theme-digital',
     },
   ];
 

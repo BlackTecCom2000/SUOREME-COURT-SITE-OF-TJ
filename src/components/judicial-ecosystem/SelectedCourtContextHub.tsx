@@ -271,9 +271,9 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
           <button
             type="button"
             onClick={() => onOpenService?.('duties', court)}
-            className="p-3 rounded-xl border border-theme-border bg-theme-bg/80 hover:border-violet-400 hover:bg-theme-surfaceHover transition-all flex flex-col items-center text-center gap-1.5 text-theme-text group"
+            className="p-3 rounded-xl border border-theme-border bg-theme-bg/80 hover:border-theme-digital hover:bg-theme-surfaceHover transition-all flex flex-col items-center text-center gap-1.5 text-theme-text group"
           >
-            <Calculator size={18} className="text-violet-500 group-hover:scale-110 transition-transform" />
+            <Calculator size={18} className="text-theme-digital group-hover:scale-110 transition-transform" />
             <span className="font-semibold">Госпошлина</span>
             <span className="text-2xs text-theme-textMuted">Калькулятор тарифов</span>
           </button>
