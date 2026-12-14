@@ -4,6 +4,7 @@ import { AdminCard } from '../../components/ui/AdminCard';
 import { AdminButton } from '../../components/ui/AdminButton';
 import { AdminInput } from '../../components/ui/AdminInput';
 import { apiFetch } from '../../context/adminHttp';
+import { heroPortraitFor } from '../../../data/heroPortraits';
 
 interface Hero {
   id: number;
@@ -27,6 +28,47 @@ interface Hero {
   confidence?: string | null; editorial_note?: string | null;
   status?: string | null; sort_order?: number | null;
 }
+
+type PortraitSource = {
+  slug?: string | null;
+  name_ru?: string | null;
+  name_tj?: string | null;
+  name_en?: string | null;
+  portrait_url?: string | null;
+};
+
+/**
+ * The public archive shows the curated 3:4 portraits from the homepage
+ * (/images/heroes/portraits/*.webp) and only falls back to the uploaded
+ * `portrait_url`. The CMS list has to show the same face, otherwise an editor
+ * sees a different photograph here than a reader sees on the site.
+ */
+const portraitSrc = (hero: PortraitSource): string | null =>
+  heroPortraitFor(String(hero.slug || ''), [hero.name_ru, hero.name_tj, hero.name_en])?.src ||
+  hero.portrait_url ||
+  null;
+
+const HeroPortrait: React.FC<{ hero: PortraitSource; className: string }> = ({ hero, className }) => {
+  const [broken, setBroken] = useState(false);
+  const src = portraitSrc(hero);
+  if (!src || broken) {
+    return (
+      <div className={`${className} bg-theme-bg/40 flex items-center justify-center font-serif text-theme-gold`} aria-hidden="true">
+        {(hero.name_ru || '?').slice(0, 2)}
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      className={`${className} object-cover object-top bg-theme-bg/40`}
+      loading="lazy"
+      decoding="async"
+      onError={() => setBroken(true)}
+    />
+  );
+};
 
 const CATEGORIES = [
   { value: 'official-hero', label: 'Қаҳрамони Тоҷикистон / Герой Таджикистана' },
@@ -174,6 +216,18 @@ export const HeroesManager: React.FC = () => {
         {msg && <p className="font-mono text-xs text-theme-goldText mb-3">{msg}</p>}
         {open ? (
           <div className="space-y-6">
+            <div className="flex items-center gap-3 rounded-xl border border-theme-border surface-nest p-3">
+              <HeroPortrait hero={form} className="w-14 h-20 rounded-lg shrink-0" />
+              <div className="min-w-0">
+                <div className="font-mono text-xs uppercase tracking-widest text-theme-textMuted">Портрет на сайте</div>
+                <p className="font-mono text-2xs text-theme-textSec break-all">
+                  {portraitSrc(form) || 'нет файла — на сайте будут инициалы'}
+                </p>
+                <p className="font-mono text-2xs text-theme-textMuted">
+                  Фото берётся из архива основной страницы; поле «Портрет (URL файла)» — запасной вариант для загруженного файла.
+                </p>
+              </div>
+            </div>
             {GROUPS.map((g) => (
               <div key={g.title}>
                 <div className="font-mono text-xs uppercase tracking-widest text-theme-textMuted mb-2">{g.title}</div>
@@ -267,13 +321,7 @@ export const HeroesManager: React.FC = () => {
         <div className="space-y-2">
           {items.map((h) => (
             <div key={h.id} className="flex items-center gap-3 p-3 rounded-xl border border-theme-border surface">
-              {h.portrait_url ? (
-                <img src={h.portrait_url} alt="" className="w-10 h-12 rounded object-cover object-top" loading="lazy" />
-              ) : (
-                <div className="w-10 h-12 rounded bg-theme-bg/40 flex items-center justify-center font-serif text-theme-gold">
-                  {(h.name_ru || '?').slice(0, 2)}
-                </div>
-              )}
+              <HeroPortrait hero={h} className="w-10 h-12 rounded shrink-0" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="font-serif text-base text-theme-text truncate">{h.name_ru}</span>
