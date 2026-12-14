@@ -88,7 +88,7 @@ export const CourtLeaf: React.FC<CourtLeafProps> = ({
         {/* Short readable text label in Times New Roman / Serif */}
         <span
           className={`
-            font-serif text-[12px] sm:text-[13px] font-bold text-center tracking-wide text-theme-text
+            font-serif text-2xs sm:text-xs font-bold text-center tracking-wide text-theme-text
             leading-tight px-1 line-clamp-2
             ${isMilitary ? 'pl-3' : ''}
           `}
@@ -105,7 +105,7 @@ export const CourtLeaf: React.FC<CourtLeafProps> = ({
           pointer-events-none z-50 w-max max-w-[260px] p-2 surface surface-chip text-center
         "
       >
-        <span className="text-[11px] font-mono text-theme-text leading-tight block">
+        <span className="text-2xs font-mono text-theme-text leading-tight block">
           {fullTitle}
         </span>
         <span className="text-2xs font-mono text-theme-goldText uppercase tracking-wider block mt-1">

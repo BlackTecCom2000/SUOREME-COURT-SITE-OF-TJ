@@ -86,7 +86,7 @@ export const SitemapPage: React.FC = () => {
   ];
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 py-10 text-theme-text">
+    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
       <Breadcrumbs items={[{ label: L(language, 'Харитаи сомона', 'Карта сайта', 'Sitemap') }]} />
       <Reveal delay={100}>
         <div data-cinematic-stage="page" className="flex items-center gap-3 mb-2">

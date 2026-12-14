@@ -90,7 +90,7 @@
 
 .elib-brand-text span {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -108,11 +108,11 @@
 .elib-lang button {
   padding: 5px 9px;
   border: none;
-  border-radius: 9px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text-muted);
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -183,14 +183,14 @@
   align-items: center;
   gap: 6px;
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
 .elib-filter select {
   height: 30px;
   padding: 0 8px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border-primary);
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -206,12 +206,12 @@
 .elib-filter-reset {
   height: 30px;
   padding: 0 10px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--accent-gold);
   background: transparent;
   color: var(--accent-gold);
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -311,7 +311,7 @@
   width: 30px;
   height: 42px;
   flex-shrink: 0;
-  border-radius: 3px 6px 6px 3px;
+  border-radius: 12px;
   border: 1px solid rgba(223, 190, 126, 0.45);
   color: var(--accent-gold);
 }
@@ -326,14 +326,14 @@
 
 .elib-item-kind {
   font-family: ui-monospace, monospace;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-gold);
 }
 
 .elib-item-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--text-primary);
@@ -346,9 +346,9 @@
 .elib-item-badge {
   flex-shrink: 0;
   font-family: ui-monospace, monospace;
-  font-size: 9px;
+  font-size: 12px;
   padding: 3px 6px;
-  border-radius: 6px;
+  border-radius: 12px;
   border: 1px solid rgba(223, 190, 126, 0.5);
   color: var(--accent-gold);
   max-width: 74px;
@@ -392,7 +392,7 @@
 .elib-kindchip {
   display: inline-block;
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -404,13 +404,13 @@
   align-items: center;
   gap: 8px 12px;
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .elib-badge {
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: 12px;
   border: 1px solid rgba(223, 190, 126, 0.5);
   color: var(--accent-gold);
 }
@@ -428,7 +428,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border-primary);
   background: var(--surface-card);
   color: var(--text-primary);
@@ -462,7 +462,7 @@
 
 .elib-docpos {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   padding: 0 4px;
 }
@@ -569,7 +569,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 9px;
+  border-radius: 12px;
   border: 1px solid var(--border-primary);
   background: transparent;
   color: var(--text-primary);
@@ -597,7 +597,7 @@
 .tflip-counter,
 .tflip-zoom {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   white-space: nowrap;
   min-width: 44px;
@@ -655,7 +655,7 @@
 
 .tflip-backcover span {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   color: var(--accent-gold);
 }
@@ -751,7 +751,7 @@
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(223, 190, 126, 0.5);
   background: rgba(223, 190, 126, 0.12);
   color: var(--accent-gold);
@@ -774,7 +774,7 @@
 
 .foliant-head-title span {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -794,7 +794,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border-primary);
   background: transparent;
   color: var(--text-muted);
@@ -835,7 +835,7 @@
   width: 100%;
   padding: 8px 10px;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text-primary);
   font-size: 12px;
@@ -866,7 +866,7 @@
 }
 
 .foliant-stagewrap {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 4px 2px;
   transition: background 0.4s ease;
 }
@@ -975,7 +975,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  border-radius: 9px;
+  border-radius: 12px;
   border: 1px solid var(--border-primary);
   background: transparent;
   color: var(--text-primary);
@@ -1007,7 +1007,7 @@
 
 .foliant-counter {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent-gold);
   white-space: nowrap;
 }
@@ -1048,7 +1048,7 @@
 
 .foliant-kicker {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -1063,13 +1063,13 @@
 }
 
 .foliant-cover-hint {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(243, 230, 200, 0.65);
 }
 
 .foliant-cover-foot {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   color: rgba(223, 190, 126, 0.7);
 }
@@ -1111,7 +1111,7 @@
   right: 0;
   text-align: center;
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #8a8272;
 }
@@ -1145,7 +1145,7 @@
   max-width: 1080px;
   max-height: 80vh;
   overflow-y: auto;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #fdfbf7;
   box-shadow: 0 8px 24px rgba(0,0,0,0.38);
   padding: 12px 14px;
@@ -1162,7 +1162,7 @@
   padding: 14px 18px;
   background: #fffefc;
   border: 1px solid #e2dac6;
-  border-radius: 6px;
+  border-radius: 12px;
   position: relative;
   box-shadow: 0 1px 6px rgba(0,0,0,0.05);
 }
@@ -1180,7 +1180,7 @@
   position: absolute;
   bottom: 8px;
   right: 12px;
-  font-size: 10px;
+  font-size: 12px;
   color: #8a8272;
   font-family: ui-monospace, monospace;
 }
@@ -1259,7 +1259,7 @@
   max-width: 168px;
   margin: 0 auto;
   background: #0f172a;
-  border-radius: 3px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 22px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.45);
   border: 1px solid rgba(255,255,255,0.08);

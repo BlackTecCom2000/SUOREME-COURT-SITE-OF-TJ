@@ -136,7 +136,7 @@ export const JudiciaryHeader: React.FC<JudiciaryHeaderProps> = ({
               aria-expanded={menuOpen}
               aria-controls="judmap-menu-popover"
               aria-label={menuLabel}
-              className="tap-target press-tactile h-11 w-11 rounded-[10px] border border-[var(--jm-border)] bg-[var(--jm-surface)] text-[var(--jm-text-2)] hover:text-[var(--jm-gold)] hover:border-[var(--jm-gold)] transition-colors flex items-center justify-center"
+              className="tap-target press-tactile h-11 w-11 rounded-md border border-[var(--jm-border)] bg-[var(--jm-surface)] text-[var(--jm-text-2)] hover:text-[var(--jm-gold)] hover:border-[var(--jm-gold)] transition-colors flex items-center justify-center"
             >
               <LayoutGrid size={16} />
             </button>

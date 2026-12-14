@@ -78,7 +78,7 @@ export const RegionalBranch: React.FC<RegionalBranchProps> = ({
                 boxShadow: `0 0 10px ${cluster.colorHex}`,
               }}
             />
-            <h4 className="font-serif text-[20px] sm:text-[22px] font-bold tracking-wider text-theme-text uppercase leading-none">
+            <h4 className="font-serif text-xl sm:text-2xl font-bold tracking-wider text-theme-text uppercase leading-none">
               {regionTitle}
             </h4>
           </div>

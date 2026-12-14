@@ -133,7 +133,7 @@ export const CourtSitePage: React.FC = () => {
             </div>
           </Reveal>
 
-          <h1 data-cinematic-stage="page" className="type-halo text-3xl font-medium uppercase leading-[1.06] tracking-tight text-theme-text sm:text-5xl md:text-6xl">
+          <h1 data-cinematic-stage="page" className="type-halo text-3xl font-medium uppercase leading-[1.12] tracking-tight text-theme-text sm:text-5xl md:text-6xl">
             <Reveal delay={0} priority={true} as="span" className="block">
               <span className="block">{pickTri(cfg.name, language)}</span>
             </Reveal>
@@ -259,7 +259,7 @@ export const CourtSitePage: React.FC = () => {
                   <span className="p-3 rounded-full border border-theme-gold/50 bg-theme-gold/15 text-theme-gold group-hover:bg-theme-gold group-hover:text-black transition-colors">
                     <tile.icon size={26} />
                   </span>
-                  <span className="font-mono text-2xs sm:text-[11px] font-bold uppercase tracking-wider text-theme-text leading-snug">
+                  <span className="font-mono text-2xs sm:text-2xs font-bold uppercase tracking-wider text-theme-text leading-snug">
                     {language === 'en' ? tile.en : language === 'tj' ? tile.tj : tile.ru}
                   </span>
                 </a>
@@ -273,7 +273,7 @@ export const CourtSitePage: React.FC = () => {
                 <span className="p-3 rounded-full border border-theme-border text-theme-textSec group-hover:border-theme-gold group-hover:text-theme-gold transition-colors">
                   <Scale size={26} />
                 </span>
-                <span className="font-mono text-2xs sm:text-[11px] font-bold uppercase tracking-wider text-theme-text leading-snug">
+                <span className="font-mono text-2xs sm:text-2xs font-bold uppercase tracking-wider text-theme-text leading-snug">
                   {language === 'en' ? 'Case lists' : language === 'tj' ? 'Рӯйхати парвандаҳо' : 'Списки дел'}
                 </span>
               </a>
@@ -298,7 +298,7 @@ export const CourtSitePage: React.FC = () => {
                       <Users size={15} />
                     </div>
                     <div className="font-medium text-theme-text text-sm mb-1">{pickTri(p.name, language)}</div>
-                    <div className="font-mono text-[11px] text-theme-textSec uppercase tracking-wider">{pickTri(p.title, language)}</div>
+                    <div className="font-mono text-2xs text-theme-textSec uppercase tracking-wider">{pickTri(p.title, language)}</div>
                   </div>
                 </Reveal>
               ))}
@@ -318,7 +318,7 @@ export const CourtSitePage: React.FC = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[640px]">
                     <thead>
-                      <tr className="border-b border-theme-border bg-theme-bg/60 text-theme-textMuted font-mono text-[11px] uppercase tracking-wider">
+                      <tr className="border-b border-theme-border bg-theme-bg/60 text-theme-textMuted font-mono text-2xs uppercase tracking-wider">
                         <th className="py-3 px-4 font-semibold w-12">№</th>
                         <th className="py-3 px-4 font-semibold">
                           {language === 'en' ? 'Name' : language === 'tj' ? 'Ному насаб' : 'ФИО'}
@@ -339,7 +339,7 @@ export const CourtSitePage: React.FC = () => {
                         <tr key={i} className="border-b border-theme-border/40 last:border-0 hover:bg-theme-bg/50 transition-colors">
                           <td className="py-3.5 px-4 font-mono font-bold text-theme-gold">{i + 1}</td>
                           <td className="py-3.5 px-4 text-sm font-medium text-theme-text">{pickTri(row.name, language)}</td>
-                          <td className="py-3.5 px-4 font-mono text-[11px] uppercase tracking-wider text-theme-textSec">{pickTri(row.title, language)}</td>
+                          <td className="py-3.5 px-4 font-mono text-2xs uppercase tracking-wider text-theme-textSec">{pickTri(row.title, language)}</td>
                           <td className="py-3.5 px-4 text-sm text-theme-text">{pickTri(row.days, language)}</td>
                           <td className="py-3.5 px-4 font-mono text-xs text-theme-goldText whitespace-nowrap">{pickTri(row.time, language)}</td>
                         </tr>
@@ -370,7 +370,7 @@ export const CourtSitePage: React.FC = () => {
                 <div key={h.id} className="p-4 rounded-xl surface-nest border hover:border-theme-gold transition-all font-mono text-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-theme-border pb-2 mb-2 text-theme-textMuted">
                     <span className="font-semibold text-theme-text">{h.id}</span>
-                    <div className="flex items-center gap-3 text-[11px]">
+                    <div className="flex items-center gap-3 text-2xs">
                       <span className="flex items-center gap-1"><Calendar size={12} /> {h.hearing_date}</span>
                       <span className="flex items-center gap-1"><Clock size={12} /> {h.hearing_time}</span>
                       {h.room && <span className="text-theme-gold">{h.room}</span>}
@@ -408,10 +408,10 @@ export const CourtSitePage: React.FC = () => {
                 ) : news.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/news/' + item.slug} className="block group">
-                      <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
+                      <h4 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
                         {titleOf(item)}
                       </h4>
-                      <span className="font-mono text-[11px] text-theme-textMuted">
+                      <span className="font-mono text-2xs text-theme-textMuted">
                         {item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}
                       </span>
                     </Link>
@@ -434,10 +434,10 @@ export const CourtSitePage: React.FC = () => {
                 ) : announcements.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/announcements/' + item.slug} className="block group">
-                      <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
+                      <h4 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
                         {titleOf(item)}
                       </h4>
-                      <span className="font-mono text-[11px] text-theme-textMuted">
+                      <span className="font-mono text-2xs text-theme-textMuted">
                         {item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}
                       </span>
                     </Link>
@@ -466,7 +466,7 @@ export const CourtSitePage: React.FC = () => {
                       <Scale size={72} className="relative text-theme-gold/80 group-hover:scale-110 transition-transform" strokeWidth={1} />
                     </div>
                     <div className="p-4 bg-theme-gold/15 border-t border-theme-gold/40">
-                      <p className="font-sans text-[13px] font-semibold text-center leading-snug text-theme-text">
+                      <p className="font-sans text-xs font-semibold text-center leading-snug text-theme-text">
                         {language === 'en' ? 'Message of the President of RT, Leader of the Nation H.E. Emomali Rahmon' : language === 'tj' ? 'Паёми Президенти Ҷумҳурии Тоҷикистон, Пешвои миллат муҳтарам Эмомалӣ Раҳмон' : 'Послание Президента Республики Таджикистан, Лидера нации уважаемого Эмомали Рахмона'}
                       </p>
                     </div>

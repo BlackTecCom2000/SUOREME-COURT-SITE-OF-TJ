@@ -113,7 +113,7 @@ export const AboutCourtPage: React.FC = () => {
               </div>
             ))}
           </div>
-          <p className="mt-3 font-mono text-[10px] text-theme-textMuted uppercase tracking-widest">
+          <p className="mt-3 font-mono text-2xs text-theme-textMuted uppercase tracking-widest">
             {language === 'en' ? 'Directory data as of 13.12.2026' : language === 'tj' ? 'Маълумот аз 13.12.2026' : 'Данные на 13.12.2026'}
           </p>
         </Reveal>

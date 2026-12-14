@@ -53,7 +53,7 @@ export const SupremeCourtNode: React.FC<SupremeCourtNodeProps> = ({
         <div className="font-mono text-2xs text-[#dfbe7e] font-bold tracking-widest uppercase mb-0.5 opacity-90">
           {t('network.supremeCourtNodeRole')}
         </div>
-        <h3 className="font-serif font-bold text-[14px] sm:text-[15px] text-theme-text leading-tight tracking-wide line-clamp-2">
+        <h3 className="font-serif font-bold text-sm sm:text-base text-theme-text leading-tight tracking-wide line-clamp-2">
           {getCourtName(SUPREME_COURT_NODE, language)}
         </h3>
       </div>

@@ -90,7 +90,7 @@ export const Section08Heroes: React.FC = () => {
         {/* Showcase window */}
         <Reveal delay={200}>
           <div
-            className="heroes-showcase relative rounded-[24px] overflow-hidden border border-theme-border aspect-[3/4] sm:aspect-video min-h-0 sm:min-h-[420px] lg:min-h-[470px] flex flex-col"
+            className="heroes-showcase relative rounded-2xl overflow-hidden border border-theme-border aspect-[3/4] sm:aspect-video min-h-0 sm:min-h-[420px] lg:min-h-[470px] flex flex-col"
             onTouchStart={(e) => {
               touchX.current = e.touches[0].clientX;
             }}
@@ -158,12 +158,12 @@ export const Section08Heroes: React.FC = () => {
                   <div className="heroes-copy absolute z-[2] left-3 right-3 bottom-16 sm:bottom-auto sm:left-8 sm:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[min(50%,34rem)] lg:left-12">
                     <div className="heroes-copy-panel rounded-2xl sm:rounded-3xl p-4 sm:p-5 lg:p-7">
                       <div className="w-9 h-0.5 bg-theme-gold mb-3 sm:w-12 sm:mb-5" aria-hidden="true" />
-                      <h3 className="font-serif font-medium leading-[1.06] tracking-tight text-[clamp(1.4rem,6vw,1.8rem)] sm:text-3xl sm:leading-[1.1] lg:text-4xl">
+                      <h3 className="font-serif font-medium leading-[1.12] tracking-tight text-[clamp(1.4rem,6vw,1.8rem)] sm:text-3xl sm:leading-[1.1] lg:text-4xl">
                         <span className="text-white">{first}</span>{' '}
                         <span className="text-theme-gold">{rest.join(' ')}</span>
                       </h3>
-                      <p className="text-white/90 text-[13px] sm:text-base lg:text-lg leading-snug sm:leading-relaxed font-medium mt-2 sm:mt-4">{L.title}</p>
-                      {L.years && <p className="font-mono text-[10px] sm:text-sm text-white/70 mt-1.5 sm:mt-2 tracking-[0.16em]">{L.years}</p>}
+                      <p className="text-white/90 text-xs sm:text-base lg:text-lg leading-snug sm:leading-relaxed font-medium mt-2 sm:mt-4">{L.title}</p>
+                      {L.years && <p className="font-mono text-2xs sm:text-sm text-white/70 mt-1.5 sm:mt-2 tracking-[0.16em]">{L.years}</p>}
                     </div>
                   </div>
 

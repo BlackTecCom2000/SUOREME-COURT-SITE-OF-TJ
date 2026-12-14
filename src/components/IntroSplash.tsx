@@ -235,10 +235,10 @@ export const IntroSplash: React.FC = () => {
               loading="lazy"
             />
             <div className="min-w-0">
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-theme-goldText leading-tight">
+              <div className="font-mono text-2xs uppercase tracking-[0.22em] text-theme-goldText leading-tight">
                 Суди Олии Ҷумҳурии Тоҷикистон
               </div>
-              <div className="font-sans text-[11px] text-theme-textSec leading-tight truncate">
+              <div className="font-sans text-2xs text-theme-textSec leading-tight truncate">
                 Единая цифровая среда судебной власти
               </div>
             </div>
@@ -247,7 +247,7 @@ export const IntroSplash: React.FC = () => {
           <button
             type="button"
             onClick={close}
-            className="shrink-0 min-h-[44px] px-4 rounded-full border border-theme-border bg-theme-surface/70 text-theme-text font-mono text-[11px] uppercase tracking-[0.18em] hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold transition-colors duration-200"
+            className="shrink-0 min-h-[44px] px-4 rounded-full border border-theme-border bg-theme-surface/70 text-theme-text font-mono text-2xs uppercase tracking-[0.18em] hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold transition-colors duration-200"
           >
             Пропустить
           </button>

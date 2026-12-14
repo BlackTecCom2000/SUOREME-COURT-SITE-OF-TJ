@@ -55,7 +55,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-3xl">
+    <div className="container mx-auto px-4 page-rhythm max-w-3xl">
       <Breadcrumbs items={[{ label: L(language,'Асосӣ','Главная','Home'), to: '/' }, { label: L(language,'Тамос','Контакты','Contact') }]} />
       <Reveal delay={100}>
         <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-theme-text">{L(language,'Тамос','Контакты','Contact')}</h1>
@@ -148,7 +148,7 @@ export const ContactPage: React.FC = () => {
         </Card>
       </Reveal>
 
-      <p className="mt-6 font-mono text-[10px] text-theme-textMuted uppercase tracking-widest">
+      <p className="mt-6 font-mono text-2xs text-theme-textMuted uppercase tracking-widest">
         {L(language, 'Навсозӣ', 'Обновлено', 'Updated')}: {UPDATED}
       </p>
     </div>

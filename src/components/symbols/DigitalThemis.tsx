@@ -166,7 +166,7 @@ export const DigitalThemis: React.FC<DigitalThemisProps> = ({
       </div>
 
       {/* Title Subtext */}
-      <div className="mt-3 font-mono text-[11px] text-theme-textMuted text-center tracking-wider uppercase">
+      <div className="mt-3 font-mono text-2xs text-theme-textMuted text-center tracking-wider uppercase">
         <span>{t('themisScales.themisMotto')}</span>
       </div>
     </div>

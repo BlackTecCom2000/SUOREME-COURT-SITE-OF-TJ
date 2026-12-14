@@ -52,7 +52,7 @@ export const RegionSummaryContextHub: React.FC<RegionSummaryContextHubProps> = (
           <span style={{ color: cluster.colorHex }} className="font-bold uppercase">
             {regionName}
           </span>
-          <span className="text-theme-textMuted font-mono text-[11px]">({total} органов)</span>
+          <span className="text-theme-textMuted font-mono text-2xs">({total} органов)</span>
         </div>
 
         <button

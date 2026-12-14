@@ -244,7 +244,7 @@ export const AILegalAssistantModal: React.FC<AILegalAssistantModalProps> = ({
         </div>
 
         {/* Notice banner */}
-        <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 text-[11px] text-amber-300 flex items-center gap-2">
+        <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 text-2xs text-amber-300 flex items-center gap-2">
           <AlertCircle size={14} className="shrink-0" />
           <span>
             {language === 'tj'
@@ -296,7 +296,7 @@ export const AILegalAssistantModal: React.FC<AILegalAssistantModalProps> = ({
                       onClick={() => handleSpeak(m.id, m.text)}
                       aria-label={speakingId === m.id && !isPaused ? 'Пауза' : speakingId === m.id && isPaused ? 'Продолжить' : 'Слушать'}
                       title={speakingId === m.id && !isPaused ? 'Пауза' : speakingId === m.id && isPaused ? 'Продолжить' : 'Слушать'}
-                      className={`p-1.5 rounded-lg border text-[11px] flex items-center gap-1 ${speakingId===m.id ? 'bg-amber-400/20 border-amber-400 text-amber-400' : 'border-theme-border text-theme-textMuted hover:text-theme-goldText hover:border-theme-gold'}`}
+                      className={`p-1.5 rounded-lg border text-2xs flex items-center gap-1 ${speakingId===m.id ? 'bg-amber-400/20 border-amber-400 text-amber-400' : 'border-theme-border text-theme-textMuted hover:text-theme-goldText hover:border-theme-gold'}`}
                     >
                       {speakingId===m.id && !isPaused ? <Pause size={12}/> : speakingId===m.id && isPaused ? <Play size={12}/> : <Volume2 size={12}/>}
                       <span className="hidden sm:inline font-mono">{speakingId===m.id && !isPaused ? 'Пауза' : speakingId===m.id && isPaused ? 'Продолжить' : 'Слушать'}</span>

@@ -662,7 +662,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                       {getTitle(entity)}
                     </h4>
 
-                    <p className="text-[11px] text-theme-textSec line-clamp-2 leading-relaxed">
+                    <p className="text-2xs text-theme-textSec line-clamp-2 leading-relaxed">
                       {getSubtitle(entity)}
                     </p>
                   </div>
@@ -703,7 +703,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
               {/* Header of Detail Card */}
               <div className="border-b border-theme-border pb-4">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-[11px] text-theme-goldText uppercase tracking-widest font-bold">
+                  <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest font-bold">
                     {selectedEntity.code} // {selectedEntity.category.toUpperCase()}
                   </span>
                   {selectedEntity.badges && selectedEntity.badges.length > 0 && (
@@ -740,7 +740,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                     <button
                       type="button"
                       onClick={onOpenLeadershipModal}
-                      className="px-3 py-1.5 rounded-xl border border-theme-gold/40 bg-theme-gold/10 text-theme-goldText hover:bg-theme-gold hover:text-black font-mono text-[11px] font-bold transition-colors"
+                      className="px-3 py-1.5 rounded-xl border border-theme-gold/40 bg-theme-gold/10 text-theme-goldText hover:bg-theme-gold hover:text-black font-mono text-2xs font-bold transition-colors"
                     >
                       {language === 'tj' ? 'Тарҷумаи ҳол' : 'Биография'}
                     </button>

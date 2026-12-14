@@ -111,7 +111,7 @@ export const SearchPage: React.FC = () => {
   const types = ['all','news','announcement','vacancy','journal','act','book','hearing'];
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="container mx-auto px-4 page-rhythm max-w-4xl">
       <Breadcrumbs items={[{ label: L(language,'Асосӣ','Главная','Home'), to: '/' }, { label: L(language,'Ҷустуҷӯ','Поиск','Search') }]} />
       <Reveal delay={100}>
         <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-theme-text">{L(language,'Ҷустуҷӯ','Поиск','Search')}</h1>

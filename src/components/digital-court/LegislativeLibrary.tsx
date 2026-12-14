@@ -67,14 +67,14 @@ export const LegislativeLibrary: React.FC = () => {
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
           <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-[11px] font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-2xs font-bold uppercase tracking-wider mb-4">
               <LibraryBig size={13} />
               <span>{t('leglib.badge')}</span>
             </div>
 
             <h2
               ref={titleRef}
-              className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium leading-[1.05] tracking-tight mb-4 text-theme-text drop-shadow-sm"
+              className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium leading-[1.12] tracking-tight mb-4 text-theme-text drop-shadow-sm"
             >
               {t('leglib.title1')}{' '}
               <span className="italic font-light text-theme-gold">{t('leglib.title1Italic')}</span>{' '}
@@ -103,7 +103,7 @@ export const LegislativeLibrary: React.FC = () => {
                   ? 'Electronic Court Library — All Books'
                   : 'Электронная библиотека суда — Все книги'}
               </span>
-              <span className="block font-mono text-[11px] text-theme-textSec">
+              <span className="block font-mono text-2xs text-theme-textSec">
                 {language === 'tj'
                   ? `Забонҳо • Кодексҳо • Санадҳо — ${shelfBooks.length}`
                   : language === 'en'

@@ -224,7 +224,7 @@ const { isDark, revealToggle } = useThemeReveal();
               <div className="absolute right-0 top-12 w-[92vw] sm:w-[640px] content-card z-50">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
                   <div className="sm:col-span-7 sm:border-r sm:border-theme-border/60 sm:pr-4">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-theme-goldText font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-theme-goldText font-bold uppercase tracking-wider">
                       <Landmark size={14} />
                       <span>{pickTri(config.shortName, language)}</span>
                     </div>
@@ -257,7 +257,7 @@ const { isDark, revealToggle } = useThemeReveal();
                     </ul>
                   </div>
                   <div className="sm:col-span-5">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
                       <Gavel size={14} />
                       <span>SUD.TJ</span>
                     </div>

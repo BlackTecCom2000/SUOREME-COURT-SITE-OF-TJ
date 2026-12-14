@@ -25,7 +25,7 @@ const SiteInput: React.FC<{
 }> = ({ label, value, onChange, placeholder, type, onKeyDown }) => (
   <div className="w-full flex flex-col gap-1.5 text-left">
     {label && (
-      <label className="font-mono text-[11px] font-medium uppercase tracking-wider text-theme-textMuted">{label}</label>
+      <label className="font-mono text-2xs font-medium uppercase tracking-wider text-theme-textMuted">{label}</label>
     )}
     <input value={value} onChange={onChange} placeholder={placeholder} type={type} onKeyDown={onKeyDown} className={inputCls} />
   </div>
@@ -48,7 +48,7 @@ const SiteTable: React.FC<{
     <div className="overflow-x-auto">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="border-b border-theme-border bg-theme-bg/60 text-theme-textMuted font-mono text-[11px] uppercase tracking-wider">
+          <tr className="border-b border-theme-border bg-theme-bg/60 text-theme-textMuted font-mono text-2xs uppercase tracking-wider">
             {columns.map((col, idx) => (
               <th key={idx} className="py-3 px-4 font-semibold" style={{ width: col.width }}>
                 {col.header}
@@ -274,7 +274,7 @@ export const CourtSiteAdmin: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-5">
         <div className="content-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-widest text-theme-goldText">
+            <div className="font-mono text-2xs uppercase tracking-widest text-theme-goldText">
               {language === 'tj' ? 'Админкаи суд' : language === 'en' ? 'Court admin panel' : 'Админка суда'}
             </div>
             <div className="font-sans font-bold text-xl text-theme-text mt-0.5">{pickTri(cfg.name, language)}</div>
@@ -352,7 +352,7 @@ const ContentManager: React.FC<{
     {
       header: 'Status',
       accessor: (row) => (
-        <span className={'font-mono text-[11px] px-2 py-0.5 rounded-full border ' + (row.status === 'published' ? 'border-emerald-500/40 text-emerald-300' : 'border-theme-border text-theme-textMuted')}>
+        <span className={'font-mono text-2xs px-2 py-0.5 rounded-full border ' + (row.status === 'published' ? 'border-emerald-500/40 text-emerald-300' : 'border-theme-border text-theme-textMuted')}>
           {row.status}
         </span>
       ),
@@ -519,7 +519,7 @@ const LeadershipManager: React.FC<{
 
   return (
     <div className="space-y-4">
-      <div className="font-mono text-[11px] text-theme-textMuted">
+      <div className="font-mono text-2xs text-theme-textMuted">
         Entries added here appear on the court page instead of the built-in list.
       </div>
       <div className="flex items-center justify-end">

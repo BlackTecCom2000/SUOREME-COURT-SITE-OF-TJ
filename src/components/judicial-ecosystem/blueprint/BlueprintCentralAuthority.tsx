@@ -60,10 +60,10 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
           <div className="p-1.5 rounded-full border border-white/10 bg-white/5 text-theme-textMuted mb-1 group-hover:scale-105 transition-transform">
             <Network size={14} />
           </div>
-          <h4 className="font-mono font-bold text-[11px] tracking-wider uppercase leading-tight text-theme-text">
+          <h4 className="font-mono font-bold text-2xs tracking-wider uppercase leading-tight text-theme-text">
             {language === 'tj' ? 'ШӮРОИ СУДҲО' : language === 'en' ? 'COUNCIL OF JUDGES' : 'СОВЕТ СУДЕЙ'}
           </h4>
-          <span className="font-mono text-[7px] uppercase tracking-widest leading-tight mt-0.5 opacity-60 text-theme-textMuted">
+          <span className="font-mono text-2xs uppercase tracking-widest leading-tight mt-0.5 opacity-60 text-theme-textMuted">
             {language === 'tj'
               ? 'БАНАҚШАГИРИИ СТРАТЕГӢ ВА ТАҲЛИЛ'
               : language === 'en'
@@ -90,7 +90,7 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
           `}
         >
           {pulseActive && (
-            <div className="absolute inset-0 rounded-[24px] border border-[var(--court-gold)]/20 pointer-events-none animate-pulse opacity-40" />
+            <div className="absolute inset-0 rounded-2xl border border-[var(--court-gold)]/20 pointer-events-none animate-pulse opacity-40" />
           )}
           <div className="shrink-0 flex items-center justify-center p-2 rounded-xl border border-white/10 bg-white/5">
             <img
@@ -100,10 +100,10 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
             />
           </div>
           <div className="flex flex-col text-left">
-            <h3 className="font-mono font-bold text-[18px] tracking-wider leading-tight text-theme-text">
+            <h3 className="font-mono font-bold text-lg tracking-wider leading-tight text-theme-text">
               {language === 'tj' ? 'СУДИ ОЛИИ' : language === 'en' ? 'SUPREME COURT OF' : 'ВЕРХОВНЫЙ СУД'}
             </h3>
-            <h4 className="font-mono font-semibold text-[11px] tracking-[0.2em] uppercase leading-tight mt-0.5 text-[var(--court-gold)]">
+            <h4 className="font-mono font-semibold text-2xs tracking-[0.2em] uppercase leading-tight mt-0.5 text-[var(--court-gold)]">
               {language === 'tj'
                 ? 'ҶУМҲУРИИ ТОҶИКИСТОН'
                 : language === 'en'
@@ -129,14 +129,14 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
           <div className="p-1.5 rounded-full border border-white/10 bg-white/5 text-theme-textMuted mb-1 group-hover:scale-105 transition-transform">
             <Scale size={14} />
           </div>
-          <h4 className="font-mono font-bold text-[11px] tracking-wider uppercase leading-tight text-theme-text">
+          <h4 className="font-mono font-bold text-2xs tracking-wider uppercase leading-tight text-theme-text">
             {language === 'tj'
               ? 'РАЁСАТИ АДМИНИСТРАТИВӢ'
               : language === 'en'
               ? 'ADMINISTRATIVE DEPT'
               : 'АДМИНИСТРАЦИЯ'}
           </h4>
-          <span className="font-mono text-[7px] uppercase tracking-widest leading-tight mt-0.5 opacity-60 text-theme-textMuted">
+          <span className="font-mono text-2xs uppercase tracking-widest leading-tight mt-0.5 opacity-60 text-theme-textMuted">
             {language === 'tj'
               ? 'ИДОРАКУНӢ ВА ТАЪМИНИ ФАЪОЛИЯТ'
               : language === 'en'

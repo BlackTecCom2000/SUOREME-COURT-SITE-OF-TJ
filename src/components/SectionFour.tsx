@@ -71,7 +71,7 @@ export const SectionFour: React.FC<SectionFourProps> = ({
       {/* Middle row */}
       <div className="relative flex flex-1 flex-col justify-center gap-10 px-5 pt-24 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8 sm:pt-0 md:px-12">
         {/* Section 4 Headline */}
-        <div className="max-w-xl text-4xl font-medium uppercase leading-[1.05] tracking-tight text-white drop-shadow-lg sm:text-5xl md:text-6xl">
+        <div className="max-w-xl text-4xl font-medium uppercase leading-[1.12] tracking-tight text-white drop-shadow-lg sm:text-5xl md:text-6xl">
           <Reveal delay={100}>
             <div>
               {lang === 'ru' ? (
@@ -198,7 +198,7 @@ export const SectionFour: React.FC<SectionFourProps> = ({
                 {copied ? <Check size={18} className="text-emerald-400" /> : <Share2 size={18} />}
               </button>
               {copied && (
-                <span className="absolute left-7 font-mono text-[11px] text-emerald-400 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded border border-emerald-400/30">
+                <span className="absolute left-7 font-mono text-2xs text-emerald-400 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded border border-emerald-400/30">
                   {lang === 'ru' ? 'Ссылка скопирована' : 'Истинод нусхабардорӣ шуд'}
                 </span>
               )}

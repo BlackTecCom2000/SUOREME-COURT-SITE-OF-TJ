@@ -124,7 +124,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-[11px] text-theme-goldText bg-theme-gold/10 px-3 py-1 rounded-lg border border-theme-gold/20">
+          <div className="flex items-center gap-2 font-mono text-2xs text-theme-goldText bg-theme-gold/10 px-3 py-1 rounded-lg border border-theme-gold/20">
             <span>{language === 'tj' ? 'Амали наздиктарин: 15.09.2026' : language === 'en' ? 'Next event: 15.09.2026' : 'Ближайшее событие: 15.09.2026'}</span>
           </div>
         </div>

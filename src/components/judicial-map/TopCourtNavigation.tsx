@@ -8,7 +8,7 @@ interface TopCourtNavigationProps {
 }
 
 const cardBase =
-  'relative rounded-[18px] surface surface-card border p-3 sm:p-5 flex flex-row items-center justify-start text-left gap-3 sm:flex-col sm:items-center sm:justify-center sm:text-center sm:gap-2 transition-[transform,border-color,box-shadow] duration-200 min-h-[76px] sm:min-h-[96px] judmap-card-enter sheen press-tactile overflow-hidden';
+  'relative rounded-lg surface surface-card border p-3 sm:p-5 flex flex-row items-center justify-start text-left gap-3 sm:flex-col sm:items-center sm:justify-center sm:text-center sm:gap-2 transition-[transform,border-color,box-shadow] duration-200 min-h-[76px] sm:min-h-[96px] judmap-card-enter sheen press-tactile overflow-hidden';
 
 export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
   onSelectSupreme,
@@ -66,7 +66,7 @@ export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
           <Landmark size={17} strokeWidth={1.75} />
         </span>
         <span className="min-w-0 sm:block">
-          <span className="block font-bold text-[13px] sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
+          <span className="block font-bold text-xs sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
             {strings.constitutional.title}
           </span>
           <span className="block font-mono text-2xs tracking-[0.08em] uppercase text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors leading-snug mt-1">
@@ -94,7 +94,7 @@ export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
           loading="lazy"
         />
         <span className="min-w-0 sm:block">
-          <span className="block font-bold text-[15px] sm:text-base tracking-[0.08em] uppercase text-[var(--jm-text)] leading-snug">
+          <span className="block font-bold text-base sm:text-base tracking-[0.08em] uppercase text-[var(--jm-text)] leading-snug">
             {strings.supreme.title}
           </span>
           <span className="block font-mono text-2xs tracking-[0.14em] uppercase text-[var(--jm-gold)] leading-snug mt-1">
@@ -115,7 +115,7 @@ export const TopCourtNavigation: React.FC<TopCourtNavigationProps> = ({
           <TrendingUp size={17} strokeWidth={1.75} />
         </span>
         <span className="min-w-0 sm:block">
-          <span className="block font-bold text-[13px] sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
+          <span className="block font-bold text-xs sm:text-sm tracking-[0.06em] uppercase text-[var(--jm-text)] leading-snug">
             {strings.economic.title}
           </span>
           <span className="block font-mono text-2xs tracking-[0.08em] uppercase text-[var(--jm-muted)] group-hover:text-[var(--jm-cyan)] transition-colors leading-snug mt-1">

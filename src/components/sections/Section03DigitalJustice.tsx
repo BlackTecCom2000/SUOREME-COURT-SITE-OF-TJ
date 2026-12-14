@@ -54,7 +54,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               </div>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-semibold leading-[1.05] tracking-tight mb-4 text-theme-text drop-shadow-sm">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-semibold leading-[1.12] tracking-tight mb-4 text-theme-text drop-shadow-sm">
               {language === 'tj' ? 'Адолат аз ' : language === 'en' ? 'Justice begins with ' : 'Правосудие начинается с '}
               <span className="italic font-light text-theme-gold">
                 {language === 'tj' ? 'қонун' : language === 'en' ? 'the law' : 'закона'}
@@ -98,7 +98,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               />
             </Reveal>
 
-            <div className="hidden lg:block p-3 surface surface-chip text-[11px] font-mono text-theme-textMuted text-center">
+            <div className="hidden lg:block p-3 surface surface-chip text-2xs font-mono text-theme-textMuted text-center">
               <span className="text-theme-gold font-semibold">↻ ПОВЕРНИТЕ ОБЪЕКТ</span>
             </div>
           </div>
@@ -155,7 +155,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                             ? 'The blindfold of Lady Justice embodies strict judicial impartiality, ensuring decisions rest solely on evidence without bias or prejudice.'
                             : 'Повязка на глазах Фемиды символизирует беспристрастность: перед лицом правосудия все равны, независимо от социального статуса и положения.'}
                         </p>
-                        <p className="font-mono text-[11px] text-theme-goldText">
+                        <p className="font-mono text-2xs text-theme-goldText">
                           Конститутсияи ҶТ // Моддаи 84
                         </p>
                       </>
@@ -170,7 +170,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                             ? 'The dual pans measure the statutory weight of claims versus defenses, illustrating equitable judicial scrutiny.'
                             : 'Чаши весов олицетворяют состязательность сторон и взвешенную правовую оценку каждого процессуального аргумента.'}
                         </p>
-                        <p className="font-mono text-[11px] text-theme-goldText">
+                        <p className="font-mono text-2xs text-theme-goldText">
                           Кодекси мурофиавии граждании ҶТ
                         </p>
                       </>
@@ -185,7 +185,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                             ? 'The judicial gavel signals the authoritative finality of judgment, which is cryptographically sealed in the public acts registry.'
                             : 'Судейский молот символизирует законную силу вступившего в действие постановления, обязательного к исполнению на всей территории страны.'}
                         </p>
-                        <p className="font-mono text-[11px] text-theme-goldText">
+                        <p className="font-mono text-2xs text-theme-goldText">
                           Электронный реестр sud.tj/acts
                         </p>
                       </>
@@ -196,7 +196,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                   <button
                     type="button"
                     onClick={() => setStoryModalOpen(true)}
-                    className="w-full py-2 px-3 rounded-xl border border-theme-gold/40 bg-theme-gold/10 hover:bg-theme-gold/20 text-theme-goldText font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors mb-2.5"
+                    className="w-full py-2 px-3 rounded-xl border border-theme-gold/40 bg-theme-gold/10 hover:bg-theme-gold/20 text-theme-goldText font-mono text-2xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors mb-2.5"
                   >
                     <BookOpen size={13} />
                     <span>{language === 'tj' ? 'ТАЪРИХИ СИМВОЛ' : language === 'en' ? 'EXPLORE HISTORY' : 'УЗНАТЬ ИСТОРИЮ'}</span>
@@ -242,7 +242,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               },
             ].map((p) => (
               <div key={p.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
-                <div className="font-mono text-[10px] text-theme-goldText uppercase tracking-wider font-bold">
+                <div className="font-mono text-2xs text-theme-goldText uppercase tracking-wider font-bold">
                   {p.symbol}
                 </div>
                 <h4 className="text-sm font-semibold text-theme-text">{p.title}</h4>

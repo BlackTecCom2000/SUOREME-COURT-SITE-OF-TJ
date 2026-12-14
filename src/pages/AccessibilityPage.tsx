@@ -11,7 +11,7 @@ export const AccessibilityPage: React.FC = () => {
   const { language } = useLanguage();
   usePageMeta(L(language,'Дастрасӣ','Доступность','Accessibility'), L(language,'Баёнияи дастрасӣ','Заявление о доступности','Accessibility statement'));
   return (
-    <div className="container mx-auto px-4 py-8 max-w-3xl text-theme-text">
+    <div className="container mx-auto px-4 page-rhythm max-w-3xl text-theme-text">
       <Breadcrumbs items={[{ label: L(language,'Асосӣ','Главная','Home'), to: '/' }, { label: L(language,'Дастрасӣ','Доступность','Accessibility') }]} />
       <Reveal delay={100}>
         <h1 className="text-2xl font-bold mb-4">{L(language,'Баёнияи дастрасӣ','Заявление о доступности','Accessibility statement')}</h1>

@@ -9,7 +9,7 @@ export const TreeRoots: React.FC = () => {
   return (
     <div className="relative w-full max-w-4xl mx-auto px-4 mt-16 pb-20 z-10">
       {/* Root Label Header */}
-      <div className="text-center font-mono text-[11px] text-[#dfbe7e] uppercase tracking-widest mb-10 flex items-center justify-center gap-3 opacity-60">
+      <div className="text-center font-mono text-2xs text-[#dfbe7e] uppercase tracking-widest mb-10 flex items-center justify-center gap-3 opacity-60">
         <div className="w-16 h-[1px] bg-[#dfbe7e]/30" />
         <ShieldCheck size={14} />
         <span>

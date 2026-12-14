@@ -359,7 +359,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
               {language === 'tj' ? `Ёфт шуд: ${filteredCases.length}` : language === 'en' ? `Results found: ${filteredCases.length}` : `Найдено записей: ${filteredCases.length}`}
             </span>
             <span
-              className="text-[11px] text-theme-goldText"
+              className="text-2xs text-theme-goldText"
               title={
                 language === 'tj'
                   ? 'Маълумоти намоишӣ, на феҳристи воқеӣ'

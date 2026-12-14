@@ -152,7 +152,7 @@ export const InteractiveProcessFlow: React.FC = () => {
             {language === 'tj' ? 'РАВАНДИ РАҚАМИИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE PIPELINE' : 'ЦИФРОВОЙ СУДЕБНЫЙ ПРОЦЕСС'}
           </span>
         </div>
-        <div className="flex items-center gap-2 font-mono text-[11px] text-theme-textMuted">
+        <div className="flex items-center gap-2 font-mono text-2xs text-theme-textMuted">
           {/* WCAG 2.2.2: the pipeline advances on its own and only paused on
               hover, which keyboard and touch users could not do. */}
           <button
@@ -285,7 +285,7 @@ export const InteractiveProcessFlow: React.FC = () => {
           </p>
 
           {/* Micro-flow visual footer */}
-          <div className="pt-3 border-t border-theme-border/40 flex items-center justify-between text-[11px] font-mono text-theme-textMuted">
+          <div className="pt-3 border-t border-theme-border/40 flex items-center justify-between text-2xs font-mono text-theme-textMuted">
             <span className="flex items-center gap-1.5 text-theme-text">
               <QrCode size={13} className="text-theme-goldText" />
               <span>SUD.TJ // DIGITAL REPOSITORY</span>

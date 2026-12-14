@@ -242,7 +242,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-theme-border flex items-center justify-between text-[11px] text-theme-textMuted font-mono">
+                <div className="pt-3 border-t border-theme-border flex items-center justify-between text-2xs text-theme-textMuted font-mono">
                   <span>{t('appeals.badge')}</span>
                   <span className="text-theme-gold">SUD.TJ // TARIFF</span>
                 </div>
@@ -292,7 +292,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                 </div>
 
                 <div className="pt-4 border-t border-theme-border flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] text-theme-textMuted">
+                  <span className="font-mono text-2xs text-theme-textMuted">
                     {language === 'en' ? 'Electronic Secretariat of the Supreme Court' : language === 'tj' ? 'Котиботи электронии Суди Олии ҶТ' : 'Электронная канцелярия Верховного суда РТ'}
                   </span>
                   <button

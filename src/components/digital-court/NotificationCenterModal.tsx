@@ -132,7 +132,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             <button
               type="button"
               onClick={markAllAsRead}
-              className="font-mono text-[11px] text-theme-goldText hover:underline mr-2 hidden sm:inline"
+              className="font-mono text-2xs text-theme-goldText hover:underline mr-2 hidden sm:inline"
             >
               {language === 'tj' ? 'Ҳама хонда шуд' : language === 'en' ? 'Mark all read' : 'Прочитать все'}
             </button>

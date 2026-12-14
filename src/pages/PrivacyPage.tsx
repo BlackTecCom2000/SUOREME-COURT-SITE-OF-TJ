@@ -70,7 +70,7 @@ export const PrivacyPage: React.FC = () => {
   ];
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 py-8 sm:py-10 max-w-3xl text-theme-text">
+    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm max-w-3xl text-theme-text">
       <Breadcrumbs items={[{ label: L(language,'Асосӣ','Главная','Home'), to: '/' }, { label: L(language,'Махфият','Конфиденциальность','Privacy') }]} />
       <Reveal delay={100}>
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">{L(language,'Сиёсати махфият','Политика конфиденциальности','Privacy policy')}</h1>
@@ -106,7 +106,7 @@ export const PrivacyPage: React.FC = () => {
             {L(language, 'Тамос бо мо', 'Связаться с нами', 'Contact us')}
           </Link>
         </div>
-        <p className="mt-4 font-mono text-[10px] text-theme-textMuted uppercase tracking-widest">
+        <p className="mt-4 font-mono text-2xs text-theme-textMuted uppercase tracking-widest">
           {L(language, 'Навсозӣ', 'Обновлено', 'Updated')}: {UPDATED}
         </p>
       </Reveal>

@@ -55,7 +55,7 @@ export const BlueprintTopHeader: React.FC = () => {
         {/* Banner Title */}
         <div className="flex flex-col items-center justify-center text-center">
           <h1
-            className={`font-serif font-bold text-[19px] sm:text-[21px] tracking-[0.14em] leading-none uppercase ${
+            className={`font-serif font-bold text-lg sm:text-xl tracking-[0.14em] leading-none uppercase ${
               isDark
                 ? 'text-[#e8c679] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]'
                 : 'text-[#854d0e] drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)]'
@@ -64,7 +64,7 @@ export const BlueprintTopHeader: React.FC = () => {
             {titleLine1}
           </h1>
           <h2
-            className={`font-serif font-bold text-[19px] sm:text-[21px] tracking-[0.14em] leading-none uppercase mt-1 ${
+            className={`font-serif font-bold text-lg sm:text-xl tracking-[0.14em] leading-none uppercase mt-1 ${
               isDark
                 ? 'text-[#e8c679] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]'
                 : 'text-[#854d0e] drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)]'

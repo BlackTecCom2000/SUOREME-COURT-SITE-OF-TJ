@@ -116,12 +116,12 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
               {typeLabel}
             </span>
 
-            <span className="flex items-center gap-1.5 font-mono text-[11px] text-emerald-500 font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
+            <span className="flex items-center gap-1.5 font-mono text-2xs text-emerald-500 font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>ОНЛАЙН (100% ДОСТУПЕН)</span>
             </span>
 
-            <span className="font-mono text-[11px] text-theme-textMuted">
+            <span className="font-mono text-2xs text-theme-textMuted">
               ID: <strong className="text-theme-text">{court.id}</strong>
             </span>
           </div>
@@ -174,7 +174,7 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
             <p className="font-sans text-xs text-theme-textSec mt-1 leading-relaxed">
               Прямая ссылка на защищенный веб-портал {court.domain}. QR-проверка документов появится вместе с backend верификации.
             </p>
-            <span className="font-mono text-[11px] text-theme-textMuted mt-1 block">{portalUrl}</span>
+            <span className="font-mono text-2xs text-theme-textMuted mt-1 block">{portalUrl}</span>
           </div>
         </div>
       )}

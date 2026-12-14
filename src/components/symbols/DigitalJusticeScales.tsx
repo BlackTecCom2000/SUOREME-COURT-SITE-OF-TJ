@@ -227,7 +227,7 @@ export const DigitalJusticeScales: React.FC<DigitalJusticeScalesProps> = ({
       </div>
 
       {/* Subtitle / Balance Indicator */}
-      <div className="mt-3 font-mono text-[11px] text-theme-textMuted text-center tracking-wider uppercase">
+      <div className="mt-3 font-mono text-2xs text-theme-textMuted text-center tracking-wider uppercase">
         <span>{t('themisScales.scalesMotto')}</span>
       </div>
     </div>

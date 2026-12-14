@@ -34,15 +34,16 @@ const TYPE = {
   headingScale: 1,
   bodyScale: 1,
   /* 1.6 reproduces the token sheet's default leading exactly: body 1.6,
-     heading = 1.6 - 0.4 = 1.2, display = 1.6 - 0.52 = 1.08. */
+     heading = 1.6 - 0.4 = 1.2, display = 1.6 - 0.48 = 1.12. */
   lineHeight: 1.6,
 } as const;
 
+/* Three radius steps only: chip/button 12, card 16, panel 24. */
 const RADIUS = {
   small: '12px',
-  medium: '18px',
-  large: '24px',
-  xl: '32px',
+  medium: '12px',
+  large: '16px',
+  xl: '24px',
   pill: '999px',
 } as const;
 
@@ -278,7 +279,7 @@ export const THEME_PRESETS: ThemePreset[] = [
         info: '#c4b5fd',
       },
       glass: { ...GLASS_GEOMETRY, saturation: '210%', transparency: 0.16 },
-      radius: { ...RADIUS, large: '26px', xl: '34px' },
+      radius: { ...RADIUS },
       spacing: { ...SPACING },
       shadows: {
         small: '0 2px 8px rgba(10, 6, 24, 0.36)',

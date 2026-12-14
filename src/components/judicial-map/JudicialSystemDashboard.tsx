@@ -114,7 +114,7 @@ export const JudicialSystemDashboard: React.FC<JudicialSystemDashboardProps> = (
 
 
   return (
-    <div ref={mapRef} className="judmap relative w-full overflow-hidden rounded-[18px] border border-[var(--surface-border)]">
+    <div ref={mapRef} className="judmap relative w-full overflow-hidden rounded-lg border border-[var(--surface-border)]">
       {/* Background: base + soft radial glow + faint grid */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ backgroundColor: 'transparent' }} />
       <div

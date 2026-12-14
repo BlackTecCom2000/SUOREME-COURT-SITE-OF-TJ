@@ -40,7 +40,9 @@ export default {
         lg: ['var(--text-lg)', { lineHeight: '1.5' }],
         xl: ['var(--text-xl)', { lineHeight: '1.4' }],
         '2xl': ['var(--text-2xl)', { lineHeight: 'var(--leading-heading)' }],
-        '3xl': ['var(--text-3xl)', { lineHeight: 'var(--leading-heading)' }],
+        // Display step: a 26-34px heading set at 1.2 collided on three-line
+        // Cyrillic titles, so the 3xl step reads the display leading too.
+        '3xl': ['var(--text-3xl)', { lineHeight: 'var(--leading-display)' }],
         '4xl': ['var(--text-4xl)', { lineHeight: 'var(--leading-display)' }],
         '5xl': ['var(--text-5xl)', { lineHeight: 'var(--leading-display)' }],
         '6xl': ['var(--text-6xl)', { lineHeight: 'var(--leading-display)' }],
@@ -147,7 +149,20 @@ export default {
         'theme-glow': 'var(--glow-gold)',
         'theme-card': 'var(--card-shadow)',
       },
+      // Three radius steps, mirrored from src/styles/tokens.css. Tailwind's
+      // default ladder (2/6/8/12/16/24) exposed five values; every key now
+      // resolves to 12, 16 or 24 so a card, a panel and a chip group read as
+      // one material instead of three near-misses.
       borderRadius: {
+        none: '0',
+        sm: 'var(--radius-sm)',
+        DEFAULT: 'var(--radius-md)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-lg)',
+        '2xl': 'var(--radius-xl)',
+        '3xl': 'var(--radius-xl)',
+        full: 'var(--radius-full)',
         glass: 'var(--glass-radius-card)',
       },
       transitionTimingFunction: {

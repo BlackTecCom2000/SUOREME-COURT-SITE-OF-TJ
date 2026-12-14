@@ -167,7 +167,7 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-theme-border/40 flex items-center justify-between font-mono text-[11px] text-theme-textMuted group-hover:text-theme-text">
+                <div className="mt-4 pt-3 border-t border-theme-border/40 flex items-center justify-between font-mono text-2xs text-theme-textMuted group-hover:text-theme-text">
                   <span>SUD.TJ // ACTION</span>
                   <div className="flex items-center gap-1 text-theme-gold group-hover:translate-x-1 transition-transform">
                     <span>{language === 'tj' ? 'Иҷро кардан' : language === 'en' ? 'Execute' : 'Перейти'}</span>

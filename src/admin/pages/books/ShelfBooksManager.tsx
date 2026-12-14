@@ -506,7 +506,7 @@ export const ShelfBooksManager: React.FC = () => {
       accessor: (row) => (
         <div className="flex items-center gap-2">
           <span
-            className="inline-block w-8 h-11 rounded-[3px] border border-theme-gold/40 shrink-0"
+            className="inline-block w-8 h-11 rounded-sm border border-theme-gold/40 shrink-0"
             style={{ background: BOOK_THEMES[(row.cover_theme ?? 0) % BOOK_THEMES.length] }}
           />
           <span className="font-mono text-2xs text-theme-textMuted">#{row.sort_order}</span>
@@ -897,7 +897,7 @@ export const ShelfBooksManager: React.FC = () => {
                     type="button"
                     onClick={() => setFormData({ ...formData, cover_theme: i })}
                     title={`Обложка ${i + 1}`}
-                    className={`w-10 h-14 rounded-[3px] border-2 transition-all ${
+                    className={`w-10 h-14 rounded-sm border-2 transition-all ${
                       formData.cover_theme === i ? 'border-theme-gold scale-105' : 'border-theme-border hover:border-theme-textMuted'
                     }`}
                     style={{ background: g }}
@@ -966,7 +966,7 @@ export const ShelfBooksManager: React.FC = () => {
                   </AdminButton>
                   {formData.cover_image && (
                     <>
-                      <img src={formData.cover_image} alt="" className="w-10 h-14 rounded-[3px] border border-theme-gold/40 object-cover" />
+                      <img src={formData.cover_image} alt="" className="w-10 h-14 rounded-sm border border-theme-gold/40 object-cover" />
                       <button
                         type="button"
                         onClick={() => setFormData({ ...formData, cover_image: '' })}

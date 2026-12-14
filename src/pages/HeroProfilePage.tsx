@@ -126,7 +126,7 @@ export const HeroProfilePage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="site-container px-4 sm:px-8 md:px-12 py-16 text-theme-text">
+      <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
         <p className="font-mono text-sm text-theme-textMuted" role="status">
           {L(language, 'Бор мешавад…', 'Загрузка…', 'Loading…')}
         </p>
@@ -136,7 +136,7 @@ export const HeroProfilePage: React.FC = () => {
 
   if (missing || !hero) {
     return (
-      <div className="site-container px-4 sm:px-8 md:px-12 py-16 text-theme-text">
+      <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
         <Breadcrumbs
           items={[
             { label: L(language, 'Қаҳрамони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan'), to: '/heroes' },
@@ -182,7 +182,7 @@ export const HeroProfilePage: React.FC = () => {
   ].filter((b) => paragraphs(pick(hero, b.key, language)).length > 0);
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 py-10 text-theme-text">
+    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
       <Reveal delay={100}>
         <Breadcrumbs
           items={[
@@ -222,13 +222,13 @@ export const HeroProfilePage: React.FC = () => {
             </div>
             <div className="p-5 space-y-2">
               {official && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-2xs font-semibold">
                   <Sparkles size={12} aria-hidden="true" />
                   {L(language, 'Қаҳрамони Тоҷикистон', 'Герой Таджикистана', 'Hero of Tajikistan')}
                 </span>
               )}
               {portraitNote && (
-                <p className="text-[11px] leading-snug text-theme-textMuted">{portraitNote}</p>
+                <p className="text-2xs leading-snug text-theme-textMuted">{portraitNote}</p>
               )}
               {portraitInfo?.credit && (
                 <a
@@ -267,7 +267,7 @@ export const HeroProfilePage: React.FC = () => {
           )}
 
           {hero.confidence && hero.confidence !== 'verified' && (
-            <p className="text-[11px] leading-relaxed text-theme-textMuted border-l-2 border-theme-gold/50 pl-3">
+            <p className="text-2xs leading-relaxed text-theme-textMuted border-l-2 border-theme-gold/50 pl-3">
               {L(
                 language,
                 'Маълумот ҳанӯз аз манбаъи расмӣ тасдиқ нашудааст ва барои бозбинии таҳрирӣ нишон дода шудааст.',
@@ -300,7 +300,7 @@ export const HeroProfilePage: React.FC = () => {
                 </div>
                 <div className="surface surface-card rounded-2xl border p-5 sm:p-6 space-y-3">
                   {paragraphs(pick(hero, b.key, language)).map((p, i) => (
-                    <p key={i} className="text-sm sm:text-[15px] leading-relaxed text-theme-textSec">
+                    <p key={i} className="text-sm sm:text-base leading-relaxed text-theme-textSec">
                       {p}
                     </p>
                   ))}
@@ -336,7 +336,7 @@ export const HeroProfilePage: React.FC = () => {
                           href={g.source}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-1.5 font-mono text-[10px] uppercase tracking-wider text-theme-goldText/80 hover:text-theme-goldText"
+                          className="inline-block mt-1.5 font-mono text-2xs uppercase tracking-wider text-theme-goldText/80 hover:text-theme-goldText"
                         >
                           {g.license || 'Wikimedia Commons'}
                         </a>
@@ -360,7 +360,7 @@ export const HeroProfilePage: React.FC = () => {
                 {timeline.map((t, i) => (
                   <li key={i} className="flex gap-4">
                     <span className="font-mono text-xs text-theme-goldText shrink-0 w-20 pt-0.5">{t.year || ''}</span>
-                    <span className="text-sm sm:text-[15px] leading-relaxed text-theme-textSec">{t.event || ''}</span>
+                    <span className="text-sm sm:text-base leading-relaxed text-theme-textSec">{t.event || ''}</span>
                   </li>
                 ))}
               </ol>
@@ -391,7 +391,7 @@ export const HeroProfilePage: React.FC = () => {
                       <span className="text-theme-textSec">{s.label}</span>
                     )}
                     {s.level && (
-                      <span className="ml-2 font-mono text-[11px] uppercase tracking-wider text-theme-textMuted">
+                      <span className="ml-2 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
                         {s.level}
                       </span>
                     )}

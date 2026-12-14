@@ -159,7 +159,7 @@ export const DigitalDataRain: React.FC<DigitalDataRainProps> = ({
           col.depthLayer === 'bg'
             ? 'text-2xs sm:text-2xs blur-[0.5px] opacity-40'
             : col.depthLayer === 'fg'
-            ? 'text-2xs sm:text-[11px] opacity-90'
+            ? 'text-2xs sm:text-2xs opacity-90'
             : 'text-2xs sm:text-2xs opacity-65';
 
         const defaultTokenColor = isDark ? '#ffffff' : '#334155';

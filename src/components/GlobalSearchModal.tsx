@@ -158,7 +158,7 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`px-2.5 py-1 rounded-full font-mono text-[11px] whitespace-nowrap border transition-colors ${
+              className={`px-2.5 py-1 rounded-full font-mono text-2xs whitespace-nowrap border transition-colors ${
                 tab === t
                   ? 'bg-theme-gold text-black border-theme-gold font-bold'
                   : 'border-theme-border text-theme-textMuted hover:text-theme-goldText hover:border-theme-gold/50'
@@ -181,7 +181,7 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
             type="button"
             onClick={() => setShowFilters((v) => !v)}
             aria-expanded={showFilters}
-            className="font-mono text-[11px] text-theme-textMuted hover:text-theme-goldText transition-colors"
+            className="font-mono text-2xs text-theme-textMuted hover:text-theme-goldText transition-colors"
           >
             {showFilters ? '− ' : '+ '}
             {L('Филтрҳо: сана, категория, суд', 'Фильтры: дата, категория, суд', 'Filters: date, category, court')}
@@ -218,7 +218,7 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
             </p>
           ) : (
             <>
-              <p className="px-3 pt-2 pb-1 font-mono text-[11px] text-theme-textMuted">
+              <p className="px-3 pt-2 pb-1 font-mono text-2xs text-theme-textMuted">
                 {L('Натиҷаҳо', 'Результатов', 'Results')}: {total}
               </p>
               {items.map((it) => (
@@ -232,7 +232,7 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
                     {iconOf(it)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] font-medium text-theme-text leading-snug">
+                    <span className="block text-xs font-medium text-theme-text leading-snug">
                       {pickTri(
                         { ru: it.title_ru, tj: it.title_tj || it.title_ru, en: it.title_en || it.title_ru },
                         language

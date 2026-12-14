@@ -15,7 +15,7 @@ export const BootFallback: React.FC = () => (
         className="w-9 h-9 rounded-full border-2 border-theme-gold/25 border-t-theme-gold animate-spin"
         aria-hidden="true"
       />
-      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-theme-textSec">
+      <span className="font-mono text-2xs uppercase tracking-[0.22em] text-theme-textSec">
         Загрузка портала
       </span>
     </div>

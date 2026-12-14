@@ -18,15 +18,6 @@ interface TajikistanMapProps {
   language?: string;
 }
 
-/* Label nudges so tiny Dushanbe (enclave inside RRP) stays readable. */
-const LABEL_DY: Record<string, number> = {
-  Dushanbe: 9,
-  DistrictsofRepublicanSubordin: -2,
-  'Gorno-Badakhshan': 0,
-  Khatlon: 0,
-  Sughd: 0,
-};
-
 const courtsWord = (n: number, language: string): string => {
   if (language === 'en') return n === 1 ? 'court' : 'courts';
   if (language === 'tj') return 'суд';
@@ -107,19 +98,10 @@ export const TajikistanMap: React.FC<TajikistanMapProps> = ({
                 style={{ fill: isActive ? 'var(--accent-gold)' : 'var(--text-secondary)' }}
               />
             )}
-            <text
-              x={u.cx}
-              y={u.cy + (LABEL_DY[u.id] ?? 0)}
-              textAnchor="middle"
-              fontSize="6.5"
-              className="tjk-label"
-              style={{
-                fill: isActive ? 'var(--accent-gold)' : 'var(--text-secondary)',
-                stroke: 'var(--bg-primary)',
-              }}
-            >
-              {u.label}
-            </text>
+            {/* No SVG labels: the footer well is 112px tall, so a 6.5-unit
+                label rendered at ~5px. The region list beside the map is the
+                visible legend, while each <g> keeps its aria-label and
+                <title> for pointer and assistive-tech users. */}
           </g>
         );
       })}

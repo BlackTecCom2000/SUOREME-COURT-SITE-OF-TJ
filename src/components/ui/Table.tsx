@@ -40,7 +40,7 @@ export function Table<T>({
     <div className="overflow-x-auto rounded-xl border border-theme-border">
       <table className="w-full text-left border-collapse min-w-[560px]">
         <thead>
-          <tr className="border-b border-theme-border bg-theme-bg/60 font-mono text-[11px] uppercase tracking-wider text-theme-textMuted">
+          <tr className="border-b border-theme-border bg-theme-bg/60 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
             {columns.map((c, i) => (
               <th key={i} className={`py-3 px-4 font-semibold ${c.className || ''}`} style={c.width ? { width: c.width } : undefined}>
                 {c.header}

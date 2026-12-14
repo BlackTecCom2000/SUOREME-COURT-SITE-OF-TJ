@@ -96,7 +96,7 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
               {/* Military Node */}
               <div
                 className={`
-                  w-full mt-1 py-0.5 px-1 rounded text-[7px] flex items-center justify-center gap-1 border
+                  w-full mt-1 py-0.5 px-1 rounded text-2xs flex items-center justify-center gap-1 border
                   ${
                     isSelectedRegion && courtType === 'military'
                       ? 'border-white bg-theme-gold text-theme-bg font-bold animate-pulse'

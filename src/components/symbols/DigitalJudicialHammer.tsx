@@ -314,7 +314,7 @@ export const DigitalJudicialHammer: React.FC<DigitalJudicialHammerProps> = ({
       </div>
 
       {/* Bottom Interactive Prompt / Subtitle */}
-      <div className="mt-2 text-center font-mono text-[11px] text-theme-textMuted group-hover:text-theme-text transition-colors">
+      <div className="mt-2 text-center font-mono text-2xs text-theme-textMuted group-hover:text-theme-text transition-colors">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-surface border border-theme-border shadow-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-theme-gold animate-pulse" />
           <span>{t('digitalJustice.hammerSubtext')}</span>

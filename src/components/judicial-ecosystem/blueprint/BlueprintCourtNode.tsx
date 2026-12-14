@@ -90,7 +90,7 @@ export const BlueprintCourtNode: React.FC<BlueprintCourtNodeProps> = ({
       <MapPin size={11} className="shrink-0 opacity-50" aria-hidden="true" />
       <div className="flex-1 min-w-0">
         <span className="font-mono text-2xs uppercase tracking-wider text-theme-textMuted block truncate leading-none">{typePrefix}</span>
-        <span className={`font-medium block truncate leading-tight ${isRegionalHeaderNode ? 'text-[13px] text-theme-text' : 'text-[11px] sm:text-xs text-theme-text'}`}>
+        <span className={`font-medium block truncate leading-tight ${isRegionalHeaderNode ? 'text-xs text-theme-text' : 'text-2xs sm:text-xs text-theme-text'}`}>
           {isRegionalHeaderNode
             ? court.nameTj.replace(/^(Суди вилояти|Суди шаҳри) /i, '').toUpperCase()
             : shortName}

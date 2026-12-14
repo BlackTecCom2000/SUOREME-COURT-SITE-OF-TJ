@@ -22,7 +22,7 @@ export const DiamondCatalog: React.FC<{ books: ShelfBook[]; onSelect: (b: ShelfB
                 <img src={coverImg} alt={title} loading="lazy" />
               ) : (
                 <div className="book-glass" style={{ background: fallbackBg }}>
-                  <span style={{ display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden', fontFamily: 'Georgia, serif', fontSize: 11, lineHeight: 1.2, fontWeight: 600, color: '#fff', textAlign: 'center', padding: '8px 6px' }}>{title.slice(0, 80)}</span>
+                  <span style={{ display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden', fontFamily: 'Georgia, serif', fontSize: 12, lineHeight: 1.2, fontWeight: 600, color: 'var(--ink-50)', textAlign: 'center', padding: '8px 6px' }}>{title.slice(0, 80)}</span>
                 </div>
               )}
             </li>

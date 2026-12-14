@@ -61,7 +61,7 @@ export const Section03DigitalHammer: React.FC<Section03DigitalHammerProps> = ({
                   <div className="font-mono text-xs font-semibold text-theme-text mb-1">
                     {t('digitalJustice.pillar1Title')}
                   </div>
-                  <div className="text-[11px] text-theme-textMuted leading-tight">
+                  <div className="text-2xs text-theme-textMuted leading-tight">
                     {t('digitalJustice.pillar1Desc')}
                   </div>
                 </div>
@@ -73,7 +73,7 @@ export const Section03DigitalHammer: React.FC<Section03DigitalHammerProps> = ({
                   <div className="font-mono text-xs font-semibold text-theme-text mb-1">
                     {t('digitalJustice.pillar2Title')}
                   </div>
-                  <div className="text-[11px] text-theme-textMuted leading-tight">
+                  <div className="text-2xs text-theme-textMuted leading-tight">
                     {t('digitalJustice.pillar2Desc')}
                   </div>
                 </div>
@@ -85,7 +85,7 @@ export const Section03DigitalHammer: React.FC<Section03DigitalHammerProps> = ({
                   <div className="font-mono text-xs font-semibold text-theme-text mb-1">
                     {t('digitalJustice.pillar3Title')}
                   </div>
-                  <div className="text-[11px] text-theme-textMuted leading-tight">
+                  <div className="text-2xs text-theme-textMuted leading-tight">
                     {t('digitalJustice.pillar3Desc')}
                   </div>
                 </div>

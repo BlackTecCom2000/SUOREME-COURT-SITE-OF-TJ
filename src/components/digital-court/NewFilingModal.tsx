@@ -300,7 +300,7 @@ export const NewFilingModal: React.FC<NewFilingModalProps> = ({
                 <ShieldCheck size={24} className="text-theme-gold shrink-0" />
                 <div>
                   <div className="text-xs font-semibold text-theme-text">{language === 'tj' ? 'Имзои электронии рақамӣ (ЭЦП)' : language === 'en' ? 'Electronic digital signature' : 'Электронная цифровая подпись (ЭЦП)'}</div>
-                  <div className="text-[11px] text-theme-textSec">{language === 'tj' ? 'Шаҳодатномаи аризадиҳанда дар Маркази миллии сертификатсия тафтиш шудааст.' : language === 'en' ? 'Applicant certificate verified by the National Certification Center.' : 'Сертификат заявителя проверен в Национальном удостоверяющем центре.'}</div>
+                  <div className="text-2xs text-theme-textSec">{language === 'tj' ? 'Шаҳодатномаи аризадиҳанда дар Маркази миллии сертификатсия тафтиш шудааст.' : language === 'en' ? 'Applicant certificate verified by the National Certification Center.' : 'Сертификат заявителя проверен в Национальном удостоверяющем центре.'}</div>
                 </div>
               </div>
             </div>

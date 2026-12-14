@@ -140,7 +140,7 @@ export const PreviewComponentMapper: React.FC<PreviewComponentMapperProps> = ({ 
               : language === 'en' ? 'News' : language === 'tj' ? 'Хабарҳо' : 'Новости'}
           </div>
           <div className="border-t-2 border-theme-gold pt-4">
-            <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text">
+            <h4 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text">
               {title}
             </h4>
             <span className="font-mono text-2xs text-theme-textMuted">{dateLabel}</span>

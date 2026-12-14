@@ -91,7 +91,7 @@
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -139,7 +139,7 @@
   border: 1px solid rgba(223, 190, 126, 0.6);
   color: #dfbe7e;
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   background: rgba(0, 0, 0, 0.45);
   cursor: pointer;
@@ -393,7 +393,7 @@
 
 .bk-cover h2 span:first-child {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: #dfbe7e;
@@ -419,7 +419,7 @@
 
 .bk-cover-foot {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.3em;
   color: rgba(223, 190, 126, 0.85);
 }
@@ -477,7 +477,7 @@
   justify-content: space-between;
   gap: 8px;
   font-family: ui-monospace, monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   border-bottom: 1px dashed rgba(26, 34, 51, 0.25);
   padding-bottom: 6px;
 }
@@ -503,7 +503,7 @@
   background: #dfbe7e;
   color: #000;
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -574,7 +574,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -601,7 +601,7 @@
 
 .bk-info h3 span:first-child {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -640,7 +640,7 @@
 
 .leglib-chip {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 6px 12px;
@@ -717,7 +717,7 @@
 
 .leglib-tip span {
   font-family: ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -810,11 +810,11 @@
     transform: rotateY(-22deg);
   }
   .leglib-spine-text {
-    font-size: 10px;
+    font-size: 12px;
   }
   .leglib-caption {
     max-width: 132px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .leglib-shelf-inner {
     column-gap: 14px;

@@ -43,7 +43,7 @@ const SceneLoader = () => (
   <Html center>
     <div className="flex flex-col items-center justify-center gap-3 content-card border-theme-gold/30">
       <div className="w-8 h-8 rounded-full border-2 border-theme-gold border-t-transparent animate-spin" />
-      <span className="font-mono text-[11px] uppercase tracking-widest text-theme-goldText">
+      <span className="font-mono text-2xs uppercase tracking-widest text-theme-goldText">
         3D MODEL LOADING...
       </span>
     </div>

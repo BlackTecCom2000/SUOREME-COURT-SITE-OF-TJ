@@ -316,7 +316,7 @@ export const FoliantReader: React.FC<FoliantReaderProps> = ({
           {/* Zoom — интерактивность размера документа */}
           <div className="hidden sm:flex items-center gap-0.5 rounded-full border border-theme-border bg-theme-surface/60 p-1" role="group" aria-label="Zoom">
             <button type="button" onClick={() => setZoom(z => Math.max(0.6, +(z - 0.1).toFixed(2)))} aria-label="Уменьшить" title="Уменьшить (Ctrl+-)" className="w-7 h-7 grid place-items-center rounded-full hover:bg-theme-gold/15 text-theme-textMuted hover:text-theme-gold"><ZoomOut size={14} /></button>
-            <span className="font-mono text-[11px] font-bold text-theme-text w-10 text-center select-none">{Math.round(zoom * 100)}%</span>
+            <span className="font-mono text-2xs font-bold text-theme-text w-10 text-center select-none">{Math.round(zoom * 100)}%</span>
             <button type="button" onClick={() => setZoom(z => Math.min(2.2, +(z + 0.1).toFixed(2)))} aria-label="Увеличить" title="Увеличить (Ctrl++)" className="w-7 h-7 grid place-items-center rounded-full hover:bg-theme-gold/15 text-theme-textMuted hover:text-theme-gold"><ZoomIn size={14} /></button>
             <button type="button" onClick={() => setZoom(1)} aria-label="Сброс" title="Сброс 100% (Ctrl+0)" className="w-7 h-7 grid place-items-center rounded-full hover:bg-theme-gold/15 text-theme-textMuted hover:text-theme-gold"><RotateCcw size={12} /></button>
           </div>

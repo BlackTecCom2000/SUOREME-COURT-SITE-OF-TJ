@@ -53,7 +53,7 @@ export const JudicialSectionPage: React.FC = () => {
   if (!section || !title) return <Navigate to="/" replace />;
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 py-10 text-theme-text">
+    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
       <Breadcrumbs items={[
         { label: language === 'en' ? 'About the Court' : language === 'tj' ? 'Дар бораи Суди Олӣ' : 'О Верховном суде', to: '/about' },
         { label: title },

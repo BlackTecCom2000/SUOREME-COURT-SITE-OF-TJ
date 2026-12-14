@@ -230,7 +230,7 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--weight-bold': String(Math.min(800, t.headingWeight + 100)),
     '--leading-body': String(t.lineHeight),
     '--leading-heading': String(Math.max(1.05, t.lineHeight - 0.4)),
-    '--leading-display': String(Math.max(1, t.lineHeight - 0.52)),
+    '--leading-display': String(Math.max(1, t.lineHeight - 0.48)),
     '--type-body-scale': String(t.bodyScale),
     '--type-heading-scale': String(t.headingScale),
 

@@ -553,7 +553,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="p-3 surface surface-chip flex items-center gap-2 text-xs text-theme-textSec">
                 <FileText size={14} className="text-rose-400 shrink-0" />
-                <span className="font-mono text-[11px] text-theme-text">
+                <span className="font-mono text-2xs text-theme-text">
                   Қонуни конститутсионии Ҷумҳурии Тоҷикистон «Дар бораи судҳои Ҷумҳурии Тоҷикистон» аз 26 июли соли 2014, № 1084 (90 Кб PDF)
                 </span>
               </div>
@@ -679,35 +679,35 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectTab('collegiums')}
-                      className="p-2 rounded-xl surface-nest border font-mono text-[11px] hover:border-theme-gold transition-colors"
+                      className="p-2 rounded-xl surface-nest border font-mono text-2xs hover:border-theme-gold transition-colors"
                     >
                       КОЛЛЕГИЯИ СУДӢ ОИД БА ПАРВАНДАҲОИ ҶИНОЯТӢ
                     </button>
                     <button
                       type="button"
                       onClick={() => onSelectTab('collegiums')}
-                      className="p-2 rounded-xl surface-nest border font-mono text-[11px] hover:border-theme-gold transition-colors"
+                      className="p-2 rounded-xl surface-nest border font-mono text-2xs hover:border-theme-gold transition-colors"
                     >
                       КОЛЛЕГИЯИ СУДӢ ОИД БА ҲУҚУҚВАЙРОНКУНИИ МАЪМУРӢ
                     </button>
                     <button
                       type="button"
                       onClick={() => onSelectTab('collegiums')}
-                      className="p-2 rounded-xl surface-nest border font-mono text-[11px] hover:border-theme-gold transition-colors"
+                      className="p-2 rounded-xl surface-nest border font-mono text-2xs hover:border-theme-gold transition-colors"
                     >
                       КОЛЛЕГИЯИ СУДӢ ОИД БА ПАРВАНДАҲОИ МАДАНӢ
                     </button>
                     <button
                       type="button"
                       onClick={() => onSelectTab('collegiums')}
-                      className="p-2 rounded-xl surface-nest border font-mono text-[11px] hover:border-theme-gold transition-colors"
+                      className="p-2 rounded-xl surface-nest border font-mono text-2xs hover:border-theme-gold transition-colors"
                     >
                       КОЛЛЕГИЯИ СУДӢ ОИД БА ПАРВАНДАҲОИ ОИЛАВӢ
                     </button>
                     <button
                       type="button"
                       onClick={() => onSelectTab('collegiums')}
-                      className="p-2 rounded-xl surface-nest border font-mono text-[11px] hover:border-theme-gold transition-colors"
+                      className="p-2 rounded-xl surface-nest border font-mono text-2xs hover:border-theme-gold transition-colors"
                     >
                       КОЛЛЕГИЯИ ҲАРБӢ
                     </button>
@@ -722,14 +722,14 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати ташкили кори судҳо</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати баррасии муроҷиатҳо</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати кадрҳо ва корҳои махсус</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати коргузорӣ ва назорат</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати омор ва ҷамъбасти амалияи судӣ</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати марҳилаҳои якум, кассатсионӣ ва назоратӣ</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати банақшагирӣ, муҳосибот ва таъминот</div>
-                    <div className="p-2 rounded-xl surface-nest border font-mono text-[11px]">Раёсати муносибатҳои байналмилалӣ ва меъёрӣ</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати ташкили кори судҳо</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати баррасии муроҷиатҳо</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати кадрҳо ва корҳои махсус</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати коргузорӣ ва назорат</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати омор ва ҷамъбасти амалияи судӣ</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати марҳилаҳои якум, кассатсионӣ ва назоратӣ</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати банақшагирӣ, муҳосибот ва таъминот</div>
+                    <div className="p-2 rounded-xl surface-nest border font-mono text-2xs">Раёсати муносибатҳои байналмилалӣ ва меъёрӣ</div>
                   </div>
                 </div>
 
@@ -824,7 +824,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       </div>
                       <div>
                         <h5 className="font-serif font-bold text-xs text-theme-text">{m.name}</h5>
-                        <p className="font-mono text-[11px] text-theme-goldText">{m.role}</p>
+                        <p className="font-mono text-2xs text-theme-goldText">{m.role}</p>
                       </div>
                     </div>
                   ))}
@@ -988,10 +988,10 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               {/* Exact Notes from Image */}
               <div className="p-4 rounded-2xl bg-theme-bg/80 border border-theme-border space-y-2 text-xs text-theme-textSec">
-                <p className="font-mono text-[11px] leading-relaxed">
+                <p className="font-mono text-2xs leading-relaxed">
                   <strong className="text-theme-gold">Эзоҳ:</strong> Бақайдгирии муроҷиаткунандагон дар рӯзҳои сешанбе ва шанбе аз соати 8:00 то 10:00 бо пешниҳоди ҳуҷҷати тасдиқкунандаи шахсият ба роҳ монда мешавад.
                 </p>
-                <p className="font-mono text-[11px] leading-relaxed">
+                <p className="font-mono text-2xs leading-relaxed">
                   Назорат аз болои иҷрои Нақшаи мазкур ба зиммаи муовини Раиси Суди Олӣ - Раиси коллегияи ҳарбӣ Раҷабзода Ҳ.Н. ва сардори Раёсати баррасии муроҷиатҳои Суди Олӣ Абдуллоева Л. вогузор карда шавад.
                 </p>
               </div>
@@ -1017,7 +1017,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'legislation' && (
             <div className="space-y-6">
               {/* Breadcrumb Header */}
-              <div className="flex items-center gap-2 font-mono text-[11px] text-theme-textMuted border-b border-theme-border/60 pb-3">
+              <div className="flex items-center gap-2 font-mono text-2xs text-theme-textMuted border-b border-theme-border/60 pb-3">
                 <span className="hover:text-theme-gold cursor-pointer" onClick={() => onSelectTab('about')}>
                   {language === 'tj' ? 'Асосӣ' : language === 'en' ? 'Main' : 'Главная'}
                 </span>
@@ -1113,7 +1113,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-1 overflow-x-auto text-[11px] font-mono scrollbar-none">
+                <div className="flex items-center gap-1 overflow-x-auto text-2xs font-mono scrollbar-none">
                   <button
                     type="button"
                     onClick={() => setSelectedRegion('all')}
@@ -1156,7 +1156,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     className="p-3 rounded-xl surface-nest border hover:border-theme-gold transition-all flex flex-col justify-between group shadow-xs cursor-pointer"
                   >
                     <div>
-                      <div className="flex items-center justify-between text-[11px] font-mono text-theme-textMuted mb-1">
+                      <div className="flex items-center justify-between text-2xs font-mono text-theme-textMuted mb-1">
                         <span className="uppercase">{court.regionId}</span>
                         <ExternalLink size={12} className="group-hover:text-theme-gold transition-colors" />
                       </div>
@@ -1204,7 +1204,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-theme-border pb-2 mb-2 text-theme-textMuted">
                       <span className="font-semibold text-theme-text">{h.id}</span>
-                      <div className="flex items-center gap-3 text-[11px]">
+                      <div className="flex items-center gap-3 text-2xs">
                         <span className="flex items-center gap-1">
                           <Calendar size={12} /> {h.date}
                         </span>
@@ -1221,7 +1221,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     <div className="text-theme-textSec text-xs font-sans mb-2">
                       {language === 'en' ? (h.partiesEn || h.partiesRu) : language === 'tj' ? h.partiesTj : h.partiesRu}
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-theme-textMuted">
+                    <div className="flex items-center justify-between text-2xs text-theme-textMuted">
                       <span>{language === 'en' ? (h.courtEn || h.courtRu) : language === 'tj' ? h.courtTj : h.courtRu}</span>
                       <span className="text-theme-text">{language === 'en' ? `Judge: ${h.judgeRu}` : language === 'tj' ? `Судя: ${h.judgeTj}` : `Судья: ${h.judgeRu}`}</span>
                     </div>
@@ -1246,7 +1246,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-1 overflow-x-auto text-[11px] font-mono scrollbar-none">
+                <div className="flex items-center gap-1 overflow-x-auto text-2xs font-mono scrollbar-none">
                   {[
                     { id: 'all', ru: 'Все', tj: 'Ҳама', en: 'All' },
                     { id: 'civil', ru: 'Гражданские', tj: 'Маданӣ', en: 'Civil' },
@@ -1279,7 +1279,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     key={act.id}
                     className="p-4 rounded-xl surface-nest border hover:border-theme-gold transition-all group cursor-pointer shadow-xs"
                   >
-                    <div className="flex items-center justify-between font-mono text-[11px] text-theme-textMuted mb-1.5">
+                    <div className="flex items-center justify-between font-mono text-2xs text-theme-textMuted mb-1.5">
                       <span className="text-theme-gold font-semibold">
                         {act.doc_number || `#${act.id}`}
                       </span>
@@ -1289,10 +1289,10 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       {language === 'en' ? (act.title_en || act.title_ru) : language === 'tj' ? act.title_tj : act.title_ru}
                     </h4>
                     <div className="flex items-center justify-between text-xs text-theme-textSec font-mono">
-                      <span className="text-[11px] text-theme-textMuted uppercase">
+                      <span className="text-2xs text-theme-textMuted uppercase">
                         {act.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400">
+                      <span className="inline-flex items-center gap-1 text-2xs text-emerald-400">
                         <CheckCircle2 size={12} />
                         {t('acts.inForce')}
                       </span>
@@ -1315,7 +1315,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 </h3>
               </div>
 
-              <div className="flex items-center gap-1 overflow-x-auto text-[11px] font-mono scrollbar-none">
+              <div className="flex items-center gap-1 overflow-x-auto text-2xs font-mono scrollbar-none">
                 {NEWS_REGIONS.map((r) => (
                   <button
                     key={r.id}
@@ -1504,7 +1504,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                         <BarChart3 size={14} />
                       </div>
                       <div className="font-mono text-2xl font-bold text-theme-text"><SlidingNumber value={s.value} /></div>
-                      <div className="font-mono text-[11px] text-theme-textSec uppercase tracking-wider mt-1">
+                      <div className="font-mono text-2xs text-theme-textSec uppercase tracking-wider mt-1">
                         {language === 'en' ? s.en : language === 'tj' ? s.tj : s.ru}
                       </div>
                     </div>
@@ -1611,7 +1611,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     className="w-full bg-theme-bg border border-theme-border rounded-xl px-4 py-2.5 text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold font-mono transition-colors"
                   />
                   <div>
-                    <div className="font-mono text-[11px] text-theme-textSec uppercase tracking-wider mb-2">
+                    <div className="font-mono text-2xs text-theme-textSec uppercase tracking-wider mb-2">
                       {language === 'en' ? 'Rate court services (1-5)' : language === 'tj' ? 'Хизматрасонии судҳоро баҳо диҳед (1-5)' : 'Оцените работу судов (1-5)'}
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -1892,7 +1892,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
         </div>
 
         {/* Footer info strip */}
-        <div className="px-6 py-3 border-t border-theme-border bg-[var(--bg-primary)] flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-theme-textSec gap-2">
+        <div className="px-6 py-3 border-t border-theme-border bg-[var(--bg-primary)] flex flex-col sm:flex-row items-center justify-between text-2xs font-mono text-theme-textSec gap-2">
           <span>{t('contacts.copyright')} • SUD.TJ</span>
           <span>© {new Date().getFullYear()}</span>
         </div>

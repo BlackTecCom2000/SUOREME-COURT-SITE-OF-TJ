@@ -178,7 +178,7 @@ export const CourtDetailsDrawer: React.FC<CourtDetailsDrawerProps> = ({
                   ? 'СОМОНАИ РАСМӢ'
                   : 'ОФИЦИАЛЬНЫЙ САЙТ'}
               </span>
-              <p className="text-[11px] text-theme-textSec font-sans mt-0.5 leading-snug">
+              <p className="text-2xs text-theme-textSec font-sans mt-0.5 leading-snug">
                 {language === 'en'
                   ? 'Direct link to the official court website.'
                   : language === 'tj'
@@ -204,7 +204,7 @@ export const CourtDetailsDrawer: React.FC<CourtDetailsDrawerProps> = ({
 
         {/* Bottom Fast Action Buttons */}
         <div className="pt-4 border-t border-theme-border space-y-2">
-          <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
+          <div className="grid grid-cols-3 gap-2 font-mono text-2xs">
             <button
               type="button"
               onClick={() => {

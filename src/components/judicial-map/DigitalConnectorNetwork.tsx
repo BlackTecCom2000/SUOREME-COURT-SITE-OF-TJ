@@ -76,7 +76,10 @@ export const DigitalConnectorNetwork: React.FC<DigitalConnectorNetworkProps> = (
             <g key={id} opacity={dim(id)} style={{ transition: 'opacity 0.3s ease' }}>
               <line x1="200" y1={y} x2={left ? 150 : 250} y2={y} stroke={color} strokeWidth="2.5" strokeDasharray="5 4" opacity="1" className="jm-flow" />
               <rect x={(left ? 150 : 250) - 4} y={y - 4} width="8" height="8" rx="1.5" fill={color} />
-              <text x={left ? 138 : 262} y={y + 4} textAnchor={left ? 'end' : 'start'} fill="var(--jm-muted)" fontSize="11" fontFamily="var(--font-mono)">{regionLabels[i]}</text>
+              {/* 14 viewBox units: this 400-unit tree is drawn at ~0.85 scale
+                  on a 360px screen, so 11 units rendered at ~9px. 14 units
+                  lands at ~12px — the same floor as every other label. */}
+              <text x={left ? 138 : 262} y={y + 4} textAnchor={left ? 'end' : 'start'} fill="var(--jm-muted)" fontSize="14" fontFamily="var(--font-mono)">{regionLabels[i]}</text>
             </g>
           );
         })}

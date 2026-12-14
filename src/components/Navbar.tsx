@@ -497,7 +497,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <Eye size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
                   <span className="flex-1">{t('nav.contrast')}</span>
-                  <span className="font-mono text-[10px] text-theme-textMuted">
+                  <span className="font-mono text-2xs text-theme-textMuted">
                     {isHighContrast ? 'ON' : 'OFF'}
                   </span>
                 </button>
@@ -513,7 +513,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <Volume2 size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
                   <span className="flex-1">{t('nav.blindMode')}</span>
-                  <span className="font-mono text-[10px] text-theme-textMuted">
+                  <span className="font-mono text-2xs text-theme-textMuted">
                     {isBlindMode ? 'ON' : 'OFF'}
                   </span>
                 </button>
@@ -583,7 +583,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   
                   {/* Column 1 (5 cols): Official Supreme Court Institutional Structure (8 Items) */}
                   <div className="col-span-5 border-r border-theme-border/60 pr-4">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-theme-textSec font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-theme-textSec font-bold uppercase tracking-wider">
                       <Landmark size={14} />
                       <span>{language === 'tj' ? 'Суди Олии ҶТ (8 Бахш)' : language === 'en' ? 'Supreme Court Structure' : 'Верховный суд РТ'}</span>
                     </div>
@@ -616,7 +616,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {/* Column 2 (4 cols): Electronic Judicial Services & Modules */}
                   <div className="col-span-4 border-r border-theme-border/60 pr-3">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
                       <Gavel size={14} />
                       <span>{language === 'tj' ? 'Хизматрасониҳои электронӣ' : language === 'en' ? 'E-Judicial Services' : 'Электронные услуги'}</span>
                     </div>
@@ -645,7 +645,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {/* Column 3 (3 cols): Main Sections & E-Court Trigger */}
                   <div className="col-span-3 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-wider">
+                      <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
                         <Layers size={14} />
                         <span>{language === 'tj' ? 'Саҳифаҳо' : language === 'en' ? 'Pages' : 'Страницы'}</span>
                       </div>

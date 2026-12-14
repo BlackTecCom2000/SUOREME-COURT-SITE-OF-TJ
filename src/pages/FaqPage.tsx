@@ -135,7 +135,7 @@ export const FaqPage: React.FC = () => {
   };
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 py-8 sm:py-10 text-theme-text">
+    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
       <Breadcrumbs items={[{ label: L(language, 'Асосӣ', 'Главная', 'Home'), to: '/' }, { label: L(language, 'Саволҳо', 'Вопросы', 'FAQ') }]} />
       <Reveal delay={100}>
         <header data-cinematic-stage="page" className="mb-6">
@@ -201,7 +201,7 @@ export const FaqPage: React.FC = () => {
         </div>
       </Reveal>
 
-      <p className="mt-6 font-mono text-[10px] text-theme-textMuted uppercase tracking-widest">
+      <p className="mt-6 font-mono text-2xs text-theme-textMuted uppercase tracking-widest">
         {L(language, 'Навсозӣ', 'Обновлено', 'Updated')}: {UPDATED}
       </p>
 

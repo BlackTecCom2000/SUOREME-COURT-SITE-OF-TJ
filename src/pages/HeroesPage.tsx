@@ -143,7 +143,7 @@ export const HeroesPage: React.FC = () => {
   const heroBadge = L(language, 'Қаҳрамони Тоҷикистон', 'Герой Таджикистана', 'Hero of Tajikistan');
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 py-10 text-theme-text">
+    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
       <Breadcrumbs
         items={[{ label: L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan') }]}
       />
@@ -377,19 +377,19 @@ export const HeroesPage: React.FC = () => {
                     </div>
                   )}
                   {official && (
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-[11px] font-semibold">
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-2xs font-semibold">
                       <Sparkles size={12} aria-hidden="true" />
                       {heroBadge}
                     </span>
                   )}
                   {portraitNote && (
-                    <span className="absolute bottom-0 inset-x-0 px-3 py-2 text-[10px] leading-tight text-white/85 bg-gradient-to-t from-black/75 to-transparent">
+                    <span className="absolute bottom-0 inset-x-0 px-3 py-2 text-2xs leading-tight text-white/85 bg-gradient-to-t from-black/75 to-transparent">
                       {portraitNote}
                     </span>
                   )}
                 </div>
                 <div className="p-5">
-                  <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-theme-textMuted mb-2">
+                  <div className="flex min-w-0 items-center gap-2 font-mono text-2xs text-theme-textMuted mb-2">
                     <ScrollText size={12} aria-hidden="true" />
                     <span className="truncate">{heroCategoryLabel(row.category || 'other', language)}</span>
                   </div>

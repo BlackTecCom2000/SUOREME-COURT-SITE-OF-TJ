@@ -138,7 +138,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-[50%_16%] transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:object-[50%_12%]"
                   />
-                  <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md bg-black/80 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 ring-1 ring-white/20">
+                  <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md bg-black/80 px-2 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-white/85 ring-1 ring-white/20">
                     <span className="h-1 w-1 rounded-full bg-white/70" aria-hidden="true" />
                     {leaderLabel}
                   </span>
@@ -154,7 +154,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/link flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg border border-theme-border px-1 py-1 text-center font-mono text-[9px] uppercase tracking-wider text-theme-textSec outline-none transition-colors hover:border-theme-borderHover hover:text-theme-text focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                        className="group/link flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg border border-theme-border px-1 py-1 text-center font-mono text-2xs uppercase tracking-wider text-theme-textSec outline-none transition-colors hover:border-theme-borderHover hover:text-theme-text focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                       >
                         <span className="leading-tight">{link.label}</span>
                         <ArrowUpRight size={10} className="shrink-0 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />

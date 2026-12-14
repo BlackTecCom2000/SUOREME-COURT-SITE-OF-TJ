@@ -72,7 +72,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
                 </h4>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-theme-border flex items-center justify-between font-mono text-[11px]">
+              <div className="mt-4 pt-3 border-t border-theme-border flex items-center justify-between font-mono text-2xs">
                 <span className="flex items-center gap-1.5 text-emerald-400">
                   <CheckCircle2 size={12} />
                   <span>{t('acts.inForce')}</span>

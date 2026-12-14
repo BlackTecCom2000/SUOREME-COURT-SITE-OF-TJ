@@ -185,7 +185,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold leading-tight text-theme-text">{item.label}</span>
-                      <span className="mt-1 block text-[11px] leading-tight text-theme-textMuted">{item.detail}</span>
+                      <span className="mt-1 block text-2xs leading-tight text-theme-textMuted">{item.detail}</span>
                     </span>
                     <ArrowUpRight size={14} className="shrink-0 text-theme-textMuted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-theme-gold" aria-hidden="true" />
                   </button>

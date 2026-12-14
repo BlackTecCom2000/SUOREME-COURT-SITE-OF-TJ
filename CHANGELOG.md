@@ -23,6 +23,38 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.107.0 - Type scale, rhythm and radii
+- Released: 2026-12-14 22:01
+- Previous: v2.106.0
+- Text scale: `--text-2xs` is 12px, `--text-xs` 13, `--text-sm` 14,
+  `--text-base`/`--text-md` 16, `--text-body` 17. Every `text-[9px]`,
+  `text-[10px]`, `text-[11px]` and `text-[12px]` in TSX reads `text-2xs`;
+  13px reads `text-xs`, 15px reads `text-base`. No visible label is below
+  12px, and body copy is 17px.
+- Leading: `--leading-display` and `.public-section-title` are 1.12 (was
+  1.08). Hero slides drop 1.05/1.06 for 1.12, so three-line Cyrillic titles
+  keep ascenders and descenders apart. The 3xl step reads the display
+  leading too.
+- Rhythm: `--space-section-1/2/3` are 48/64/96 and `--section-pad-y` is 64.
+  New `.page-rhythm` and `.section-rhythm` give 96px from 768px and 64px
+  below. Public pages drop local `py-8/10/16` and `mb-12/16`.
+- Radii: `RADIUS` and every `--surface-radius-*` read 12/16/24;
+  `borderRadius` maps sm/md 12, lg/xl 16, 2xl/3xl 24. Library CSS radii
+  between 3 and 10px become 12, and every sub-12px size in
+  `LibraryPage.css` is lifted.
+- Map legends: the footer map's 6.5px SVG labels are gone (the region list
+  beside it is the legend); the mobile judicial tree's labels are 14 viewBox
+  units, about 12px at 360px.
+- Fallback book covers: the 11px inline title is 12px and reads `--ink-50`
+  instead of a raw `#fff`.
+- Ratchet: arbitrary 98, palette 398, hex 483 (unchanged).
+- QA: `tsc 0`; client and server builds; smoke 11/11 on `/`, `/admin`,
+  `/api/health`, `/api/design-settings`, `/api/news`, `/api/search`,
+  `/api/site-sections`, `/api/marquee-config`, `/api/useful-sites`,
+  `/sitemap.xml`, `/robots.txt`; axe 0 and overflow 0 at 320/1440 on `/`,
+  `/library`, `/heroes`, `/about`, `/admin`; body 17px, title leading 1.12,
+  section padding 64/96, visible text >=12px; version 2.107.0 served.
+
 ## v2.106.0 - Accent ink and halos
 - Released: 2026-12-14 18:27
 - Previous: v2.105.0

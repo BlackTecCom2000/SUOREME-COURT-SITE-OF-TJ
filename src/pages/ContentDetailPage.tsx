@@ -107,12 +107,12 @@ export const ContentDetailPage: React.FC = () => {
               </span>
               <h1 className="text-2xl sm:text-4xl font-medium tracking-tight mt-2 leading-tight">{title}</h1>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-theme-textMuted">
+                <span className="inline-flex items-center gap-1.5 font-mono text-2xs text-theme-textMuted">
                   <Calendar size={12} />
                   <span>{item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}</span>
                 </span>
                 {showUpdated && updatedDate && (
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-theme-textMuted">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-2xs text-theme-textMuted">
                     <Calendar size={12} />
                     <span>
                       {language === 'en' ? 'Updated' : language === 'tj' ? 'Навсозӣ' : 'Обновлено'}: {updatedDate.toLocaleDateString()}
@@ -138,7 +138,7 @@ export const ContentDetailPage: React.FC = () => {
               if (!gallery.length) return null;
               return (
                 <div className="mt-7">
-                  <div className="font-mono text-[11px] uppercase tracking-widest text-theme-textMuted mb-3">
+                  <div className="font-mono text-2xs uppercase tracking-widest text-theme-textMuted mb-3">
                     {language === 'tj' ? 'Суратҳо' : language === 'en' ? 'Photo gallery' : 'Галерея фотографий'}
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -169,7 +169,7 @@ export const ContentDetailPage: React.FC = () => {
             {/* Attribution to the original publication */}
             {item.source_url && (
               <div className="mt-7 rounded-xl border border-theme-gold/30 bg-theme-gold/10 p-4">
-                <div className="font-mono text-[11px] uppercase tracking-widest text-theme-goldText mb-1.5">
+                <div className="font-mono text-2xs uppercase tracking-widest text-theme-goldText mb-1.5">
                   {language === 'tj' ? 'Сарчашма' : language === 'en' ? 'Source' : 'Источник'}
                 </div>
                 <p className="text-xs sm:text-sm text-theme-textSec mb-2">
@@ -205,7 +205,7 @@ export const ContentDetailPage: React.FC = () => {
                         to={`/${type}/${r.slug}`}
                         className="block h-full content-card p-4 hover:border-theme-gold/40 transition-[border-color]"
                       >
-                        <span className="font-mono text-[11px] text-theme-textMuted">
+                        <span className="font-mono text-2xs text-theme-textMuted">
                           {r.published_at ? new Date(r.published_at).toLocaleDateString() : ''}
                         </span>
                         <p className="text-sm text-theme-text mt-1 leading-snug">

@@ -110,7 +110,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                     <Clock size={14} className="text-theme-gold shrink-0" />
                     <span>{t('appeals.receptionPersonal')}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-theme-textMuted">
+                  <div className="flex items-center gap-2 text-2xs text-theme-textMuted">
                     <ShieldAlert size={14} className="text-amber-400 shrink-0" />
                     <span>{t('appeals.receptionNotice')}</span>
                   </div>
