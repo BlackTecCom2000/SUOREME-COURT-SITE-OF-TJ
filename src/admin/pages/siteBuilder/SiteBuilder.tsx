@@ -672,7 +672,7 @@ export const SiteBuilder: React.FC = () => {
                 <RangeRow label="Вес текста" value={design.body_weight} min={300} max={700} step={100} onChange={v=> setDesign({ body_weight: v })} onReset={()=> setDesign({ body_weight: '400' })} />
                 <RangeRow label="Масштаб заголовков" value={design.heading_scale} min={0.7} max={1.6} step={0.05} onChange={v=> setDesign({ heading_scale: v })} onReset={()=> setDesign({ heading_scale: '1' })} />
                 <RangeRow label="Масштаб текста" value={design.body_scale} min={0.8} max={1.4} step={0.05} onChange={v=> setDesign({ body_scale: v })} onReset={()=> setDesign({ body_scale: '1' })} />
-                <RangeRow label="Интерлиньяж" value={design.line_height} min={1.1} max={2.2} step={0.05} onChange={v=> setDesign({ line_height: v })} onReset={()=> setDesign({ line_height: '1.6' })} />
+                <RangeRow label="Интерлиньяж" value={design.line_height} min={1.5} max={1.55} step={0.05} onChange={v=> setDesign({ line_height: v })} onReset={()=> setDesign({ line_height: '1.6' })} />
               </div>
             </div>
           </AdminCard>

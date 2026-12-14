@@ -23,6 +23,30 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.109.0 - One 12-column grid, a 4px baseline and two line heights
+- Released: 2026-12-14
+- Previous: v2.108.0
+- Content frame: `.site-container` is fluid below 1280px, 1280 at 1280 and
+  1440 from 1440 up. The old 1680px ceiling is gone; the background stays
+  full-bleed around the frame.
+- Gutter: 16px on phones and 24px from 768px up, declared once as
+  `--grid-gutter`. The 16/32/48 `px-4 sm:px-8 md:px-12` triplet is gone from
+  34 files, including the header, footer and court site.
+- 12-column grid: `.grid-12` (12 columns at 1024, one below, gutter gap).
+  Two-part sections read 6/6 or 8/4; 7/5 and 5/7 are gone. The 3/6/3
+  composition in Digital Justice stays.
+- Card ladder: `.cards-2/3/4` — one column on phones, two at 768, three at
+  1200, four at 1440. Section-specific counts (`xl:grid-cols-5`, 2/4 mixes)
+  are removed, so every card row steps the same way.
+- 4px baseline: 78 half-step utilities (2/6/10/14px) rounded up to
+  4/8/12/16 in sections and public pages. Only 2px optical icon nudges
+  (`mt-0.5`) remain below the baseline.
+- Line heights: exactly 1.5 (compact UI) and 1.55 (running text), plus fixed
+  heading 1.2 and display 1.12. Tailwind's 1.25/1.375/1.625/1.7 are replaced,
+  and the theme line-height control no longer pulls display leading to 1.07.
+- Three sections that used `max-w-7xl` now share `.site-container`, so the
+  frame is identical across the home page.
+
 ## v2.108.0 - Blind toolbar, header fit and footer map
 - Released: 2026-12-14 23:40
 - Previous: v2.107.0

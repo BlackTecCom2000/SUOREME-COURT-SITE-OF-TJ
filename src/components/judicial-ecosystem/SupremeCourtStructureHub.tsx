@@ -600,10 +600,10 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
       </div>
 
       {/* 3. Main Split View: Left Interactive Grid ➔ Right Dynamic Information Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid-12 items-start">
         
         {/* LEFT: Cards Grid */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-8 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-theme-textMuted px-1">
             <span>
               {language === 'tj' ? `ЁФТ ШУД: ${filteredEntities.length} ВОҲИД` : language === 'en' ? `FOUND: ${filteredEntities.length} UNITS` : `НАЙДЕНО: ${filteredEntities.length} ПОДРАЗДЕЛЕНИЙ`}
@@ -690,7 +690,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
         </div>
 
         {/* RIGHT: Detailed Comprehensive Information Panel */}
-        <div className="lg:col-span-5 sticky top-24">
+        <div className="lg:col-span-4 sticky top-24">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedEntity.id}

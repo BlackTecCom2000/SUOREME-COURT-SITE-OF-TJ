@@ -47,7 +47,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
     <section
       id="appeals"
       aria-label={t('nav.appeals')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       {/* Section Header with Liquid Glass UI Pod */}
@@ -62,7 +62,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
             </span>
           </div>
 
-          <div className="public-section-title text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] tracking-tight text-theme-text drop-shadow-sm mb-4">
+          <div className="public-section-title text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.12] tracking-tight text-theme-text drop-shadow-sm mb-4">
             <div>
               {t('appeals.title1')}{' '}
               <span className="italic font-light text-theme-gold">
@@ -81,7 +81,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
       </Reveal>
 
       {/* 2-Column Split: Internet Reception vs Downloadable Templates */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+      <div className="grid-12 mb-8">
         
         {/* Left Column: Official E-Reception Box */}
         <div className="lg:col-span-6">
@@ -89,10 +89,10 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
             <div className="content-card flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl surface-nest border">
+                  <div className="p-3 rounded-xl surface-nest border">
                     <Send size={22} className="text-theme-gold" />
                   </div>
-                  <span className="font-mono text-2xs text-emerald-400 border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                  <span className="font-mono text-2xs text-emerald-400 border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 rounded-full uppercase tracking-wider">
                     {t('appeals.receptionGuarantee')}
                   </span>
                 </div>
@@ -121,7 +121,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                 <button
                   type="button"
                   onClick={onOpenAppeals}
-                  className="w-full py-3.5 rounded-full bg-theme-gold text-black font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:shadow-theme-glow transition-[box-shadow]"
+                  className="w-full py-4 rounded-full bg-theme-gold text-black font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:shadow-theme-glow transition-[box-shadow]"
                 >
                   <Send size={14} />
                   <span>{t('appeals.ctaSubmitAppeal')}</span>
@@ -137,7 +137,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
             <div className="content-card flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl surface-nest border">
+                  <div className="p-3 rounded-xl surface-nest border">
                     <FileDown size={22} className="text-cyan-400" />
                   </div>
                   <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">
@@ -149,7 +149,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                   {t('appeals.docsTitle')}
                 </h3>
 
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {loading ? (
                     <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
                   ) : docs.length === 0 ? (
@@ -159,10 +159,10 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                       <div
                         key={doc.id}
                         onClick={onOpenDocs}
-                        className="group p-3.5 rounded-xl surface-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs flex items-center justify-between"
+                        className="group p-4 rounded-xl surface-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-mono text-2xs text-theme-goldText uppercase mb-0.5">
+                          <div className="font-mono text-2xs text-theme-goldText uppercase mb-1">
                             {doc.category}
                           </div>
                           <div className="text-xs font-medium text-theme-text group-hover:text-theme-goldText transition-colors">
@@ -183,7 +183,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                 <button
                   type="button"
                   onClick={onOpenDocs}
-                  className="font-mono text-xs text-theme-goldText hover:text-theme-text flex items-center gap-1.5 transition-colors"
+                  className="font-mono text-xs text-theme-goldText hover:text-theme-text flex items-center gap-2 transition-colors"
                 >
                   <span>{t('appeals.docsAll')}</span>
                   <ArrowUpRight size={13} />
@@ -195,7 +195,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
 
         {/* Appeal stats row — trust signals */}
         <Reveal delay={450}>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="mt-8 cards-3 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Қабулгафт' : language === 'en' ? 'Accepted' : 'Принято',

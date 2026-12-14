@@ -134,8 +134,12 @@
   --z-admin-modal: 70;
   --z-search: 80;
 
-  /* Layout */
-  --container-max: 1680px;
+  /* Layout — v2.109.0. One content frame, one 12-column grid.
+     The frame is 1280-1440px; the background stays full-bleed around it.
+     Gutter is 16px on phones and 24px from 768px up. */
+  --container-max: 1440px;
+  --grid-columns: 12;
+  --grid-gutter: 16px;
 
   /* ═══════════════════════════════════════════════════════════════════
      TYPOGRAPHY — one family per job, v2.10.1
@@ -198,8 +202,11 @@
      1.12 still reads as a display block but leaves the ascender/descender air. */
   --leading-display: 1.12;
   --leading-heading: 1.2;
-  --leading-body: 1.6;
-  --leading-relaxed: 1.75;
+  /* v2.109.0: body and UI copy use exactly two values — 1.55 for running
+     text, 1.5 for single-line labels and controls. 1.45/1.6/1.75 are gone.
+     Headings keep their own display/heading leading above. */
+  --leading-body: 1.55;
+  --leading-relaxed: 1.55;
 
   /* Readable measure for long-form legal text */
   --measure-prose: 68ch;
@@ -289,11 +296,12 @@
   --bp-xl: 1280px;
   --bp-2xl: 1440px;
 
-  /* Container width per tier, so the measure never runs away on ultrawide. */
+  /* Container width per tier, so the measure never runs away on ultrawide.
+     v2.109.0: fluid below 1280, 1280 at 1280, 1440 from 1440 up — never wider. */
   --container-sm: 100%;
-  --container-md: 960px;
-  --container-lg: 1200px;
-  --container-xl: 1360px;
+  --container-md: 100%;
+  --container-lg: 1280px;
+  --container-xl: 1280px;
   --container-2xl: var(--container-max);
 
   /* Sky accent - ties the interface to the CloudSky background */

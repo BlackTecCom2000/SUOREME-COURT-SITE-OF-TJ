@@ -126,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
 
         {/* Glass layer — light continuance, not dark */}
         <div className="relative">
-          <div className="site-container px-4 sm:px-8 md:px-12 pt-2 pb-1.5">
+          <div className="site-container px-4 md:px-6 pt-2 pb-1.5">
             {/* President message — top glass highlight */}
             <div className="mb-2">
               <a

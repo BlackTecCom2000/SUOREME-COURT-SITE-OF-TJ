@@ -76,7 +76,9 @@ const mergeValidated = (base: ThemeConfig, input: ThemeConfigInput): ThemeConfig
   typography.bodyWeight = safeNumber(ti.bodyWeight, base.typography.bodyWeight, 300, 700);
   typography.headingScale = safeNumber(ti.headingScale, base.typography.headingScale, 0.7, 1.6);
   typography.bodyScale = safeNumber(ti.bodyScale, base.typography.bodyScale, 0.8, 1.4);
-  typography.lineHeight = safeNumber(ti.lineHeight, base.typography.lineHeight, 1.1, 2.2);
+  /* v2.109.0: two body steps only — 1.5 compact UI, 1.55 running text.
+     A stale row with 1.6 (the old default) is clamped, not honoured. */
+  typography.lineHeight = safeNumber(ti.lineHeight, base.typography.lineHeight, 1.5, 1.55);
 
   const ei = input.effects ?? {};
   effects.gradient = safeString(ei.gradient, base.effects.gradient);

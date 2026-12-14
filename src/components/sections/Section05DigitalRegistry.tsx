@@ -54,10 +54,10 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
     <section
       id="registry"
       aria-label={t('nav.registry')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden"
     >
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
+      <div className="site-container w-full relative z-10">
         {/* Section Header */}
         <Reveal delay={50}>
           <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
@@ -70,7 +70,7 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
         </Reveal>
 
         {/* Section Title & Description */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end">
+        <div className="grid-12 mb-12 items-end">
           <div className="lg:col-span-8">
             <Reveal delay={150}>
               <h2 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight uppercase">
@@ -92,7 +92,7 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
         </div>
 
         {/* 4 Macro Statistics Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="cards-4 mb-8">
           {stats.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -119,7 +119,7 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
         </div>
 
         {/* 4 Regional Clusters Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="cards-4">
           {REGIONAL_CLUSTERS.map((cluster, idx) => (
             <Reveal key={cluster.id} delay={450 + idx * 50}>
               <div

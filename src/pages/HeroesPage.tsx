@@ -143,7 +143,7 @@ export const HeroesPage: React.FC = () => {
   const heroBadge = L(language, 'Қаҳрамони Тоҷикистон', 'Герой Таджикистана', 'Hero of Tajikistan');
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
+    <div className="site-container px-4 md:px-6 page-rhythm text-theme-text">
       <Breadcrumbs
         items={[{ label: L(language, 'Қаҳрамонони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan') }]}
       />
@@ -228,7 +228,7 @@ export const HeroesPage: React.FC = () => {
             type="button"
             onClick={() => setCategory('')}
             aria-pressed={category === ''}
-            className={`tap-target px-3.5 h-9 rounded-full border text-xs font-medium transition-colors ${
+            className={`tap-target px-4 h-9 rounded-full border text-xs font-medium transition-colors ${
               category === ''
                 ? 'bg-theme-gold text-theme-onGold border-theme-gold font-semibold'
                 : 'bg-theme-surface/50 border-theme-border text-theme-textSec hover:border-theme-gold/40'
@@ -246,7 +246,7 @@ export const HeroesPage: React.FC = () => {
                 type="button"
                 onClick={() => setCategory(active ? '' : c.id)}
                 aria-pressed={active}
-                className={`tap-target px-3.5 h-9 rounded-full border text-xs font-medium transition-colors ${
+                className={`tap-target px-4 h-9 rounded-full border text-xs font-medium transition-colors ${
                   active
                     ? 'bg-theme-gold text-theme-onGold border-theme-gold font-semibold'
                     : 'bg-theme-surface/50 border-theme-border text-theme-textSec hover:border-theme-gold/40'
@@ -308,7 +308,7 @@ export const HeroesPage: React.FC = () => {
           {/* Skeleton cards keep the footer below the fold while the archive is
              fetched, so the page does not jump when the real cards arrive
              (that jump was worth 0.42 CLS). */}
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
+          <ul className="cards-4" aria-hidden="true">
             {Array.from({ length: 8 }).map((_, i) => (
               <li key={i} className="surface surface-card rounded-2xl border overflow-hidden animate-pulse">
                 <div className="aspect-[3/4] bg-theme-surface/40" />
@@ -339,7 +339,7 @@ export const HeroesPage: React.FC = () => {
             </button>
           )}
         </div>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 content-start" aria-label={L(language, 'Герои Таджикистана', 'Герои Таджикистана', 'Heroes of Tajikistan')}>
+        <ul className="cards-4 content-start" aria-label={L(language, 'Герои Таджикистана', 'Герои Таджикистана', 'Heroes of Tajikistan')}>
           {visibleRows.map((row) => {
             const name =
               (language === 'tj' ? row.name_tj : language === 'en' ? row.name_en : row.name_ru) || row.name_ru;
@@ -377,7 +377,7 @@ export const HeroesPage: React.FC = () => {
                     </div>
                   )}
                   {official && (
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-2xs font-semibold">
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-2 px-3 h-7 rounded-full bg-theme-gold/90 text-theme-onGold text-2xs font-semibold">
                       <Sparkles size={12} aria-hidden="true" />
                       {heroBadge}
                     </span>
@@ -396,7 +396,7 @@ export const HeroesPage: React.FC = () => {
                   <h2 className="font-serif text-xl leading-tight text-theme-text group-hover:text-theme-gold transition-[color]">
                     {name}
                   </h2>
-                  {profession && <p className="text-sm text-theme-textSec mt-1.5 leading-snug">{profession}</p>}
+                  {profession && <p className="text-sm text-theme-textSec mt-2 leading-snug">{profession}</p>}
                   {(() => {
                     const bio = language === 'tj' ? row.bio_tj : language === 'en' ? row.bio_en : row.bio_ru;
                     const excerpt = (bio || '').replace(/\s+/g, ' ').trim();

@@ -119,7 +119,7 @@ export const Section04JudicialSystem: React.FC<Section04JudicialSystemProps> = (
     <section
       id="courts"
       aria-label={t('network.title1') + ' ' + t('network.title2')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       <div className="site-container relative z-10 space-y-6">
@@ -147,7 +147,7 @@ export const Section04JudicialSystem: React.FC<Section04JudicialSystemProps> = (
 
         {/* Courts network stats — trust signals */}
         <Reveal delay={300}>
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="mt-6 cards-3 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды',

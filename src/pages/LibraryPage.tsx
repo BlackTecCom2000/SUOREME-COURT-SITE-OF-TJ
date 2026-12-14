@@ -389,7 +389,7 @@ export const LibraryPage: React.FC = () => {
 
       {/* Library stats — trust signals */}
       <Reveal delay={300}>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-full">
+        <div className="cards-3 mt-8 max-w-full">
           {[
             {
               label: language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Documents' : 'Документы',
@@ -443,10 +443,10 @@ export const LibraryPage: React.FC = () => {
             <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4 md:p-6">
               <div className="max-w-[980px] mx-auto">
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <button type="button" onClick={() => setSelectedKey(null)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-theme-gold/30 bg-theme-gold/15 text-theme-goldText font-mono text-xs hover:bg-theme-gold hover:text-black transition-colors">
+                  <button type="button" onClick={() => setSelectedKey(null)} className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-theme-gold/30 bg-theme-gold/15 text-theme-goldText font-mono text-xs hover:bg-theme-gold hover:text-black transition-colors">
                     <ChevronLeft size={14} /> {L(language, 'Ба китобҳо', 'К книгам', 'Back to books')}
                   </button>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <button type="button" onClick={() => goDoc(-1)} disabled={filtered.length < 2} className="p-2 rounded-full border border-white/10 bg-white/5 text-white hover:border-theme-gold hover:text-theme-gold disabled:opacity-30">
                       <ChevronLeft size={16} />
                     </button>

@@ -70,7 +70,7 @@ export const PrivacyPage: React.FC = () => {
   ];
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm max-w-3xl text-theme-text">
+    <div className="site-container px-4 md:px-6 page-rhythm max-w-3xl text-theme-text">
       <Breadcrumbs items={[{ label: L(language,'Асосӣ','Главная','Home'), to: '/' }, { label: L(language,'Махфият','Конфиденциальность','Privacy') }]} />
       <Reveal delay={100}>
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">{L(language,'Сиёсати махфият','Политика конфиденциальности','Privacy policy')}</h1>

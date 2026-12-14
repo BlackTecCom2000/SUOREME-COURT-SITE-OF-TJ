@@ -51,7 +51,7 @@ export const Section08ElectronicCourt: React.FC<Section08ElectronicCourtProps> =
     <section
       id="eservices"
       aria-label={t('nav.eservices')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       {/* Top Indicator */}
@@ -71,7 +71,7 @@ export const Section08ElectronicCourt: React.FC<Section08ElectronicCourtProps> =
       {/* Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-12">
         <div className="max-w-[780px] min-w-0">
-          <div className="max-w-[760px] text-4xl sm:text-5xl lg:text-6xl font-medium uppercase leading-[0.98] tracking-tight text-theme-text drop-shadow-sm">
+          <div className="max-w-[760px] text-4xl sm:text-5xl lg:text-6xl font-medium uppercase leading-[1.12] tracking-tight text-theme-text drop-shadow-sm">
             <Reveal delay={150}>
               <div>
                 {t('eservices.title1')}{' '}
@@ -109,10 +109,10 @@ export const Section08ElectronicCourt: React.FC<Section08ElectronicCourtProps> =
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="p-2.5 surface surface-chip">
+                    <div className="p-3 surface surface-chip">
                       <Icon size={22} className={item.colorClass} />
                     </div>
-                    <span className="font-mono text-2xs px-2.5 py-1 rounded-full surface surface-chip text-theme-textMuted uppercase tracking-wider">
+                    <span className="font-mono text-2xs px-3 py-1 rounded-full surface surface-chip text-theme-textMuted uppercase tracking-wider">
                       {t(item.badgeKey)}
                     </span>
                   </div>

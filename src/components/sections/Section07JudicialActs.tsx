@@ -19,7 +19,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
     <section
       id="acts"
       aria-label={t('nav.acts')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       {/* Section Header with Liquid Glass UI Pod */}
@@ -34,7 +34,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
             </span>
           </div>
 
-          <div className="public-section-title text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] tracking-tight text-theme-text drop-shadow-sm mb-4">
+          <div className="public-section-title text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.12] tracking-tight text-theme-text drop-shadow-sm mb-4">
             <div>
               {t('acts.title1')}{' '}
               <span className="italic font-light text-theme-gold">
@@ -53,7 +53,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
       </Reveal>
 
       {/* Grid of Verified Acts */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <div className="cards-3 mb-8">
         {acts.slice(0, 6).map((act: any, i: number) => (
           <Reveal key={act.id} delay={200 + i * 50}>
             <div
@@ -73,7 +73,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
               </div>
 
               <div className="mt-4 pt-3 border-t border-theme-border flex items-center justify-between font-mono text-2xs">
-                <span className="flex items-center gap-1.5 text-emerald-400">
+                <span className="flex items-center gap-2 text-emerald-400">
                   <CheckCircle2 size={12} />
                   <span>{t('acts.inForce')}</span>
                 </span>

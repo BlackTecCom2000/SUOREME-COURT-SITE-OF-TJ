@@ -48,7 +48,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
     <section
       id="contacts"
       aria-label={t('nav.contacts')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       {/* Section Header with Liquid Glass UI Pod */}
@@ -63,7 +63,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
             </span>
           </div>
 
-          <div className="public-section-title text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] tracking-tight text-theme-text drop-shadow-sm mb-4">
+          <div className="public-section-title text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.12] tracking-tight text-theme-text drop-shadow-sm mb-4">
             <div>
               {t('contacts.title1')}{' '}
               <span className="italic font-light text-theme-gold">
@@ -82,7 +82,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
       </Reveal>
 
       {/* 2-Column Split: Central Apparatus Contacts & Press News */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+      <div className="grid-12 mb-12">
         
         {/* Left Column: Official Headquarters Dossier */}
         <div className="lg:col-span-6">
@@ -143,7 +143,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                 <button
                   type="button"
                   onClick={onOpenContacts}
-                  className="w-full py-3.5 rounded-full surface border-theme-border hover:border-theme-gold hover:text-theme-text font-mono text-xs uppercase tracking-wider text-theme-textSec flex items-center justify-center gap-2 transition-[border-color,color]"
+                  className="w-full py-4 rounded-full surface border-theme-border hover:border-theme-gold hover:text-theme-text font-mono text-xs uppercase tracking-wider text-theme-textSec flex items-center justify-center gap-2 transition-[border-color,color]"
                 >
                   <span>{t('contacts.ctaAllContacts')}</span>
                   <ArrowUpRight size={14} />
@@ -210,7 +210,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
 
         {/* Court statistics — trust signals */}
         <Reveal delay={450}>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="mt-8 cards-3 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Хизматрасони' : language === 'en' ? 'Services' : 'Услуги',

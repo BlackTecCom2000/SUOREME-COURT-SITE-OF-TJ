@@ -82,7 +82,7 @@ const { isDark, revealToggle } = useThemeReveal();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      <div className="site-container px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 flex items-center justify-between gap-2">
+      <div className="site-container px-4 md:px-6 pt-3 sm:pt-4 flex items-center justify-between gap-2">
 
         {/* Left: back + emblem + title + controls */}
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 surface surface-card p-1.5 sm:p-2 min-w-0">

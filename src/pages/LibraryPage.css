@@ -335,7 +335,7 @@
 .elib-item-title {
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.5;
   color: var(--text-primary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -385,7 +385,7 @@
 .elib-dochead h1 {
   font-family: Georgia, serif;
   font-size: clamp(20px, 2.6vw, 30px);
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 8px 0 6px;
 }
 
@@ -650,7 +650,7 @@
 
 .tflip-backcover strong {
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .tflip-backcover span {
@@ -677,7 +677,7 @@
 .tflip-text p {
   font-family: Georgia, serif;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: var(--leading-body);
   color: #2a2416;
   margin: 0 0 8px;
 }
@@ -1057,7 +1057,7 @@
 .foliant-cover-frame h2 {
   font-family: Georgia, 'Cormorant Garamond', serif;
   font-size: 21px;
-  line-height: 1.35;
+  line-height: 1.2;
   color: #f3e6c8;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 }
@@ -1092,7 +1092,7 @@
 .foliant-text p {
   font-family: Georgia, 'Cormorant Garamond', serif;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: var(--leading-body);
   color: #2a2416;
   margin: 0 0 9px;
   overflow-wrap: break-word;
@@ -1170,7 +1170,7 @@
 .foliant-scroll-page p {
   font-family: Georgia, 'Cormorant Garamond', serif;
   font-size: 13px;
-  line-height: 1.62;
+  line-height: var(--leading-body);
   color: #1c140d;
   margin: 0 0 6px;
   text-align: justify;
@@ -1296,7 +1296,7 @@
   color: #f3e6c8;
   font-family: Georgia, serif;
   font-size: 12px;
-  line-height: 1.35;
+  line-height: 1.5;
   font-weight: 600;
 }
 @media (prefers-reduced-motion: reduce) {

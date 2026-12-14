@@ -11,10 +11,10 @@ export const Section04ThemisScales: React.FC = () => {
     <section
       id="justice-age"
       aria-label={t('nav.justiceAge')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden"
     >
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
+      <div className="site-container w-full relative z-10">
         {/* Section Header */}
         <Reveal delay={50}>
           <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
@@ -44,16 +44,16 @@ export const Section04ThemisScales: React.FC = () => {
         </Reveal>
 
         {/* 2 Major Symbolic Centerpieces: Digital Themis & Digital Scales */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid-12 items-center">
           {/* Left Column: Digital Themis */}
-          <div className="lg:col-span-5 flex items-center justify-center content-card relative overflow-hidden">
+          <div className="lg:col-span-4 flex items-center justify-center content-card relative overflow-hidden">
             <Reveal delay={200}>
               <DigitalThemis />
             </Reveal>
           </div>
 
           {/* Right Column: Digital Justice Scales & Constitutional Pillar */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="lg:col-span-8 flex flex-col gap-6">
             <div className="content-card relative overflow-hidden flex items-center justify-center">
               <Reveal delay={300}>
                 <DigitalJusticeScales />
@@ -81,7 +81,7 @@ export const Section04ThemisScales: React.FC = () => {
 
         {/* Justice principles stats — trust signals */}
         <Reveal delay={450}>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="mt-8 cards-3 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Бес们гаро' : language === 'en' ? 'Impartiality' : 'Беспристрастность',

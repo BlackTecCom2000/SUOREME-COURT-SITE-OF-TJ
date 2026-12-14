@@ -86,11 +86,11 @@ export const SitemapPage: React.FC = () => {
   ];
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
+    <div className="site-container px-4 md:px-6 page-rhythm text-theme-text">
       <Breadcrumbs items={[{ label: L(language, 'Харитаи сомона', 'Карта сайта', 'Sitemap') }]} />
       <Reveal delay={100}>
         <div data-cinematic-stage="page" className="flex items-center gap-3 mb-2">
-          <span className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold">
+          <span className="p-3 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold">
             <Map size={20} />
           </span>
           <h1 className="text-2xl sm:text-3xl font-medium tracking-tight">
@@ -102,7 +102,7 @@ export const SitemapPage: React.FC = () => {
         <p className="font-mono text-xs text-theme-textMuted mb-8">SUD.TJ // TJ · RU · EN</p>
       </Reveal>
       <Reveal delay={300}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="cards-3">
         {groups.map((g) => (
           <Card
             key={g.title}
@@ -119,7 +119,7 @@ export const SitemapPage: React.FC = () => {
                 <li key={i}>
                   <Link
                     to={l.to}
-                    className="group inline-flex items-center gap-1.5 text-sm text-theme-textSec hover:text-theme-goldText transition-[color] py-1"
+                    className="group inline-flex items-center gap-2 text-sm text-theme-textSec hover:text-theme-goldText transition-[color] py-1"
                   >
                     <span>{l.label}</span>
                     <ArrowUpRight

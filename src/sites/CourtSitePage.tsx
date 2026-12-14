@@ -69,7 +69,7 @@ export const CourtSitePage: React.FC = () => {
 
   if (!cfg) {
     return (
-      <div className="site-container px-4 sm:px-8 md:px-12 py-10 text-theme-text">
+      <div className="site-container px-4 md:px-6 py-10 text-theme-text">
         <div className="content-card text-center py-12 font-mono text-sm text-theme-textSec">404</div>
       </div>
     );
@@ -96,7 +96,7 @@ export const CourtSitePage: React.FC = () => {
         onOpenAppeals={() => handleOpenSectionModal('appeals')}
       />
       {/* HERO (mirrors main Section01Hero) */}
-      <section className="relative pt-24 lg:pt-32 pb-12 lg:pb-16 px-4 sm:px-8 md:px-12 overflow-hidden border-b border-theme-border/30 select-none">
+      <section className="relative pt-24 lg:pt-32 pb-12 lg:pb-16 px-4 md:px-6 overflow-hidden border-b border-theme-border/30 select-none">
 
         {/* Top meta indicator */}
         <div className="site-container relative z-10 mb-6">
@@ -151,7 +151,7 @@ export const CourtSitePage: React.FC = () => {
           </Reveal>
 
           <Reveal delay={380}>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => handleOpenSectionModal('appeals')}
@@ -200,21 +200,21 @@ export const CourtSitePage: React.FC = () => {
           </Reveal>
 
           <Reveal delay={520}>
-            <div className="mt-6 flex flex-wrap gap-2.5 font-mono text-xs">
+            <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
               {contactAddress && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-theme-border bg-theme-surface/70 text-theme-textSec">
+                <span className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-theme-border bg-theme-surface/70 text-theme-textSec">
                   <MapPin size={13} className="text-theme-gold" />
                   <span>{contactAddress}</span>
                 </span>
               )}
               {cfg.contacts.email && (
-                <a href={'mailto:' + cfg.contacts.email} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-theme-border bg-theme-surface/70 text-theme-textSec hover:text-theme-gold hover:border-theme-gold transition-colors">
+                <a href={'mailto:' + cfg.contacts.email} className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-theme-border bg-theme-surface/70 text-theme-textSec hover:text-theme-gold hover:border-theme-gold transition-colors">
                   <Mail size={13} className="text-theme-gold" />
                   <span>{cfg.contacts.email}</span>
                 </a>
               )}
               {cfg.contacts.phones.map((p) => (
-                <a key={p} href={'tel:' + p.replace(/[^+\d]/g, '')} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-theme-border bg-theme-surface/70 text-theme-textSec hover:text-theme-gold hover:border-theme-gold transition-colors">
+                <a key={p} href={'tel:' + p.replace(/[^+\d]/g, '')} className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-theme-border bg-theme-surface/70 text-theme-textSec hover:text-theme-gold hover:border-theme-gold transition-colors">
                   <Phone size={13} className="text-theme-gold" />
                   <span>{p}</span>
                 </a>
@@ -225,7 +225,7 @@ export const CourtSitePage: React.FC = () => {
       </section>
 
       {/* FEATURED SLIDER + STRATEGY TILES */}
-      <section className="relative px-4 sm:px-8 md:px-12 py-10 lg:py-14 overflow-hidden">
+      <section className="relative px-4 md:px-6 py-10 lg:py-14 overflow-hidden">
         <div className="site-container relative z-10 space-y-5">
           {/* 3D News Carousel (like main project main news) */}
           <Reveal>
@@ -241,7 +241,7 @@ export const CourtSitePage: React.FC = () => {
           </Reveal>
 
           {/* Strategy tiles */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="cards-3">
             {[
               { icon: Landmark, url: 'http://sud.tj/upload/documents/strategiya_tj_2030.pdf', tj: 'Стратегияи миллии рушди ҶТ 2030', ru: 'Национальная стратегия развития РТ 2030', en: 'National Development Strategy 2030' },
               { icon: Target, url: 'https://sud.tj/upload/documents/BMR_2021_2025.pdf', tj: 'Барномаи миёнамуҳлати рушди ҶТ', ru: 'Среднесрочная программа развития РТ', en: 'Mid-term Development Programme' },
@@ -280,7 +280,7 @@ export const CourtSitePage: React.FC = () => {
         </div>
       </section>
 
-      <div className="site-container px-4 sm:px-8 md:px-12 py-12 space-y-14">
+      <div className="site-container px-4 md:px-6 py-12 space-y-14">
         {/* LEADERSHIP */}
         {leaders.length > 0 && (
           <section id="court-leadership" className="scroll-mt-32">
@@ -288,7 +288,7 @@ export const CourtSitePage: React.FC = () => {
               kicker={language === 'en' ? 'Leadership' : language === 'tj' ? 'Роҳбарият' : 'Руководство'}
               title={language === 'en' ? 'Court leadership' : language === 'tj' ? 'Роҳбарияти суд' : 'Руководство суда'}
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="cards-3">
               {leaders.map((p: any, i: number) => (
                 <Reveal key={i} delay={i * 60}>
                   <div className="p-4 rounded-xl surface-nest border hover:border-theme-gold transition-all h-full">
@@ -335,11 +335,11 @@ export const CourtSitePage: React.FC = () => {
                     <tbody>
                       {cfg.receptionSchedule.map((row: any, i: number) => (
                         <tr key={i} className="border-b border-theme-border/40 last:border-0 hover:bg-theme-bg/50 transition-colors">
-                          <td className="py-3.5 px-4 font-mono font-bold text-theme-gold">{i + 1}</td>
-                          <td className="py-3.5 px-4 text-sm font-medium text-theme-text">{pickTri(row.name, language)}</td>
-                          <td className="py-3.5 px-4 font-mono text-2xs uppercase tracking-wider text-theme-textSec">{pickTri(row.title, language)}</td>
-                          <td className="py-3.5 px-4 text-sm text-theme-text">{pickTri(row.days, language)}</td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-theme-goldText whitespace-nowrap">{pickTri(row.time, language)}</td>
+                          <td className="py-4 px-4 font-mono font-bold text-theme-gold">{i + 1}</td>
+                          <td className="py-4 px-4 text-sm font-medium text-theme-text">{pickTri(row.name, language)}</td>
+                          <td className="py-4 px-4 font-mono text-2xs uppercase tracking-wider text-theme-textSec">{pickTri(row.title, language)}</td>
+                          <td className="py-4 px-4 text-sm text-theme-text">{pickTri(row.days, language)}</td>
+                          <td className="py-4 px-4 font-mono text-xs text-theme-goldText whitespace-nowrap">{pickTri(row.time, language)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -390,11 +390,11 @@ export const CourtSitePage: React.FC = () => {
 
         {/* PRESS ROW: news | announcements | president */}
         <section id="court-press" className="scroll-mt-32">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="cards-3">
             {/* News column */}
             <div>
               <Reveal>
-                <div className="inline-block px-4 py-1.5 rounded-t-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-widest">
+                <div className="inline-block px-4 py-2 rounded-t-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-widest">
                   {language === 'en' ? 'News' : language === 'tj' ? 'Хабарҳо' : 'Новости'}
                 </div>
               </Reveal>
@@ -420,7 +420,7 @@ export const CourtSitePage: React.FC = () => {
             {/* Announcements column */}
             <div>
               <Reveal>
-                <div className="inline-block px-4 py-1.5 rounded-t-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-widest">
+                <div className="inline-block px-4 py-2 rounded-t-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-widest">
                   {language === 'en' ? 'Announcements' : language === 'tj' ? 'Эълонҳо' : 'Объявления'}
                 </div>
               </Reveal>
@@ -446,7 +446,7 @@ export const CourtSitePage: React.FC = () => {
             {/* President column */}
             <div>
               <Reveal>
-                <div className="inline-block px-4 py-1.5 rounded-t-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-widest">
+                <div className="inline-block px-4 py-2 rounded-t-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-widest">
                   {language === 'en' ? 'President message' : language === 'tj' ? 'Паёми президент' : 'Послание президента'}
                 </div>
               </Reveal>
@@ -492,7 +492,7 @@ export const CourtSitePage: React.FC = () => {
           />
           <Reveal>
             <div className="p-5 sm:p-6 surface surface-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1.5 font-mono text-xs text-theme-textSec">
+              <div className="space-y-2 font-mono text-xs text-theme-textSec">
                 {cfg.contacts.email && (
                   <div className="flex items-center gap-2"><Mail size={13} className="text-theme-gold" /><span>{cfg.contacts.email}</span></div>
                 )}

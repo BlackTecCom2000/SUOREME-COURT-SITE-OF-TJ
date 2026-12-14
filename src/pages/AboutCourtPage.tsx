@@ -84,7 +84,7 @@ export const AboutCourtPage: React.FC = () => {
 
         {/* Court stats — trust signals, sourced from the directory and news API */}
         <Reveal delay={450}>
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-full">
+          <div className="mt-12 cards-4 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды',

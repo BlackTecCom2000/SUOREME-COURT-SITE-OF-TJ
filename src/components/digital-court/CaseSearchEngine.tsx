@@ -202,7 +202,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
   };
 
   return (
-    <section id="case-search" className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none">
+    <section id="case-search" className="relative py-9 sm:py-12 px-4 md:px-6 site-container select-none">
       <div className="surface surface-panel p-5 sm:p-6 md:p-7 shadow-2xl relative overflow-hidden">
         
         {/* Subtle decorative glow */}

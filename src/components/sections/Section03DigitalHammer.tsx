@@ -17,10 +17,10 @@ export const Section03DigitalHammer: React.FC<Section03DigitalHammerProps> = ({
     <section
       id="digital-justice"
       aria-label={t('nav.digitalJustice')}
-      className="relative section-rhythm px-5 sm:px-8 md:px-12 text-theme-text overflow-hidden"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden"
     >
 
-      <div className="max-w-7xl mx-auto w-full relative z-10">
+      <div className="site-container w-full relative z-10">
         {/* Section Header */}
         <Reveal delay={50}>
           <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
@@ -33,7 +33,7 @@ export const Section03DigitalHammer: React.FC<Section03DigitalHammerProps> = ({
         </Reveal>
 
         {/* 2-Column Asymmetric Layout: Left Text, Right Interactive Hammer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid-12 items-center">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <div className="title-pod p-6 sm:p-8 mb-8">
               <Reveal delay={150}>

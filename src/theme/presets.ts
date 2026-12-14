@@ -33,9 +33,9 @@ const TYPE = {
   bodyWeight: 400,
   headingScale: 1,
   bodyScale: 1,
-  /* 1.6 reproduces the token sheet's default leading exactly: body 1.6,
-     heading = 1.6 - 0.4 = 1.2, display = 1.6 - 0.48 = 1.12. */
-  lineHeight: 1.6,
+  /* v2.109.0: body leading is 1.55 (the token sheet's --leading-body);
+     heading (1.2) and display (1.12) are fixed steps in cssVars.ts. */
+  lineHeight: 1.55,
 } as const;
 
 /* Three radius steps only: chip/button 12, card 16, panel 24. */

@@ -126,7 +126,7 @@ export const HeroProfilePage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
+      <div className="site-container px-4 md:px-6 page-rhythm text-theme-text">
         <p className="font-mono text-sm text-theme-textMuted" role="status">
           {L(language, 'Бор мешавад…', 'Загрузка…', 'Loading…')}
         </p>
@@ -136,7 +136,7 @@ export const HeroProfilePage: React.FC = () => {
 
   if (missing || !hero) {
     return (
-      <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
+      <div className="site-container px-4 md:px-6 page-rhythm text-theme-text">
         <Breadcrumbs
           items={[
             { label: L(language, 'Қаҳрамони Тоҷикистон', 'Герои Таджикистана', 'Heroes of Tajikistan'), to: '/heroes' },
@@ -182,7 +182,7 @@ export const HeroProfilePage: React.FC = () => {
   ].filter((b) => paragraphs(pick(hero, b.key, language)).length > 0);
 
   return (
-    <div className="site-container px-4 sm:px-8 md:px-12 page-rhythm text-theme-text">
+    <div className="site-container px-4 md:px-6 page-rhythm text-theme-text">
       <Reveal delay={100}>
         <Breadcrumbs
           items={[

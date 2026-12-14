@@ -59,7 +59,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
     <section
       id="mission"
       aria-label={t('nav.mission')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden"
     >
       {/* Background data rain */}
 
@@ -142,7 +142,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-4">
+        <div className="cards-3 auto-rows-fr">
           {collegiums.map((item, idx) => {
             const Icon = item.icon;
             return (

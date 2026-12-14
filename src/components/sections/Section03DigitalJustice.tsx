@@ -31,7 +31,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
     <section
       id="digital-justice"
       aria-label={t('nav.digitalJustice')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden transition-colors duration-700 select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden transition-colors duration-700 select-none"
     >
 
       <div className="site-container relative z-10 space-y-6">
@@ -48,7 +48,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                   {language === 'tj' ? 'АДОЛАТИ РАҚАМӢ ВА САНАДҲОИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE EXPERIENCE' : 'ЦИФРОВОЕ ПРАВОСУДИЕ'}
                 </span>
               </div>
-              <div className="font-mono text-xs text-theme-goldText hidden sm:flex items-center gap-1.5">
+              <div className="font-mono text-xs text-theme-goldText hidden sm:flex items-center gap-2">
                 <ShieldCheck size={14} />
                 <span>SUD.TJ // 3D JUSTICE MATRIX</span>
               </div>
@@ -72,7 +72,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
         </Reveal>
 
         {/* Main 3-Column Unified Composition: LEFT CONTROLS ➔ CENTER 3D VIEWPORT ➔ RIGHT HISTORICAL CONTEXT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-8">
+        <div className="grid-12 items-stretch mb-8">
           
           {/* LEFT: Stage Navigator */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-5">
@@ -145,7 +145,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                   </h3>
 
                   {/* Curated Historical Information */}
-                  <div className="space-y-2.5 text-xs text-theme-textSec leading-relaxed mb-4">
+                  <div className="space-y-3 text-xs text-theme-textSec leading-relaxed mb-4">
                     {activeStage === 'themis' && (
                       <>
                         <p>
@@ -196,7 +196,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                   <button
                     type="button"
                     onClick={() => setStoryModalOpen(true)}
-                    className="w-full py-2 px-3 rounded-xl border border-theme-gold/40 bg-theme-gold/10 hover:bg-theme-gold/20 text-theme-goldText font-mono text-2xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors mb-2.5"
+                    className="w-full py-2 px-3 rounded-xl border border-theme-gold/40 bg-theme-gold/10 hover:bg-theme-gold/20 text-theme-goldText font-mono text-2xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors mb-3"
                   >
                     <BookOpen size={13} />
                     <span>{language === 'tj' ? 'ТАЪРИХИ СИМВОЛ' : language === 'en' ? 'EXPLORE HISTORY' : 'УЗНАТЬ ИСТОРИЮ'}</span>
@@ -223,7 +223,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
 
         {/* Three justice pillars — quick insight chips */}
         <Reveal delay={300}>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-full">
+          <div className="cards-3 max-w-full">
             {[
               {
                 title: language === 'tj' ? 'БеғаразӢ' : language === 'en' ? 'Impartiality' : 'Беспристрастность',
@@ -274,7 +274,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               className="w-full max-w-2xl surface surface-premium p-6 sm:p-8 text-theme-text flex flex-col max-h-[85vh] overflow-hidden"
             >
               <div className="flex items-center justify-between pb-4 border-b border-theme-border">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <BookOpen size={20} className="text-theme-gold" />
                   <h3 className="text-base sm:text-lg font-bold text-theme-text">
                     {activeStage === 'themis'
@@ -287,7 +287,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 <button
                   type="button"
                   onClick={() => setStoryModalOpen(false)}
-                  className="p-1.5 surface surface-chip text-theme-textMuted hover:text-theme-text"
+                  className="p-2 surface surface-chip text-theme-textMuted hover:text-theme-text"
                 >
                   <X size={18} />
                 </button>

@@ -32,13 +32,13 @@ export default {
         mono: ['var(--font-mono)'],
       },
       fontSize: {
-        '2xs': ['var(--text-2xs)', { lineHeight: '1.45' }],
+        '2xs': ['var(--text-2xs)', { lineHeight: '1.5' }],
         xs: ['var(--text-xs)', { lineHeight: '1.5' }],
         sm: ['var(--text-sm)', { lineHeight: '1.55' }],
         base: ['var(--text-base)', { lineHeight: 'var(--leading-body)' }],
         md: ['var(--text-md)', { lineHeight: '1.55' }],
         lg: ['var(--text-lg)', { lineHeight: '1.5' }],
-        xl: ['var(--text-xl)', { lineHeight: '1.4' }],
+        xl: ['var(--text-xl)', { lineHeight: '1.5' }],
         '2xl': ['var(--text-2xl)', { lineHeight: 'var(--leading-heading)' }],
         // Display step: a 26-34px heading set at 1.2 collided on three-line
         // Cyrillic titles, so the 3xl step reads the display leading too.
@@ -46,6 +46,17 @@ export default {
         '4xl': ['var(--text-4xl)', { lineHeight: 'var(--leading-display)' }],
         '5xl': ['var(--text-5xl)', { lineHeight: 'var(--leading-display)' }],
         '6xl': ['var(--text-6xl)', { lineHeight: 'var(--leading-display)' }],
+      },
+      // v2.109.0: two body values only — 1.55 running text, 1.5 compact UI —
+      // plus the heading (1.2) and display (1.12) steps. Tailwind's stock
+      // 1.25/1.375/1.625/1.7 are replaced so `leading-*` cannot drift.
+      lineHeight: {
+        none: '1',
+        tight: 'var(--leading-heading)',
+        snug: '1.5',
+        normal: 'var(--leading-body)',
+        relaxed: 'var(--leading-body)',
+        loose: 'var(--leading-body)',
       },
       letterSpacing: {
         display: 'var(--tracking-display)',

@@ -102,7 +102,7 @@ export const SectionFour: React.FC<SectionFourProps> = ({
       </div>
 
       {/* Official News Cards Preview */}
-      <div className="px-5 sm:px-8 md:px-12">
+      <div className="px-4 md:px-6">
         <Reveal delay={380}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl py-2">
             {loading ? (

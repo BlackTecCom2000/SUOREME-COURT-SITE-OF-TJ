@@ -54,14 +54,14 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
     <section
       id="contacts"
       aria-label={t('nav.contacts')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       <div className="site-container relative z-10 space-y-6">
         {/* Section header and the President share one row: the head of state
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-8">
+          <div className="grid-12 items-stretch mb-8">
             <div className="lg:col-span-8 min-[1440px]:col-span-9 title-pod p-5 sm:p-6 md:p-8">
               <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
@@ -87,7 +87,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
               {/* The first screen is the citizen's entry point: the three
                   actions below remove the hunt through menus for the cases
                   people actually come for. Appeal is the only gold CTA. */}
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={onOpenAppeal}
@@ -140,23 +140,23 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-[50%_16%] transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:object-[50%_12%]"
                   />
-                  <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-md bg-black/80 px-2 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-white/85 ring-1 ring-white/20">
+                  <span className="absolute left-2 top-2 inline-flex items-center gap-2 rounded-md bg-black/80 px-2 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-white/85 ring-1 ring-white/20">
                     <span className="h-1 w-1 rounded-full bg-white/70" aria-hidden="true" />
                     {leaderLabel}
                   </span>
                 </a>
-                <div className="px-3 py-2.5">
+                <div className="px-3 py-3">
                   <p className="truncate text-xs font-semibold text-theme-text sm:text-sm">
                     {presidentLabel}
                   </p>
-                  <div className="mt-2 grid grid-cols-3 gap-1.5">
+                  <div className="mt-2 grid grid-cols-3 gap-2">
                     {presidentLinks.map((link) => (
                       <a
                         key={link.url}
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/link flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-lg border border-theme-border px-1 py-1 text-center font-mono text-2xs uppercase tracking-wider text-theme-textSec outline-none transition-colors hover:border-theme-borderHover hover:text-theme-text focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                        className="group/link flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-lg border border-theme-border px-1 py-1 text-center font-mono text-2xs uppercase tracking-wider text-theme-textSec outline-none transition-colors hover:border-theme-borderHover hover:text-theme-text focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                       >
                         <span className="leading-tight">{link.label}</span>
                         <ArrowUpRight size={10} className="shrink-0 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
@@ -170,10 +170,10 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
         </Reveal>
 
         {/* 2-Column Split: Headquarters Contacts & Personal Reception Schedule */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+        <div className="grid-12 mb-10">
           
           {/* Left: Official Headquarters Dossier */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <Reveal delay={200}>
               <div className="p-5 content-card flex flex-col justify-between h-full">
                 <div>
@@ -243,7 +243,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
           </div>
 
           {/* Right: Citizens Personal Reception Schedule */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Reveal delay={250}>
               <div className="p-5 content-card flex flex-col justify-between h-full">
                 <div>
@@ -253,7 +253,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                   </div>
 
                   <div className="space-y-3 font-mono text-xs text-theme-textSec mb-6">
-                    <div className="p-3.5 rounded-xl surface-nest border">
+                    <div className="p-4 rounded-xl surface-nest border">
                       <div className="text-2xs text-theme-textSec uppercase mb-1">
                         {language === 'en' ? 'Chief Justice' : language === 'tj' ? 'Раиси Суди Олии ҶТ' : 'Председатель Верховного суда'}
                       </div>
@@ -263,7 +263,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl surface-nest border">
+                    <div className="p-4 rounded-xl surface-nest border">
                       <div className="text-2xs text-theme-textSec uppercase mb-1">
                         {language === 'en' ? 'Deputy Chairpersons' : language === 'tj' ? 'Муовинони Раиси Суди Олӣ' : 'Заместители Председателя'}
                       </div>
@@ -315,7 +315,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                 href={c.icon === Mail ? 'mailto:info@sud.tj' : c.icon === Phone ? 'tel:+992372331415' : '#'}
                 target={c.icon === Mail || c.icon === Phone ? '_self' : '_blank'}
                 rel={c.icon === Mail || c.icon === Phone ? undefined : 'noopener noreferrer'}
-                className="surface surface-card px-4 py-2.5 rounded-xl border border-theme-border flex items-center gap-2 font-mono text-2xs text-theme-text hover:border-theme-borderHover transition-colors cursor-pointer shrink-0"
+                className="surface surface-card px-4 py-3 rounded-xl border border-theme-border flex items-center gap-2 font-mono text-2xs text-theme-text hover:border-theme-borderHover transition-colors cursor-pointer shrink-0"
               >
                 <c.icon size={14} className="shrink-0 text-theme-textMuted" />
                 <span className="font-medium">{c.label}</span>

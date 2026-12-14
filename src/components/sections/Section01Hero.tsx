@@ -36,7 +36,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
       {/* Background ambient rain */}
 
       {/* Top Meta Indicator */}
-      <div className="px-4 sm:px-8 md:px-12 site-container mb-6">
+      <div className="px-4 md:px-6 site-container mb-6">
         <Reveal delay={100}>
           <div className="flex items-center justify-between font-mono text-theme-textSec text-xs">
             <div className="flex items-center gap-3">
@@ -60,8 +60,8 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
       </div>
 
       {/* Main Split Grid: Left Authority & CTA + Right Live Process Visualizer */}
-      <div className="px-4 sm:px-8 md:px-12 site-container my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
+      <div className="px-4 md:px-6 site-container my-auto">
+        <div className="grid-12 lg:items-stretch">
           
           {/* LEFT: Institutional Authority & Direct Primary CTA */}
           <div className="lg:col-span-6 flex flex-col justify-center">
@@ -80,7 +80,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                   chapter is a section heading, so it is an h2. Size is
                   unaffected: the unlayered .md:text-6xl utility outranks the
                   element-level heading rule. */}
-              <h2 className="public-section-title type-halo text-3xl font-medium leading-[1.08] tracking-tight text-theme-text sm:text-5xl md:text-6xl hero-blur-in" style={{ animationDelay: '0.15s' }}>
+              <h2 className="public-section-title type-halo text-3xl font-medium leading-[1.12] tracking-tight text-theme-text sm:text-5xl md:text-6xl hero-blur-in" style={{ animationDelay: '0.15s' }}>
                 <Reveal delay={0} priority={true}>
                   <div>
                     {t('hero.line1')}{' '}
@@ -153,7 +153,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
 
             {/* Quick destinations remain useful when the live API is unavailable. */}
             <Reveal delay={450}>
-              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   {
                     tab: 'courts' as const,
@@ -178,7 +178,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
                     key={item.tab}
                     type="button"
                     onClick={() => onOpenSection(item.tab)}
-                    className="hero-shortcut group flex min-h-[64px] items-center gap-3 rounded-xl border border-theme-border bg-[var(--surface-solid-alt)] px-3 py-2.5 text-left outline-none transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                    className="hero-shortcut group flex min-h-[64px] items-center gap-3 rounded-xl border border-theme-border bg-[var(--surface-solid-alt)] px-3 py-3 text-left outline-none transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-theme-gold/10 text-theme-gold">
                       <item.icon size={17} aria-hidden="true" />
@@ -209,8 +209,8 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
       {/* Hero advantage cards — three trust signals under the counters.
           They used to sit outside the site container, so the row ran from edge
           to edge while every other block was inset. Same container, same edges. */}
-      <Reveal delay={520} className="px-4 sm:px-8 md:px-12 site-container mt-6">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <Reveal delay={520} className="px-4 md:px-6 site-container mt-6">
+        <div className="cards-3">
           {[
             {
               icon: ShieldCheck,
@@ -240,13 +240,13 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
       </Reveal>
 
       {/* Bottom Scroll Down trigger — glass pill, same edges as the grid */}
-      <div className="px-4 sm:px-8 md:px-12 site-container mt-6">
-        <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted surface surface-card rounded-full px-5 sm:px-6 py-2.5">
+      <div className="px-4 md:px-6 site-container mt-6">
+        <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted surface surface-card rounded-full px-5 sm:px-6 py-3">
           <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
           <button
             type="button"
             onClick={onScrollNext}
-            className="tap-target flex items-center gap-1.5 text-theme-textSec hover:text-theme-goldText transition-colors"
+            className="tap-target flex items-center gap-2 text-theme-textSec hover:text-theme-goldText transition-colors"
           >
             <span>{language === 'tj' ? 'Ба пеш' : language === 'en' ? 'Explore' : 'Исследовать'}</span>
             <ArrowDown size={13} className={`text-theme-gold ${motionOff ? '' : 'animate-bounce'}`} />

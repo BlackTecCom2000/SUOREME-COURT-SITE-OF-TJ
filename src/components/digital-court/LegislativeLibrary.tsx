@@ -60,7 +60,7 @@ export const LegislativeLibrary: React.FC = () => {
       id="legislative-library"
       aria-label={t('leglib.badge')}
       ref={rootRef}
-      className="relative py-10 lg:py-14 px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative py-10 lg:py-14 px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       <div className="site-container relative z-10 space-y-8">

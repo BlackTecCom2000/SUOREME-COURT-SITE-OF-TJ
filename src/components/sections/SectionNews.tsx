@@ -63,7 +63,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
     <section
       id="news"
       aria-label={t('contacts.pressTitle')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
       <div className="site-container relative z-10 space-y-6">
         <Reveal delay={100}>
@@ -97,7 +97,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
               <span>{emptyLabel}</span>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="cards-3">
               {news.slice(0, 3).map((item: any, idx: number) => (
                 <Reveal key={item.id} delay={200 + idx * 60} className="h-full">
                   <button
@@ -127,7 +127,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
                             : item.body_ru) || ''
                       )}
                     </p>
-                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-theme-goldText">
+                    <span className="mt-auto pt-4 inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-wider text-theme-goldText">
                       {language === 'tj' ? 'Хондан' : language === 'en' ? 'Read' : 'Читать'}
                       <ArrowUpRight
                         size={12}

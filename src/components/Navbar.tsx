@@ -355,7 +355,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      <div className="site-container relative z-[60] px-4 sm:px-6 md:px-8 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-y-2">
+      <div className="site-container relative z-[60] px-4 md:px-6 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-y-2">
         
         {/* Top Left: Emblem, Title & Quick Controls */}
         <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-[calc(100vw-4.25rem)] sm:max-w-[calc(100vw-122px)] items-center gap-1 surface surface-card p-1 sm:gap-3 sm:p-2">

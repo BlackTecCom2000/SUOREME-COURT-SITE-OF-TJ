@@ -17,7 +17,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
     <section
       id="information"
       aria-label={t('nav.acts')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       <div className="site-container relative z-10 space-y-8">
@@ -54,7 +54,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
         <Reveal delay={200}>
           <div>
             <div className="flex items-center justify-between gap-2 mb-4 font-mono text-xs text-theme-textSec">
-              <span className="inline-flex items-center gap-2 lg-material lg-chip rounded-lg uppercase tracking-wider px-3 py-1.5 text-xs font-semibold shadow-md" style={{ color: 'var(--accent-gold)' }}>
+              <span className="inline-flex items-center gap-2 lg-material lg-chip rounded-lg uppercase tracking-wider px-3 py-2 text-xs font-semibold shadow-md" style={{ color: 'var(--accent-gold)' }}>
                 <FileText size={14} />
                 <span>{t('acts.badge')}</span>
               </span>
@@ -81,7 +81,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                     </div>
 
                     <div className="mt-auto flex items-center justify-between gap-2 font-mono text-2xs">
-                      <span className="inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-400 bg-emerald-600/10 dark:bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-700/25 dark:border-emerald-400/25 font-medium">
+                      <span className="inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-400 bg-emerald-600/10 dark:bg-emerald-400/10 px-2 py-1 rounded border border-emerald-700/25 dark:border-emerald-400/25 font-medium">
                         <CheckCircle2 size={11} />
                         <span>{t('acts.inForce')}</span>
                       </span>

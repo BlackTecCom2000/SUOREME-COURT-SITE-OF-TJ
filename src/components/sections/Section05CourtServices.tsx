@@ -89,7 +89,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
     <section
       id="services"
       aria-label={t('nav.eservices')}
-      className="relative section-rhythm px-4 sm:px-8 md:px-12 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       <div className="site-container relative z-10 space-y-6">
@@ -121,7 +121,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         </Reveal>
 
         {/* 5 Primary Interactive Service Portals */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 auto-rows-fr gap-4 mb-8">
+        <div className="cards-3 auto-rows-fr mb-8">
           {services.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -140,12 +140,12 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       <div className="p-2 rounded-lg surface-nest border">
                         <Icon size={20} className={item.colorClass} />
                       </div>
-                      <span className="font-mono text-2xs px-2 py-0.5 rounded-full border border-theme-border bg-theme-bg/40 text-theme-textMuted uppercase tracking-wider">
+                      <span className="font-mono text-2xs px-2 py-1 rounded-full border border-theme-border bg-theme-bg/40 text-theme-textMuted uppercase tracking-wider">
                         {t(item.badgeKey)}
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors mb-1.5">
+                    <h3 className="text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors mb-2">
                       {t(item.titleKey)}
                     </h3>
 
@@ -192,7 +192,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                 detail: 'AI-free',
               },
             ].map((g) => (
-              <div key={g.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-start gap-1.5">
+              <div key={g.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-start gap-2">
                 <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
                   <g.icon size={16} />
                 </div>
@@ -204,10 +204,10 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
         </Reveal>
 
         {/* Integrated Lower Block: Live State Duty Calculator & Internet Reception */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid-12">
           
           {/* Left: State Duty Live Calculator */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Reveal delay={300}>
               <div className="content-card flex flex-col justify-between h-full">
                 <div>
@@ -230,11 +230,11 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       value={calcClaimSum}
                       onChange={(e) => calculateStateDuty(e.target.value)}
                       placeholder={language === 'en' ? 'Claim amount in TJS...' : language === 'tj' ? 'Маблағи даъво бо сомонӣ (TJS)...' : 'Сумма иска в сомони (TJS)...'}
-                      className="surface-input w-full px-4 py-2.5 text-xs font-mono placeholder-theme-textMuted focus:outline-none focus:border-theme-gold"
+                      className="surface-input w-full px-4 py-3 text-xs font-mono placeholder-theme-textMuted focus:outline-none focus:border-theme-gold"
                     />
 
                     {calculatedDuty !== null && (
-                      <div className="font-mono text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-2.5 rounded-xl flex items-center justify-between">
+                      <div className="font-mono text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-4 py-3 rounded-xl flex items-center justify-between">
                         <span>{language === 'en' ? 'State Duty Amount:' : language === 'tj' ? 'Маблағи боҷ:' : 'Размер пошлины:'}</span>
                         <span className="font-bold text-sm">{calculatedDuty} TJS</span>
                       </div>
@@ -251,7 +251,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
           </div>
 
           {/* Right: Internet Reception Appeal Submission Box */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <Reveal delay={350}>
               <div className="content-card flex flex-col justify-between h-full">
                 <div>
@@ -260,7 +260,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       <Send size={16} />
                       <span>{t('appeals.receptionTitle')}</span>
                     </div>
-                    <span className="font-mono text-2xs text-emerald-400 border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 rounded-full uppercase">
+                    <span className="font-mono text-2xs text-emerald-400 border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 rounded-full uppercase">
                       {t('appeals.receptionGuarantee')}
                     </span>
                   </div>

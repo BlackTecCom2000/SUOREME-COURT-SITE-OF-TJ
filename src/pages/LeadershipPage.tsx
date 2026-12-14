@@ -158,7 +158,7 @@ export const LeadershipPage: React.FC = () => {
 
         {/* Leadership stats */}
         <Reveal delay={500}>
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-full">
+          <div className="cards-3 mt-12 max-w-full">
             {[
               {
                 label: language === 'tj' ? 'Раҳбарон' : language === 'en' ? 'Leaders' : 'Руководители',

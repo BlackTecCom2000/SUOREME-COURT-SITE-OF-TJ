@@ -112,7 +112,7 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
   };
 
   return (
-    <section className="relative py-9 sm:py-12 px-4 sm:px-8 md:px-12 site-container select-none">
+    <section className="relative py-9 sm:py-12 px-4 md:px-6 site-container select-none">
       <Reveal delay={50}>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
           <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">

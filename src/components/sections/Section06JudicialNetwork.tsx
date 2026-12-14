@@ -39,7 +39,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
     >
 
       {/* 1. Header — with Liquid Glass UI Pod */}
-      <div className="relative px-5 sm:px-8 md:px-12 mb-6">
+      <div className="relative px-4 md:px-6 mb-6">
         <Reveal delay={100}>
           <div className="title-pod p-6 sm:p-8 md:p-10 max-w-5xl">
             <div className="flex items-center justify-between font-mono text-theme-text max-w-xs sm:max-w-none text-xs mb-4">
@@ -56,7 +56,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
                 type="button"
                 onClick={() => setIsImmersiveOpen(true)}
                 aria-label={t('network.fullscreenBtn')}
-                className="flex items-center gap-1.5 font-mono text-xs text-theme-goldText hover:text-theme-text px-3.5 py-1.5 rounded-full surface border-theme-gold/40 hover:border-theme-gold transition-all"
+                className="flex items-center gap-2 font-mono text-xs text-theme-goldText hover:text-theme-text px-4 py-2 rounded-full surface border-theme-gold/40 hover:border-theme-gold transition-all"
               >
                 <Maximize2 size={13} />
                 <span className="hidden sm:inline">
@@ -65,7 +65,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
               </button>
             </div>
 
-            <div className="public-section-title max-w-4xl text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.08] tracking-tight text-theme-text drop-shadow-sm">
+            <div className="public-section-title max-w-4xl text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.12] tracking-tight text-theme-text drop-shadow-sm">
               <div>
                 {t('network.title1')}{' '}
                 <span className="italic font-light text-theme-gold">
@@ -81,7 +81,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
       </div>
 
       {/* 2. Search — заметный, glass, live update без перезагрузки */}
-      <div className="px-5 sm:px-8 md:px-12 mb-4">
+      <div className="px-4 md:px-6 mb-4">
         <Reveal delay={320}>
           <div className="p-3 surface surface-panel flex flex-col md:flex-row items-center justify-between gap-3">
             {/* Prominent search — full width on mobile */}
@@ -111,7 +111,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
 
             {/* Court type filter chips */}
             <div
-              className="flex flex-wrap items-center gap-1.5"
+              className="flex flex-wrap items-center gap-2"
               role="group"
               aria-label={language === 'tj' ? 'Филtri навъи суд' : language === 'en' ? 'Court type filters' : 'Фильтры типа суда'}
             >
@@ -130,7 +130,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
                   aria-pressed={typeFilter === opt.id}
                   onClick={() => setTypeFilter(opt.id as typeof typeFilter)}
                   className={
-                    'tap-target px-2.5 py-1 rounded-full border font-mono text-2xs uppercase tracking-wider transition-colors ' +
+                    'tap-target px-3 py-1 rounded-full border font-mono text-2xs uppercase tracking-wider transition-colors ' +
                     (typeFilter === opt.id
                       ? 'border-theme-gold bg-theme-gold/15 text-theme-gold'
                       : 'border-theme-border text-theme-textMuted hover:border-theme-borderHover hover:text-theme-text')
@@ -146,7 +146,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
       </div>
 
       {/* 3. Main Canvas — reduced empty space between levels */}
-      <div className="px-5 sm:px-8 md:px-12 flex-1 flex flex-col justify-center my-2">
+      <div className="px-4 md:px-6 flex-1 flex flex-col justify-center my-2">
         <Reveal delay={380}>
           <div className="relative w-full sm:aspect-[16/10] min-h-[360px] md:min-h-[520px] max-h-[740px] surface surface-panel overflow-hidden">
             
@@ -158,27 +158,27 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
               />
 
             {/* Floating Quick Legend in Canvas Bottom Left */}
-            <div className="absolute left-4 bottom-4 z-20 hidden md:flex items-center gap-3 surface surface-chip px-3.5 py-2 font-mono text-2xs text-theme-textSec">
-              <div className="flex items-center gap-1.5">
+            <div className="absolute left-4 bottom-4 z-20 hidden md:flex items-center gap-3 surface surface-chip px-4 py-2 font-mono text-2xs text-theme-textSec">
+              <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[var(--court-gold)] shadow-[0_0_8px_rgba(212,164,45,0.55)]" />
                 <span>{t('network.legendSupreme')}</span>
               </div>
               <span>•</span>
               {REGIONAL_CLUSTERS.map((c) => (
-                <div key={c.id} className="flex items-center gap-1.5">
+                <div key={c.id} className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: c.colorHex }} />
                   <span>{getRegionName(c, language)}</span>
                 </div>
               ))}
               <span>•</span>
-              <div className="flex items-center gap-1.5 text-[var(--court-gold)]">
+              <div className="flex items-center gap-2 text-[var(--court-gold)]">
                 <Shield size={10} />
                 <span>{t('network.legendMilitary')}</span>
               </div>
             </div>
 
             {/* Hint in Canvas Bottom Right */}
-            <div className="absolute right-4 bottom-4 z-20 font-mono text-2xs text-theme-textMuted surface surface-chip px-3 py-1.5 hidden sm:block">
+            <div className="absolute right-4 bottom-4 z-20 font-mono text-2xs text-theme-textMuted surface surface-chip px-3 py-2 hidden sm:block">
               {t('network.legendHint')}
             </div>
           </div>

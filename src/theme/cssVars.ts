@@ -228,9 +228,12 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--weight-medium': String(Math.min(800, t.bodyWeight + 100)),
     '--weight-semibold': String(Math.min(800, Math.max(t.bodyWeight + 100, t.headingWeight))),
     '--weight-bold': String(Math.min(800, t.headingWeight + 100)),
+    /* v2.109.0: two body values (1.5 compact UI, 1.55 running text) plus
+       fixed heading/display steps. Headings no longer slide with the body
+       leading control, which used to pull display down to 1.07. */
     '--leading-body': String(t.lineHeight),
-    '--leading-heading': String(Math.max(1.05, t.lineHeight - 0.4)),
-    '--leading-display': String(Math.max(1, t.lineHeight - 0.48)),
+    '--leading-heading': '1.2',
+    '--leading-display': '1.12',
     '--type-body-scale': String(t.bodyScale),
     '--type-heading-scale': String(t.headingScale),
 

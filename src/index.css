@@ -187,10 +187,10 @@
     --surface-border-scene: rgba(255, 255, 255, 0.24);
   }
 
-  /* Unified Supreme Court Container Max-Width */
+  /* Unified Supreme Court Container — the tier ladder lives below. */
   .site-container {
     width: 100%;
-    max-width: 1680px;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
@@ -289,7 +289,7 @@
   textarea {
     font-family: var(--font-sans);
     font-size: var(--text-md);
-    line-height: 1.45;
+    line-height: 1.5;
     color: var(--text-primary);
     min-height: 44px;
   }
@@ -331,7 +331,7 @@
   h4, h5, h6 {
     font-family: var(--font-sans);
     font-weight: var(--weight-semibold);
-    line-height: 1.35;
+    line-height: var(--leading-heading);
     letter-spacing: var(--tracking-tight);
     color: var(--text-primary);
     text-wrap: balance;
@@ -988,7 +988,7 @@ html.is-morphing-theme ::view-transition-new(root) {
     padding: 10px 14px;
     font-family: var(--font-sans);
     font-size: var(--text-md);
-    line-height: 1.4;
+    line-height: 1.5;
     background: var(--surface-fill);
     border: 1px solid var(--surface-border);
     border-radius: var(--surface-radius-small);
@@ -1463,7 +1463,7 @@ html[data-a11y="true"] .content-card::before {
 @media (max-width: 640px) { .judicial-monument,.judicial-monument__image{min-height:300px}.judicial-monument__archive{font-size:12px;inset:12px}.judicial-monument__label{font-size:12px;padding:5px}.judicial-monument__label--themis{left:43%;top:28%} }
 
 /* Accessible object-level interaction over the shared photorealistic installation. */
-.interactive-installation{position:relative;min-height:440px;overflow:hidden;border-radius:1rem;background:#03070c;border:1px solid var(--border-primary);isolation:isolate}.interactive-installation__asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s ease-out,transform .6s ease-out}.interactive-installation__atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(1,5,10,.5),transparent 45%,rgba(1,5,10,.27)),repeating-linear-gradient(0deg,transparent 0 8px,rgba(81,189,244,.05) 9px);z-index:1}.interactive-installation__metadata{position:absolute;z-index:3;inset:15px 16px auto;display:flex;justify-content:space-between;gap:8px;color:rgba(223,190,126,.74);font: 600 12px/1.35 var(--font-mono);letter-spacing:.14em}.justice-hotspot{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;color:#e9edf3;background:rgba(3,9,15,.56);border:1px solid rgba(223,190,126,.32);font: 600 12px/1.35 var(--font-mono);letter-spacing:.12em;transition:.25s ease-out;backdrop-filter:blur(7px)}.justice-hotspot:hover,.justice-hotspot:focus-visible,.justice-hotspot.is-active{border-color:var(--accent-gold);color:var(--accent-gold);outline:none;box-shadow:0 0 24px rgba(223,190,126,.18)}.justice-hotspot--themis{left:43%;top:27%}.justice-hotspot--hammer{left:8%;bottom:22%}.justice-scales-control{position:absolute;z-index:4;right:5%;bottom:18%;display:flex;border:1px solid rgba(223,190,126,.28);background:rgba(3,9,15,.6);backdrop-filter:blur(7px)}.justice-scales-control button{display:flex;gap:4px;align-items:center;padding:7px 8px;border:0;border-right:1px solid rgba(223,190,126,.2);font: 600 12px/1.35 var(--font-mono);letter-spacing:.1em;color:#e9edf3}.justice-scales-control button:last-child{border:0}.justice-scales-control button:hover,.justice-scales-control button:focus-visible{color:var(--accent-gold);outline:none;background:rgba(223,190,126,.1)}.justice-controller{position:absolute;z-index:4;left:16px;bottom:16px;display:flex;gap:4px}.justice-controller button{padding:6px 7px;background:rgba(3,9,15,.65);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.68);font: 600 12px/1.35 var(--font-mono);text-transform:uppercase;letter-spacing:.1em}.justice-controller button.is-active,.justice-controller button:focus-visible{color:var(--accent-gold);border-color:var(--accent-gold);outline:none}.justice-info{position:absolute;z-index:4;left:16px;bottom:54px;width:min(270px,58%);padding:11px;border-left:1px solid var(--accent-gold);background:rgba(3,9,15,.68);backdrop-filter:blur(9px);color:#fff}.justice-info__eyebrow{display:block;margin-bottom:5px;color:var(--accent-gold);font: 600 12px/1.35 var(--font-mono);letter-spacing:.13em}.justice-info strong{display:block;font:600 13px ui-monospace,monospace;letter-spacing:.08em}.justice-info p{margin:5px 0 0;font-size:12px;line-height:1.4;color:rgba(255,255,255,.7)}.interactive-installation__hint{position:absolute;z-index:4;right:16px;top:45px;color:rgba(255,255,255,.55);font: 12px ui-monospace,monospace}.active-hammer .interactive-installation__asset{filter:brightness(1.1) saturate(1.12)}.active-scales .interactive-installation__asset{filter:brightness(1.07) sepia(.08)}.has-decision .interactive-installation__atmosphere{animation:decisionFlash 1.2s ease-out}.has-decision .interactive-installation__asset{animation:decisionCamera .7s ease-out}@keyframes decisionFlash{0%{opacity:.1}35%{opacity:.9;background:radial-gradient(circle at 22% 72%,rgba(223,190,126,.5),transparent 28%)}100%{opacity:1}}@keyframes decisionCamera{0%,100%{transform:translateY(0)}45%{transform:translateY(7px)}}.judicial-decision-received{animation:networkReceive 2.2s ease-out}@keyframes networkReceive{0%,100%{box-shadow:none}35%{box-shadow:0 0 0 1px rgba(56,189,248,.6),0 0 50px rgba(56,189,248,.22)}}@media(max-width:640px){.interactive-installation{min-height:360px}.interactive-installation__metadata{font-size:12px}.justice-hotspot span{display:none}.justice-hotspot--themis{left:44%;top:24%}.justice-scales-control{right:10px;bottom:15px}.justice-scales-control button{padding:6px;font-size:12px}.justice-info{bottom:49px;left:10px}.justice-controller{left:10px;bottom:10px}.interactive-installation__hint{display:none}}
+.interactive-installation{position:relative;min-height:440px;overflow:hidden;border-radius:1rem;background:#03070c;border:1px solid var(--border-primary);isolation:isolate}.interactive-installation__asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s ease-out,transform .6s ease-out}.interactive-installation__atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(1,5,10,.5),transparent 45%,rgba(1,5,10,.27)),repeating-linear-gradient(0deg,transparent 0 8px,rgba(81,189,244,.05) 9px);z-index:1}.interactive-installation__metadata{position:absolute;z-index:3;inset:15px 16px auto;display:flex;justify-content:space-between;gap:8px;color:rgba(223,190,126,.74);font: 600 12px/1.5 var(--font-mono);letter-spacing:.14em}.justice-hotspot{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;color:#e9edf3;background:rgba(3,9,15,.56);border:1px solid rgba(223,190,126,.32);font: 600 12px/1.5 var(--font-mono);letter-spacing:.12em;transition:.25s ease-out;backdrop-filter:blur(7px)}.justice-hotspot:hover,.justice-hotspot:focus-visible,.justice-hotspot.is-active{border-color:var(--accent-gold);color:var(--accent-gold);outline:none;box-shadow:0 0 24px rgba(223,190,126,.18)}.justice-hotspot--themis{left:43%;top:27%}.justice-hotspot--hammer{left:8%;bottom:22%}.justice-scales-control{position:absolute;z-index:4;right:5%;bottom:18%;display:flex;border:1px solid rgba(223,190,126,.28);background:rgba(3,9,15,.6);backdrop-filter:blur(7px)}.justice-scales-control button{display:flex;gap:4px;align-items:center;padding:7px 8px;border:0;border-right:1px solid rgba(223,190,126,.2);font: 600 12px/1.5 var(--font-mono);letter-spacing:.1em;color:#e9edf3}.justice-scales-control button:last-child{border:0}.justice-scales-control button:hover,.justice-scales-control button:focus-visible{color:var(--accent-gold);outline:none;background:rgba(223,190,126,.1)}.justice-controller{position:absolute;z-index:4;left:16px;bottom:16px;display:flex;gap:4px}.justice-controller button{padding:6px 7px;background:rgba(3,9,15,.65);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.68);font: 600 12px/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.1em}.justice-controller button.is-active,.justice-controller button:focus-visible{color:var(--accent-gold);border-color:var(--accent-gold);outline:none}.justice-info{position:absolute;z-index:4;left:16px;bottom:54px;width:min(270px,58%);padding:11px;border-left:1px solid var(--accent-gold);background:rgba(3,9,15,.68);backdrop-filter:blur(9px);color:#fff}.justice-info__eyebrow{display:block;margin-bottom:5px;color:var(--accent-gold);font: 600 12px/1.5 var(--font-mono);letter-spacing:.13em}.justice-info strong{display:block;font:600 13px ui-monospace,monospace;letter-spacing:.08em}.justice-info p{margin:5px 0 0;font-size:12px;line-height:1.55;color:rgba(255,255,255,.7)}.interactive-installation__hint{position:absolute;z-index:4;right:16px;top:45px;color:rgba(255,255,255,.55);font: 12px ui-monospace,monospace}.active-hammer .interactive-installation__asset{filter:brightness(1.1) saturate(1.12)}.active-scales .interactive-installation__asset{filter:brightness(1.07) sepia(.08)}.has-decision .interactive-installation__atmosphere{animation:decisionFlash 1.2s ease-out}.has-decision .interactive-installation__asset{animation:decisionCamera .7s ease-out}@keyframes decisionFlash{0%{opacity:.1}35%{opacity:.9;background:radial-gradient(circle at 22% 72%,rgba(223,190,126,.5),transparent 28%)}100%{opacity:1}}@keyframes decisionCamera{0%,100%{transform:translateY(0)}45%{transform:translateY(7px)}}.judicial-decision-received{animation:networkReceive 2.2s ease-out}@keyframes networkReceive{0%,100%{box-shadow:none}35%{box-shadow:0 0 0 1px rgba(56,189,248,.6),0 0 50px rgba(56,189,248,.22)}}@media(max-width:640px){.interactive-installation{min-height:360px}.interactive-installation__metadata{font-size:12px}.justice-hotspot span{display:none}.justice-hotspot--themis{left:44%;top:24%}.justice-scales-control{right:10px;bottom:15px}.justice-scales-control button{padding:6px;font-size:12px}.justice-info{bottom:49px;left:10px}.justice-controller{left:10px;bottom:10px}.interactive-installation__hint{display:none}}
 .network-zoom-controls{display:flex;overflow:hidden;border:1px solid var(--border-primary);border-radius:.65rem;background:var(--surface-card);backdrop-filter:blur(10px);box-shadow:var(--card-shadow)}.network-zoom-controls button{display:grid;place-items:center;width:30px;height:30px;border-right:1px solid var(--border-primary);color:var(--text-secondary);transition:.2s ease-out}.network-zoom-controls button:last-child{border:0}.network-zoom-controls button:hover,.network-zoom-controls button:focus-visible{color:var(--accent-gold);background:rgba(223,190,126,.1);outline:none}
 
 /* FUTURE JUDICIAL CONTROL CENTER - ADMIN TOKENS & UTILITIES */
@@ -1536,7 +1536,7 @@ html[data-a11y="true"] .content-card::before {
            transition-all duration-200 ease-out
            cursor-pointer select-none;
     min-height: 44px;
-    line-height: 1.25;
+  line-height: 1.5;
     text-align: center;
   }
   .btn-base:focus-visible {
@@ -1833,7 +1833,7 @@ html[data-a11y="true"] .content-card::before {
     font-family: var(--font-sans);
     font-size: var(--text-2xs);
     font-weight: var(--weight-semibold);
-    line-height: 1.35;
+  line-height: 1.5;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--accent-gold);
@@ -1842,7 +1842,7 @@ html[data-a11y="true"] .content-card::before {
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
     font-weight: var(--weight-medium);
-    line-height: 1.4;
+  line-height: 1.5;
     letter-spacing: 0.04em;
     color: var(--text-muted);
   }
@@ -2082,7 +2082,7 @@ html[data-a11y="true"] .content-card::before {
    grouping. */
 .section-rhythm {
   padding-block: var(--section-pad-y);
-  padding-inline: var(--section-pad-x);
+  padding-inline: var(--grid-gutter);
 }
 /* Public pages that are not built from home sections use the same vertical
    rule, so /about, /heroes and /faq do not drift to their own py-8/py-16. */
@@ -2090,14 +2090,63 @@ html[data-a11y="true"] .content-card::before {
   padding-block: var(--section-pad-y);
 }
 @media (min-width: 768px) {
+  :root {
+    --grid-gutter: 24px;
+  }
   .section-rhythm,
   .page-rhythm {
     padding-block: var(--space-section-3);
   }
 }
+
+/* ─── Grid system (v2.109.0) ──────────────────────────────────────
+   One frame, one 12-column grid, one card ladder.
+
+     .grid-12      12 equal columns at >=1024, one column below; gap = gutter.
+                   Sections choose a split from 6/6, 8/4, 4/8 or 3/6/3 only.
+     .cards-2/3/4  card rows: 1 column on phones, 2 at 768, 3 at 1200,
+                   4 at 1440. `cards-3` stops at three, `cards-2` at two.
+                   Gap is the same gutter, so cards align with the 12 columns.
+
+   The half-step utilities (gap-2.5, p-3.5, ...) are not part of this system:
+   insets and gaps sit on the 4px baseline. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Stacked blocks keep 24px between them; the 12-column gutter applies
+     once the grid actually splits at 1024. */
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+.cards-2,
+.cards-3,
+.cards-4,
 .card-grid {
   display: grid;
-  gap: var(--card-gap);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+}
+@media (min-width: 768px) {
+  .cards-2,
+  .cards-3,
+  .cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .cards-3,
+  .cards-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1440px) {
+  .cards-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .field-stack {
   display: flex;
@@ -2105,17 +2154,12 @@ html[data-a11y="true"] .content-card::before {
   gap: var(--field-gap);
 }
 
-/* ─── Breakpoint ladder ───────────────────────────────────────────
-   640 / 768 / 1024 existed; 1280 and 1440 were missing even though the
-   container is 1680px, so between 1024 and 1680 nothing had control.
-   The container now steps through the tiers instead of staying pinned. */
+/* ─── Breakpoint ladder (v2.109.0) ────────────────────────────────
+   The frame is fluid until 1280, then 1280px, then 1440px from 1440 up.
+   The background stays full-bleed; only the content frame is capped, so
+   the measure no longer runs to 1680px on an ultrawide monitor. */
 .site-container {
-  max-width: var(--container-lg);
-}
-@media (min-width: 768px) {
-  .site-container {
-    max-width: var(--container-lg);
-  }
+  max-width: 100%;
 }
 @media (min-width: 1280px) {
   .site-container {
