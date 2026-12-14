@@ -356,7 +356,7 @@ const toReadableTitle = (text: string): string => {
       {/* Top Header Control Bar */}
       <div className="flex items-center justify-between mb-4 px-2">
         {config.showBadge ? (
-          <div className="flex items-center gap-2 font-mono text-xs text-theme-gold">
+          <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText">
             <Sparkles size={14} />
             <span className="font-bold uppercase tracking-wider">{badgeText}</span>
           </div>

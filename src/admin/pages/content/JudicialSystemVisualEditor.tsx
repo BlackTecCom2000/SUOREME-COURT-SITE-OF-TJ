@@ -21,6 +21,7 @@ import {
   Building2,
 } from 'lucide-react';
 import { SUPREME_COURT_STRUCTURE_DATA, StructureEntity } from '../../../components/judicial-ecosystem/SupremeCourtStructureHub';
+import { previewThemeVars } from '../../../theme/previewVars';
 
 export const JudicialSystemVisualEditor: React.FC = () => {
   // Multilingual active editing language: 'tj' | 'ru' | 'en'
@@ -223,7 +224,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
       </div>
 
       {publishedNotification && (
-        <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs flex items-center justify-between animate-fadeIn">
+        <div className="p-3 rounded-2xl bg-status-success/20 border border-status-success/40 text-status-success font-mono text-xs flex items-center justify-between animate-fadeIn">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={16} />
             <span>Изменения успешно опубликованы! Они мгновенно отображаются на публичном сайте sud.tj.</span>
@@ -361,7 +362,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
                   type="button"
                   onClick={() => deleteEntity(activeEntity.id)}
                   title="Удалить"
-                  className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
+                  className="p-1.5 rounded-lg text-status-danger hover:bg-status-danger/10 transition-colors"
                 >
                   <Trash2 size={14} />
                 </button>
@@ -526,11 +527,10 @@ export const JudicialSystemVisualEditor: React.FC = () => {
 
           {/* Preview Container Container Frame */}
           <div
-            className={`p-5 rounded-3xl border transition-all ${
-              previewTheme === 'dark'
-                ? 'bg-[#05080f] border-theme-gold/30 text-white shadow-2xl'
-                : 'bg-[#f5f7fb] border-slate-300 text-slate-950 shadow-lg'
-            } ${previewDevice === 'mobile' ? 'max-w-[320px] mx-auto' : previewDevice === 'tablet' ? 'max-w-[420px] mx-auto' : 'w-full'}`}
+            style={previewThemeVars(previewTheme)}
+            className={`p-5 rounded-3xl border border-theme-border bg-theme-bg text-theme-text shadow-2xl transition-all ${
+              previewDevice === 'mobile' ? 'max-w-[320px] mx-auto' : previewDevice === 'tablet' ? 'max-w-[420px] mx-auto' : 'w-full'
+            }`}
           >
             {/* Rendered Live Card Preview */}
             <div className="space-y-4">
@@ -552,7 +552,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
               </p>
 
               {activeEntity.leaderTj && (
-                <div className={`p-3 rounded-xl border text-xs ${previewTheme === 'dark' ? 'bg-[#070e20] border-theme-border' : 'bg-white border-slate-200'}`}>
+                <div className="p-3 rounded-xl border border-theme-border bg-theme-surface text-xs">
                   <span className="text-2xs font-mono text-theme-textMuted uppercase block">Руководитель:</span>
                   <span className="font-serif font-bold mt-0.5 block">
                     {activeLang === 'tj' ? activeEntity.leaderTj : activeLang === 'en' ? activeEntity.leaderEn : activeEntity.leaderRu}
@@ -560,13 +560,13 @@ export const JudicialSystemVisualEditor: React.FC = () => {
                 </div>
               )}
 
-              <p className={`text-xs leading-relaxed p-3 rounded-xl border ${previewTheme === 'dark' ? 'bg-[#070e20]/60 border-theme-border text-theme-textSec' : 'bg-white border-slate-200 text-slate-700'}`}>
+              <p className="text-xs leading-relaxed p-3 rounded-xl border border-theme-border bg-theme-surface text-theme-textSec">
                 {activeLang === 'tj' ? activeEntity.descTj : activeLang === 'en' ? activeEntity.descEn : activeEntity.descRu}
               </p>
 
               <div className="pt-2 border-t border-theme-border/50 flex items-center justify-between text-2xs font-mono text-theme-textMuted">
                 <span>sud.tj // LIVE REPLICA</span>
-                <span className="text-emerald-400">✓ SYNCED</span>
+                <span className="text-status-success">✓ SYNCED</span>
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 {
   "$comment": "Palette debt ceiling (v2.102.0). Counts may only go down. Regenerate with `node scripts/check-colors.mjs --update` after converting a component to tokens.",
-  "arbitrary": 109,
-  "palette": 462,
-  "hex": 494
+  "arbitrary": 98,
+  "palette": 400,
+  "hex": 483
 }

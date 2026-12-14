@@ -1,6 +1,7 @@
 import React from 'react';
 import { REGIONAL_CLUSTERS } from '../../data/sudTjData';
 import { Landmark, Shield, Sparkles } from 'lucide-react';
+import { previewThemeVars } from '../../theme/previewVars';
 
 interface JudicialTreeAdminPreviewProps {
   courtName?: string;
@@ -14,15 +15,18 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
   courtType = 'district',
 }) => {
   return (
-    <div className="w-full rounded-xl border border-slate-800 bg-[#040813] p-4 text-left shadow-inner">
-      <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-800">
+    <div
+      style={previewThemeVars('dark')}
+      className="w-full rounded-xl border border-theme-border bg-theme-bg p-4 text-left text-theme-text shadow-inner"
+    >
+      <div className="flex items-center justify-between pb-2 mb-3 border-b border-theme-border">
         <div className="flex items-center gap-2 text-theme-gold">
           <Sparkles size={14} />
           <span className="font-mono text-2xs font-bold uppercase tracking-wider">
             Интерактивное превью в судебном дереве
           </span>
         </div>
-        <span className="font-mono text-2xs text-slate-500 uppercase">
+        <span className="font-mono text-2xs text-theme-textMuted uppercase">
           LIVE MAP REF
         </span>
       </div>
@@ -46,8 +50,8 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
                 rounded-lg p-2 flex flex-col items-center text-center transition-all duration-200 border
                 ${
                   isSelectedRegion
-                    ? 'border-theme-gold bg-[#091124] shadow-md shadow-theme-gold/10'
-                    : 'border-slate-800/80 bg-slate-900/40 opacity-50'
+                    ? 'border-theme-gold bg-theme-surface shadow-md shadow-theme-gold/10'
+                    : 'border-theme-border bg-theme-surface/60 opacity-50'
                 }
               `}
             >
@@ -65,8 +69,8 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
                   w-full mt-1.5 py-1 px-1 rounded text-2xs font-medium truncate border
                   ${
                     isSelectedRegion && courtType === 'regional'
-                      ? 'border-white bg-theme-gold text-slate-950 font-bold animate-pulse'
-                      : 'border-slate-750 bg-slate-800/80 text-slate-300'
+                      ? 'border-white bg-theme-gold text-theme-bg font-bold animate-pulse'
+                      : 'border-theme-border bg-theme-surface text-theme-textSec'
                   }
                 `}
               >
@@ -79,8 +83,8 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
                   w-full mt-1 py-1 px-1 rounded text-2xs truncate border
                   ${
                     isSelectedRegion && courtType !== 'regional' && courtType !== 'military'
-                      ? 'border-white bg-theme-gold text-slate-950 font-bold animate-pulse'
-                      : 'border-slate-800 bg-slate-900/60 text-slate-400'
+                      ? 'border-white bg-theme-gold text-theme-bg font-bold animate-pulse'
+                      : 'border-theme-border bg-theme-surface/60 text-theme-textMuted'
                   }
                 `}
               >
@@ -95,8 +99,8 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
                   w-full mt-1 py-0.5 px-1 rounded text-[7px] flex items-center justify-center gap-1 border
                   ${
                     isSelectedRegion && courtType === 'military'
-                      ? 'border-white bg-theme-gold text-slate-950 font-bold animate-pulse'
-                      : 'border-slate-800 bg-slate-900/30 text-slate-500'
+                      ? 'border-white bg-theme-gold text-theme-bg font-bold animate-pulse'
+                      : 'border-theme-border bg-theme-surface/60 text-theme-textMuted'
                   }
                 `}
               >

@@ -35,6 +35,7 @@ import {
   DEFAULT_SLIDER_3D_SLIDES,
 } from '../../../types/slider3d';
 import { Judicial3DNewsSlider } from '../../../components/news/Judicial3DNewsSlider';
+import { previewThemeVars } from '../../../theme/previewVars';
 
 const PRESET_THEMES = [
   {
@@ -416,7 +417,7 @@ export const Slider3DManager: React.FC = () => {
             size="sm"
             leftIcon={<RotateCcw size={14} />}
             onClick={handleResetToDefaults}
-            className="text-rose-500 dark:text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-500/10"
+            className="text-status-danger hover:bg-status-danger/10"
           >
             Сброс
           </AdminButton>
@@ -444,7 +445,7 @@ export const Slider3DManager: React.FC = () => {
 
       {/* Success Notification */}
       {isSaved && (
-        <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/40 text-emerald-300 font-mono text-xs flex items-center gap-2 animate-fadeIn">
+        <div className="p-4 rounded-xl border border-status-success/40 bg-status-success/10 text-status-success font-mono text-xs flex items-center gap-2 animate-fadeIn">
           <CheckCircle2 size={16} />
           <span>{saveMessage}</span>
         </div>
@@ -592,7 +593,7 @@ export const Slider3DManager: React.FC = () => {
                             {slide.dateText}
                           </span>
                           {slide.linkUrl && (
-                            <span className="text-2xs font-mono text-sky-600 dark:text-cyan-400/80 truncate max-w-[150px]">
+                            <span className="text-2xs font-mono text-theme-digital/80 truncate max-w-[150px]">
                               → {slide.linkUrl}
                             </span>
                           )}
@@ -639,7 +640,7 @@ export const Slider3DManager: React.FC = () => {
                         title={slide.isActive ? 'Скрыть со слайдера' : 'Отображать на слайдере'}
                         className={`p-1.5 rounded-lg border transition-colors ${
                           slide.isActive
-                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20'
+                            ? 'border-status-success/40 bg-status-success/10 text-status-success hover:bg-status-success/20'
                             : 'border-theme-border text-theme-textMuted hover:text-theme-textSec'
                         }`}
                       >
@@ -661,7 +662,7 @@ export const Slider3DManager: React.FC = () => {
                         type="button"
                         onClick={() => handleDeleteSlide(slide.id)}
                         title="Удалить слайд"
-                        className="p-1.5 rounded-lg border border-theme-border text-theme-textMuted hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                        className="p-1.5 rounded-lg border border-theme-border text-theme-textMuted hover:text-status-danger hover:bg-status-danger/10 transition-colors"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -785,7 +786,7 @@ export const Slider3DManager: React.FC = () => {
                 <span className="text-sm font-bold text-theme-text">
                   Максимальное количество отображаемых слайдов
                 </span>
-                <span className="font-mono text-xs font-bold text-sky-600 dark:text-cyan-400 bg-sky-500/10 px-2.5 py-1 rounded-md border border-sky-500/30">
+                <span className="font-mono text-xs font-bold text-theme-digital bg-theme-digital/10 px-2.5 py-1 rounded-md border border-theme-digital/30">
                   {config.maxSlides || 10} слайдов
                 </span>
               </div>
@@ -796,7 +797,7 @@ export const Slider3DManager: React.FC = () => {
                 step="1"
                 value={config.maxSlides || 10}
                 onChange={(e) => setConfig({ ...config, maxSlides: Number(e.target.value) })}
-                className="w-full accent-sky-500 dark:accent-cyan-400 bg-theme-border rounded-lg cursor-pointer h-2"
+                className="w-full accent-theme-digital bg-theme-border rounded-lg cursor-pointer h-2"
               />
             </div>
           </AdminCard>
@@ -1077,7 +1078,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Смещение боковых слайдов (Translate X)</span>
-                  <span className="font-mono text-xs font-bold text-sky-600 dark:text-cyan-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/30">
+                  <span className="font-mono text-xs font-bold text-theme-digital bg-theme-digital/10 px-2.5 py-0.5 rounded-md border border-theme-digital/30">
                     {config.sideOffsetX || 280}px
                   </span>
                 </div>
@@ -1088,7 +1089,7 @@ export const Slider3DManager: React.FC = () => {
                   step="10"
                   value={config.sideOffsetX || 280}
                   onChange={(e) => setConfig({ ...config, sideOffsetX: Number(e.target.value) })}
-                  className="w-full accent-sky-500 dark:accent-cyan-400 bg-theme-border rounded-lg cursor-pointer h-2"
+                  className="w-full accent-theme-digital bg-theme-border rounded-lg cursor-pointer h-2"
                 />
               </div>
 
@@ -1096,7 +1097,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Глубина боковых слайдов (Translate Z)</span>
-                  <span className="font-mono text-xs font-bold text-sky-600 dark:text-cyan-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/30">
+                  <span className="font-mono text-xs font-bold text-theme-digital bg-theme-digital/10 px-2.5 py-0.5 rounded-md border border-theme-digital/30">
                     {config.sideOffsetZ || -120}px
                   </span>
                 </div>
@@ -1107,7 +1108,7 @@ export const Slider3DManager: React.FC = () => {
                   step="10"
                   value={config.sideOffsetZ || -120}
                   onChange={(e) => setConfig({ ...config, sideOffsetZ: Number(e.target.value) })}
-                  className="w-full accent-sky-500 dark:accent-cyan-400 bg-theme-border rounded-lg cursor-pointer h-2"
+                  className="w-full accent-theme-digital bg-theme-border rounded-lg cursor-pointer h-2"
                 />
               </div>
 
@@ -1115,7 +1116,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Угол разворота боковых слайдов (Rotate Y)</span>
-                  <span className="font-mono text-xs font-bold text-sky-600 dark:text-cyan-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/30">
+                  <span className="font-mono text-xs font-bold text-theme-digital bg-theme-digital/10 px-2.5 py-0.5 rounded-md border border-theme-digital/30">
                     {config.sideRotateY || 18}°
                   </span>
                 </div>
@@ -1126,7 +1127,7 @@ export const Slider3DManager: React.FC = () => {
                   step="1"
                   value={config.sideRotateY || 18}
                   onChange={(e) => setConfig({ ...config, sideRotateY: Number(e.target.value) })}
-                  className="w-full accent-sky-500 dark:accent-cyan-400 bg-theme-border rounded-lg cursor-pointer h-2"
+                  className="w-full accent-theme-digital bg-theme-border rounded-lg cursor-pointer h-2"
                 />
               </div>
 
@@ -1134,7 +1135,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Масштаб боковых слайдов (Scale)</span>
-                  <span className="font-mono text-xs font-bold text-sky-600 dark:text-cyan-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/30">
+                  <span className="font-mono text-xs font-bold text-theme-digital bg-theme-digital/10 px-2.5 py-0.5 rounded-md border border-theme-digital/30">
                     {Math.round((config.sideScale || 0.85) * 100)}%
                   </span>
                 </div>
@@ -1145,7 +1146,7 @@ export const Slider3DManager: React.FC = () => {
                   step="0.05"
                   value={config.sideScale || 0.85}
                   onChange={(e) => setConfig({ ...config, sideScale: Number(e.target.value) })}
-                  className="w-full accent-sky-500 dark:accent-cyan-400 bg-theme-border rounded-lg cursor-pointer h-2"
+                  className="w-full accent-theme-digital bg-theme-border rounded-lg cursor-pointer h-2"
                 />
               </div>
 
@@ -1153,7 +1154,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Прозрачность боковых слайдов</span>
-                  <span className="font-mono text-xs font-bold text-sky-600 dark:text-cyan-400 bg-sky-500/10 px-2.5 py-0.5 rounded-md border border-sky-500/30">
+                  <span className="font-mono text-xs font-bold text-theme-digital bg-theme-digital/10 px-2.5 py-0.5 rounded-md border border-theme-digital/30">
                     {Math.round((config.sideOpacity || 0.45) * 100)}%
                   </span>
                 </div>
@@ -1164,7 +1165,7 @@ export const Slider3DManager: React.FC = () => {
                   step="0.05"
                   value={config.sideOpacity || 0.45}
                   onChange={(e) => setConfig({ ...config, sideOpacity: Number(e.target.value) })}
-                  className="w-full accent-sky-500 dark:accent-cyan-400 bg-theme-border rounded-lg cursor-pointer h-2"
+                  className="w-full accent-theme-digital bg-theme-border rounded-lg cursor-pointer h-2"
                 />
               </div>
 
@@ -1309,14 +1310,8 @@ export const Slider3DManager: React.FC = () => {
 
           {/* Interactive Slider Preview Window */}
           <div
-            className={`
-              w-full p-4 sm:p-8 rounded-3xl border transition-all duration-300 relative overflow-hidden
-              ${
-                previewDark
-                  ? 'bg-[#030712] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.8)]'
-                  : 'bg-theme-bg border-theme-border text-theme-text shadow-2xl'
-              }
-            `}
+            style={previewThemeVars(previewDark ? 'dark' : 'light')}
+            className="w-full p-4 sm:p-8 rounded-3xl border border-theme-border bg-theme-bg text-theme-text shadow-2xl transition-all duration-300 relative overflow-hidden"
           >
             <div className="max-w-6xl mx-auto">
               <Judicial3DNewsSlider

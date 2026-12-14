@@ -26,15 +26,15 @@ import { LanguageProvider } from './context/LanguageContext';
 import { SmoothScroll } from './components/SmoothScroll';
 
 const ScopedDenied: React.FC<{ siteId: string }> = ({ siteId }) => (
-  <div className="min-h-screen bg-[#04070f] text-slate-200 flex items-center justify-center p-4">
-    <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#070d1a]/90 p-8 text-center space-y-4">
-      <div className="font-mono text-xs uppercase tracking-widest text-amber-400">Restricted area</div>
-      <p className="font-sans text-sm text-slate-300">
+  <div className="min-h-screen bg-theme-bg text-theme-text flex items-center justify-center p-4">
+    <div className="surface-panel w-full max-w-md p-8 text-center space-y-4">
+      <div className="font-mono text-xs uppercase tracking-widest text-theme-goldText">Restricted area</div>
+      <p className="font-sans text-sm text-theme-textMuted">
         Your account is bound to a court site and cannot access the main portal admin.
       </p>
       <a
         href={'/courts/' + siteId + '/admin'}
-        className="inline-flex items-center justify-center h-10 px-5 text-sm gap-2 rounded-xl bg-gradient-to-r from-[#ca8a04] to-[#eab308] text-slate-950 font-semibold"
+        className="btn-primary inline-flex items-center justify-center h-11 px-5 text-sm gap-2 rounded-xl font-semibold"
       >
         Open your court admin
       </a>

@@ -129,6 +129,12 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   arbitrary / palette / hex counts with `.color-baseline.json` and fails if the
   debt grows. Convert a component, run `--update`, and the ceiling ratchets
   down. Never raise a baseline number to make a check pass.
+- **Previews never invent colour.** An editor preview that must show the other
+  scheme projects the preset onto its own element
+  (`previewThemeVars(scheme)` in `src/theme/previewVars.ts`) through the same
+  `buildCssVariables` bridge the live app uses. The custom properties inherit
+  inside that subtree only, so the simulated card cannot drift from the live
+  card, and no literal hex is needed to force a dark or light frame.
 
 ## Never do
 

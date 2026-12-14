@@ -23,6 +23,44 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.105.0 - Admin layers on tokens
+- Released: 2026-12-14 18:52
+- Previous: v2.104.0
+- Scoped previews. Three admin surfaces forced the simulated scheme with raw
+  hex (`#04070f`, `#030712`, `#05080f`, `#f5f7fb`, `#070e20`, `#091124`,
+  `#040813`) plus a slate ramp, so a light preview inside a dark admin, or the
+  reverse, rendered text in the wrong scheme. They now project the preset onto
+  the preview element (`previewThemeVars(scheme)` in
+  `src/theme/previewVars.ts`) through the same `buildCssVariables` bridge the
+  live app uses. Custom properties inherit only inside that subtree, so the
+  frame, its borders and its inner rows read the simulated theme and no new
+  colour enters the codebase. `--accent-gold-text` is derived there as the same
+  80%-toward-black step the token sheet uses for the light scheme.
+- Admin denied screen: the full-screen `#04070f` layer and the amber gradient
+  CTA are gone. The screen reads `--bg-primary`, a `.surface-panel`, the gold
+  text token and `.btn-primary`; the CTA is 44px. The structure editor's
+  publish toast had the same problem in emerald; it reads `status-success`.
+- Editor chrome: the structure editor's preview, the slider manager's frame and
+  the judicial-tree preview lost 11 arbitrary colours, the emerald/rose/sky/cyan
+  palette encodings and 62 raw palette classes. Previews are unchanged in the
+  scheme they simulate; the mismatched scheme is now readable instead of
+  dark-on-dark.
+- Slider kicker: the 12px "ХАБАРҲОИ АСОСӢ" label used the plain accent
+  (4.36:1 on the light field); it reads `text-theme-goldText` (5.4:1).
+- Ratchet: arbitrary 109 -> 98, palette 462 -> 400, hex 494 -> 483.
+- QA: `tsc 0`, client and server builds, `check:colors` OK (98 / 400 / 483),
+  smoke 200 on 11 routes, axe 0 on `/` at 1366 in both themes, `/` at 320,
+  `/admin` login dark, and both structure-editor previews; overflow 0 at
+  320/1366; version 2.105.0 served.
+- Known, unchanged: the deferred `Judicial3DNewsSlider` still carries 13 hex,
+  and its preview shows 3 target-size (8x6 dots) and 2 contrast findings; the
+  editor's own icon buttons lack accessible names (`button-name:40`). Both are
+  the next slice.
+- Changelog correction: the v2.103.0 hover note now states both measurements —
+  the published config (10% on 8%) and the preset fallback (15% on 13%) — since
+  the increment is relative to the configured transparency. The tag was not
+  moved.
+
 ## v2.104.0 - Theme alpha modifiers
 - Released: 2026-12-14 17:58
 - Previous: v2.103.0
@@ -73,11 +111,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
   (tools), and the mission/services icon lists lost their `dark:` violet
   duplicates. Purple no longer appears anywhere in the rendered interface.
 - Hover: the dark surface step is deliberately quieter. The runtime projection
-  in `cssVars.ts` used `transparency + 0.06`; it is `+ 0.02` now, so the
-  published dark config measures 10% white on hover against an 8% base
-  (was 14%) and the pod tint matches. The stylesheet's haze-derived weights
-  follow the same intent (`--surface-fill-hover` 1.3 -> 1.15 x haze). A card
-  acknowledges the pointer without turning into a different material.
+  in `cssVars.ts` used `transparency + 0.06`; it is `+ 0.02` now. The increment
+  is relative to the configured transparency, so the published dark config
+  paints 10% white on an 8% base, while the preset fallback (API unreachable)
+  paints 15% on 13%; both are six points lower than before. The stylesheet's
+  haze-derived weights follow the same intent (`--surface-fill-hover` 1.3 ->
+  1.15 x haze). A card acknowledges the pointer without turning into a
+  different material.
 - Background clamp: the published CMS config still carried the old fourth
   value (`#070d1c`), which the store projected back onto `--bg-secondary` even
   after the stylesheet dropped it. `cssVars.ts` now clamps a dark scheme's
