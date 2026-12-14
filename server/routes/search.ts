@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../index';
 import { cache } from '../utils/cache';
+import { containsClause, containsValues } from '../utils/sqlContains';
 
 // Global legal search (v2.3.0: filters + full-text + relevance).
 // GET /api/search?q=&type=news|announcement|vacancy|journal|act|book|hearing
@@ -15,7 +16,6 @@ const normDate = (v: string): string | null => {
 router.get('/', cache(60), (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 120);
   if (q.length < 2) return res.json({ items: [], total: 0 });
-  const like = `%${q}%`;
   const limit = 30;
   const type = String(req.query.type || 'all');
   const from = normDate(String(req.query.date_from || req.query.from || ''));
@@ -39,10 +39,10 @@ router.get('/', cache(60), (req, res) => {
       const where: string[] = [
         "status='published'",
         'deleted_at IS NULL',
-        '(title_ru LIKE ? OR title_tj LIKE ? OR title_en LIKE ? OR excerpt_ru LIKE ? OR body_ru LIKE ? OR body_tj LIKE ? OR body_en LIKE ?)',
+        containsClause(['title_ru', 'title_tj', 'title_en', 'excerpt_ru', 'body_ru', 'body_tj', 'body_en']),
       ];
       const vals: any[] = t ? [t] : [];
-      vals.push(like, like, like, like, like, like, like);
+      vals.push(...containsValues(7, q));
       if (t) where.unshift('type=?');
       if (from) { where.push('substr(published_at,1,10)>=?'); vals.push(from); }
       if (to) { where.push('substr(published_at,1,10)<=?'); vals.push(to); }
@@ -60,9 +60,9 @@ router.get('/', cache(60), (req, res) => {
     if (type === 'all' || type === 'act') {
       const where: string[] = [
         "status='published'",
-        '(title_ru LIKE ? OR title_tj LIKE ? OR title_en LIKE ? OR doc_number LIKE ? OR case_number LIKE ?)',
+        containsClause(['title_ru', 'title_tj', 'title_en', 'doc_number', 'case_number']),
       ];
-      const vals: any[] = [like, like, like, like, like];
+      const vals: any[] = containsValues(5, q);
       if (category) { where.push('category=?'); vals.push(category); }
       if (from) { where.push('act_date>=?'); vals.push(from); }
       if (to) { where.push('act_date<=?'); vals.push(to); }
@@ -77,9 +77,9 @@ router.get('/', cache(60), (req, res) => {
     if (type === 'all' || type === 'book') {
       const where: string[] = [
         'is_visible=1',
-        '(title_ru LIKE ? OR title_tj LIKE ? OR title_en LIKE ? OR doc_number LIKE ? OR content_ru LIKE ? OR content_tj LIKE ? OR content_en LIKE ? OR content LIKE ?)',
+        containsClause(['title_ru', 'title_tj', 'title_en', 'doc_number', 'content_ru', 'content_tj', 'content_en', 'content']),
       ];
-      const vals: any[] = [like, like, like, like, like, like, like, like];
+      const vals: any[] = containsValues(8, q);
       if (category) { where.push('kind=?'); vals.push(category); }
       if (from) { where.push('substr(COALESCE(published_at,act_date),1,10)>=?'); vals.push(from); }
       if (to) { where.push('substr(COALESCE(published_at,act_date),1,10)<=?'); vals.push(to); }
@@ -93,13 +93,12 @@ router.get('/', cache(60), (req, res) => {
     }
     if (type === 'all' || type === 'hearing') {
       const where: string[] = [
-        '(court_ru LIKE ? OR court_tj LIKE ? OR court_en LIKE ? OR category_ru LIKE ? OR category_tj LIKE ? OR category_en LIKE ? OR parties_ru LIKE ?)',
+        containsClause(['court_ru', 'court_tj', 'court_en', 'category_ru', 'category_tj', 'category_en', 'parties_ru']),
       ];
-      const vals: any[] = [like, like, like, like, like, like, like];
+      const vals: any[] = containsValues(7, q);
       if (court) {
-        const cl = `%${court}%`;
-        where.push('(court_ru LIKE ? OR court_tj LIKE ? OR court_en LIKE ?)');
-        vals.push(cl, cl, cl);
+        where.push(containsClause(['court_ru', 'court_tj', 'court_en']));
+        vals.push(...containsValues(3, court));
       }
       if (from) { where.push('hearing_date>=?'); vals.push(from); }
       if (to) { where.push('hearing_date<=?'); vals.push(to); }
@@ -118,12 +117,13 @@ router.get('/', cache(60), (req, res) => {
       const where: string[] = ["status='published'"];
       const vals: any[] = [];
       if (q) {
-        where.push(`(name_ru LIKE ? OR name_tj LIKE ? OR name_en LIKE ? OR
-          profession_ru LIKE ? OR profession_tj LIKE ? OR profession_en LIKE ? OR
-          bio_ru LIKE ? OR bio_tj LIKE ? OR bio_en LIKE ? OR
-          achievements_ru LIKE ? OR achievements_tj LIKE ? OR achievements_en LIKE ?)`);
-        const like = `%${q}%`;
-        for (let i = 0; i < 12; i++) vals.push(like);
+        where.push(containsClause([
+          'name_ru', 'name_tj', 'name_en',
+          'profession_ru', 'profession_tj', 'profession_en',
+          'bio_ru', 'bio_tj', 'bio_en',
+          'achievements_ru', 'achievements_tj', 'achievements_en',
+        ]));
+        vals.push(...containsValues(12, q));
       }
       if (category) { where.push('category=?'); vals.push(category); }
       const rows = db
@@ -136,7 +136,8 @@ router.get('/', cache(60), (req, res) => {
         date: r.birth_date, is_official_hero: r.is_official_hero,
       }));
     }
-  } catch {
+  } catch (e) {
+    console.error('[search] failed:', e);
     return res.status(500).json({ error: 'Search failed' });
   }
   items.sort((a, b) => a._s - b._s);

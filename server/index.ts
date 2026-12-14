@@ -8,7 +8,8 @@ import { z } from 'zod';
 import path from 'node:path';
 import fs from 'node:fs';
 import dns from 'node:dns';
-dns.setDefaultResultOrder('ipv4first');
+try { dns.setDefaultResultOrder('ipv4first'); } catch { /* not available on Workers */ }
+import { saveStoredFile, readStoredFile, storedFileExists, serveStoredFiles, isWorkerRuntime } from './fileStore';
 import { aiRouter } from './routes/ai';
 import { fetchCapped } from './utils/fetch';
 import { translateText, magicGenerate, magicImprove, magicTransform, detectLang } from './editorTools';
@@ -17,7 +18,9 @@ import { requirePerm, hasPerm, permissionsFor, permForContentStatus, roleOf } fr
 import { searchRouter } from './routes/search';
 import { systemRouter } from './routes/system';
 import { heroesRouter } from './routes/heroes';
+import { createImportRouter } from './routes/importDump';
 import { cache } from './utils/cache';
+import { containsClause, containsValues } from './utils/sqlContains';
 import { sanitizeRich, sanitizeRichOrNull } from './utils/sanitizeHtml';
 import { getJwtSecret } from './config/secret';
 import { RAW_REGIONAL_CLUSTERS } from '../src/data/sudTjData';
@@ -29,7 +32,7 @@ import { DEFAULT_SLIDER_3D_CONFIG } from '../src/types/slider3d';
 const RICH_CONTENT_COLS = new Set(['content', 'content_ru', 'content_tj', 'content_en']);
 
 const secret = getJwtSecret();
-const root = process.cwd(); const dataDir = path.join(root, 'data'); fs.mkdirSync(dataDir, { recursive: true });
+const root = process.cwd(); const dataDir = path.join(root, 'data'); try { fs.mkdirSync(dataDir, { recursive: true }); } catch { /* virtual FS on Workers */ }
 // Strip imported legislation HTML down to readable plain text for the e-library.
 function cleanImportedText(html: string): string {
   let t = html
@@ -624,7 +627,7 @@ import multer from 'multer';
 // file-type ≥21.3.1 (patched) restores server-side content detection.
 import { fileTypeFromBuffer } from 'file-type';
 
-const uploadDir = path.join(dataDir, 'uploads'); fs.mkdirSync(uploadDir, { recursive: true });
+const uploadDir = path.join(dataDir, 'uploads'); try { fs.mkdirSync(uploadDir, { recursive: true }); } catch { /* virtual FS on Workers */ }
 // Imported photographs live in month folders (data/uploads/2026-11/…), but the
 // media table used to store only the basename. The admin Media Library and the
 // public cover fields build `/uploads/<filename>`, so a bare basename 404s for
@@ -787,7 +790,9 @@ app.use((_req, res, next) => {
   }
   next();
 });
-app.use('/uploads', express.static(uploadDir, { setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') }));
+app.use('/uploads', isWorkerRuntime()
+  ? serveStoredFiles('/uploads', 'uploads')
+  : express.static(uploadDir, { setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') }));
 // The static deployment (Cloudflare Pages) only proxies /api/* to this origin,
 // so the archive images are served through the API as well. The file name is
 // restricted to a safe pattern - no path traversal, no directory listing.
@@ -796,17 +801,22 @@ app.get('/api/portraits/:file', (req, res) => {
   if (!/^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|gif)$/.test(name)) {
     return res.status(400).json({ error: 'Bad file name' });
   }
-  const file = path.join(uploadDir, 'portraits', name);
-  if (!fs.existsSync(file)) return res.status(404).json({ error: 'Not found' });
+  const file = `uploads/portraits/${name}`;
+  const stored = readStoredFile(file);
+  if (!stored) return res.status(404).json({ error: 'Not found' });
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Cache-Control', 'public, max-age=2592000');
-  res.sendFile(file);
+  res.type(path.extname(name));
+  return res.end(stored);
 });
 // ARCH-01: extracted routers (system: health/sync/stats/sitemap; search: global search)
 // aiRouter is mounted AFTER the auth middleware is defined (see H2 guard below).
 app.use(systemRouter);
 app.use('/api/search', searchRouter);
 app.use('/api/heroes', heroesRouter);
+// One-off migration endpoint: moves the laptop's SQLite rows and uploads into
+// the Durable Object. Only mounted on Workers and only with a token set.
+if (isWorkerRuntime()) app.use('/api/admin/import', createImportRouter(db as any));
 
 type Auth = express.Request & { user?: { id:number; role:string } };
 const auth = (req:Auth,res:express.Response,next:express.NextFunction) => {
@@ -940,7 +950,7 @@ app.post('/api/admin/media', auth, requirePerm('media.manage'), upload.single('f
     }
     const stem = (path.basename(origName, ext).replace(/[^a-zA-Z0-9._-]+/g, '_').slice(-100) || 'file');
     const filename = `${Date.now()}-${stem}${ext}`;
-    fs.writeFileSync(path.join(uploadDir, filename), buf);
+    saveStoredFile(`uploads/${filename}`, buf, detected);
     const result = db.prepare('INSERT INTO media (filename, original_name, mime_type, size, uploaded_by) VALUES (?, ?, ?, ?, ?)').run(filename, origName, detected, buf.length, req.user!.id);
     audit(req.user!.id, 'upload', 'media', Number(result.lastInsertRowid));
     res.status(201).json({ id: result.lastInsertRowid, filename, url: `/uploads/${filename}` });
@@ -1095,7 +1105,7 @@ app.get('/api/admin/content', auth, (req:Auth,res) => {
   let status = String(q.status || '');
   if (status === 'pending') status = 'pending_review';
   if (status) { where.push('status=?'); vals.push(status); }
-  if (q.search) { where.push('(title_ru LIKE ? OR title_tj LIKE ? OR title_en LIKE ? OR slug LIKE ?)'); const like = '%' + String(q.search) + '%'; vals.push(like, like, like, like); }
+  if (q.search) { where.push(containsClause(['title_ru', 'title_tj', 'title_en', 'slug'])); vals.push(...containsValues(4, String(q.search))); }
   const sql = `SELECT * FROM content WHERE ${where.join(' AND ')} ORDER BY updated_at DESC`;
   const items = db.prepare(sql).all(...vals);
   return res.json({ items, total: items.length });
@@ -1237,9 +1247,8 @@ app.get('/api/judicial_acts', cache(60), (req, res) => {
   const where: string[] = ["status='published'"];
   const vals: any[] = [];
   if (q) {
-    const like = `%${q}%`;
-    where.push('(title_ru LIKE ? OR title_tj LIKE ? OR title_en LIKE ? OR doc_number LIKE ? OR case_number LIKE ?)');
-    vals.push(like, like, like, like, like);
+    where.push(containsClause(['title_ru', 'title_tj', 'title_en', 'doc_number', 'case_number']));
+    vals.push(...containsValues(5, q));
   }
   if (category) { where.push('category=?'); vals.push(category); }
   if (docType) { where.push('doc_type=?'); vals.push(docType); }
@@ -1303,9 +1312,8 @@ app.get('/api/shelf-books', cache(60), (req, res) => {
   const where: string[] = ['is_visible=1'];
   const vals: any[] = [];
   if (q) {
-    const like = `%${q}%`;
-    where.push('(title_ru LIKE ? OR title_tj LIKE ? OR title_en LIKE ? OR doc_number LIKE ?)');
-    vals.push(like, like, like, like);
+    where.push(containsClause(['title_ru', 'title_tj', 'title_en', 'doc_number']));
+    vals.push(...containsValues(4, q));
   }
   if (['constitution', 'code', 'law', 'document', 'quote', 'other'].includes(kind)) {
     where.push('kind=?');
@@ -1529,8 +1537,10 @@ app.post('/api/admin/library/import', auth, requirePerm('library.manage'), async
 });
 // Library file storage: data/library/<kind>/ (books, laws, documents, quotes...)
 const libraryDir = path.join(dataDir, 'library');
-fs.mkdirSync(libraryDir, { recursive: true });
-app.use('/library-files', express.static(libraryDir, { setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') }));
+try { fs.mkdirSync(libraryDir, { recursive: true }); } catch { /* virtual FS on Workers */ }
+app.use('/library-files', isWorkerRuntime()
+  ? serveStoredFiles('/library-files', 'library', 3600)
+  : express.static(libraryDir, { setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') }));
 const LIBRARY_UPLOAD_MIME = /^(application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|text\/plain|text\/markdown|image\/(png|jpeg|webp|gif))$/;
 const LIBRARY_UPLOAD_EXT = ['.pdf', '.doc', '.docx', '.txt', '.md', '.png', '.jpg', '.jpeg', '.webp', '.gif'];
 app.post('/api/admin/library/upload', auth, requirePerm('library.manage'), libraryUpload.single('file'), async (req:Auth, res) => {
@@ -1551,10 +1561,10 @@ app.post('/api/admin/library/upload', auth, requirePerm('library.manage'), libra
       return res.status(415).json({ error: 'Unsupported file type' });
     }
     const dir = path.join(libraryDir, kind);
-    fs.mkdirSync(dir, { recursive: true });
+    try { fs.mkdirSync(dir, { recursive: true }); } catch {}
     const stem = (path.basename(origName, ext).replace(/[^a-zA-Z0-9._-]+/g, '_').slice(-80) || 'file');
     const filename = `${Date.now()}-${stem}${ext}`;
-    fs.writeFileSync(path.join(dir, filename), buf);
+    saveStoredFile(`library/${kind}/${filename}`, buf, detected);
     audit(req.user!.id, 'upload', 'library_file', undefined);
     res.status(201).json({ url: `/library-files/${kind}/${filename}`, size: buf.length });
   } catch (e:any) {
@@ -1569,7 +1579,14 @@ app.use('/api/admin/media', multerErrors);
 // manifest; retention keeps the newest 5. Redundancy note: copy backups
 // off-host (see Project_Snapshot recovery procedure).
 const backupDir = path.join(dataDir, 'backups');
-fs.mkdirSync(backupDir, { recursive: true });
+try { fs.mkdirSync(backupDir, { recursive: true }); } catch {}
+// A Durable Object has no VACUUM INTO / ATTACH DATABASE, so the disk-based
+// backup and restore flow stays a PC-only feature; on Cloudflare the platform
+// keeps the data durable and versioned.
+app.use(['/api/admin/backup', '/api/admin/backups', '/api/admin/restore'], (_req, res, next) => {
+  if (isWorkerRuntime()) return res.status(501).json({ error: 'Backup and restore run on the local server only' });
+  next();
+});
 const BACKUP_KEEP = 5;
 const sqlQuote = (p: string) => `'${p.replace(/'/g, "''")}'`;
 const sqlIdent = (n: string) => `"${n.replace(/"/g, '""')}"`;
@@ -1740,8 +1757,10 @@ app.get('/api/region_clusters', cache(60), (_req, res) => res.json(db.prepare('S
 app.get('/api/hearings', cache(60), (req, res) => {
   const court = String(req.query.court || 'all');
   if (court === 'all') return res.json(db.prepare('SELECT * FROM hearings ORDER BY hearing_date DESC LIMIT 50').all());
-  const like = '%' + court + '%';
-  return res.json(db.prepare('SELECT * FROM hearings WHERE court_ru LIKE ? OR court_tj LIKE ? OR court_en LIKE ? ORDER BY hearing_date DESC LIMIT 50').all(like, like, like));
+  return res.json(
+    db.prepare(`SELECT * FROM hearings WHERE ${containsClause(['court_ru', 'court_tj', 'court_en'])} ORDER BY hearing_date DESC LIMIT 50`)
+      .all(...containsValues(3, court))
+  );
 });
 
 // Sample Docs
@@ -2356,7 +2375,17 @@ app.post('/api/admin/slider-3d/reset', auth, requirePerm('settings.manage'), (re
 const isProd = process.env.NODE_ENV === 'production';
 import { pathToFileURL } from 'node:url';
 
-(async () => {
+// Scheduled publishing runs identically on both runtimes: the local server
+// ticks every minute, the Worker gets a Cron Trigger and calls this directly.
+export function runScheduler(): void {
+  const now = new Date().toISOString();
+  db.prepare("UPDATE content SET status='published', updated_at=CURRENT_TIMESTAMP WHERE status='scheduled' AND published_at <= ?").run(now);
+}
+
+// On Workers only /api/* and /uploads/* are served: Cloudflare Pages serves the
+// SPA shell and the static assets, so neither the Vite dev middleware nor SSR
+// belongs in the Worker bundle.
+if (!isWorkerRuntime()) (async () => {
   if (!isProd) {
     const vite = await import('vite').then(m => m.createServer({
       server: { middlewareMode: true },
@@ -2439,11 +2468,11 @@ import { pathToFileURL } from 'node:url';
   }
 
   // Scheduler
-  setInterval(() => {
-    const now = new Date().toISOString();
-    db.prepare("UPDATE content SET status='published', updated_at=CURRENT_TIMESTAMP WHERE status='scheduled' AND published_at <= ?").run(now);
-  }, 60000);
+  setInterval(runScheduler, 60000);
 
   app.listen(Number(process.env.CMS_PORT || 8787), () => console.log('Server is running at http://localhost:8787'));
 })();
+
+// The Worker entry imports the configured Express app from this module.
+export { app };
 

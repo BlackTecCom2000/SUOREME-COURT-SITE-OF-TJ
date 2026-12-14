@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.113.0 - Cloud API on Cloudflare with the CMS database in a Durable Object
+- Released: 2026-12-15 02:51
+- Previous: v2.112.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.112.0 - Real news in the 3D carousel, token-driven cards
 - Released: 2026-12-15
 - Previous: v2.111.1

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../index';
 import { cache } from '../utils/cache';
+import { containsClause, containsValues } from '../utils/sqlContains';
 
 /**
  * Public archive of historical personalities ("heroes").
@@ -43,14 +44,13 @@ router.get('/', cache(60), (req, res) => {
   }
   if (official === '1' || official === 'true') where.push('is_official_hero=1');
   if (q) {
-    where.push(`(
-      name_ru LIKE ? OR name_tj LIKE ? OR name_en LIKE ? OR
-      profession_ru LIKE ? OR profession_tj LIKE ? OR profession_en LIKE ? OR
-      bio_ru LIKE ? OR bio_tj LIKE ? OR bio_en LIKE ? OR
-      achievements_ru LIKE ? OR achievements_tj LIKE ? OR achievements_en LIKE ?
-    )`);
-    const like = `%${q}%`;
-    for (let i = 0; i < 12; i++) vals.push(like);
+    where.push(containsClause([
+      'name_ru', 'name_tj', 'name_en',
+      'profession_ru', 'profession_tj', 'profession_en',
+      'bio_ru', 'bio_tj', 'bio_en',
+      'achievements_ru', 'achievements_tj', 'achievements_en',
+    ]));
+    vals.push(...containsValues(12, q));
   }
 
   const rows = db

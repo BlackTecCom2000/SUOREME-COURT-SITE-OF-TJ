@@ -1,5 +1,8 @@
-// Pages Function: the public bridge between sud-tj.pages.dev and the Express
-// API worker (which reaches this machine through the Cloudflare tunnel).
+// Pages Function: the public bridge between sud-tj.pages.dev and the API worker.
+//
+// Since v2.113.0 the worker hosts the Express app itself (inside a Durable
+// Object with SQLite storage), so requests no longer travel to a laptop through
+// a Cloudflare tunnel: the API stays up when that machine is off.
 //
 // Audit 16 (P1) hardening — the proxy is no longer a transparent relay:
 //   * only the verbs the site and the CMS actually use reach the origin;
@@ -9,7 +12,7 @@
 //     and Authorization / hop-by-hop headers never cross the origin boundary;
 //   * every upstream call has a deadline and failures answer JSON, not HTML;
 //   * public GETs reuse the origin's own Cache-Control via the edge cache.
-const API_ORIGIN = 'https://sud-tj-api.djaborov2000.workers.dev';
+const API_ORIGIN = 'https://sud-tj-api-v2.djaborov2000.workers.dev';
 const UPSTREAM_TIMEOUT_MS = 15000;
 const EDGE_TTL_MAX_S = 60;
 
