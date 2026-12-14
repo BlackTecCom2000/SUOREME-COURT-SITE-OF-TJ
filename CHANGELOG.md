@@ -23,6 +23,43 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.108.0 - Blind toolbar, header fit and footer map
+- Released: 2026-12-14 23:40
+- Previous: v2.107.0
+- Blind mode bar: the 339×62 strip that sat over the bottom of every phone
+  screen is now a 44×44 launcher above `env(safe-area-inset-bottom)`. It
+  opens Read/Stop/Keys/Exit on request (`aria-expanded`/`aria-controls`),
+  closes on Escape, and is collapsed again when blind mode is turned off.
+  No auto-hide: a timer would close it while a screen reader user is
+  reading. At 390px the panel is 350px wide and overflows nothing.
+- Public header 1024–1280: the court-name column is 230px from md, so
+  "[ РЕСПУБЛИКА ТАДЖИКИСТАН ]" stays on one line, and the Search and
+  Explore labels appear from xl instead of md. Both icon-only states carry
+  an `aria-label`. The header is one 82px row at 1024/1180/1280 in ru, tj
+  and en (was 92–134 with the action cluster on a second row).
+- Court header: "Панель суда" moved from the fixed action row into the
+  Explore popover, with `aria-expanded`/`aria-controls` on the trigger.
+  The action cluster is 188px at 1024 (was 669) and the court name finally
+  gets the space. Header stays 78px, one row, no Admin link in the bar.
+- President card: stays 4/12 until 1440 and only becomes 3/12 at
+  `min-[1440px]`. At 1280 the card is 373px and the portrait renders
+  371×315 instead of being cropped by the short landscape window.
+- Footer map: on phones the judicial map is an accordion with a 44px
+  toggle. Footer drops from 1232px (open) to 1063px (closed), so the
+  contact links and the ticker are reachable without scrolling past the
+  map card. From md the body is always visible.
+- Accessibility: law-shelf books take their name from the visible cover
+  text plus a visually hidden action, fixing `label-content-name-mismatch`
+  on both court pages; the invented `aria-label="appeals"`/`"esud"` on the
+  court CTAs are gone. Axe WCAG 2.1 AA: 0 violations on `/`, `/library`,
+  `/heroes`, `/about`, `/courts/dushanbe` at 320 and 1440.
+- Encoding: `CourtSiteNavbar.tsx` had 559 U+FFFD characters in Tajik and
+  Russian menu strings (mangled before this change). All restore to real
+  Cyrillic; a scan of `src` now reports zero replacement characters.
+- QA: `tsc 0`, `check:colors` 98/398/483 debt unchanged, client and server
+  builds green, smoke 200 on all 11 routes, Playwright 320/390/1024/1180/
+  1280/1440: no horizontal overflow, body 17px, no text under 12px.
+
 ## v2.107.0 - Type scale, rhythm and radii
 - Released: 2026-12-14 22:01
 - Previous: v2.106.0

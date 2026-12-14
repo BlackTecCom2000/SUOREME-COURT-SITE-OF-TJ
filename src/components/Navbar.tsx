@@ -386,7 +386,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full h-full object-contain rounded-full drop-shadow-sm"
               />
             </div>
-            <div className="w-[68px] min-[380px]:w-[92px] sm:w-[210px] md:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
+            <div className="w-[68px] min-[380px]:w-[92px] sm:w-[210px] md:w-[230px] xl:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
               {/* The court name is an identity, not a paragraph. Truncating it
                   to "(ВЕРХОВНЫЙ СУД)" with an ellipsis looked like a bug, so it
                   wraps to a second line instead. */}
@@ -447,6 +447,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setA11yOpen((open) => !open)}
               aria-expanded={a11yOpen}
               aria-controls="a11y-popover"
+              aria-label={t('nav.a11yMenu')}
               className={`hidden sm:flex tap-target items-center justify-center gap-1 rounded-xl border px-2 py-1.5 shadow-xs transition-colors ${
                 a11yOpen
                   ? 'border-theme-borderHover bg-theme-surface/60 text-theme-text'
@@ -455,11 +456,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               title={t('nav.a11yMenu')}
             >
               <Eye size={13} aria-hidden="true" />
-              <span className="hidden lg:inline font-mono text-2xs">{t('nav.a11yMenu')}</span>
+              <span className="hidden xl:inline font-mono text-2xs">{t('nav.a11yMenu')}</span>
               <ChevronDown
                 size={11}
                 aria-hidden="true"
-                className={`hidden lg:block transition-transform ${a11yOpen ? 'rotate-180' : ''}`}
+                className={`hidden xl:block transition-transform ${a11yOpen ? 'rotate-180' : ''}`}
               />
             </button>
 
@@ -523,7 +524,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Top Right: Compact Action Buttons & Menu Button */}
-        <div className="pointer-events-auto ml-auto sm:ml-0 flex items-center gap-2 relative">
+        <div className="pointer-events-auto ml-auto sm:ml-0 flex items-center gap-1.5 xl:gap-2 relative">
           
           {/* Citizen actions, in priority order: Search, Appeal, Sign in.
               AI and Admin moved into the navigation popover. */}
@@ -532,10 +533,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenSearch}
               title={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
+              aria-label={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
               className="btn-ghost tap-target hidden md:flex px-2.5 sm:px-3 text-xs font-mono"
             >
               <Search size={14} />
-              <span className="hidden md:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
+              <span className="hidden xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
             </button>
           )}
 
@@ -568,17 +570,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setMenuPopoverOpen(!menuPopoverOpen)}
+              aria-expanded={menuPopoverOpen}
+              aria-controls="public-nav-menu"
+              aria-label={language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}
+              title={language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}
               className={`btn-ghost tap-target px-2.5 sm:px-3 text-xs font-mono flex items-center gap-1.5 ${
                 menuPopoverOpen ? 'border-theme-gold text-theme-goldText' : ''
               }`}
             >
               <Compass size={14} />
-              <span>{language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}</span>
+              <span className="hidden xl:inline">{language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}</span>
             </button>
 
             {/* Desktop Popover Mega-Menu Dropdown */}
             {menuPopoverOpen && (
-              <div className="absolute right-0 top-12 w-[760px] content-card animate-in fade-in zoom-in-95 duration-150 z-50">
+              <div id="public-nav-menu" className="absolute right-0 top-12 w-[760px] content-card animate-in fade-in zoom-in-95 duration-150 z-50">
                 <div className="grid grid-cols-12 gap-5">
                   
                   {/* Column 1 (5 cols): Official Supreme Court Institutional Structure (8 Items) */}

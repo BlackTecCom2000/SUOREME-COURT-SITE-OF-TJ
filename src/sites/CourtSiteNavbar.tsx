@@ -42,41 +42,41 @@ const { isDark, revealToggle } = useThemeReveal();
       ? [{
           id: 'court-leadership',
           icon: Users,
-          titleTj: '��?������� ���', titleRu: '����������� ����', titleEn: 'Court leadership',
-          descTj: '����, �������� �� ����?�', descRu: '������������ � �����', descEn: 'Chair and judges',
+          titleTj: 'Роҳбарияти суд', titleRu: 'Руководство суда', titleEn: 'Court leadership',
+          descTj: 'Раис, муовинон ва судяҳо', descRu: 'Председатель и судьи', descEn: 'Chair and judges',
         }]
       : []),
     ...(config.receptionSchedule.length > 0
       ? [{
           id: 'court-reception',
           icon: Clock,
-          titleTj: '?������ ?����', titleRu: '������ �����', titleEn: 'Reception schedule',
-          descTj: '�?�?� �� ��?�� ?����', descRu: '��� � ����� �����', descEn: 'Reception days and hours',
+          titleTj: 'Ҷадвали қабул', titleRu: 'График приёма', titleEn: 'Reception schedule',
+          descTj: 'Рӯзҳо ва соатҳои қабул', descRu: 'Дни и часы приёма', descEn: 'Reception days and hours',
         }]
       : []),
     {
       id: 'court-hearings',
       icon: Calendar,
-      titleTj: '�?����� ��������?�', titleRu: '������ ���', titleEn: 'Hearing lists',
-      descTj: '��?���?�� ���������', descRu: '����������� ���������', descEn: 'Scheduled hearings',
+      titleTj: 'Рӯйхати мурофиаҳо', titleRu: 'График заседаний', titleEn: 'Hearing lists',
+      descTj: 'Маҷлисҳои таъиншуда', descRu: 'Назначенные заседания', descEn: 'Scheduled hearings',
     },
     {
       id: 'court-press',
       icon: Newspaper,
-      titleTj: '������� �������', titleRu: '�����-�����', titleEn: 'Press center',
-      descTj: '�����?� �� �����?�', descRu: '������� � ����������', descEn: 'News and notices',
+      titleTj: 'Маркази матбуот', titleRu: 'Пресс-центр', titleEn: 'Press center',
+      descTj: 'Хабарҳо ва эълонҳо', descRu: 'Новости и объявления', descEn: 'News and notices',
     },
     {
       id: 'court-legislation',
       icon: Scale,
-      titleTj: '?���������?', titleRu: '����������������', titleEn: 'Legislation',
-      descTj: '������?� �� ?����?�', descRu: '������� � ������', descEn: 'Codes and laws',
+      titleTj: 'Қонунгузорӣ', titleRu: 'Законодательство', titleEn: 'Legislation',
+      descTj: 'Кодексҳо ва қонунҳо', descRu: 'Кодексы и законы', descEn: 'Codes and laws',
     },
     {
       id: 'court-contacts',
       icon: Phone,
-      titleTj: '�����', titleRu: '��������', titleEn: 'Contacts',
-      descTj: '����?� �� �������?�', descRu: '����� � ��������', descEn: 'Address and phones',
+      titleTj: 'Тамос', titleRu: 'Контакты', titleEn: 'Contacts',
+      descTj: 'Суроға ва телефонҳо', descRu: 'Адрес и телефоны', descEn: 'Address and phones',
     },
   ];
 
@@ -108,7 +108,7 @@ const { isDark, revealToggle } = useThemeReveal();
                 {pickTri(config.shortName, language)}
               </div>
               <div className="font-mono text-2xs text-theme-textMuted leading-none mt-0.5 truncate">
-                {language === 'en' ? 'COURTS OF THE REPUBLIC OF TAJIKISTAN' : language === 'tj' ? '���?�� ?��?���� ��?�������' : '���� ���������� �����������'}
+                {language === 'en' ? 'COURTS OF THE REPUBLIC OF TAJIKISTAN' : language === 'tj' ? 'СУДҲОИ ҶУМҲУРИИ ТОҶИКИСТОН' : 'СУДЫ РЕСПУБЛИКИ ТАДЖИКИСТАН'}
               </div>
             </div>
           </div>
@@ -168,45 +168,34 @@ const { isDark, revealToggle } = useThemeReveal();
           <button
             type="button"
             onClick={onOpenSearch}
-            title={language === 'tj' ? '?����??' : language === 'en' ? 'Search' : '�����'}
+            title={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
+            aria-label={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
             className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-goldText transition-colors flex items-center gap-1.5 text-xs font-mono"
           >
             <Search size={14} />
-            <span className="hidden md:inline">{language === 'tj' ? '?����??' : language === 'en' ? 'Search' : '�����'}</span>
+            <span className="hidden xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenAiAssistant}
-            title={language === 'tj' ? '����� ?�?�??' : language === 'en' ? 'AI Legal Assistant' : '����������� AI-��������'}
+            title={language === 'tj' ? 'Ёвари ҳуқуқии AI' : language === 'en' ? 'AI Legal Assistant' : 'Юридический AI-помощник'}
+            aria-label={language === 'tj' ? 'Ёвари ҳуқуқии AI' : language === 'en' ? 'AI Legal Assistant' : 'Юридический AI-помощник'}
             className="tap-target p-2 sm:px-3 sm:py-2 rounded-2xl bg-theme-gold/15 backdrop-blur-xl border border-theme-gold/40 text-theme-goldText hover:bg-theme-gold/25 transition-colors flex items-center gap-1.5 text-xs font-mono font-bold shadow-md"
           >
             <Sparkles size={14} />
-            <span className="hidden sm:inline">{language === 'tj' ? '����' : language === 'en' ? 'AI Assistant' : 'AI-��������'}</span>
+            <span className="hidden xl:inline">{language === 'tj' ? 'Ёвари AI' : language === 'en' ? 'AI Assistant' : 'AI-помощник'}</span>
           </button>
-
-          <div className="relative group hidden sm:block">
-            <a
-              href={'/courts/' + config.id + '/admin'}
-              className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-goldText transition-colors flex items-center gap-1.5 text-xs font-mono"
-            >
-              <Settings size={14} />
-              <span className="hidden lg:inline">{language === 'tj' ? '�����' : language === 'en' ? 'Admin' : '�����'}</span>
-            </a>
-            <div className="absolute top-full right-0 mt-2 pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 z-50">
-              <div className="bg-gray-900 border border-gray-700 text-white text-2xs font-mono py-1 px-2 rounded-lg shadow-lg whitespace-nowrap">
-                {language === 'tj' ? '�������� ���' : language === 'en' ? 'Court admin' : '������� ����'}
-              </div>
-            </div>
-          </div>
 
           <button
             type="button"
             onClick={onOpenEsud}
-            className="btn-primary text-xs h-9 px-3 sm:px-4 hidden sm:inline-flex"
+            title={language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
+            aria-label={language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
+            className="btn-primary text-xs h-9 px-3 sm:px-4 hidden sm:inline-flex items-center gap-1.5"
           >
             <Lock size={12} />
-            <span>{language === 'tj' ? '��������?' : language === 'en' ? 'Sign In' : '�����'}</span>
+            <span className="hidden xl:inline">{language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}</span>
           </button>
 
           {/* Navigation mega-menu */}
@@ -214,14 +203,18 @@ const { isDark, revealToggle } = useThemeReveal();
             <button
               type="button"
               onClick={() => setMenuPopoverOpen(!menuPopoverOpen)}
+              aria-expanded={menuPopoverOpen}
+              aria-controls="court-nav-menu"
+              aria-label={language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}
+              title={language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}
               className={'tap-target p-2.5 surface surface-chip transition-colors flex items-center gap-1.5 text-xs font-mono ' + (menuPopoverOpen ? 'border-theme-gold text-theme-gold' : 'border-theme-border text-theme-text hover:border-theme-gold')}
             >
               <Compass size={16} />
-              <span className="hidden md:inline">{language === 'tj' ? '�������?�' : language === 'en' ? 'Explore' : '���������'}</span>
+              <span className="hidden xl:inline">{language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}</span>
             </button>
 
             {menuPopoverOpen && (
-              <div className="absolute right-0 top-12 w-[92vw] sm:w-[640px] content-card z-50">
+              <div id="court-nav-menu" className="absolute right-0 top-12 w-[92vw] sm:w-[640px] content-card z-50">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
                   <div className="sm:col-span-7 sm:border-r sm:border-theme-border/60 sm:pr-4">
                     <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-theme-goldText font-bold uppercase tracking-wider">
@@ -270,7 +263,7 @@ const { isDark, revealToggle } = useThemeReveal();
                         >
                           <Building2 size={13} className="text-theme-textSec group-hover:text-emerald-400 shrink-0" />
                           <span className="text-xs font-medium text-theme-text">
-                            {language === 'en' ? 'Main portal' : language === 'tj' ? '������� ����?' : '������� ������'}
+                            {language === 'en' ? 'Main portal' : language === 'tj' ? 'Портали асосӣ' : 'Главный портал'}
                           </span>
                         </Link>
                       </li>
@@ -285,7 +278,7 @@ const { isDark, revealToggle } = useThemeReveal();
                           >
                             <ExternalLink size={13} className="text-theme-textSec group-hover:text-emerald-400 shrink-0" />
                             <span className="text-xs font-medium text-theme-text">
-                              {language === 'en' ? 'Old website' : language === 'tj' ? '������� �??��' : '������ ����'}
+                              {language === 'en' ? 'Old website' : language === 'tj' ? 'Сайти кӯҳна' : 'Старый сайт'}
                             </span>
                           </a>
                         </li>
@@ -298,9 +291,24 @@ const { isDark, revealToggle } = useThemeReveal();
                         >
                           <Send size={13} className="text-theme-textSec group-hover:text-emerald-400 shrink-0" />
                           <span className="text-xs font-medium text-theme-text">
-                            {language === 'en' ? 'Online reception' : language === 'tj' ? '��������-?������?' : '��������-�������'}
+                            {language === 'en' ? 'Online reception' : language === 'tj' ? 'Қабулгоҳи электронӣ' : 'Интернет-приёмная'}
                           </span>
                         </button>
+                      </li>
+                      {/* Admin used to sit in the fixed action row, where it
+                          squeezed the court name at 1024. It belongs with the
+                          secondary links: court staff know where to find it. */}
+                      <li>
+                        <a
+                          href={'/courts/' + config.id + '/admin'}
+                          onClick={() => setMenuPopoverOpen(false)}
+                          className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-theme-bg/80 border border-transparent hover:border-theme-borderHover transition group flex items-center gap-2"
+                        >
+                          <Settings size={13} className="text-theme-textSec group-hover:text-theme-goldText shrink-0" />
+                          <span className="text-xs font-medium text-theme-text">
+                            {language === 'en' ? 'Court admin' : language === 'tj' ? 'Панели суд' : 'Панель суда'}
+                          </span>
+                        </a>
                       </li>
                       {config.contacts.email && (
                         <li>

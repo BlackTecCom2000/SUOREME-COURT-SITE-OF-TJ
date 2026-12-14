@@ -1,5 +1,5 @@
 ﻿import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Keyboard, Square, Volume2, X } from "lucide-react";
+import { ChevronDown, Keyboard, Square, Volume2, X } from "lucide-react";
 import { useA11y } from "../context/A11yContext";
 import { useLanguage } from "../context/LanguageContext";
 import { speakText, speechSupported, stopSpeech } from "../lib/speech";
@@ -21,6 +21,10 @@ export const BlindModeBar: React.FC = () => {
   const { isBlindMode, toggleBlindMode, announce } = useA11y();
   const { language } = useLanguage();
   const [helpOpen, setHelpOpen] = useState(false);
+  // The toolbar used to be a 339px strip pinned over the bottom of every
+  // phone screen. It now starts as one 44px button above the safe area and
+  // opens on request, so it no longer covers the menu or the first card.
+  const [open, setOpen] = useState(false);
   const helpButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -48,6 +52,8 @@ export const BlindModeBar: React.FC = () => {
           stopped: "Хондан қатъ шуд.",
           unsupported: "Синтези нутқ дар ин браузер дастгирӣ намешавад.",
           chapter: "Боб",
+          showBar: "Кушодани панели барои нобиноён",
+          hideBar: "Ҷамъ кардани панел",
         }
       : language === "en"
         ? {
@@ -71,6 +77,8 @@ export const BlindModeBar: React.FC = () => {
             stopped: "Reading stopped.",
             unsupported: "Speech synthesis is not supported in this browser.",
             chapter: "Section",
+            showBar: "Open blind mode toolbar",
+            hideBar: "Collapse toolbar",
           }
         : {
             region: "Режим для незрячих",
@@ -93,6 +101,8 @@ export const BlindModeBar: React.FC = () => {
             stopped: "Чтение остановлено.",
             unsupported: "Синтез речи не поддерживается этим браузером.",
             chapter: "Раздел",
+            showBar: "Открыть панель для незрячих",
+            hideBar: "Свернуть панель",
           };
 
   const readPage = useCallback(() => {
@@ -122,6 +132,21 @@ export const BlindModeBar: React.FC = () => {
     setHelpOpen(false);
     window.setTimeout(() => helpButtonRef.current?.focus(), 0);
   }, []);
+
+  // Turning blind mode off must also forget the expanded toolbar, otherwise
+  // the next visitor in this tab would land on an open panel.
+  useEffect(() => {
+    if (!isBlindMode) setOpen(false);
+  }, [isBlindMode]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !helpOpen) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [helpOpen, open]);
 
   useEffect(() => {
     if (!helpOpen) return;
@@ -205,47 +230,70 @@ export const BlindModeBar: React.FC = () => {
   return (
     <>
       <div
-        role="region"
-        aria-label={copy.region}
-        className="blind-bar fixed bottom-3 left-3 z-[75] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-theme-gold/60 bg-theme-bg/95 p-2 shadow-2xl backdrop-blur-md"
+        className="blind-bar fixed left-3 z-[75] flex flex-col items-start gap-2"
+        style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
       >
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={readPage}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
-          >
-            <Volume2 size={15} aria-hidden="true" />
-            {copy.read}
-          </button>
-          <button
-            type="button"
-            onClick={stop}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
-          >
-            <Square size={14} aria-hidden="true" />
-            {copy.stop}
-          </button>
-          <button
-            ref={helpButtonRef}
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            aria-haspopup="dialog"
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
-          >
-            <Keyboard size={15} aria-hidden="true" />
-            {copy.keys}
-          </button>
-          <button
-            type="button"
-            onClick={toggleBlindMode}
-            aria-label={copy.exit}
-            title={copy.exit}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-theme-border text-theme-textSec transition-colors hover:border-red-400 hover:text-red-400 focus-visible:outline-none"
-          >
-            <X size={16} aria-hidden="true" />
-          </button>
+        <div
+          id="blind-bar-panel"
+          role="region"
+          aria-label={copy.region}
+          hidden={!open}
+          className="max-w-[calc(100vw-1.5rem)] rounded-2xl border border-theme-gold/60 bg-theme-bg p-2 shadow-2xl"
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={readPage}
+              className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
+            >
+              <Volume2 size={15} aria-hidden="true" />
+              {copy.read}
+            </button>
+            <button
+              type="button"
+              onClick={stop}
+              className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
+            >
+              <Square size={14} aria-hidden="true" />
+              {copy.stop}
+            </button>
+            <button
+              ref={helpButtonRef}
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              aria-haspopup="dialog"
+              className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
+            >
+              <Keyboard size={15} aria-hidden="true" />
+              {copy.keys}
+            </button>
+            <button
+              type="button"
+              onClick={toggleBlindMode}
+              aria-label={copy.exit}
+              title={copy.exit}
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-theme-border text-theme-textSec transition-colors hover:border-red-400 hover:text-red-400 focus-visible:outline-none"
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="blind-bar-panel"
+          aria-label={open ? copy.hideBar : copy.showBar}
+          title={open ? copy.hideBar : copy.showBar}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-theme-gold/60 bg-theme-bg text-theme-goldText shadow-2xl transition-colors hover:border-theme-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+        >
+          {open ? (
+            <ChevronDown size={18} aria-hidden="true" />
+          ) : (
+            <Volume2 size={18} aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       {helpOpen && (

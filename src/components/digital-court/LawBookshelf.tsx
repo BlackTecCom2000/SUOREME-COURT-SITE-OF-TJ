@@ -557,10 +557,14 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
                       </span>
                     </span>
                     <span className="leglib-pages" aria-hidden="true" />
+                    {/* The name must come from the visible cover text: an
+                        aria-label built from the full title failed axe
+                        label-content-name-mismatch where the cover shows a
+                        shorter title. The action is added, not substituted. */}
+                    <span className="sr-only"> — {t('leglib.openDoc')}</span>
                   </span>
                 );
                 const cls = 'leglib-book group' + (isSel ? ' open' : '');
-                const label = title + ' — ' + t('leglib.openDoc');
                 const kindLabel = pickTri(DOC_KIND_LABEL[(b.kind || 'other') as DocKind], language);
                 const bookNode = b.url ? (
                   <a
@@ -578,7 +582,6 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
                       }
                     }}
                     className={cls}
-                    aria-label={label}
                     aria-expanded={isSel}
                   >
                     {inner}
@@ -595,7 +598,6 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
                       }
                     }}
                     className={cls}
-                    aria-label={label}
                     aria-expanded={isSel}
                   >
                     {inner}

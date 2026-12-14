@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, MapPin, Phone, Mail, FileText, ChevronLeft, ChevronRight, ArrowUp, Map } from 'lucide-react';
+import { ExternalLink, MapPin, Phone, Mail, FileText, ChevronDown, ChevronLeft, ChevronRight, ArrowUp, Map } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { APP_VERSION, APP_VERSION_LABEL } from '../version';
 import { useNavigate } from 'react-router-dom';
@@ -54,6 +54,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
   const [showTop, setShowTop] = useState(false);
   const [tickerDir, setTickerDir] = useState<'normal' | 'reverse' | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  // The map is the tallest block in the footer stack. On phones it starts
+  // collapsed, so the contact links and the ticker are reachable without
+  // scrolling past a 212px map card. From md the body is always visible.
+  const [mapOpen, setMapOpen] = useState(false);
   const [marquee, setMarquee] = useState({ speed: 36, direction: 'left' as 'left'|'right', autoplay: true, pause_on_hover: true, pause_on_focus: true, logo_size: 84, gap: 12 });
   const [usefulSites, setUsefulSites] = useState<typeof USEFUL_LINKS>(USEFUL_LINKS);
 
@@ -93,6 +97,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
     { label: language === 'en' ? 'FAQ' : language === 'tj' ? 'Саволҳо' : 'Вопросы', to: '/faq' },
     { label: language === 'en' ? 'Sitemap' : language === 'tj' ? 'Харитаи сомона' : 'Карта сайта', to: '/sitemap' },
   ];
+
+  const mapToggleLabel = mapOpen
+    ? language === 'en' ? 'Hide' : language === 'tj' ? 'Пинҳон кардан' : 'Скрыть'
+    : language === 'en' ? 'Show' : language === 'tj' ? 'Нишон додан' : 'Показать';
+  const mapToggleAria = mapOpen
+    ? language === 'en' ? 'Hide map' : language === 'tj' ? 'Харитаро пинҳон кардан' : 'Скрыть карту'
+    : language === 'en' ? 'Show map' : language === 'tj' ? 'Харитаро нишон додан' : 'Показать карту';
 
   return (
     <>
@@ -197,34 +208,53 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               {/* 3 — Interactive Tajikistan map — Liquid Glass map interface.
                   v2.22.0: stronger silhouette + visible markers (was pale). */}
               <section aria-label="Карта" className="surface surface-card p-2.5 flex flex-col">
-                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-1 font-mono flex items-center gap-2 font-bold">
-                  <Map size={12} /> {language === 'en' ? 'Judicial Map' : language === 'tj' ? 'Харита' : 'Карта'}
-                </div>
-                {/* v2.25.1: denser map well — was too transparent with a weak frame.
-                    Solid glass surface + visible border so the map reads as a card. */}
-                <div className="relative h-[112px] rounded-lg overflow-hidden border-2 border-theme-borderHover bg-theme-surface backdrop-blur-xl shadow-inner flex items-center justify-center p-1.5">
-                  {/* Real Tajikistan: GADM ADM1 polygons, simplified locally.
-                      Dushanbe + RRP are separate shapes selecting one cluster. */}
-                  <TajikistanMap
-                    selected={selectedRegion}
-                    onSelect={(id) => setSelectedRegion(selectedRegion === id ? null : id)}
-                    clusters={REGIONAL_CLUSTERS.map((rc) => ({ id: rc.id, label: rc.shortNameRu, count: rc.courts.length }))}
-                    language={language}
-                  />
-                  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-2xs font-mono text-theme-textMuted">
-                    <span>{language === 'en' ? 'Select region' : language === 'tj' ? 'Минтақаро интихоб кунед' : 'Выберите регион'}</span>
-                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-theme-gold animate-pulse" /> LIVE</span>
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <div className="text-2xs uppercase tracking-widest text-theme-goldText font-mono flex items-center gap-2 font-bold">
+                    <Map size={12} /> {language === 'en' ? 'Judicial Map' : language === 'tj' ? 'Харита' : 'Карта'}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setMapOpen((value) => !value)}
+                    aria-expanded={mapOpen}
+                    aria-controls="footer-map-body"
+                    aria-label={mapToggleAria}
+                    className="tap-target md:hidden -my-2 -mr-1 flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-lg px-2 font-mono text-2xs uppercase tracking-wider text-theme-textSec transition-colors hover:text-theme-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+                  >
+                    <span>{mapToggleLabel}</span>
+                    <ChevronDown
+                      size={14}
+                      aria-hidden="true"
+                      className={`transition-transform ${mapOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
                 </div>
-                <div className="mt-1 text-right font-mono text-2xs text-theme-textSec">
-                  {language === 'en' ? 'Boundaries: GADM' : language === 'tj' ? 'Сарҳадҳо: GADM' : 'Границы: GADM'}
+                <div id="footer-map-body" className={mapOpen ? '' : 'hidden md:block'}>
+                  {/* v2.25.1: denser map well — was too transparent with a weak frame.
+                      Solid glass surface + visible border so the map reads as a card. */}
+                  <div className="relative h-[112px] rounded-lg overflow-hidden border-2 border-theme-borderHover bg-theme-surface backdrop-blur-xl shadow-inner flex items-center justify-center p-1.5">
+                    {/* Real Tajikistan: GADM ADM1 polygons, simplified locally.
+                        Dushanbe + RRP are separate shapes selecting one cluster. */}
+                    <TajikistanMap
+                      selected={selectedRegion}
+                      onSelect={(id) => setSelectedRegion(selectedRegion === id ? null : id)}
+                      clusters={REGIONAL_CLUSTERS.map((rc) => ({ id: rc.id, label: rc.shortNameRu, count: rc.courts.length }))}
+                      language={language}
+                    />
+                    <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-2xs font-mono text-theme-textMuted">
+                      <span>{language === 'en' ? 'Select region' : language === 'tj' ? 'Минтақаро интихоб кунед' : 'Выберите регион'}</span>
+                      <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-theme-gold animate-pulse" /> LIVE</span>
+                    </div>
+                  </div>
+                  <div className="mt-1 text-right font-mono text-2xs text-theme-textSec">
+                    {language === 'en' ? 'Boundaries: GADM' : language === 'tj' ? 'Сарҳадҳо: GADM' : 'Границы: GADM'}
+                  </div>
+                  {/* Accessible alternative list for keyboard/screen reader */}
+                  <nav aria-label="Regions" className="mt-2 flex flex-wrap gap-1.5">
+                    {REGIONAL_CLUSTERS.map((rc) => (
+                      <button key={`foot-map-${rc.id}`} type="button" onClick={() => setSelectedRegion(rc.id)} className={`tap-target press-tactile px-2.5 py-1 rounded-full text-2xs font-mono border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold text-black font-semibold border-theme-gold' : 'border-theme-border text-theme-textSec hover:text-theme-text hover:border-theme-gold/40 hover:bg-theme-bg/60'}`}>{rc.shortNameRu}</button>
+                    ))}
+                  </nav>
                 </div>
-                {/* Accessible alternative list for keyboard/screen reader */}
-                <nav aria-label="Regions" className="mt-2 flex flex-wrap gap-1.5">
-                  {REGIONAL_CLUSTERS.map((rc) => (
-                    <button key={`foot-map-${rc.id}`} type="button" onClick={() => setSelectedRegion(rc.id)} className={`tap-target press-tactile px-2.5 py-1 rounded-full text-2xs font-mono border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold text-black font-semibold border-theme-gold' : 'border-theme-border text-theme-textSec hover:text-theme-text hover:border-theme-gold/40 hover:bg-theme-bg/60'}`}>{rc.shortNameRu}</button>
-                  ))}
-                </nav>
               </section>
 
               {/* 4 — ТАМОС — GlassContactPanel, real contacts */}

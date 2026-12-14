@@ -155,7 +155,6 @@ export const CourtSitePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleOpenSectionModal('appeals')}
-                aria-label="appeals"
                 className="btn-primary shadow-lg shadow-theme-gold/20"
               >
                 <Send size={15} />
@@ -167,7 +166,6 @@ export const CourtSitePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleOpenSectionModal('esud')}
-                aria-label="esud"
                 className="btn-secondary"
               >
                 <ShieldCheck size={15} className="text-theme-gold" />
