@@ -140,7 +140,7 @@ export const AdminLogin: React.FC = () => {
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                   aria-pressed={showPassword}
-                  className="text-theme-textMuted hover:text-theme-text transition-colors"
+                  className="w-11 h-11 flex items-center justify-center rounded-lg text-theme-textMuted hover:text-theme-text transition-colors"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>

@@ -41,7 +41,7 @@ export const AdminInput = forwardRef<HTMLInputElement, AdminInputProps>(
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3.5 flex items-center justify-center text-theme-textMuted">
+            <div className="absolute right-0 h-11 w-11 flex items-center justify-center text-theme-textMuted">
               {rightIcon}
             </div>
           )}

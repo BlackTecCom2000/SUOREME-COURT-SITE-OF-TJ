@@ -120,6 +120,11 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   outrank it.
 - **One source of colour.** No hex literals in components and no Tailwind
   arbitrary colour values (`text-[#...]`, `bg-purple-500/15`). Read a token.
+  Theme roles are re-exported with `color-mix(... calc(<alpha-value> * 100%),
+  transparent)`, so `bg-theme-gold/15` and `border-theme-border/30` scale the
+  role's own alpha instead of vanishing. Never go back to plain `var()` colours
+  in `tailwind.config.js`: Tailwind 3.4 silently drops every opacity modifier
+  on those.
   Review enforces it mechanically: `node scripts/check-colors.mjs` compares the
   arbitrary / palette / hex counts with `.color-baseline.json` and fails if the
   debt grows. Convert a component, run `--update`, and the ceiling ratchets

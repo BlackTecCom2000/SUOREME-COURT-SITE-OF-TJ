@@ -3,6 +3,16 @@
 // Design tokens live in src/styles/tokens.css. This config only re-exposes them
 // to Tailwind so `font-display`, `text-2xs`, `ink-700`, `gold-500` etc. resolve to
 // the same custom properties the CSS uses — there is no second palette here.
+// Theme roles are authored once in CSS (`--bg-primary`, `--accent-gold`, …),
+// including a few with an intrinsic alpha (cards at 88%, borders at 12%).
+// Re-exposing them as plain `var()` values made every opacity modifier
+// silently disappear: `bg-theme-gold/15` and `border-theme-border/30` generated
+// no rule at all. `color-mix` against transparent scales the authored alpha
+// instead of replacing it, so both the bare role and a modified one stay
+// meaningful and there is still exactly one source of colour.
+const role = (token) =>
+  `color-mix(in srgb, var(${token}) calc(<alpha-value> * 100%), transparent)`;
+
 export default {
   content: [
     "./index.html",
@@ -72,19 +82,19 @@ export default {
       colors: {
         // Theme roles -> semantic CSS variables (set per light/dark/a11y theme)
         theme: {
-          bg: 'var(--bg-primary)',
-          bgSec: 'var(--bg-secondary)',
-          surface: 'var(--surface-card)',
-          surfaceHover: 'var(--surface-card-hover)',
-          text: 'var(--text-primary)',
-          textSec: 'var(--text-secondary)',
-          textMuted: 'var(--text-muted)',
-          border: 'var(--border-primary)',
-          borderHover: 'var(--border-hover)',
-          gold: 'var(--accent-gold)',
-          goldDark: 'var(--accent-gold-dark)',
-          goldText: 'var(--accent-gold-text)',
-          digital: 'var(--accent-digital)',
+          bg: role('--bg-primary'),
+          bgSec: role('--bg-secondary'),
+          surface: role('--surface-card'),
+          surfaceHover: role('--surface-card-hover'),
+          text: role('--text-primary'),
+          textSec: role('--text-secondary'),
+          textMuted: role('--text-muted'),
+          border: role('--border-primary'),
+          borderHover: role('--border-hover'),
+          gold: role('--accent-gold'),
+          goldDark: role('--accent-gold-dark'),
+          goldText: role('--accent-gold-text'),
+          digital: role('--accent-digital'),
         },
         // Four status meanings, one palette (v2.102.0). The values are the
         // rgb triplets in src/styles/tokens.css / index.css; `<alpha-value>`

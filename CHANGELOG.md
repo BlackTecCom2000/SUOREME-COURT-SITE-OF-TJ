@@ -23,6 +23,36 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.104.0 - Theme alpha modifiers
+- Released: 2026-12-14 17:58
+- Previous: v2.103.0
+- Root cause: theme roles were exported to Tailwind as plain `var(--x)`.
+  Tailwind 3.4 cannot attach an alpha channel to a bare `var()`, so it dropped
+  every modified rule at build time. 66 unique classes / 646 occurrences —
+  `bg-theme-gold/15`, `border-theme-gold/40`, `bg-theme-bg/80`,
+  `border-theme-border/30` and the rest — generated no CSS at all and fell back
+  to transparent or currentColor. Borders and selected states were the visible
+  symptom: a gold border class with no rule still drew a border, in the text
+  colour.
+- Fix: `tailwind.config.js` re-exports each role through
+  `color-mix(in srgb, var(--role) calc(<alpha-value> * 100%), transparent)`.
+  Mixing against transparent scales the role's own alpha instead of replacing
+  it, which matters because cards are authored at 88% and borders at 12%: a
+  plain rgb triplet would have made every border fully opaque. The bare class
+  and the modified one both stay meaningful, and there is still one source.
+- Verified in the built stylesheet: `bg-theme-gold/15{background-color:
+  color-mix(in srgb,var(--accent-gold) 15%,transparent)}`,
+  `border-theme-border/30`, `bg-theme-bg/80`, `hover:border-theme-digital`
+  all emitted. Public pages measured visually unchanged where the class had
+  been next to a `.surface` (the material already carried the fill), and
+  selected/hover states now actually tint.
+- Login: the show-password control was a 16x16 icon and failed axe
+  `target-size` on `/admin`. It is a 44x44 hit area inside the field's existing
+  44px right padding (same icon position, no layout shift).
+- QA: `tsc 0`, client and server builds, `check:colors` OK (109 / 462 / 494),
+  smoke 200 on 11 routes, axe 0 on `/` 1366 and 390 in both themes, `/faq`
+  light, `/admin` login dark; overflow 0 at 320, 390, 1366.
+
 ## v2.103.0 - Region identity and quieter hover
 - Released: 2026-12-14 12:46
 - Previous: v2.102.0
