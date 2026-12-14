@@ -79,6 +79,19 @@ Default admin: `admin@sud.tj` / value of `CMS_SEED_ADMIN_PASSWORD` at first boot
 
 ## Deployment Notes
 
+- **Production is Cloudflare Pages project `sud-tj`** → `https://sud-tj.pages.dev`,
+  production branch `main` (the mirror of `release-2.0`). The last deployment
+  tracks the commit that is on `main`.
+- **The API is not static.** `functions/api/[[path]].js` proxies `/api/*` from
+  the Pages edge to the Express worker `sud-tj-api.djaborov2000.workers.dev`,
+  which reaches the origin through the Cloudflare tunnel;
+  `functions/uploads/[[path]].js` does the same for uploads. Only the verbs and
+  top-level API segments listed in that file are proxied — a new endpoint must
+  be added to `ALLOWED_SEGMENTS` there too.
+- **There is exactly one deployment pipeline.** The GitHub Actions workflow
+  `deploy.yml` (GitHub Pages) was removed in v2.111.1: it failed before its
+  first step on every push and GitHub Pages kept serving a copy frozen in
+  August 2026. Do not add a second Pages pipeline.
 - Full-stack app: needs Node.js runtime + persistent `data/` (SQLite, uploads, library). Static hosts alone are insufficient.
 - Behind TLS: set `CMS_COOKIE_SECURE=1` and, after verification, `CMS_HSTS=1`.
 - Production serves `dist/client` + API from one Express process (`pnpm start`).

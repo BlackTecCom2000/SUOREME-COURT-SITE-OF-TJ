@@ -23,6 +23,24 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.111.1 - Remove the dead GitHub Pages pipeline
+- Released: 2026-12-15
+- Previous: v2.111.0
+- **The repository carried two deployment pipelines and only one of them ever
+  ran.** `.github/workflows/deploy.yml` published `dist/client` to GitHub Pages
+  on every push to `main`, but all of the last 20 runs finished `failure`: the
+  `build` job stopped before its first step and produced no logs, so the
+  github.io copy stayed frozen at its 2026-08-22 build. Production is the
+  Cloudflare Pages project `sud-tj` (`https://sud-tj.pages.dev`), which
+  deployed v2.111.0 successfully on 2026-12-14 19:44 UTC from commit `7e3a4b3`.
+- The redundant workflow (and its empty directory) is deleted. README
+  "Deployment Notes" now names the Pages project, its production branch, and
+  the `functions/api` + `functions/uploads` proxy contract, so a second Pages
+  pipeline is not introduced again by accident.
+- Verified: production answers 200 on `/`, and the API bridge returns 76
+  courts, 15 shelf books and 28 publications; the local API returns the same
+  76 and 15.
+
 ## v2.111.0 - Fill the court registry and the e-library, expose all publication types
 - Released: 2026-12-15
 - Previous: v2.110.2
