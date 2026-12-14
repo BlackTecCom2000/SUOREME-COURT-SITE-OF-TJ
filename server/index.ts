@@ -535,6 +535,38 @@ import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
 
 const uploadDir = path.join(dataDir, 'uploads'); fs.mkdirSync(uploadDir, { recursive: true });
+// Imported photographs live in month folders (data/uploads/2026-11/…), but the
+// media table used to store only the basename. The admin Media Library and the
+// public cover fields build `/uploads/<filename>`, so a bare basename 404s for
+// every imported file while the site gallery (which stores the full path) keeps
+// working. Normalize once at boot: store the path relative to uploads/ for rows
+// whose file lives in a subfolder. Idempotent — rows with a folder or a file at
+// the uploads root are left untouched.
+const normalizeMediaPaths = () => {
+  try {
+    const rows = db.prepare('SELECT id, filename FROM media').all() as Array<{ id: number; filename: string }>;
+    const dirs = fs.readdirSync(uploadDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+    if (!dirs.length) return;
+    const update = db.prepare('UPDATE media SET filename=? WHERE id=?');
+    let moved = 0;
+    for (const row of rows) {
+      const name = String(row.filename || '');
+      if (!name || name.includes('/') || name.includes('\\')) continue;
+      if (fs.existsSync(path.join(uploadDir, name))) continue;
+      for (const dir of dirs) {
+        if (fs.existsSync(path.join(uploadDir, dir, name))) {
+          update.run(`${dir}/${name}`, row.id);
+          moved++;
+          break;
+        }
+      }
+    }
+    if (moved) console.log(`[media] normalized ${moved} file path(s) into their upload folders`);
+  } catch (e) {
+    console.warn('[media] path normalization skipped:', (e as Error).message);
+  }
+};
+normalizeMediaPaths();
 const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },
 });
@@ -826,7 +858,7 @@ app.post('/api/admin/media', auth, requirePerm('media.manage'), upload.single('f
     if (!res.headersSent) res.status(400).json({ error: 'Upload failed' });
   }
 });
-app.get('/api/admin/media', auth, (req:Auth, res) => { if (denyScoped(req,res)) return; res.json(db.prepare('SELECT * FROM media ORDER BY created_at DESC').all()); });
+app.get('/api/admin/media', auth, (req:Auth, res) => { if (denyScoped(req,res)) return; const rows = db.prepare('SELECT * FROM media ORDER BY created_at DESC').all() as any[]; res.json(rows.map((r) => ({ ...r, url: '/uploads/' + String(r.filename || '').replace(/\\/g, '/') }))); });
 
 // Site sync epoch: bumped on every admin mutation so open site tabs
 // (main portal + court sites) can pull fresh data within seconds.

@@ -23,6 +23,26 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.110.2 - Make the admin media library resolve imported files
+- Released: 2026-12-14
+- Previous: v2.110.1
+- **The main site and the admin panel read different paths for the same
+  media.** Imported photographs live in `data/uploads/2026-11/`, but the
+  `media` table stored only the basename, and both the admin Media Library and
+  the public cover fields build `/uploads/<filename>`. Result: all 97 previews
+  in `/admin/media` were broken, and a copied link 404'd, while the news
+  gallery (which stores the full `/uploads/2026-11/...` path in the item's
+  `gallery` JSON) rendered fine on the site.
+- On boot the server now normalizes `media.filename` to the path relative to
+  `uploads/` when the file actually lives in a subfolder (idempotent: rows with
+  a folder or a root-level file are untouched; 97 rows on the current data).
+  `/api/admin/media` also returns an explicit `url` for every row, which the
+  Media Library already prefers. `scripts/importSourceImages.mjs` now stores
+  the month-qualified name for future imports.
+- Verified: 97/97 admin media URLs and 97/97 news gallery URLs return 200 both
+  locally and through `https://sud-tj.pages.dev`; the admin grid renders 0
+  broken images.
+
 ## v2.110.1 - Fix the hardened proxy upstream path
 - Released: 2026-12-14
 - Previous: v2.110.0

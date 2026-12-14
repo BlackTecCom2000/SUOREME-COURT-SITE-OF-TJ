@@ -79,7 +79,7 @@ for (const row of rows) {
       const { buf, type } = await download(url);
       if (!DRY) {
         fs.writeFileSync(path.join(targetDir, filename), buf);
-        insertMedia.run(filename, url, type, buf.length, `Официальное фото: ${url}`);
+        insertMedia.run(`${month}/${filename}`, url, type, buf.length, `Официальное фото: ${url}`);
       }
       downloaded++;
       local.push(`/uploads/${month}/${filename}`);
