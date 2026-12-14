@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.114.1 - Filing wizard validation and layout fixes
+- Released: 2026-12-15 03:44
+- Previous: v2.114.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.114.0 - Appeal hub, categorised navigation and 3D news carousel
 - Released: 2026-12-15 03:32
 - Previous: v2.113.1
