@@ -8,36 +8,32 @@ import { REGIONAL_CLUSTERS } from '../data/sudTjData';
 import { TajikistanMap } from './map/TajikistanMap';
 import type { ModalTab } from './JudicialModal';
 import { useGlobalSync } from '../hooks/useGlobalSync';
+import { siteIconUrl } from '../utils/siteIcon';
 
 interface FooterProps {
   onOpenSectionModal?: (tab: ModalTab) => void;
 }
 
-/** Favicon for a useful-site link: real site icon via the public favicon
- *  service, graceful monogram fallback when it fails (offline, CSP, blocked). */
+/** Favicon for a useful-site link: self-hosted icon from /site-icons when the
+ *  host is bundled, graceful monogram fallback otherwise (no third-party call). */
 const UsefulFavicon: React.FC<{ url: string; label: string }> = ({ url, label }) => {
   const [failed, setFailed] = useState(false);
-  let host = '';
-  try {
-    host = new URL(url).hostname;
-  } catch {
-    host = '';
-  }
+  const icon = siteIconUrl(url);
   return (
     <span
       className="relative w-8 h-8 shrink-0 rounded-full surface-nest border border-theme-border flex items-center justify-center overflow-hidden"
       aria-hidden="true"
     >
-      {failed || !host ? (
+      {failed || !icon ? (
         <span className="text-2xs font-mono font-bold text-theme-goldText">{label.slice(0, 2).toUpperCase()}</span>
       ) : (
         <img
-          src={`https://www.google.com/s2/favicons?sz=64&domain=${host}`}
+          src={icon}
           alt=""
           width={20}
           height={20}
           loading="lazy"
-          referrerPolicy="no-referrer"
+          decoding="async"
           className="w-5 h-5 object-contain"
           onError={() => setFailed(true)}
         />

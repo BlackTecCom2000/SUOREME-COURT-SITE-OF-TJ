@@ -5,6 +5,7 @@ import { AdminButton } from '../../components/ui/AdminButton';
 import { AdminInput } from '../../components/ui/AdminInput';
 import { AdminSelect } from '../../components/ui/AdminSelect';
 import { apiFetch } from '../../context/adminHttp';
+import { siteIconUrl } from '../../../utils/siteIcon';
 
 interface UsefulSite {
   id: number; url: string; label_tj?: string; label_ru: string; label_en?: string;
@@ -92,7 +93,11 @@ export const UsefulSitesManager: React.FC = () => {
           {items.map((it, idx)=> (
             <div key={it.id} className="flex items-center gap-2 p-2 rounded-xl border border-theme-border surface">
               <button className="cursor-grab p-1 text-theme-textMuted" draggable onDragStart={e=> e.dataTransfer.setData('idx', String(idx))} onDragOver={e=> e.preventDefault()} onDrop={e=> { const from=Number(e.dataTransfer.getData('idx')); if(!isNaN(from)) reorder(from, idx); }}> <GripVertical size={14}/> </button>
-              <img src={it.image || `https://www.google.com/s2/favicons?domain=${(() => { try { return new URL(it.url).hostname } catch { return 'example.com' } })()}&sz=32`} alt="" className="w-6 h-6 rounded object-contain bg-theme-bg/10" loading="lazy" />
+              {(it.image || siteIconUrl(it.url)) ? (
+                    <img src={it.image || siteIconUrl(it.url) || undefined} alt="" className="w-6 h-6 rounded object-contain bg-theme-bg/10" loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="w-6 h-6 rounded bg-theme-bg/10 grid place-items-center text-2xs font-mono font-bold text-theme-goldText">{(it.label_ru || it.url).slice(0, 2).toUpperCase()}</span>
+                  )}
               <div className="flex-1 min-w-0">
                 <div className="text-xs text-theme-text truncate">{it.label_ru} <span className="text-theme-textMuted">• {it.url}</span></div>
                 <div className="text-2xs font-mono text-theme-textMuted truncate">{it.label_tj} / {it.label_en}</div>

@@ -634,10 +634,14 @@ app.use(csrfCheck);
 const CSP_POLICY =
   "default-src 'self'; " +
   "script-src 'self'; " +
+  // The app's fonts are self-hosted via @fontsource, but the standalone
+  // leon-vasari archive page still loads Google Fonts, so those two font
+  // hosts stay. The useful-site favicons ship in /site-icons (audit 16 P2),
+  // so img-src no longer needs www.google.com / *.gstatic.com.
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
   // sud.tj serves the photographs of the official publications that were
   // imported into the news section; the gallery links point at that origin.
-  "img-src 'self' data: blob: https://images.unsplash.com https://www.google.com https://*.gstatic.com https://sud.tj; " +
+  "img-src 'self' data: blob: https://images.unsplash.com https://sud.tj; " +
   "font-src 'self' https://fonts.gstatic.com data:; " +
   "connect-src 'self' ws: wss:; " +
   "media-src 'self' blob: data: https://sud.tj; " +

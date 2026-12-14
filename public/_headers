@@ -4,14 +4,18 @@
 # Express origin sets, so a page served straight from Pages is not less
 # protected than one served by the API. CSP mirrors server/index.ts: inline
 # styles are required by the glass system (style attributes), scripts stay
-# self-only, framing self-only, no plugins.
+# self-only, framing self-only, no plugins. The app's fonts are self-hosted
+# (@fontsource) but the standalone leon-vasari archive page still loads Google
+# Fonts, so those two font hosts stay. Useful-site favicons ship in
+# /site-icons, so img-src no longer needs www.google.com / *.gstatic.com
+# (audit 16 P2).
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://images.unsplash.com https://www.google.com https://*.gstatic.com https://sud.tj; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' ws: wss:; media-src 'self' blob: data: https://sud.tj; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://images.unsplash.com https://sud.tj; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' ws: wss:; media-src 'self' blob: data: https://sud.tj; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
 # The intro clip is immutable content with a version in its name, so it can be
 # cached for a year: a new clip means a new file name.

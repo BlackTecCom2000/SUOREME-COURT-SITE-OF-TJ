@@ -23,6 +23,39 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.110.0 - Hardened Pages proxy, self-hosted favicons, tighter CSP
+- Released: 2026-12-14
+- Previous: v2.109.0
+- Security headers (audit 16 P1): `public/_headers` already served the same
+  baseline as Express (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy,
+  Permissions-Policy); confirmed live on `https://sud-tj.pages.dev` before and
+  after this release, so the static shell needed no new header, only the CSP
+  tightening below.
+- `/api/*` proxy (P1): no longer a transparent relay. Method allowlist
+  (GET/HEAD/POST/PUT/PATCH/DELETE), path allowlist of the 30 top-level API
+  segments that exist in `server/index.ts`, traversal/encoded-slash rejection
+  and a 512-char path cap. The `cms_token` cookie is forwarded only to
+  `/api/admin/*`, `/api/editor/*` and `/api/ai/index-knowledge`; `Authorization`
+  and hop-by-hop headers never cross the origin boundary. Upstream calls have
+  a 15 s deadline and answer JSON 502/504 instead of an HTML error page.
+  Public GETs use the edge cache for the origin's own `Cache-Control`
+  (`public, max-age` capped at 60 s), skipped for session paths, `Set-Cookie`,
+  `Vary: *` and 206 responses.
+- `/uploads/*` proxy (P1): GET/HEAD only, known media extensions only
+  (png/jpg/jpeg/webp/gif/pdf/mp4/webm/mp3), no cookies or Authorization,
+  15 s deadline, `Cache-Control: public, max-age=86400` and nosniff.
+- Favicons (P2): the six real site icons are bundled in `public/site-icons`
+  and `src/utils/siteIcon.ts` maps the known hosts to them; the footer and the
+  admin useful-sites list fall back to the monogram instead of calling
+  `google.com/s2` (parlament.tj only served the service's generic globe, so it
+  keeps the monogram). `img-src` drops `https://www.google.com` and
+  `https://*.gstatic.com` in both `public/_headers` and the Express CSP. The
+  Google Fonts hosts stay: the standalone `leon-vasari-archive.html` still
+  loads them.
+- Dependencies (P3): React 18.3.1 / Vite 5.4.21 stay on this release; the
+  upgrade to React 19 / Vite 6-7 is planned as its own release. `npm audit`
+  was not available in this environment.
+
 ## v2.109.0 - One 12-column grid, a 4px baseline and two line heights
 - Released: 2026-12-14
 - Previous: v2.108.0
