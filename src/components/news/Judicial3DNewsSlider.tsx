@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Play, Pause, Calendar, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { useTheme } from '../../context/ThemeContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
+import { NEWS_SLIDE_FALLBACK_IMAGE } from '../../lib/slider3dNews';
 import {
   Slider3DConfig,
   Slider3DSlide,
@@ -41,6 +41,120 @@ export interface Judicial3DNewsSliderProps {
   previewDark?: boolean;
 }
 
+const DEFAULT_CATEGORY = {
+  tj: 'ХАБАРҲОИ СУДИ ОЛӢ',
+  ru: 'НОВОСТИ ВЕРХОВНОГО СУДА',
+  en: 'SUPREME COURT NEWS',
+};
+
+const UI_TEXT = {
+  tj: {
+    region: 'Слайдери 3D-и хабарҳои асосӣ',
+    carousel: 'карусел',
+    prev: 'Хабари қаблӣ',
+    next: 'Хабари навбатӣ',
+    pause: 'Таваққуфи гардиш',
+    play: 'Оғози гардиш',
+    slide: 'Слайд',
+    of: 'аз',
+    goTo: 'Гузариш ба слайд',
+  },
+  ru: {
+    region: '3D-слайдер главных новостей',
+    carousel: 'карусель',
+    prev: 'Предыдущая новость',
+    next: 'Следующая новость',
+    pause: 'Остановить автопрокрутку',
+    play: 'Запустить автопрокрутку',
+    slide: 'Слайд',
+    of: 'из',
+    goTo: 'Перейти к слайду',
+  },
+  en: {
+    region: '3D Judicial News Slider',
+    carousel: 'carousel',
+    prev: 'Previous news',
+    next: 'Next news',
+    pause: 'Pause autoplay',
+    play: 'Start autoplay',
+    slide: 'Slide',
+    of: 'of',
+    goTo: 'Go to slide',
+  },
+} as const;
+
+type SupportedLanguage = keyof typeof UI_TEXT;
+
+const LETTER_RE = /[^A-Za-zА-Яа-яЁёҶҷӢӣӮӯҒғҲҳҚқ]/g;
+const UPPER_RE = /[A-ZА-ЯЁҶӢӮҒҲҚ]/g;
+const KEEP_UPPER = new Set([
+  'СНГ', 'СССР', 'ООН', 'ОБСЕ', 'СБСЕ', 'ВКД', 'МВД', 'ВС', 'КЧС', 'НАН', 'РФ',
+  'ЕАЭС', 'ШОС', 'СУД.ТҶ', 'SUD.TJ', 'WIPO', 'UNHCR', 'IPLP', '3D', 'AI', 'CIS', 'UN', 'EU',
+]);
+
+const isRomanNumeral = (word: string) => /^[IVXLCDM]+$/.test(word);
+
+/**
+ * ALL-CAPS CMS titles are hard to read in a carousel. Convert them to sentence
+ * case while keeping Roman numerals, digits and a small acronym list intact,
+ * and capitalising proper names inside «…».
+ */
+function toReadableTitle(text: string): string {
+  if (!text) return '';
+  const trimmed = text.trim().replace(/\s+/g, ' ');
+  const letters = trimmed.replace(LETTER_RE, '');
+  if (letters.length <= 5) return trimmed;
+  const uppercase = (letters.match(UPPER_RE) || []).length;
+  if (uppercase / letters.length <= 0.6) return trimmed;
+
+  let inQuote = false;
+  return trimmed
+    .split(' ')
+    .map((word, index) => {
+      const core = word.replace(LETTER_RE, '');
+      const opensQuote = word.includes('«') || word.startsWith('"');
+      const closesQuote = word.includes('»') || word.endsWith('"');
+      if (opensQuote) inQuote = true;
+      const keepUpper =
+        KEEP_UPPER.has(core.toUpperCase()) || isRomanNumeral(core) || /\d/.test(core);
+      const quoted = inQuote;
+      if (closesQuote) inQuote = false;
+
+      if (keepUpper) return word;
+      const lower = word.toLowerCase();
+      if (index === 0 || quoted) {
+        return lower.replace(/[a-zа-яёҷӣӯғҳқ]/, (match) => match.toUpperCase());
+      }
+      return lower;
+    })
+    .join(' ');
+}
+
+function toNewsSlide(slide: Slider3DSlide): NewsSlideItem {
+  return {
+    id: String(slide.id),
+    titleTj: slide.titleTj,
+    titleRu: slide.titleRu,
+    titleEn: slide.titleEn || slide.titleRu,
+    summaryTj: slide.summaryTj,
+    summaryRu: slide.summaryRu,
+    summaryEn: slide.summaryEn || slide.summaryRu,
+    categoryTj: slide.categoryTj || DEFAULT_CATEGORY.tj,
+    categoryRu: slide.categoryRu || DEFAULT_CATEGORY.ru,
+    categoryEn: slide.categoryEn || DEFAULT_CATEGORY.en,
+    date: slide.dateText || '',
+    image: slide.imageUrl,
+    url: slide.linkUrl,
+  };
+}
+
+function handleImageError(event: React.SyntheticEvent<HTMLImageElement>) {
+  const image = event.currentTarget;
+  if (image.dataset.fallbackApplied === '1') return;
+  image.dataset.fallbackApplied = '1';
+  image.src = NEWS_SLIDE_FALLBACK_IMAGE;
+}
+
 export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   onOpenNewsItem,
   onOpenAllNews,
@@ -51,50 +165,45 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   configOverride,
   slidesOverride,
   previewLanguage,
-  previewDark,
 }) => {
   const { language: ctxLanguage } = useLanguage();
-  const { isDark: ctxDark } = useTheme();
-  // Low-end devices and reduced-motion users: no autoplay, no pointer tilt
-  // (the tilt writes React state on every pointermove).
+  // Reduced-motion users and low-end devices get no autoplay and no tilt:
+  // the tilt writes CSS variables on pointermove, which those devices skip.
   const { isReducedMotion, tier } = useDeviceCapability();
   const motionOff = isReducedMotion || tier === 'low-end';
 
-  const language = previewLanguage || ctxLanguage || 'tj';
-  const isDark = previewDark !== undefined ? previewDark : ctxDark;
+  const language: SupportedLanguage =
+    previewLanguage || ((ctxLanguage as SupportedLanguage) ?? 'tj');
+  const ui = UI_TEXT[language] || UI_TEXT.tj;
 
   const [config, setConfig] = useState<Slider3DConfig>({
     ...DEFAULT_SLIDER_3D_CONFIG,
     ...configOverride,
   });
 
+  // No placeholder news while the API is in flight: the bundled defaults are
+  // last-resort content, so they are only used when the request fails or comes
+  // back empty. Starting from them made the carousel flash old demo headlines
+  // on every cold load.
   const [slides, setSlides] = useState<NewsSlideItem[]>(() => {
-    const initial = slidesOverride || DEFAULT_SLIDER_3D_SLIDES;
-    return initial.map((s) => ({
-      id: String(s.id),
-      titleTj: s.titleTj,
-      titleRu: s.titleRu,
-      titleEn: s.titleEn || s.titleRu,
-      summaryTj: s.summaryTj,
-      summaryRu: s.summaryRu,
-      summaryEn: s.summaryEn || s.summaryRu,
-      categoryTj: s.categoryTj || 'ХАБАРҲОИ СУДИ ОЛӢ',
-      categoryRu: s.categoryRu || 'НОВОСТИ ВЕРХОВНОГО СУДА',
-      categoryEn: s.categoryEn || 'SUPREME COURT NEWS',
-      date: s.dateText || '2026',
-      image: s.imageUrl,
-      url: s.linkUrl,
-    }));
+    if (slidesOverride) return slidesOverride.map(toNewsSlide);
+    // A config-only preview never fetches, so it keeps the bundled slides.
+    if (configOverride) return DEFAULT_SLIDER_3D_SLIDES.map(toNewsSlide);
+    return [];
   });
+  const [isLoadingSlides, setIsLoadingSlides] = useState(!slidesOverride && !configOverride);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartX, setDragStartX] = useState(0);
   const [dragDistance, setDragDistance] = useState(0);
-  const [tiltOffset, setTiltOffset] = useState({ x: 0, y: 0 });
+  const [isNarrow, setIsNarrow] = useState(false);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const didDragRef = useRef(false);
 
   // Sync config override changes
   useEffect(() => {
@@ -106,38 +215,35 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   // Sync slides override changes
   useEffect(() => {
     if (slidesOverride) {
-      setSlides(
-        slidesOverride.map((s) => ({
-          id: String(s.id),
-          titleTj: s.titleTj,
-          titleRu: s.titleRu,
-          titleEn: s.titleEn || s.titleRu,
-          summaryTj: s.summaryTj,
-          summaryRu: s.summaryRu,
-          summaryEn: s.summaryEn || s.summaryRu,
-          categoryTj: s.categoryTj || 'ХАБАРҲОИ СУДИ ОЛӢ',
-          categoryRu: s.categoryRu || 'НОВОСТИ ВЕРХОВНОГО СУДА',
-          categoryEn: s.categoryEn || 'SUPREME COURT NEWS',
-          date: s.dateText || '2026',
-          image: s.imageUrl,
-          url: s.linkUrl,
-        }))
-      );
+      setSlides(slidesOverride.map(toNewsSlide));
     }
   }, [slidesOverride]);
 
   // Fetch dynamic data from API if no overrides provided
   useEffect(() => {
-    if (slidesOverride || configOverride) return;
+    if (slidesOverride || configOverride) {
+      setIsLoadingSlides(false);
+      return;
+    }
 
     let isMounted = true;
+    setIsLoadingSlides(true);
     const url = region
       ? `/api/slider-3d?region=${encodeURIComponent(region)}`
       : '/api/slider-3d';
 
-    fetch(url)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
+    const applyDefaults = () => {
+      if (isMounted) setSlides(DEFAULT_SLIDER_3D_SLIDES.map(toNewsSlide));
+    };
+
+    (async () => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          applyDefaults();
+          return;
+        }
+        const data = await res.json();
         if (!isMounted || !data) return;
 
         if (data.config) {
@@ -153,119 +259,199 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
             summaryTj: item.summaryTj || item.summary_tj || '',
             summaryRu: item.summaryRu || item.summary_ru || '',
             summaryEn: item.summaryEn || item.summary_en || item.summaryRu || item.summary_ru || '',
-            categoryTj: item.categoryTj || item.category_tj || categoryTj || 'ХАБАРҲОИ СУДИ ОЛӢ',
-            categoryRu: item.categoryRu || item.category_ru || categoryRu || 'НОВОСТИ ВЕРХОВНОГО СУДА',
-            categoryEn: item.categoryEn || item.category_en || categoryEn || 'SUPREME COURT NEWS',
-            date: item.dateText || item.date_text || '2026',
-            image: item.imageUrl || item.image_url || '/supreme-court-night.jpg',
+            categoryTj: item.categoryTj || item.category_tj || categoryTj || DEFAULT_CATEGORY.tj,
+            categoryRu: item.categoryRu || item.category_ru || categoryRu || DEFAULT_CATEGORY.ru,
+            categoryEn: item.categoryEn || item.category_en || categoryEn || DEFAULT_CATEGORY.en,
+            date: item.dateText || item.date_text || '',
+            image: item.imageUrl || item.image_url || NEWS_SLIDE_FALLBACK_IMAGE,
             url: item.linkUrl || item.link_url || undefined,
             slug: item.slug,
           }));
           setSlides(mapped);
+        } else {
+          applyDefaults();
         }
-      })
-      .catch(() => {});
+      } catch {
+        applyDefaults();
+      } finally {
+        if (isMounted) setIsLoadingSlides(false);
+      }
+    })();
 
     return () => {
       isMounted = false;
     };
   }, [region, categoryRu, categoryTj, categoryEn, slidesOverride, configOverride]);
 
+  // Responsive side-card offset. A 280px offset pushes both neighbours fully
+  // outside a 390px viewport, which left the stage looking like a single card.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const query = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsNarrow(query.matches);
+    sync();
+    query.addEventListener?.('change', sync);
+    return () => query.removeEventListener?.('change', sync);
+  }, []);
+
+  // A shorter list (source mode switch, admin edit) must not leave the index
+  // pointing past the end.
+  useEffect(() => {
+    setCurrentIndex((index) => (index >= slides.length ? 0 : index));
+  }, [slides.length]);
+
   const total = slides.length;
+  const canWrap = config.infiniteLoop;
 
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % (total || 1));
-  }, [total]);
+    setCurrentIndex((prev) => {
+      if (prev + 1 < total) return prev + 1;
+      return canWrap ? 0 : prev;
+    });
+  }, [total, canWrap]);
 
   const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + (total || 1)) % (total || 1));
-  }, [total]);
+    setCurrentIndex((prev) => {
+      if (prev - 1 >= 0) return prev - 1;
+      return canWrap ? Math.max(0, total - 1) : prev;
+    });
+  }, [total, canWrap]);
 
-  // Autoplay timer
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (!Number.isFinite(index)) return;
+      setCurrentIndex(Math.max(0, Math.min(total - 1, index)));
+    },
+    [total]
+  );
+
+  const togglePlay = () => {
+    if (!isPlaying && !canWrap && currentIndex >= total - 1) {
+      setCurrentIndex(0);
+    }
+    setIsPlaying((playing) => !playing);
+  };
+
+  // Autoplay timer. Hover and keyboard focus both pause it, so a reader is
+  // never moved away mid-paragraph.
+  const paused = !config.autoplay || !isPlaying || isDragging || total <= 1 || (config.pauseOnHover && (isHovered || isFocusWithin));
+
   useEffect(() => {
-    if (motionOff || !config.autoplay || !isPlaying || isDragging || total <= 1 || (config.pauseOnHover && isHovered)) {
+    if (motionOff || paused) return;
+    const intervalSec = Math.max(2, config.interval || 6);
+    const timer = setInterval(nextSlide, intervalSec * 1000);
+    return () => clearInterval(timer);
+  }, [motionOff, paused, nextSlide, config.interval]);
+
+  // Stop the timer at the last slide when looping is off.
+  useEffect(() => {
+    if (!canWrap && isPlaying && currentIndex >= total - 1 && total > 0) {
+      setIsPlaying(false);
+    }
+  }, [canWrap, isPlaying, currentIndex, total]);
+
+  const openItem = (item: NewsSlideItem | undefined) => {
+    if (!item) return;
+    if (onOpenNewsItem) {
+      onOpenNewsItem(item);
       return;
     }
-    const intervalSec = Math.max(2, config.interval || 6);
-    const interval = setInterval(nextSlide, intervalSec * 1000);
-    return () => clearInterval(interval);
-  }, [motionOff, isPlaying, isDragging, total, nextSlide, config.autoplay, config.interval, config.pauseOnHover, isHovered]);
+    if (item.url) window.location.assign(item.url);
+  };
 
-  // Keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      prevSlide();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      nextSlide();
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      if (slides[currentIndex]) onOpenNewsItem?.(slides[currentIndex]);
+  const resetTilt = () => {
+    if (!stageRef.current) return;
+    stageRef.current.style.setProperty('--tilt-x', '0');
+    stageRef.current.style.setProperty('--tilt-y', '0');
+  };
+
+  // Keyboard navigation belongs to the region; keys pressed on one of its
+  // buttons or links must stay with that control (Enter used to fire twice).
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const target = event.target as HTMLElement;
+    const onControl = target !== event.currentTarget && !!target.closest('button, a, input, select, textarea');
+    if (onControl) return;
+
+    switch (event.key) {
+      case 'ArrowLeft':
+        event.preventDefault();
+        prevSlide();
+        break;
+      case 'ArrowRight':
+        event.preventDefault();
+        nextSlide();
+        break;
+      case 'Home':
+        event.preventDefault();
+        goToSlide(0);
+        break;
+      case 'End':
+        event.preventDefault();
+        goToSlide(total - 1);
+        break;
+      case 'Enter':
+      case ' ':
+        if (target === event.currentTarget) {
+          event.preventDefault();
+          openItem(slides[currentIndex]);
+        }
+        break;
+      default:
+        break;
     }
   };
 
   // Mouse drag & touch swipe
-  const handlePointerDown = (e: React.PointerEvent) => {
+  const handlePointerDown = (event: React.PointerEvent) => {
     if (!config.dragEnabled) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    didDragRef.current = false;
     setIsDragging(true);
-    setDragStartX(e.clientX);
+    setDragStartX(event.clientX);
     setDragDistance(0);
   };
 
-  const handlePointerMove = (e: React.PointerEvent) => {
+  const handlePointerMove = (event: React.PointerEvent) => {
     if (isDragging && config.dragEnabled) {
-      setDragDistance(e.clientX - dragStartX);
+      setDragDistance(event.clientX - dragStartX);
     }
-    // Subtle parallax tilt on hover
-    if (config.tiltEnabled && !motionOff && sliderRef.current) {
-      const rect = sliderRef.current.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      setTiltOffset({ x: x * 6, y: y * -6 });
+    // Parallax tilt is written as CSS variables so a pointermove does not
+    // re-render the three cards on every frame.
+    if (config.tiltEnabled && !motionOff && stageRef.current) {
+      const rect = stageRef.current.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      stageRef.current.style.setProperty('--tilt-x', (x * 6).toFixed(2));
+      stageRef.current.style.setProperty('--tilt-y', (y * -6).toFixed(2));
     }
   };
 
   const handlePointerUp = () => {
-    if (isDragging) {
-      if (dragDistance > 45) {
-        prevSlide();
-      } else if (dragDistance < -45) {
-        nextSlide();
-      }
-      setIsDragging(false);
-      setDragDistance(0);
+    if (!isDragging) return;
+    if (Math.abs(dragDistance) > 10) didDragRef.current = true;
+    if (dragDistance > 45) {
+      prevSlide();
+    } else if (dragDistance < -45) {
+      nextSlide();
     }
+    setIsDragging(false);
+    setDragDistance(0);
   };
 
-// Helper to convert ALL-CAPS titles into comfortable readable sentence case
-const toReadableTitle = (text: string): string => {
-  if (!text) return '';
-  const trimmed = text.trim();
-  const letters = trimmed.replace(/[^a-zA-Zа-яёА-ЯЁҷҶӣӢӯӮғҒҳҲқҚ]/g, '');
-  if (letters.length > 5) {
-    const upperCount = (letters.match(/[A-ZА-ЯЁҶӢӮҒҲҚ]/g) || []).length;
-    if (upperCount / letters.length > 0.6) {
-      const words = trimmed.split(/\s+/);
-      const abbreviations = new Set(['ҷт', 'смм', 'идм', 'рф', 'мвд', 'вкд', 'вс', 'суд.тҷ', 'sud.tj', '3d', '№1', '№2', '№3', 'ссб']);
-      const formatted = words.map((w, idx) => {
-        const clean = w.toLowerCase().replace(/[^a-zA-Zа-яёА-ЯЁҷҶӣӢӯӮғҒҳҲқҚ]/g, '');
-        if (abbreviations.has(clean)) {
-          return w.toUpperCase();
-        }
-        const lower = w.toLowerCase();
-        if (idx === 0 || /^["'«“]/.test(w)) {
-          return lower.replace(/^([^a-zA-Zа-яёА-ЯЁҷҶӣӢӯӮғҒҳҲқҚ]*)([a-zA-Zа-яёА-ЯЁҷҶӣӢӯӮғҒҳҲқҚ])/, (_, prefix, first) => {
-            return prefix + first.toUpperCase();
-          });
-        }
-        return lower;
-      });
-      return formatted.join(' ');
+  const handleCardClick = (index: number, isCenter: boolean) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
     }
-  }
-  return trimmed;
-};
+    if (isCenter) {
+      openItem(slides[index]);
+    } else {
+      // The neighbour under the cursor may be either side; step towards it.
+      const forward = (index - currentIndex + total) % total;
+      if (forward === 1) nextSlide();
+      else prevSlide();
+    }
+  };
 
   // Header badge text
   const badgeText =
@@ -275,7 +461,6 @@ const toReadableTitle = (text: string): string => {
       ? config.badgeTextEn || 'Featured News // 3D Slider'
       : config.badgeTextRu || 'Главные новости // 3D Слайдер';
 
-  // Read more text
   const readMoreText =
     language === 'tj'
       ? config.readMoreTextTj || 'Муфассал хондан'
@@ -283,7 +468,6 @@ const toReadableTitle = (text: string): string => {
       ? config.readMoreTextEn || 'Read Full Story'
       : config.readMoreTextRu || 'Читать подробнее';
 
-  // All news text
   const allNewsText =
     language === 'tj'
       ? config.allNewsTextTj || 'Ҳамаи хабарҳо'
@@ -291,117 +475,142 @@ const toReadableTitle = (text: string): string => {
       ? config.allNewsTextEn || 'All News'
       : config.allNewsTextRu || 'Все новости';
 
-  // Card theme helper
-  const getCardThemeClasses = (_isCenter: boolean = false) => {
-    switch (config.cardTheme) {
-      case 'dark':
-        return isDark ? 'bg-slate-950/95 border-slate-800' : 'bg-slate-900 text-white border-slate-700';
-      case 'solid':
-        return isDark ? 'bg-[#060c18] border-[#1e293b]' : 'bg-[#0f172a] text-white border-[#334155]';
-      case 'gold_bordered':
-        return isDark ? 'bg-[#070b14]/90 border-[#dfbe7e]/50' : 'bg-[#181308]/90 text-white border-[#dfbe7e]/70';
-      case 'cyber':
-        return isDark ? 'bg-[#040d1a]/90 border-cyan-500/50' : 'bg-[#081528]/90 text-white border-cyan-400/60';
-      case 'glass':
+  // Active accent follows the theme tokens; cyber uses the digital accent,
+  // everything else stays on judicial gold. No per-slide hex overrides.
+  const accentVar = config.cardTheme === 'cyber' ? 'var(--accent-digital)' : 'var(--accent-gold)';
+  const activeGlow = (() => {
+    const glow = (percent: number) =>
+      `color-mix(in srgb, ${accentVar} ${percent}%, transparent)`;
+    switch (config.glowIntensity) {
+      case 'none':
+        return 'var(--card-shadow)';
+      case 'soft':
+        return `0 12px 30px rgb(0 0 0 / 0.35), 0 0 16px ${glow(45)}`;
+      case 'strong':
+        return `0 24px 60px rgb(0 0 0 / 0.55), 0 0 40px ${glow(65)}, 0 0 10px ${glow(35)}`;
+      case 'medium':
       default:
-        return isDark ? 'bg-[#040813]/90 backdrop-blur-md' : 'bg-[var(--surface-fill-strong)] surface backdrop-blur-md';
+        return `0 18px 45px rgb(0 0 0 / 0.45), 0 0 28px ${glow(55)}`;
     }
-  };
+  })();
 
-  // Active Glow Styles
-  const getActiveGlowStyle = () => {
-    const borderColor = config.activeBorderColor || '#dfbe7e';
-    const glowColor = config.glowColor || 'rgba(223, 190, 126, 0.6)';
-
-    let boxShadow = '0 10px 25px rgba(0,0,0,0.5)';
-    if (config.glowIntensity === 'soft') {
-      boxShadow = `0 12px 30px rgba(0,0,0,0.6), 0 0 16px ${glowColor}`;
-    } else if (config.glowIntensity === 'medium') {
-      boxShadow = `0 18px 45px rgba(0,0,0,0.7), 0 0 28px ${glowColor}`;
-    } else if (config.glowIntensity === 'strong') {
-      boxShadow = `0 24px 60px rgba(0,0,0,0.85), 0 0 40px ${glowColor}, 0 0 10px ${borderColor}`;
-    }
-
-    return {
-      borderColor,
-      boxShadow,
-    };
-  };
+  const cardThemeClass =
+    config.cardTheme === 'gold_bordered'
+      ? 'border-theme-gold/60'
+      : config.cardTheme === 'cyber'
+      ? 'border-theme-digital/60'
+      : 'border-theme-border/70';
 
   const stageHeightPx = config.stageHeight || 400;
   const cardWidthPx = config.cardWidth || 660;
   const cardHeightPx = config.cardHeight || 370;
   const cardRadiusPx = config.cardRadius || 24;
   const perspectivePx = config.perspective || 1200;
+  const overlayOpacity = Math.max(0, Math.min(100, Number(config.imageOverlayOpacity ?? 60)));
+  const scrimOpacity = 0.45 + (overlayOpacity / 100) * 0.55;
+
+  const currentTitle = (() => {
+    const item = slides[currentIndex];
+    if (!item) return '';
+    const raw = language === 'en' ? item.titleEn || item.titleRu : language === 'tj' ? item.titleTj : item.titleRu;
+    return toReadableTitle(raw || '');
+  })();
+
+  const sideOffsetX = isNarrow
+    ? Math.min(config.sideOffsetX ?? 280, 170)
+    : config.sideOffsetX ?? 280;
+  const sideOffsetZ = config.sideOffsetZ ?? -120;
+  const sideRotateY = config.sideRotateY ?? 18;
+  const sideScale = isNarrow ? Math.max(0.8, config.sideScale ?? 0.88) : config.sideScale ?? 0.88;
+  const sideOpacity = isNarrow ? Math.max(0.5, config.sideOpacity ?? 0.7) : config.sideOpacity ?? 0.7;
+  const disablePrev = !canWrap && currentIndex === 0;
+  const disableNext = !canWrap && currentIndex >= total - 1;
 
   return (
     <div
       ref={sliderRef}
       role="region"
-      aria-label={language === 'tj' ? 'Слайдери 3D-и хабарҳои асосӣ' : language === 'en' ? '3D Judicial News Slider' : '3D-слайдер главных новостей'}
+      aria-roledescription={ui.carousel}
+      aria-label={ui.region}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
         handlePointerUp();
-        setTiltOffset({ x: 0, y: 0 });
+        resetTilt();
       }}
-      className="relative w-full overflow-hidden select-none py-4 outline-none focus-visible:ring-1 focus-visible:ring-theme-gold rounded-3xl"
-      style={{ perspective: `${perspectivePx}px` }}
+      onFocusCapture={() => setIsFocusWithin(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsFocusWithin(false);
+        }
+      }}
+      className="relative w-full overflow-hidden select-none py-4 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:ring-offset-2 focus-visible:ring-offset-theme-bg rounded-3xl"
+      style={{
+        perspective: `${perspectivePx}px`,
+        ['--slide-stage-h' as string]: `${stageHeightPx}px`,
+        ['--slide-card-h' as string]: `${cardHeightPx}px`,
+      }}
     >
       {/* Top Header Control Bar */}
-      <div className="flex items-center justify-between mb-4 px-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1 sm:px-2">
         {config.showBadge ? (
-          <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText">
-            <Sparkles size={14} />
-            <span className="font-bold uppercase tracking-wider">{badgeText}</span>
+          <div className="flex items-center gap-2 min-w-0 font-mono text-xs text-theme-goldText">
+            <Sparkles size={14} className="shrink-0" aria-hidden="true" />
+            <span className="font-bold uppercase tracking-wider truncate">{badgeText}</span>
           </div>
         ) : (
           <div />
         )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 ml-auto">
           {/* Pagination Counter */}
-          {config.showCounter && (
-            <span className="font-mono text-xs text-slate-300 bg-slate-900/60 px-2.5 py-1 rounded-full border border-white/10 mr-1 shadow-sm">
+          {config.showCounter && total > 0 && (
+            <span
+              className="surface-chip font-mono text-xs text-theme-textMuted px-2.5 py-1 rounded-full mr-0.5 sm:mr-1"
+              aria-hidden="true"
+            >
               {String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
           )}
 
           {/* Autoplay Pause/Play */}
-          {config.showPlayPause && (
+          {config.showPlayPause && total > 1 && (
             <button
               type="button"
-              onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? 'Pause autoplay' : 'Start autoplay'}
-              className="btn-icon w-8 h-8 rounded-full"
+              onClick={togglePlay}
+              aria-label={isPlaying ? ui.pause : ui.play}
+              className="btn-icon tap-target w-11 h-11 rounded-full"
             >
-              {isPlaying ? <Pause size={13} /> : <Play size={13} />}
+              {isPlaying ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
             </button>
           )}
 
           {/* Prev / Next Buttons */}
-          {config.showArrows && (
+          {config.showArrows && total > 1 && (
             <>
               <button
                 type="button"
                 onClick={prevSlide}
-                aria-label="Previous News"
-                className="btn-icon w-8 h-8 rounded-full"
+                disabled={disablePrev}
+                aria-label={ui.prev}
+                className="btn-icon tap-target w-11 h-11 rounded-full disabled:opacity-40 disabled:pointer-events-none"
               >
-                <ChevronLeft size={15} />
+                <ChevronLeft size={18} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={nextSlide}
-                aria-label="Next News"
-                className="btn-icon w-8 h-8 rounded-full"
+                disabled={disableNext}
+                aria-label={ui.next}
+                className="btn-icon tap-target w-11 h-11 rounded-full disabled:opacity-40 disabled:pointer-events-none"
               >
-                <ChevronRight size={15} />
+                <ChevronRight size={18} aria-hidden="true" />
               </button>
             </>
           )}
@@ -410,21 +619,30 @@ const toReadableTitle = (text: string): string => {
 
       {/* 3D Visual Carousel Stage */}
       <div
-        className="relative w-full flex items-center justify-center"
-        style={{ height: `${stageHeightPx}px` }}
+        ref={stageRef}
+        className="slide-3d-stage slide-3d-tilt relative w-full flex items-center justify-center"
       >
+        {isLoadingSlides && slides.length === 0 && (
+          <div
+            className="slide-3d-card absolute w-[92%] overflow-hidden rounded-3xl border border-theme-border/70"
+            style={{ maxWidth: `${cardWidthPx}px`, borderRadius: `${cardRadiusPx}px` }}
+            aria-hidden="true"
+          >
+            <div className="absolute inset-0 animate-pulse bg-theme-surface/70 motion-reduce:animate-none" />
+          </div>
+        )}
+
         {slides.map((item, idx) => {
           let diff = (idx - currentIndex + total) % total;
           if (diff > total / 2) diff -= total;
 
           const isCenter = diff === 0;
-          const isLeft = diff === -1 || (currentIndex === 0 && idx === total - 1);
-          const isRight = diff === 1 || (currentIndex === total - 1 && idx === 0);
+          const isLeft = diff === -1;
+          const isRight = diff === 1;
           const isVisible = isCenter || isLeft || isRight;
 
           if (!isVisible) return null;
 
-          // 3D Transformations based on config
           let translateX = 0;
           let translateZ = 0;
           let rotateY = 0;
@@ -432,16 +650,9 @@ const toReadableTitle = (text: string): string => {
           let opacity = 1;
           let zIndex = 20;
 
-          const sideOffsetX = config.sideOffsetX ?? 280;
-          const sideOffsetZ = config.sideOffsetZ ?? -120;
-          const sideRotateY = config.sideRotateY ?? 18;
-          const sideScale = config.sideScale ?? 0.88;
-          const sideOpacity = config.sideOpacity ?? 0.70;
-
           if (isCenter) {
             translateX = dragDistance * 0.4;
             translateZ = 40;
-            rotateY = tiltOffset.x * 0.5;
             scale = 1;
             opacity = 1;
             zIndex = 30;
@@ -461,107 +672,113 @@ const toReadableTitle = (text: string): string => {
             zIndex = 10;
           }
 
-          const rawTitle = language === 'en' ? (item.titleEn || item.titleRu) : language === 'tj' ? item.titleTj : item.titleRu;
-          const title = toReadableTitle(rawTitle);
-          const summary = language === 'en' ? (item.summaryEn || item.summaryRu) : language === 'tj' ? item.summaryTj : item.summaryRu;
-          const category = language === 'en' ? (item.categoryEn || item.categoryRu) : language === 'tj' ? item.categoryTj : item.categoryRu;
-
-          const activeStyle = isCenter ? getActiveGlowStyle() : {};
+          const rawTitle =
+            language === 'en'
+              ? item.titleEn || item.titleRu
+              : language === 'tj'
+              ? item.titleTj
+              : item.titleRu;
+          const title = toReadableTitle(rawTitle || '');
+          const summary =
+            language === 'en'
+              ? item.summaryEn || item.summaryRu
+              : language === 'tj'
+              ? item.summaryTj
+              : item.summaryRu;
+          const category =
+            language === 'en'
+              ? item.categoryEn || item.categoryRu
+              : language === 'tj'
+              ? item.categoryTj
+              : item.categoryRu;
 
           return (
             <div
               key={item.id || `slide-${idx}`}
-              onClick={() => {
-                if (isCenter) {
-                  onOpenNewsItem?.(item);
-                } else if (isLeft) {
-                  prevSlide();
-                } else if (isRight) {
-                  nextSlide();
-                }
-              }}
+              onClick={() => handleCardClick(idx, isCenter)}
+              aria-hidden={isCenter ? undefined : 'true'}
               className={`
+                slide-3d-card slide-3d-ink
                 absolute w-[92%] overflow-hidden cursor-pointer
-                border transition-[transform,opacity,border-color,background-color,box-shadow] duration-500 ease-out will-change-transform group
-                ${!isCenter ? 'border-white/10 hover:border-white/30' : ''}
-                ${getCardThemeClasses(isCenter)}
+                border transition-[transform,opacity] duration-500 ease-out
+                will-change-transform group motion-reduce:transition-none
+                ${cardThemeClass}
               `}
               style={{
                 maxWidth: `${cardWidthPx}px`,
-                height: `${cardHeightPx}px`,
                 borderRadius: `${cardRadiusPx}px`,
-                transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) rotateX(${isCenter && config.tiltEnabled ? tiltOffset.y * 0.5 : 0}deg) scale(${scale})`,
+                transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                 opacity,
                 zIndex,
                 transformStyle: 'preserve-3d',
-                ...activeStyle,
+                borderColor: isCenter ? accentVar : undefined,
+                boxShadow: isCenter ? activeGlow : undefined,
               }}
             >
-              {/* Background Image with Overlay */}
+              {/* Photo + the single scrim that guarantees readable text */}
               <div className="absolute inset-0 w-full h-full overflow-hidden">
                 <img
                   src={item.image}
-                  alt={title}
+                  alt=""
                   loading={isCenter ? 'eager' : 'lazy'}
                   decoding="async"
                   draggable={false}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  style={{ opacity: `${(100 - (config.imageOverlayOpacity ?? 40)) / 100}` }}
+                  onError={handleImageError}
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
                 />
-                {/* Contrast protection scrim for text readability */}
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#020612] via-[#020612]/80 to-transparent transition-opacity duration-500"
-                  style={{
-                    opacity: `${Math.max(0.7, (config.imageOverlayOpacity ?? 60) / 100)}`,
-                  }}
+                  className="slide-3d-scrim absolute inset-0"
+                  style={{ opacity: scrimOpacity }}
+                  aria-hidden="true"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-black/95 via-black/75 to-transparent pointer-events-none" />
               </div>
 
               {/* Slide Content Layer */}
-              <div className="relative z-10 w-full h-full p-6 sm:p-8 flex flex-col justify-end text-left slide-dark-scrim">
-                <div className="flex items-center gap-2 mb-2 font-mono text-2xs sm:text-xs">
-                  <span className="px-2.5 py-0.5 rounded-full bg-theme-gold/15 text-theme-gold border border-theme-gold/40 font-bold uppercase tracking-wider shadow-sm">
+              <div className="relative z-10 w-full h-full p-4 sm:p-6 lg:p-8 flex flex-col justify-end text-left slide-3d-ink">
+                <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-2xs sm:text-xs">
+                  <span className="slide-3d-chip px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     {category}
                   </span>
-                  <span className="flex items-center gap-1 text-slate-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
-                    <Calendar size={11} /> {item.date}
-                  </span>
+                  {item.date && (
+                    <span className="slide-3d-date">
+                      <Calendar size={11} aria-hidden="true" /> {item.date}
+                    </span>
+                  )}
                 </div>
 
-                <h3 className="font-serif font-bold text-base sm:text-xl md:text-2xl text-white group-hover:text-[var(--gold-300)] transition-colors line-clamp-3 leading-snug drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] mb-2">
+                <h2 className="slide-3d-title font-serif font-bold text-base sm:text-lg lg:text-xl text-white line-clamp-3 leading-snug mb-2">
                   {title}
-                </h3>
+                </h2>
 
-                <p className="font-sans text-xs sm:text-sm text-slate-200/90 line-clamp-2 leading-relaxed mb-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                <p className="slide-3d-summary font-sans text-xs sm:text-sm text-white/90 line-clamp-2 leading-relaxed mb-3 sm:mb-4">
                   {summary}
                 </p>
 
                 {isCenter && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {config.showReadMore && (
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpenNewsItem?.(item);
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          openItem(item);
                         }}
-                        className="btn-primary text-xs !py-1.5 !px-4"
+                        className="slide-3d-action"
                       >
                         <span>{readMoreText}</span>
-                        <ArrowUpRight size={13} />
+                        <ArrowUpRight size={14} aria-hidden="true" />
                       </button>
                     )}
                     {config.showAllNews && onOpenAllNews && (
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
+                        onClick={(event) => {
+                          event.stopPropagation();
                           onOpenAllNews();
                         }}
-                        className="btn-ghost text-xs font-mono"
+                        className="slide-3d-ghost"
                       >
-                        <span>{allNewsText}</span>
+                        {allNewsText}
                       </button>
                     )}
                   </div>
@@ -572,22 +789,42 @@ const toReadableTitle = (text: string): string => {
         })}
       </div>
 
-      {/* Bottom Dots Indicator */}
-      {config.showDots && (
-        <div className="flex items-center justify-center gap-1.5 mt-3">
-          {slides.map((_, dotIdx) => (
-            <button
-              key={`dot-${dotIdx}`}
-              type="button"
-              onClick={() => setCurrentIndex(dotIdx)}
-              aria-label={`Go to slide ${dotIdx + 1}`}
-              className={`tap-target h-1.5 rounded-full transition-all duration-300 ${
-                currentIndex === dotIdx
-                  ? 'w-7 bg-theme-gold shadow-[0_0_8px_rgba(223,190,126,0.6)]'
-                  : 'w-2 bg-theme-border hover:bg-theme-gold/50'
-              }`}
-            />
-          ))}
+      {/* Announce slide changes without interrupting autoplay readers. */}
+      {total > 0 && (
+        <p className="sr-only" aria-live={isPlaying && !motionOff ? 'off' : 'polite'} aria-atomic="true">
+          {`${ui.slide} ${currentIndex + 1} ${ui.of} ${total}${currentTitle ? `: ${currentTitle}` : ''}`}
+        </p>
+      )}
+
+      {/* Bottom Dots Indicator — each dot sits inside a 44px-tall hit area. */}
+      {config.showDots && total > 1 && (
+        <div className="flex items-center justify-center gap-0 mt-2">
+          {slides.map((slide, dotIdx) => {
+            const dotTitle =
+              language === 'en'
+                ? slide.titleEn || slide.titleRu
+                : language === 'tj'
+                ? slide.titleTj
+                : slide.titleRu;
+            return (
+              <button
+                key={`dot-${slide.id || dotIdx}`}
+                type="button"
+                onClick={() => goToSlide(dotIdx)}
+                aria-label={`${ui.goTo} ${dotIdx + 1}${dotTitle ? `: ${toReadableTitle(dotTitle)}` : ''}`}
+                aria-current={currentIndex === dotIdx ? 'true' : undefined}
+                className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                    currentIndex === dotIdx
+                      ? 'w-7 bg-theme-gold'
+                      : 'w-2 bg-theme-border group-hover:bg-theme-gold/50'
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

@@ -36,67 +36,51 @@ import {
 } from '../../../types/slider3d';
 import { Judicial3DNewsSlider } from '../../../components/news/Judicial3DNewsSlider';
 import { previewThemeVars } from '../../../theme/previewVars';
+import {
+  mapNewsToSlideData,
+  getNewsSlideCategory,
+  getNewsSlideImage,
+  formatNewsSlideDate,
+} from '../../../lib/slider3dNews';
 
+// Accent colours come from the theme tokens (gold / digital); presets only
+// choose the card material, glow intensity and photo dimming.
 const PRESET_THEMES = [
   {
     id: 'supreme_gold',
-    name: 'Судебное Золото',
-    desc: 'Классический государственный янтарно-золотой стиль',
-    color: '#dfbe7e',
-    glow: 'rgba(223, 190, 126, 0.6)',
+    name: 'Судебное золото',
+    desc: 'Государственный золотой акцент на фотографии',
+    chipClass: 'bg-theme-gold/15 text-theme-goldText border-theme-gold/40',
     cardTheme: 'glass' as const,
     glowIntensity: 'medium' as const,
     imageOverlayOpacity: 60,
   },
   {
-    id: 'cyber_cyan',
-    name: 'Цифровой Циан',
-    desc: 'Технологичный неоновый акцент в духе электронного суда',
-    color: '#06b6d4',
-    glow: 'rgba(6, 182, 212, 0.65)',
+    id: 'digital_court',
+    name: 'Цифровой суд',
+    desc: 'Холодный цифровой акцент электронного правосудия',
+    chipClass: 'bg-theme-digital/15 text-theme-digital border-theme-digital/40',
     cardTheme: 'cyber' as const,
     glowIntensity: 'strong' as const,
     imageOverlayOpacity: 50,
   },
   {
-    id: 'royal_blue',
-    name: 'Королевский Сапфир',
-    desc: 'Строгий темно-синий официальный стиль юстиции',
-    color: '#3b82f6',
-    glow: 'rgba(59, 130, 246, 0.6)',
-    cardTheme: 'glass' as const,
-    glowIntensity: 'medium' as const,
-    imageOverlayOpacity: 55,
-  },
-  {
-    id: 'justice_emerald',
-    name: 'Изумруд Правосудия',
-    desc: 'Благородный изумрудно-зеленый контур закона',
-    color: '#10b981',
-    glow: 'rgba(16, 185, 129, 0.6)',
-    cardTheme: 'glass' as const,
-    glowIntensity: 'strong' as const,
+    id: 'gold_frame',
+    name: 'Золотая рамка',
+    desc: 'Тонкий золотой контур и мягкое свечение',
+    chipClass: 'bg-theme-gold/15 text-theme-goldText border-theme-gold/40',
+    cardTheme: 'gold_bordered' as const,
+    glowIntensity: 'soft' as const,
     imageOverlayOpacity: 55,
   },
   {
     id: 'dark_obsidian',
-    name: 'Глубокий Обсидиан',
-    desc: 'Ультра-темный контрастный монолит для ночной эстетики',
-    color: '#94a3b8',
-    glow: 'rgba(148, 163, 184, 0.3)',
+    name: 'Глубокий обсидиан',
+    desc: 'Строгая тёмная подложка без свечения',
+    chipClass: 'bg-theme-bg text-theme-text border-theme-border',
     cardTheme: 'dark' as const,
-    glowIntensity: 'soft' as const,
-    imageOverlayOpacity: 75,
-  },
-  {
-    id: 'pure_glass',
-    name: 'Кристальный Платиновый',
-    desc: 'Светлое воздушное стекло с чистым белым контуром',
-    color: '#ffffff',
-    glow: 'rgba(255, 255, 255, 0.4)',
-    cardTheme: 'glass' as const,
-    glowIntensity: 'soft' as const,
-    imageOverlayOpacity: 45,
+    glowIntensity: 'none' as const,
+    imageOverlayOpacity: 72,
   },
 ];
 
@@ -290,21 +274,13 @@ export const Slider3DManager: React.FC = () => {
     }
   };
 
-  // Import news item as slide
+  // Import news item as slide — same mapping as the public carousel
+  // (gallery photo, dd.mm.yyyy date, keyword-derived category, clean summary).
   const handleImportNewsAsSlide = async (newsItem: any) => {
+    const mapped = mapNewsToSlideData(newsItem);
     const newSlide: Partial<Slider3DSlide> = {
-      titleTj: newsItem.title_tj || newsItem.title_ru || '',
-      titleRu: newsItem.title_ru || newsItem.title_tj || '',
-      titleEn: newsItem.title_en || newsItem.title_ru || '',
-      summaryTj: newsItem.excerpt_tj || newsItem.excerpt_ru || '',
-      summaryRu: newsItem.excerpt_ru || newsItem.excerpt_tj || '',
-      summaryEn: newsItem.excerpt_en || newsItem.excerpt_ru || '',
-      categoryTj: newsItem.category || 'ХАБАРҲОИ СУДИ ОЛӢ',
-      categoryRu: newsItem.category || 'НОВОСТИ ВЕРХОВНОГО СУДА',
-      categoryEn: newsItem.category || 'SUPREME COURT NEWS',
-      imageUrl: newsItem.cover_image ? `/uploads/${newsItem.cover_image}` : '/supreme-court-day.jpg',
-      linkUrl: newsItem.slug ? `/news/${newsItem.slug}` : '',
-      dateText: newsItem.published_at ? new Date(newsItem.published_at).toLocaleDateString('ru-RU') : '2026',
+      ...mapped,
+      linkUrl: mapped.linkUrl || '',
       sortOrder: slides.length + 1,
       isActive: 1,
     };
@@ -377,9 +353,7 @@ export const Slider3DManager: React.FC = () => {
     const updated: Slider3DConfig = {
       ...config,
       cardTheme: preset.cardTheme,
-      activeBorderColor: preset.color,
       glowIntensity: preset.glowIntensity,
-      glowColor: preset.glow,
       imageOverlayOpacity: preset.imageOverlayOpacity,
     };
     setConfig(updated);
@@ -479,12 +453,6 @@ export const Slider3DManager: React.FC = () => {
                     title: 'Свежие новости',
                     desc: 'Автоматически загружаются последние опубликованные новости сайта',
                     tag: 'Автоматический',
-                  },
-                  {
-                    id: 'featured',
-                    title: 'Избранные новости',
-                    desc: 'Только новости с пометкой «Избранное / Featured» в CMS',
-                    tag: 'Кураторский',
                   },
                 ].map((mode) => (
                   <div
@@ -977,10 +945,9 @@ export const Slider3DManager: React.FC = () => {
                   className="p-4 rounded-xl border border-theme-border bg-theme-surface hover:bg-theme-bg/60 hover:border-theme-gold/80 dark:border-theme-border dark:bg-theme-surface dark:hover:bg-theme-surface dark:hover:border-theme-border cursor-pointer transition-all duration-200 group flex items-start gap-3 shadow-sm dark:shadow-none"
                 >
                   <div
-                    className="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center border border-white/40 shadow-md group-hover:scale-105 transition-transform"
-                    style={{ backgroundColor: preset.color }}
+                    className={`w-9 h-9 rounded-lg shrink-0 flex items-center justify-center border shadow-sm group-hover:scale-105 transition-transform ${preset.chipClass}`}
                   >
-                    <Sparkles size={16} className="text-slate-950" />
+                    <Sparkles size={16} />
                   </div>
                   <div className="text-left min-w-0">
                     <div className="flex items-center gap-2">
@@ -1199,45 +1166,45 @@ export const Slider3DManager: React.FC = () => {
                 value={config.cardTheme}
                 onChange={(e) => setConfig({ ...config, cardTheme: e.target.value as any })}
                 options={[
-                  { value: 'glass', label: 'Стеклянный (Glassmorphism / Glass)' },
-                  { value: 'dark', label: 'Тёмный монолит (Dark Obsidian)' },
-                  { value: 'solid', label: 'Глубокий синий (Royal Slate)' },
+                  { value: 'glass', label: 'Светлая подложка (Glass → Surface)' },
+                  { value: 'dark', label: 'Тёмная подложка (Dark)' },
+                  { value: 'solid', label: 'Плотная подложка (Solid)' },
                   { value: 'gold_bordered', label: 'Золотая рамка (Gold Bordered)' },
-                  { value: 'cyber', label: 'Кибернетический циан (Cyber Frame)' },
+                  { value: 'cyber', label: 'Цифровая рамка (Digital)' },
                 ]}
               />
 
               {/* Glow Intensity Select */}
               <AdminSelect
-                label="Интенсивность неонового свечения"
+                label="Интенсивность свечения"
                 value={config.glowIntensity}
                 onChange={(e) => setConfig({ ...config, glowIntensity: e.target.value as any })}
                 options={[
                   { value: 'none', label: 'Без свечения' },
                   { value: 'soft', label: 'Мягкое свечение (Soft)' },
                   { value: 'medium', label: 'Среднее свечение (Medium)' },
-                  { value: 'strong', label: 'Мощное неоновое свечение (Strong)' },
+                  { value: 'strong', label: 'Акцентное свечение (Strong)' },
                 ]}
               />
 
-              {/* Active Border Color with Picker */}
+              {/* Accent note: the palette has one source of colour (theme tokens) */}
               <div className="space-y-2">
                 <label className="block text-xs font-sans font-bold text-theme-text uppercase tracking-wider">
-                  Цвет рамки активного слайда
+                  Акцент рамки и свечения
                 </label>
-                <div className="flex items-center gap-3">
-                  <input
-                    type="color"
-                    value={config.activeBorderColor || '#dfbe7e'}
-                    onChange={(e) => setConfig({ ...config, activeBorderColor: e.target.value })}
-                    className="w-10 h-10 rounded-lg border border-theme-border bg-theme-bg cursor-pointer p-0.5 shrink-0 shadow-sm"
+                <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-theme-border bg-theme-surface">
+                  <span
+                    className={`w-5 h-5 rounded-full border shrink-0 ${
+                      config.cardTheme === 'cyber'
+                        ? 'bg-theme-digital border-theme-digital/60'
+                        : 'bg-theme-gold border-theme-gold/60'
+                    }`}
                   />
-                  <input
-                    type="text"
-                    value={config.activeBorderColor || '#dfbe7e'}
-                    onChange={(e) => setConfig({ ...config, activeBorderColor: e.target.value })}
-                    className="w-full bg-theme-bg border border-theme-border rounded-lg px-3 py-2 text-xs font-mono text-theme-text focus:outline-none focus:border-theme-gold shadow-sm dark:shadow-none"
-                  />
+                  <span className="text-xs font-sans text-theme-text leading-snug">
+                    {config.cardTheme === 'cyber'
+                      ? 'Цифровой акцент темы (—accent-digital)'
+                      : 'Судебное золото темы (—accent-gold)'}
+                  </span>
                 </div>
               </div>
 
@@ -1591,34 +1558,53 @@ export const Slider3DManager: React.FC = () => {
                 Опубликованных новостей не найдено.
               </div>
             ) : (
-              recentNews.map((news) => (
-                <div
-                  key={news.id}
-                  className="p-3 rounded-xl border border-theme-border bg-theme-surface hover:bg-theme-bg/60 dark:bg-theme-surface dark:hover:bg-theme-surface flex items-center justify-between gap-4 transition-colors shadow-sm dark:shadow-none"
-                >
-                  <div className="min-w-0 text-left">
-                    <span className="text-2xs font-mono text-theme-goldText bg-theme-gold/10 px-2 py-0.5 rounded border border-theme-gold/30 uppercase font-bold">
-                      {news.category || 'НОВОСТЬ'}
-                    </span>
-                    <h5 className="font-serif font-bold text-sm text-theme-text truncate mt-1">
-                      {news.title_tj || news.title_ru}
-                    </h5>
-                    {news.title_ru && (
-                      <p className="font-sans text-xs text-theme-text truncate mt-0.5">
-                        {news.title_ru}
-                      </p>
-                    )}
-                  </div>
-                  <AdminButton
-                    variant="primary"
-                    size="sm"
-                    leftIcon={<Plus size={14} />}
-                    onClick={() => handleImportNewsAsSlide(news)}
+              recentNews.map((news) => {
+                const preview = getNewsSlideImage(news);
+                const category = getNewsSlideCategory(news);
+                const dateText = formatNewsSlideDate(news.published_at);
+                return (
+                  <div
+                    key={news.id}
+                    className="p-3 rounded-xl border border-theme-border bg-theme-surface hover:bg-theme-bg/60 dark:bg-theme-surface dark:hover:bg-theme-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors shadow-sm dark:shadow-none"
                   >
-                    Добавить в слайды
-                  </AdminButton>
-                </div>
-              ))
+                    <div className="flex items-center gap-3 min-w-0 text-left">
+                      <img
+                        src={preview}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="w-16 h-12 rounded-lg object-cover border border-theme-border shrink-0 bg-theme-bg"
+                      />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-2xs font-mono text-theme-goldText bg-theme-gold/10 px-2 py-0.5 rounded border border-theme-gold/30 uppercase font-bold">
+                            {category.ru}
+                          </span>
+                          {dateText && (
+                            <span className="font-mono text-2xs text-theme-textMuted">{dateText}</span>
+                          )}
+                        </div>
+                        <h5 className="font-serif font-bold text-sm text-theme-text truncate mt-1">
+                          {news.title_tj || news.title_ru}
+                        </h5>
+                        {news.title_ru && (
+                          <p className="font-sans text-xs text-theme-text truncate mt-0.5">
+                            {news.title_ru}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <AdminButton
+                      variant="primary"
+                      size="sm"
+                      leftIcon={<Plus size={14} />}
+                      onClick={() => handleImportNewsAsSlide(news)}
+                    >
+                      Добавить в слайды
+                    </AdminButton>
+                  </div>
+                );
+              })
             )}
           </div>
         </AdminModal>

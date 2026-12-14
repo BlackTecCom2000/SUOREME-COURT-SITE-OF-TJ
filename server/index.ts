@@ -22,6 +22,8 @@ import { sanitizeRich, sanitizeRichOrNull } from './utils/sanitizeHtml';
 import { getJwtSecret } from './config/secret';
 import { RAW_REGIONAL_CLUSTERS } from '../src/data/sudTjData';
 import { SHARED_LEGISLATION } from '../src/sites/shared';
+import { mapNewsToSlideData } from '../src/lib/slider3dNews';
+import { DEFAULT_SLIDER_3D_CONFIG } from '../src/types/slider3d';
 
 // M2: columns holding rich HTML rendered via dangerouslySetInnerHTML.
 const RICH_CONTENT_COLS = new Set(['content', 'content_ru', 'content_tj', 'content_en']);
@@ -2058,50 +2060,8 @@ app.post('/api/admin/site-versions/:id/rollback', auth, requirePerm('content.pub
 // ──────────────────────────────────────────────────────────────
 // 3D SLIDER (PUBLIC & ADMIN ENDPOINTS)
 // ──────────────────────────────────────────────────────────────
-const DEFAULT_SLIDER_3D_CONFIG = {
-  sourceMode: 'hybrid',
-  maxSlides: 10,
-  autoplay: true,
-  interval: 6,
-  pauseOnHover: true,
-  tiltEnabled: true,
-  dragEnabled: true,
-  infiniteLoop: true,
-  showBadge: true,
-  badgeTextTj: 'ХАБАРҲОИ АСОСӢ // 3D КАРУСЕЛ',
-  badgeTextRu: 'ГЛАВНЫЕ НОВОСТИ // 3D СЛАЙДЕР',
-  badgeTextEn: 'FEATURED NEWS // 3D SLIDER',
-  showCounter: true,
-  showPlayPause: true,
-  showArrows: true,
-  showDots: true,
-  showReadMore: true,
-  readMoreTextTj: 'Муфассал хондан',
-  readMoreTextRu: 'Читать подробнее',
-  readMoreTextEn: 'Read Full Story',
-  showAllNews: true,
-  allNewsTextTj: 'Ҳамаи хабарҳо',
-  allNewsTextRu: 'Все новости',
-  allNewsTextEn: 'All News',
-  perspective: 1200,
-  stageHeight: 400,
-  cardWidth: 660,
-  cardHeight: 370,
-  cardRadius: 24,
-  sideOffsetX: 280,
-  sideOffsetZ: -120,
-  sideRotateY: 18,
-  sideScale: 0.85,
-  sideOpacity: 0.45,
-  cardTheme: 'glass',
-  activeBorderColor: '#dfbe7e',
-  glowIntensity: 'medium',
-  glowColor: 'rgba(223, 190, 126, 0.6)',
-  imageOverlayOpacity: 60,
-  bgBlur: 16,
-  containerBackground: 'glass',
-};
-
+// DEFAULT_SLIDER_3D_CONFIG comes from src/types/slider3d.ts so the public
+// component, the admin and the API share one set of defaults.
 function getSlider3DConfig(): any {
   try {
     const row = db.prepare("SELECT value FROM settings WHERE key='slider_3d_config'").get() as any;
@@ -2135,71 +2095,82 @@ function mapDbSlideToFrontend(r: any) {
 function mapNewsItemToSlide(item: any) {
   return {
     id: 'news-' + item.id,
-    titleTj: item.title_tj || item.title_ru || '',
-    titleRu: item.title_ru || '',
-    titleEn: item.title_en || item.title_ru || '',
-    summaryTj: item.excerpt_tj || item.body_tj || item.excerpt_ru || item.body_ru || '',
-    summaryRu: item.excerpt_ru || item.body_ru || '',
-    summaryEn: item.excerpt_en || item.body_en || item.excerpt_ru || '',
-    categoryTj: item.category || 'ХАБАРҲОИ СУДИ ОЛӢ',
-    categoryRu: item.category || 'НОВОСТИ ВЕРХОВНОГО СУДА',
-    categoryEn: item.category || 'SUPREME COURT NEWS',
-    imageUrl: item.cover_image ? `/uploads/${item.cover_image}` : '/supreme-court-night.jpg',
-    linkUrl: item.slug ? `/news/${item.slug}` : undefined,
-    dateText: item.published_at ? new Date(item.published_at).toLocaleDateString() : '2026',
+    // Shared with the admin import: gallery photo first, dd.mm.yyyy date,
+    // keyword-derived category and a readable, HTML-free summary.
+    ...mapNewsToSlideData(item),
     sortOrder: 0,
     isActive: true,
   };
 }
+
+// `featured` exists only in the historical schema; older databases were
+// created before the column, so the featured branch must degrade to "latest"
+// instead of throwing "no such column" and taking the endpoint down.
+const contentHasFeaturedColumn = (() => {
+  try {
+    return (db.prepare('PRAGMA table_info(content)').all() as any[]).some((c) => c.name === 'featured');
+  } catch {
+    return false;
+  }
+})();
 
 // Public API
 app.get('/api/slider-3d', cache(15), (req, res) => {
   const config = getSlider3DConfig();
   const region = (req.query.region as string) || '';
   const maxSlides = Math.max(1, Math.min(30, Number(config.maxSlides) || 10));
+  const newsOrder =
+    config.sourceMode === 'featured' && contentHasFeaturedColumn
+      ? ' ORDER BY CASE WHEN featured=1 THEN 0 ELSE 1 END, published_at DESC LIMIT ?'
+      : ' ORDER BY published_at DESC LIMIT ?';
+
+  const loadNews = (limit: number): any[] => {
+    let sql = "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL";
+    const params: any[] = [];
+    if (region) { sql += ' AND region=?'; params.push(region); }
+    sql += newsOrder;
+    params.push(limit);
+    let rows = db.prepare(sql).all(...params) as any[];
+
+    // Court pages pass a local id (dushanbe_rrp, sugd, …). National news is
+    // stored without that id, so a regional filter would empty the carousel.
+    // Fall back to the latest national publications instead.
+    if (rows.length === 0 && region) {
+      rows = db.prepare(
+        "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL ORDER BY published_at DESC LIMIT ?"
+      ).all(limit) as any[];
+    }
+    return rows;
+  };
+
+  const customSlides = () =>
+    (db.prepare('SELECT * FROM slider_3d_slides WHERE is_active=1 ORDER BY sort_order ASC, id ASC LIMIT ?').all(maxSlides) as any[])
+      .map(mapDbSlideToFrontend);
 
   let slides: any[] = [];
 
   if (config.sourceMode === 'custom') {
-    const rows = db.prepare('SELECT * FROM slider_3d_slides WHERE is_active=1 ORDER BY sort_order ASC, id ASC LIMIT ?').all(maxSlides) as any[];
-    slides = rows.map(mapDbSlideToFrontend);
-  } else if (config.sourceMode === 'news') {
-    let sql = "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL";
-    const params: any[] = [];
-    if (region) { sql += ' AND region=?'; params.push(region); }
-    sql += ' ORDER BY published_at DESC LIMIT ?';
-    params.push(maxSlides);
-    const rows = db.prepare(sql).all(...params) as any[];
-    slides = rows.map(mapNewsItemToSlide);
-  } else if (config.sourceMode === 'featured') {
-    let sql = "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL";
-    const params: any[] = [];
-    if (region) { sql += ' AND region=?'; params.push(region); }
-    sql += ' ORDER BY CASE WHEN featured=1 THEN 0 ELSE 1 END, published_at DESC LIMIT ?';
-    params.push(maxSlides);
-    const rows = db.prepare(sql).all(...params) as any[];
-    slides = rows.map(mapNewsItemToSlide);
+    slides = customSlides();
+  } else if (config.sourceMode === 'news' || config.sourceMode === 'featured') {
+    slides = loadNews(maxSlides).map(mapNewsItemToSlide);
   } else {
-    // Hybrid: custom slides first, then latest news up to maxSlides
-    const customRows = db.prepare('SELECT * FROM slider_3d_slides WHERE is_active=1 ORDER BY sort_order ASC, id ASC LIMIT ?').all(maxSlides) as any[];
-    slides = customRows.map(mapDbSlideToFrontend);
+    // Hybrid: curated slides first, then fresh news. Deduplicate by link so a
+    // news item that is already curated does not appear twice in the carousel.
+    slides = customSlides();
+    const seen = new Set(slides.map((slide) => slide.linkUrl).filter(Boolean));
     if (slides.length < maxSlides) {
-      const remaining = maxSlides - slides.length;
-      let sql = "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL";
-      const params: any[] = [];
-      if (region) { sql += ' AND region=?'; params.push(region); }
-      sql += ' ORDER BY published_at DESC LIMIT ?';
-      params.push(remaining);
-      const newsRows = db.prepare(sql).all(...params) as any[];
-      slides = slides.concat(newsRows.map(mapNewsItemToSlide));
+      for (const item of loadNews(Math.min(50, maxSlides + 10))) {
+        const slide = mapNewsItemToSlide(item);
+        if (slide.linkUrl && seen.has(slide.linkUrl)) continue;
+        slides.push(slide);
+        if (slide.linkUrl) seen.add(slide.linkUrl);
+        if (slides.length >= maxSlides) break;
+      }
     }
   }
 
-  if (slides.length === 0) {
-    const fallbackRows = db.prepare('SELECT * FROM slider_3d_slides ORDER BY sort_order ASC, id ASC').all() as any[];
-    slides = fallbackRows.map(mapDbSlideToFrontend);
-  }
-
+  // No silent fallback to inactive rows: an empty carousel keeps the client's
+  // bundled defaults instead of resurrecting slides the editor switched off.
   res.json({ config, slides });
 });
 
@@ -2212,7 +2183,9 @@ app.get('/api/admin/slider-3d', auth, (req: Auth, res) => {
   // (same join as the public news list), so a bare cover_image broke this
   // endpoint with 500 since v2.9.6. `category` is intentionally omitted;
   // the admin UI falls back to 'НОВОСТЬ' when it is absent.
-  const recentNews = db.prepare("SELECT c.id, c.slug, c.title_ru, c.title_tj, c.title_en, c.excerpt_ru, c.excerpt_tj, c.excerpt_en, m.filename as cover_image, c.published_at FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='news' AND c.status='published' AND c.deleted_at IS NULL ORDER BY c.published_at DESC LIMIT 20").all();
+  // `gallery` and `keywords` feed the same cover/category rules the public
+  // carousel uses, so an imported slide looks identical to the automatic one.
+  const recentNews = db.prepare("SELECT c.id, c.slug, c.title_ru, c.title_tj, c.title_en, c.excerpt_ru, c.excerpt_tj, c.excerpt_en, c.keywords, c.gallery, m.filename as cover_image, c.published_at FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='news' AND c.status='published' AND c.deleted_at IS NULL ORDER BY c.published_at DESC LIMIT 20").all();
   res.json({ config, slides, recentNews });
 });
 

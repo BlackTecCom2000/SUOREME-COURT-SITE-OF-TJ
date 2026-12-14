@@ -34,6 +34,14 @@ export default defineConfig({
         secure: false,
         ws: true,
       },
+      // Media lives in data/uploads and is served by the API server. Without
+      // this the dev build showed every uploaded photo as a broken image while
+      // production (Cloudflare functions) served it fine.
+      '/uploads': {
+        target: 'http://127.0.0.1:8787',
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
   build: {

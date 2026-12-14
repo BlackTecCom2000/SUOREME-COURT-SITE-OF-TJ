@@ -23,6 +23,43 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.112.0 - Real news in the 3D carousel, token-driven cards
+- Released: 2026-12-15
+- Previous: v2.111.1
+- **The 3D carousel showed placeholder stories and stand-in art.** The public
+  API now builds news slides through one shared module
+  (`src/lib/slider3dNews.ts`): first `gallery` photo instead of the null
+  `cover_image`, `dd.mm.yyyy` dates independent of locale, a category derived
+  from keywords/title in TJ/RU/EN, and an HTML-free summary. Hybrid mode
+  deduplicates curated slides against automatic news by link, `featured`
+  checks whether the column exists before querying it (older databases no
+  longer crash), a regional filter falls back to national news instead of
+  returning an empty stage, and an empty active list no longer resurrects
+  slides the editor switched off.
+- **Six real publications fill the carousel**: 5012, 5010, 5007, 4992, 4987
+  and 4983 (13.10–11.11.2026) with photos from their galleries. The portrait
+  5012 photo is cropped to a 1280x720 frame in `data/uploads/slider/` by the
+  idempotent `scripts/seed-slider3d.mts`; the config stays hybrid (max 6).
+  Runtime data is not committed.
+- **Admin import and presets.** "Импорт из новостей" uses the same mapper and
+  shows each news item's photo, category and date; the four style presets and
+  card materials use theme tokens, the per-slider colour pickers were removed,
+  and the dead `featured` source mode is gone from the UI.
+- **Slider component on the design system.** No hex or arbitrary colours and no
+  `backdrop-filter`: the card is a photo frame with token fills and a CSS scrim
+  (`slide-3d-*` in `src/index.css`), fixing the light-theme rule that turned
+  on-photo text dark. Controls and pagination dots are 44x44, keyboard
+  navigation no longer fires twice from nested buttons, `infiniteLoop`,
+  image `onError` fallback, reduced-motion handling and localized ARIA labels
+  are implemented, and a loading skeleton replaces the flash of old demo
+  slides. Vite dev now proxies `/uploads` to the API like production.
+- Verified: `tsc --noEmit` 0 errors, client build succeeded, 11/11 smoke
+  endpoints HTTP 200, all four API source modes return 200, Lighthouse
+  accessibility 99 on `/courts/dushanbe` (the only remaining heading-order
+  node is a pre-existing `h4` outside the slider), no horizontal overflow at
+  1920x1080 or 390x844. Palette debt ratcheted to 85 arbitrary / 396 palette /
+  460 hex.
+
 ## v2.111.1 - Remove the dead GitHub Pages pipeline
 - Released: 2026-12-15
 - Previous: v2.111.0

@@ -65,11 +65,10 @@ export interface Slider3DConfig {
   sideScale: number; // e.g. 0.85
   sideOpacity: number; // e.g. 0.45
 
-  // Visual Styling & Design
+  // Visual Styling & Design. The accent itself is a theme token (gold, or
+  // digital for the cyber card); there is no per-slider colour override.
   cardTheme: SliderCardTheme;
-  activeBorderColor: string; // e.g. '#dfbe7e'
   glowIntensity: SliderGlowIntensity;
-  glowColor: string; // e.g. 'rgba(223, 190, 126, 0.6)'
   imageOverlayOpacity: number; // 0 - 100 (%)
   bgBlur: number; // px
   containerBackground: 'glass' | 'card' | 'transparent';
@@ -115,9 +114,7 @@ export const DEFAULT_SLIDER_3D_CONFIG: Slider3DConfig = {
   sideOpacity: 0.45,
 
   cardTheme: 'glass',
-  activeBorderColor: '#dfbe7e',
   glowIntensity: 'medium',
-  glowColor: 'rgba(223, 190, 126, 0.6)',
   imageOverlayOpacity: 60,
   bgBlur: 16,
   containerBackground: 'glass',
