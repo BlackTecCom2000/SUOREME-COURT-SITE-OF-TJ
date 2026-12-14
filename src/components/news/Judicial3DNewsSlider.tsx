@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Play, Pause, Calendar, ArrowUpRight, Sparkle
 import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { NEWS_SLIDE_FALLBACK_IMAGE } from '../../lib/slider3dNews';
+import { toReadableTitle } from '../../lib/textCase';
 import {
   Slider3DConfig,
   Slider3DSlide,
@@ -84,51 +85,6 @@ const UI_TEXT = {
 } as const;
 
 type SupportedLanguage = keyof typeof UI_TEXT;
-
-const LETTER_RE = /[^A-Za-zА-Яа-яЁёҶҷӢӣӮӯҒғҲҳҚқ]/g;
-const UPPER_RE = /[A-ZА-ЯЁҶӢӮҒҲҚ]/g;
-const KEEP_UPPER = new Set([
-  'СНГ', 'СССР', 'ООН', 'ОБСЕ', 'СБСЕ', 'ВКД', 'МВД', 'ВС', 'КЧС', 'НАН', 'РФ',
-  'ЕАЭС', 'ШОС', 'СУД.ТҶ', 'SUD.TJ', 'WIPO', 'UNHCR', 'IPLP', '3D', 'AI', 'CIS', 'UN', 'EU',
-]);
-
-const isRomanNumeral = (word: string) => /^[IVXLCDM]+$/.test(word);
-
-/**
- * ALL-CAPS CMS titles are hard to read in a carousel. Convert them to sentence
- * case while keeping Roman numerals, digits and a small acronym list intact,
- * and capitalising proper names inside «…».
- */
-function toReadableTitle(text: string): string {
-  if (!text) return '';
-  const trimmed = text.trim().replace(/\s+/g, ' ');
-  const letters = trimmed.replace(LETTER_RE, '');
-  if (letters.length <= 5) return trimmed;
-  const uppercase = (letters.match(UPPER_RE) || []).length;
-  if (uppercase / letters.length <= 0.6) return trimmed;
-
-  let inQuote = false;
-  return trimmed
-    .split(' ')
-    .map((word, index) => {
-      const core = word.replace(LETTER_RE, '');
-      const opensQuote = word.includes('«') || word.startsWith('"');
-      const closesQuote = word.includes('»') || word.endsWith('"');
-      if (opensQuote) inQuote = true;
-      const keepUpper =
-        KEEP_UPPER.has(core.toUpperCase()) || isRomanNumeral(core) || /\d/.test(core);
-      const quoted = inQuote;
-      if (closesQuote) inQuote = false;
-
-      if (keepUpper) return word;
-      const lower = word.toLowerCase();
-      if (index === 0 || quoted) {
-        return lower.replace(/[a-zа-яёҷӣӯғҳқ]/, (match) => match.toUpperCase());
-      }
-      return lower;
-    })
-    .join(' ');
-}
 
 function toNewsSlide(slide: Slider3DSlide): NewsSlideItem {
   return {

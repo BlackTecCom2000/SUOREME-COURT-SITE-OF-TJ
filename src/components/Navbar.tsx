@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { 
-  ArrowUpRight, 
   Eye, 
   Volume2,
   Moon, 
@@ -24,7 +23,9 @@ import {
   Calendar,
   Building,
   BookOpen,
-  Settings
+  Settings,
+  Scale,
+  Users
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
@@ -39,6 +40,35 @@ interface NavItem {
   actionId?: string;
 }
 
+/** One link inside a navigation group. Labels are resolved at render time. */
+interface NavMenuLink {
+  id: string;
+  label: string;
+  icon: any;
+  action: () => void;
+  /** Scroll-spy highlight for homepage anchors. */
+  active?: boolean;
+}
+
+interface NavMenuGroup {
+  id: string;
+  label: string;
+  links: NavMenuLink[];
+}
+
+/**
+ * A top-level navigation category. Four categories with named groups replaced
+ * the old three-column wall of 18 equal links: the rail is scannable, and the
+ * same data feeds the desktop popover and the mobile accordions.
+ */
+interface NavMenuCategory {
+  id: string;
+  label: string;
+  hint: string;
+  icon: any;
+  groups: NavMenuGroup[];
+}
+
 interface NavbarProps {
   isHighContrast: boolean;
   onToggleContrast: () => void;
@@ -49,17 +79,19 @@ interface NavbarProps {
   onOpenAiAssistant?: () => void;
   onOpenESud?: () => void;
   onOpenFiling?: () => void;
+  /** Citizen appeal centre: hub, or straight to the partner organisations. */
+  onOpenAppealCenter?: (view?: 'hub' | 'organizations') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   isHighContrast,
   onToggleContrast,
-  onOpenSection,
   onOpenSectionModal,
   onOpenSearch,
   onOpenAiAssistant,
   onOpenESud,
   onOpenFiling,
+  onOpenAppealCenter,
 }) => {
   const { language, setLanguage, t } = useLanguage();
   const { revealToggle, isDark } = useThemeReveal('circle', 'top-right', true);
@@ -68,9 +100,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [menuPopoverOpen, setMenuPopoverOpen] = useState(false);
   const [a11yOpen, setA11yOpen] = useState(false);
   const a11yRef = useRef<HTMLDivElement>(null);
-  const [supremeCourtOpen, setSupremeCourtOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const navPopoverRef = useRef<HTMLDivElement>(null);
+  const [activeNavCategory, setActiveNavCategory] = useState('court');
+  const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === '/';
 
   /* The mobile menu is a full-screen dialog, so the page behind it must stop
@@ -118,6 +152,27 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [a11yOpen]);
 
+  // Desktop navigation popover: Escape and an outside click close it. Before
+  // this the 760px panel stayed open over the page until the trigger was
+  // clicked again.
+  useEffect(() => {
+    if (!menuPopoverOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuPopoverOpen(false);
+    };
+    const onPointerDown = (event: MouseEvent) => {
+      if (navPopoverRef.current && !navPopoverRef.current.contains(event.target as Node)) {
+        setMenuPopoverOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [menuPopoverOpen]);
+
   // Scroll-spy: highlight the anchor section currently in view (home only).
   const [activeSection, setActiveSection] = useState<string | null>(null);
   useEffect(() => {
@@ -152,175 +207,65 @@ export const Navbar: React.FC<NavbarProps> = ({
     { key: 'contacts', nameKey: 'nav.contacts', href: '#contacts' },
   ];
 
-  const eServices: { id: string; titleTj: string; titleRu: string; titleEn: string; tab: string; icon: any }[] = [
-    { id: 'hearings', titleTj: 'Рӯйхати мурофиаҳо', titleRu: 'График судебных заседаний', titleEn: 'Hearings Schedule', tab: 'hearings', icon: Calendar },
-    { id: 'acts', titleTj: 'Бонки санадҳои судӣ', titleRu: 'Банк судебных актов', titleEn: 'Judicial Acts Database', tab: 'acts', icon: BookOpen },
-    { id: 'duties', titleTj: 'Ҳисобкунаки боҷи давлатӣ', titleRu: 'Калькулятор госпошлины', titleEn: 'State Duty Calculator', tab: 'duties', icon: Calculator },
-    { id: 'docs', titleTj: 'Ҳуҷҷатҳои намунавӣ', titleRu: 'Образцы заявлений и бланки', titleEn: 'Document Templates', tab: 'docs', icon: FileText },
-    { id: 'appeals', titleTj: 'Муроҷиати электронӣ', titleRu: 'Электронные обращения', titleEn: 'Electronic Appeals', tab: 'appeals', icon: HelpCircle },
-    { id: 'courts', titleTj: 'Харитаи судҳои ҷумҳурӣ', titleRu: 'Сеть и контакты судов', titleEn: 'Judicial Court Network', tab: 'courts', icon: Building },
-  ];
-
   const openServiceTab = (tab: string) => {
     setMenuPopoverOpen(false);
     setMobileMenuOpen(false);
     if (onOpenSectionModal) onOpenSectionModal(tab);
   };
 
-  const supremeCourtMenu = [
-    {
-      id: 'leadership',
-      titleTj: 'Роҳбарияти Суди Олӣ',
-      titleRu: 'Руководство Верховного суда',
-      titleEn: 'Leadership of the Supreme Court',
-      descTj: 'Раис, муовинон ва судяҳои Суди Олӣ',
-      descRu: 'Председатель, заместители и судьи',
-      descEn: 'Chief Justice, deputies and judges',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/leadership');
-      },
-    },
-    {
-      id: 'heroes',
-      titleTj: 'Қаҳрамонони Тоҷикистон',
-      titleRu: 'Герои Таджикистана',
-      titleEn: 'Heroes of Tajikistan',
-      descTj: 'Биографии шахсониятҳои таърихӣ бо манбаъҳои расмӣ',
-      descRu: 'Биографии исторических деятелей с официальными источниками',
-      descEn: 'Biographies of historical figures with official sources',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/heroes');
-      },
-    },
-    {
-      id: 'plenum',
-      titleTj: 'Пленуми Суди Олӣ',
-      titleRu: 'Пленум Верховного суда',
-      titleEn: 'Supreme Court Plenum',
-      descTj: 'Қарорҳои дастурии Пленум ва ҷамъбасти амалия',
-      descRu: 'Постановления Пленума и обобщения',
-      descEn: 'Plenum resolutions and practices',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/plenum');
-      },
-    },
-    {
-      id: 'structure',
-      titleTj: 'Сохтори Суди Олӣ',
-      titleRu: 'Структура Верховного суда',
-      titleEn: 'Court Structure',
-      descTj: 'Дастгоҳ ва сохторҳои таркибии судӣ',
-      descRu: 'Аппарат и структурные подразделения',
-      descEn: 'Apparatus and structural units',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/structure');
-      },
-    },
-    {
-      id: 'collegiums',
-      titleTj: 'Коллегияҳои Суди Олӣ',
-      titleRu: 'Судебные коллегии',
-      titleEn: 'Judicial Collegiums',
-      descTj: 'Маданӣ, оилавӣ, ҷиноятӣ, маъмурӣ ва ҳарбӣ',
-      descRu: 'Гражданская, семейная, уголовная, админ, военная',
-      descEn: 'Civil, family, criminal, admin, military',
-      hasSubmenu: true,
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/collegiums');
-      },
-    },
-    {
-      id: 'presidium',
-      titleTj: 'Раёсати Суди Олӣ',
-      titleRu: 'Президиум Верховного суда',
-      titleEn: 'Supreme Court Presidium',
-      descTj: 'Ҳайат ва ваколатҳои Раёсати суд',
-      descRu: 'Состав и компетенция Президиума',
-      descEn: 'Composition and powers of Presidium',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/presidium');
-      },
-    },
-    {
-      id: 'history',
-      titleTj: 'Таърихи Суди Олӣ',
-      titleRu: 'История Верховного суда',
-      titleEn: 'History of Supreme Court',
-      descTj: 'Марҳилаҳои ташаккули адолати судӣ дар Тоҷикистон',
-      descRu: 'Этапы становления правосудия Таджикистана',
-      descEn: 'Historical evolution of the judiciary',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/history');
-      },
-    },
-    {
-      id: 'training',
-      titleTj: 'Маркази таълимии судяҳо',
-      titleRu: 'Учебный центр судей',
-      titleEn: 'Judicial Training Center',
-      descTj: 'Такмили ихтисос ва бозомӯзии касбӣ',
-      descRu: 'Повышение квалификации и переподготовка',
-      descEn: 'Professional training and qualification',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/training');
-      },
-    },
-    {
-      id: 'legislation',
-      titleTj: 'Санадҳои қонунгузорӣ',
-      titleRu: 'Законодательные акты',
-      titleEn: 'Legislative Acts & Codes',
-      descTj: '24 Қонун, Кодекс ва санадҳои асосии ҶТ',
-      descRu: '24 Закона, Кодекса и нормативных акта РТ',
-      descEn: '24 Major Laws, Codes & Acts of Tajikistan',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/legislation');
-      },
-    },
-    {
-      id: 'reception',
-      titleTj: 'Ҷадвали қабули шаҳрвандон',
-      titleRu: 'График приёма граждан',
-      titleEn: 'Citizen Reception Schedule',
-      descTj: 'Рӯзҳо ва соатҳои қабули шахсӣ',
-      descRu: 'Дни и часы личного приёма граждан',
-      descEn: 'Days and hours of citizen reception',
-      action: () => {
-        setMenuPopoverOpen(false);
-        setMobileMenuOpen(false);
-        navigate('/court-info/reception');
-      },
-    },
-  ];
+  const tx = (ru: string, tj: string, en: string) =>
+    language === 'tj' ? tj : language === 'en' ? en : ru;
 
-  const navigate = useNavigate();
-
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
-    setMobileMenuOpen(false);
+  const closeMenus = () => {
     setMenuPopoverOpen(false);
+    setMobileMenuOpen(false);
+  };
 
-    // "Home" always means the top of the portal: from another page it
-    // navigates home, on the home page it glides back to the first screen.
-    if (item.href === '/') {
-      e.preventDefault();
+  const go = (path: string) => {
+    closeMenus();
+    navigate(path);
+  };
+
+  /** Homepage anchors from any route: go home first, then scroll. */
+  const goAnchor = (href: string) => {
+    closeMenus();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    navigate('/');
+    window.setTimeout(() => {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 450);
+  };
+
+  const openAppealCenter = (view: 'hub' | 'organizations') => {
+    closeMenus();
+    if (onOpenAppealCenter) onOpenAppealCenter(view);
+    else if (onOpenSectionModal) onOpenSectionModal('appeals');
+  };
+
+  const openFilingWizard = () => {
+    closeMenus();
+    if (onOpenFiling) onOpenFiling();
+  };
+
+  const openAiAssistant = () => {
+    closeMenus();
+    if (onOpenAiAssistant) onOpenAiAssistant();
+  };
+
+  const openECourt = () => {
+    closeMenus();
+    if (onOpenESud) onOpenESud();
+  };
+
+  const visitTarget = (href: string) => {
+    if (href === '/') {
+      closeMenus();
       if (location.pathname !== '/') {
         navigate('/');
         return;
@@ -328,39 +273,181 @@ export const Navbar: React.FC<NavbarProps> = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-
-    if (item.href.startsWith('#')) {
-      e.preventDefault();
-      const targetEl = document.querySelector(item.href);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      // Anchor lives on the homepage: go home first, then scroll (fixes dead
-      // menu buttons on /about, /leadership, /news/*, /sitemap, …).
-      navigate('/');
-      window.setTimeout(() => {
-        const el = document.querySelector(item.href);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-        else window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 450);
+    if (href.startsWith('#')) {
+      goAnchor(href);
       return;
     }
-
-    if (item.actionId && onOpenSection) {
-      e.preventDefault();
-      onOpenSection(item.actionId);
-    }
+    go(href);
   };
+
+  // ─── Navigation categories ─────────────────────────────────────────────────
+  // Four scannable categories, each split into named groups. The desktop
+  // popover shows the categories as a rail and the groups beside it; the mobile
+  // drawer runs the same data as accordions, so a link can never exist in one
+  // navigation and be missing from the other.
+  const portalIcons: Record<string, any> = {
+    home: Compass,
+    caseSearch: Search,
+    myCases: FileText,
+    digitalJustice: Sparkles,
+    courts: Building,
+    acts: BookOpen,
+    contacts: Building,
+  };
+
+  const navCategories: NavMenuCategory[] = [
+    {
+      id: 'court',
+      label: tx('Суд', 'Суд', 'Court'),
+      hint: tx('Верховный суд и сеть судов', 'Суди Олӣ ва шабакаи судҳо', 'Supreme Court and courts'),
+      icon: Landmark,
+      groups: [
+        {
+          id: 'court-supreme',
+          label: tx('Верховный суд', 'Суди Олӣ', 'Supreme Court'),
+          links: [
+            { id: 'leadership', label: tx('Руководство', 'Роҳбарият', 'Leadership'), icon: Users, action: () => go('/leadership') },
+            { id: 'plenum', label: tx('Пленум', 'Пленум', 'Plenum'), icon: Gavel, action: () => go('/court-info/plenum') },
+            { id: 'structure', label: tx('Структура', 'Сохтор', 'Structure'), icon: Layers, action: () => go('/court-info/structure') },
+            { id: 'collegiums', label: tx('Судебные коллегии', 'Коллегияҳои судӣ', 'Judicial collegiums'), icon: Scale, action: () => go('/court-info/collegiums') },
+            { id: 'presidium', label: tx('Президиум', 'Раёсат', 'Presidium'), icon: Landmark, action: () => go('/court-info/presidium') },
+          ],
+        },
+        {
+          id: 'court-history',
+          label: tx('История и знания', 'Таърих ва дониш', 'History and learning'),
+          links: [
+            { id: 'history', label: tx('История суда', 'Таърихи суд', 'Court history'), icon: BookOpen, action: () => go('/court-info/history') },
+            { id: 'training', label: tx('Учебный центр судей', 'Маркази таълимии судяҳо', 'Judicial training centre'), icon: Compass, action: () => go('/court-info/training') },
+            { id: 'heroes', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes') },
+          ],
+        },
+        {
+          id: 'court-network',
+          label: tx('Сеть и приём', 'Шабака ва қабул', 'Network and reception'),
+          links: [
+            { id: 'courts', label: tx('Сеть судов', 'Шабакаи судҳо', 'Court network'), icon: Building, action: () => visitTarget('#courts'), active: activeSection === '#courts' },
+            { id: 'reception', label: tx('График приёма граждан', 'Ҷадвали қабули шаҳрвандон', 'Citizen reception'), icon: Calendar, action: () => go('/court-info/reception') },
+            { id: 'contacts', label: tx('Контакты', 'Тамос', 'Contacts'), icon: Building, action: () => visitTarget('#contacts'), active: activeSection === '#contacts' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'services',
+      label: tx('Услуги', 'Хизматрасониҳо', 'Services'),
+      hint: tx('Обращения, заявления, сервисы', 'Муроҷиатҳо, аризаҳо, хизматҳо', 'Appeals, filings, e-services'),
+      icon: Gavel,
+      groups: [
+        {
+          id: 'services-appeals',
+          label: tx('Обращения и заявления', 'Муроҷиат ва аризаҳо', 'Appeals and filings'),
+          links: [
+            { id: 'appeal-center', label: tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to court'), icon: FileText, action: () => openAppealCenter('hub') },
+            { id: 'filing', label: tx('Подать заявление', 'Пешниҳоди ариза', 'File a claim'), icon: Scale, action: openFilingWizard },
+            { id: 'organizations', label: tx('Организации-партнёры', 'Ташкилотҳои шарик', 'Partner organisations'), icon: Building, action: () => openAppealCenter('organizations') },
+            { id: 'reception-online', label: tx('Электронная приёмная', 'Қабулгоҳи электронӣ', 'Electronic reception'), icon: HelpCircle, action: () => openServiceTab('appeals') },
+          ],
+        },
+        {
+          id: 'services-digital',
+          label: tx('Электронные сервисы', 'Хизматҳои электронӣ', 'E-services'),
+          links: [
+            { id: 'hearings', label: tx('График заседаний', 'Рӯйхати мурофиаҳо', 'Hearings schedule'), icon: Calendar, action: () => openServiceTab('hearings') },
+            { id: 'acts', label: tx('Банк судебных актов', 'Бонки санадҳои судӣ', 'Judicial acts'), icon: BookOpen, action: () => openServiceTab('acts') },
+            { id: 'duties', label: tx('Калькулятор госпошлины', 'Ҳисобкунаки боҷи давлатӣ', 'State duty calculator'), icon: Calculator, action: () => openServiceTab('duties') },
+            { id: 'templates', label: tx('Образцы заявлений', 'Ҳуҷҷатҳои намунавӣ', 'Document templates'), icon: FileText, action: () => openServiceTab('docs') },
+          ],
+        },
+        {
+          id: 'services-access',
+          label: tx('Доступ', 'Дастрасӣ', 'Access'),
+          links: [
+            { id: 'esud', label: tx('Электронный суд', 'Суди электронӣ', 'E-Court'), icon: Lock, action: openECourt },
+            { id: 'ai', label: tx('AI-помощник', 'Ёвари ҳуқуқӣ', 'AI assistant'), icon: Sparkles, action: openAiAssistant },
+            { id: 'court-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: Building, action: () => openServiceTab('courts') },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'law',
+      label: tx('Право и знания', 'Ҳуқуқ ва дониш', 'Law and learning'),
+      hint: tx('Акты, кодексы, библиотека', 'Санадҳо, кодексҳо, китобхона', 'Acts, codes, library'),
+      icon: BookOpen,
+      groups: [
+        {
+          id: 'law-base',
+          label: tx('Нормативная база', 'Пойгоҳи меъёрӣ', 'Legal base'),
+          links: [
+            { id: 'legislation', label: tx('Законодательные акты', 'Санадҳои қонунгузорӣ', 'Legislative acts'), icon: BookOpen, action: () => go('/court-info/legislation') },
+            { id: 'acts-bank', label: tx('Судебные акты', 'Санадҳои судӣ', 'Judicial acts'), icon: Gavel, action: () => openServiceTab('acts') },
+            { id: 'doc-templates', label: tx('Образцы документов', 'Ҳуҷҷатҳои намунавӣ', 'Document templates'), icon: FileText, action: () => openServiceTab('docs') },
+          ],
+        },
+        {
+          id: 'law-library',
+          label: tx('Библиотека', 'Китобхона', 'Library'),
+          links: [
+            { id: 'library', label: tx('Правовая библиотека', 'Китобхонаи ҳуқуқӣ', 'Legal library'), icon: BookOpen, action: () => go('/library') },
+            { id: 'heroes-law', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes') },
+            { id: 'faq', label: tx('Частые вопросы', 'Саволҳои маъмул', 'FAQ'), icon: HelpCircle, action: () => go('/faq') },
+          ],
+        },
+        {
+          id: 'law-help',
+          label: tx('Помощь', 'Кӯмак', 'Assistance'),
+          links: [
+            { id: 'orgs-law', label: tx('Организации-партнёры', 'Ташкилотҳои шарик', 'Partner organisations'), icon: Building, action: () => openAppealCenter('organizations') },
+            { id: 'duty-law', label: tx('Калькулятор госпошлины', 'Ҳисобкунаки боҷи давлатӣ', 'State duty calculator'), icon: Calculator, action: () => openServiceTab('duties') },
+            { id: 'training-law', label: tx('Учебный центр судей', 'Маркази таълимии судяҳо', 'Judicial training centre'), icon: Compass, action: () => go('/court-info/training') },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'portal',
+      label: tx('Портал', 'Портал', 'Portal'),
+      hint: tx('Разделы и страницы сайта', 'Бахшҳо ва саҳифаҳо', 'Sections and pages'),
+      icon: Compass,
+      groups: [
+        {
+          id: 'portal-sections',
+          label: tx('Разделы портала', 'Бахшҳои портал', 'Portal sections'),
+          links: navLinks.map((item) => ({
+            id: `portal-${item.key}`,
+            label: t(item.nameKey),
+            icon: portalIcons[item.key] || ChevronRight,
+            action: () => visitTarget(item.href),
+            active: activeSection === item.href,
+          })),
+        },
+        {
+          id: 'portal-pages',
+          label: tx('Страницы', 'Саҳифаҳо', 'Pages'),
+          links: [
+            { id: 'news', label: tx('Новости и пресс-центр', 'Хабарҳо ва маркази матбуот', 'News and press centre'), icon: FileText, action: () => goAnchor('#news') },
+            { id: 'about', label: tx('О суде', 'Дар бораи суд', 'About the court'), icon: Landmark, action: () => go('/about') },
+            { id: 'sitemap', label: tx('Карта сайта', 'Харитаи сомона', 'Site map'), icon: Compass, action: () => go('/sitemap') },
+            { id: 'admin', label: tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel'), icon: Settings, action: () => go('/admin') },
+          ],
+        },
+      ],
+    },
+  ];
+
+  const activeCategory =
+    navCategories.find((category) => category.id === activeNavCategory) || navCategories[0];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      <div className="site-container relative z-[60] px-4 md:px-6 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-y-2">
+      <div className="site-container relative z-[60] px-4 md:px-6 pt-3 md:pt-4 flex flex-wrap items-center justify-between gap-y-2">
         
         {/* Top Left: Emblem, Title & Quick Controls */}
-        <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-[calc(100vw-4.25rem)] sm:max-w-[calc(100vw-122px)] items-center gap-1 surface surface-card p-1 sm:gap-3 sm:p-2">
+        <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-[calc(100vw-4.25rem)] sm:max-w-[calc(100vw-122px)] items-center gap-1 surface surface-card p-1 md:gap-3 md:p-2">
           <a
             href="/"
+            aria-label={t('nav.title')}
             onClick={(e) => {
               e.preventDefault();
               setMobileMenuOpen(false);
@@ -371,9 +458,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               }
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex min-w-0 items-center gap-1 px-1 py-1 rounded-xl hover:bg-white/10 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group sm:gap-3 sm:px-2"
+            className="flex min-w-0 items-center gap-1 px-1 py-1 rounded-xl hover:bg-white/10 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group md:gap-3 md:px-2"
           >
-            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
+            <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
               <img
                 src={`/emblems/emblem-${language}.png`}
                 alt={
@@ -386,14 +473,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full h-full object-contain rounded-full drop-shadow-sm"
               />
             </div>
-            <div className="w-[68px] min-[380px]:w-[92px] sm:w-[210px] md:w-[230px] xl:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
+            <div className="w-[68px] min-[380px]:w-[92px] md:hidden lg:flex lg:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
               {/* The court name is an identity, not a paragraph. Truncating it
                   to "(ВЕРХОВНЫЙ СУД)" with an ellipsis looked like a bug, so it
                   wraps to a second line instead. */}
-              <div className="font-display text-xs sm:text-sm font-semibold text-theme-text leading-tight group-hover:text-theme-textSec transition-colors line-clamp-2">
+              <div className="font-display text-xs md:text-sm font-semibold text-theme-text leading-tight group-hover:text-theme-textSec transition-colors line-clamp-2">
                 {t('nav.title')}
               </div>
-              <div className="u-meta leading-none mt-1 line-clamp-1 hidden sm:block">
+              <div className="u-meta leading-none mt-1 line-clamp-1 hidden lg:block">
                 {t('nav.subtitle')}
               </div>
             </div>
@@ -541,15 +628,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
 
-          {onOpenSectionModal && (
+          {(onOpenAppealCenter || onOpenSectionModal) && (
             <button
               type="button"
-              onClick={() => onOpenSectionModal('appeals')}
-              title={language === 'tj' ? 'Ирсоли муроҷиат' : language === 'en' ? 'Submit an appeal' : 'Подать обращение'}
-              className="btn-primary tap-target text-xs px-3 sm:px-4 hidden md:inline-flex"
+              onClick={() => (onOpenAppealCenter ? onOpenAppealCenter('hub') : onOpenSectionModal?.('appeals'))}
+              title={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
+              className="btn-primary tap-target text-xs px-2.5 sm:px-3 xl:px-4 hidden md:inline-flex"
             >
               <FileText size={13} aria-hidden="true" />
-              <span>{language === 'tj' ? 'Муроҷиат' : language === 'en' ? 'Appeal' : 'Обращение'}</span>
+              <span className="whitespace-nowrap">{tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}</span>
             </button>
           )}
 
@@ -566,157 +653,119 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           {/* Desktop Navigation Popover Menu Trigger */}
-          <div className="relative hidden md:block">
+          <div className="relative hidden md:block" ref={navPopoverRef}>
             <button
               type="button"
               onClick={() => setMenuPopoverOpen(!menuPopoverOpen)}
               aria-expanded={menuPopoverOpen}
               aria-controls="public-nav-menu"
-              aria-label={language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}
-              title={language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}
+              aria-label={tx('Навигация', 'Мундариҷа', 'Explore')}
+              title={tx('Навигация', 'Мундариҷа', 'Explore')}
               className={`btn-ghost tap-target px-2.5 sm:px-3 text-xs font-mono flex items-center gap-1.5 ${
                 menuPopoverOpen ? 'border-theme-gold text-theme-goldText' : ''
               }`}
             >
               <Compass size={14} />
-              <span className="hidden xl:inline">{language === 'tj' ? 'Мундариҷа' : language === 'en' ? 'Explore' : 'Навигация'}</span>
+              <span className="hidden xl:inline">{tx('Навигация', 'Мундариҷа', 'Explore')}</span>
             </button>
 
-            {/* Desktop Popover Mega-Menu Dropdown */}
+            {/* Popover: a category rail on the left, the groups of the selected
+                category on the right. */}
             {menuPopoverOpen && (
-              <div id="public-nav-menu" className="absolute right-0 top-12 w-[760px] content-card animate-in fade-in zoom-in-95 duration-150 z-50">
-                <div className="grid grid-cols-12 gap-5">
-                  
-                  {/* Column 1 (5 cols): Official Supreme Court Institutional Structure (8 Items) */}
-                  <div className="col-span-5 border-r border-theme-border/60 pr-4">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-theme-textSec font-bold uppercase tracking-wider">
-                      <Landmark size={14} />
-                      <span>{language === 'tj' ? 'Суди Олии ҶТ (8 Бахш)' : language === 'en' ? 'Supreme Court Structure' : 'Верховный суд РТ'}</span>
-                    </div>
-                    <ul className="flex flex-col gap-1 list-none p-0 m-0">
-                      {supremeCourtMenu.map((item) => {
-                        const title = language === 'en' ? item.titleEn : language === 'tj' ? item.titleTj : item.titleRu;
-                        const desc = language === 'en' ? item.descEn : language === 'tj' ? item.descTj : item.descRu;
-                        return (
-                          <li key={item.id}>
-                            <button
-                              type="button"
-                              onClick={item.action}
-                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/10 border border-transparent hover:border-theme-borderHover transition group cursor-pointer flex items-center justify-between"
-                            >
-                              <div className="min-w-0 pr-1">
-                                <div className="text-xs font-serif font-bold text-theme-text group-hover:text-theme-textSec transition-colors truncate">
-                                  {title}
-                                </div>
-                                <div className="text-2xs font-mono text-theme-textMuted leading-tight truncate">
-                                  {desc}
-                                </div>
-                              </div>
-                              <ChevronRight size={12} className="text-theme-textMuted group-hover:text-theme-text group-hover:translate-x-0.5 transition shrink-0" />
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-
-                  {/* Column 2 (4 cols): Electronic Judicial Services & Modules */}
-                  <div className="col-span-4 border-r border-theme-border/60 pr-3">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
-                      <Gavel size={14} />
-                      <span>{language === 'tj' ? 'Хизматрасониҳои электронӣ' : language === 'en' ? 'E-Judicial Services' : 'Электронные услуги'}</span>
-                    </div>
-                    <ul className="flex flex-col gap-1 list-none p-0 m-0">
-                      {eServices.map((service) => {
-                        const Icon = service.icon;
-                        const title = language === 'en' ? service.titleEn : language === 'tj' ? service.titleTj : service.titleRu;
-                        return (
-                          <li key={service.id}>
-                            <button
-                              type="button"
-                              onClick={() => openServiceTab(service.tab)}
-                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/10 border border-transparent hover:border-emerald-500/30 transition group flex items-center gap-2"
-                            >
-                              <Icon size={13} className="text-emerald-400 shrink-0 group-hover:scale-110 transition-transform" />
-                              <span className="text-xs font-mono text-theme-textSec group-hover:text-theme-text transition-colors truncate">
-                                {title}
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-
-                  {/* Column 3 (3 cols): Main Sections & E-Court Trigger */}
-                  <div className="col-span-3 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-2xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
-                        <Layers size={14} />
-                        <span>{language === 'tj' ? 'Саҳифаҳо' : language === 'en' ? 'Pages' : 'Страницы'}</span>
-                      </div>
-                      <ul className="flex flex-col gap-1 list-none p-0 m-0">
-                        {navLinks.map((item) => {
-                          const active = activeSection === item.href;
-                          return (
-                          <li key={item.key}>
-                            <a
-                              href={item.href}
-                              onClick={(e) => handleLinkClick(e, item)}
-                              aria-current={active ? 'true' : undefined}
-                              className={`flex items-center justify-between p-1.5 px-2 rounded-xl text-xs font-mono transition-colors ${
-                                active
-                                  ? 'text-theme-goldText bg-theme-gold/10 border border-theme-gold/30'
-                                  : 'text-theme-textSec hover:text-theme-text hover:bg-white/10 border border-transparent'
-                              }`}
-                            >
-                              <span className="capitalize truncate">{t(item.nameKey)}</span>
-                              <ArrowUpRight size={12} className="text-theme-textMuted shrink-0" />
-                            </a>
-                          </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-
-                    <div className="flex flex-col gap-1 pb-2">
-                      {onOpenAiAssistant && (
+              <div
+                id="public-nav-menu"
+                className="absolute right-0 top-12 z-50 max-h-[calc(100dvh-5.5rem)] w-[min(880px,calc(100vw-2rem))] overflow-y-auto overscroll-contain content-card animate-in fade-in zoom-in-95 duration-150"
+              >
+                <div className="grid grid-cols-12 gap-4">
+                  <div className="col-span-4 flex flex-col gap-1 border-r border-theme-border/60 pr-3">
+                    {navCategories.map((category) => {
+                      const Icon = category.icon;
+                      const active = activeCategory.id === category.id;
+                      return (
                         <button
+                          key={category.id}
                           type="button"
-                          onClick={() => {
-                            setMenuPopoverOpen(false);
-                            onOpenAiAssistant();
-                          }}
-                          className="flex min-h-[36px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs font-mono text-theme-textSec transition-colors hover:bg-white/10 hover:text-theme-text"
+                          onClick={() => setActiveNavCategory(category.id)}
+                          aria-pressed={active}
+                          aria-controls={`nav-panel-${category.id}`}
+                          className={`flex w-full items-center gap-2 rounded-xl border px-2 py-2 text-left transition-colors ${
+                            active
+                              ? 'border-theme-gold/40 bg-theme-gold/10 text-theme-text'
+                              : 'border-transparent text-theme-textSec hover:border-theme-border hover:bg-theme-surface/50 hover:text-theme-text'
+                          }`}
                         >
-                          <Sparkles size={12} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
-                          <span>{language === 'tj' ? 'Ёвари ҳуқуқӣ' : language === 'en' ? 'AI Assistant' : 'AI-помощник'}</span>
+                          <Icon
+                            size={15}
+                            aria-hidden="true"
+                            className={`shrink-0 ${active ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-xs font-semibold leading-snug">{category.label}</span>
+                            <span className="mt-0.5 block truncate font-mono text-2xs text-theme-textMuted">
+                              {category.hint}
+                            </span>
+                          </span>
+                          <ChevronRight
+                            size={13}
+                            aria-hidden="true"
+                            className={`shrink-0 ${active ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
+                          />
                         </button>
-                      )}
-                      <a
-                        href="/admin"
-                        className="flex min-h-[36px] w-full items-center gap-2 rounded-lg px-2 text-xs font-mono text-theme-textSec transition-colors hover:bg-white/10 hover:text-theme-text"
-                      >
-                        <Settings size={12} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
-                        <span>{language === 'tj' ? 'Панели идоракунӣ' : language === 'en' ? 'Admin Panel' : 'Админ-панель'}</span>
-                      </a>
-                    </div>
-
-                    <div className="pt-3 border-t border-theme-border/60 flex flex-col gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMenuPopoverOpen(false);
-                          if (onOpenESud) onOpenESud();
-                        }}
-                        className="w-full py-2.5 px-3 rounded-xl bg-theme-surface/60 border border-theme-border text-theme-text text-xs font-mono font-semibold hover:border-theme-borderHover transition flex items-center justify-center gap-1.5 shadow-sm"
-                      >
-                        <Lock size={13} />
-                        <span>{language === 'tj' ? 'Суди электронӣ' : language === 'en' ? 'E-Court Portal' : 'Электронный суд'}</span>
-                      </button>
-                    </div>
+                      );
+                    })}
                   </div>
 
+                  <div className="col-span-8" id={`nav-panel-${activeCategory.id}`} role="group" aria-label={activeCategory.label}>
+                    <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+                      {activeCategory.groups.map((group) => (
+                        <div key={group.id} className="min-w-0">
+                          <div className="mb-1.5 border-b border-theme-border/60 pb-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                            {group.label}
+                          </div>
+                          <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+                            {group.links.map((link) => {
+                              const Icon = link.icon;
+                              return (
+                                <li key={link.id}>
+                                  <button
+                                    type="button"
+                                    onClick={link.action}
+                                    aria-current={link.active ? 'true' : undefined}
+                                    className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg border px-2 py-1 text-left text-xs transition-colors ${
+                                      link.active
+                                        ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                        : 'border-transparent text-theme-textSec hover:border-theme-border hover:bg-theme-surface/60 hover:text-theme-text'
+                                    }`}
+                                  >
+                                    <Icon size={13} aria-hidden="true" className="shrink-0 text-theme-textMuted" />
+                                    <span className="truncate">{link.label}</span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-theme-border/60 pt-3">
+                  <a
+                    href="/admin"
+                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border px-2 text-xs font-mono text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
+                  >
+                    <Settings size={12} aria-hidden="true" />
+                    <span>{tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={openECourt}
+                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface/60 px-2 text-xs font-mono font-semibold text-theme-text transition-colors hover:border-theme-borderHover"
+                  >
+                    <Lock size={12} aria-hidden="true" />
+                    <span>{tx('Электронный суд', 'Суди электронӣ', 'E-Court')}</span>
+                  </button>
                 </div>
               </div>
             )}
@@ -768,7 +817,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={l}
                       type="button"
                       onClick={() => setLanguage(l)}
-                      className={`relative px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-colors z-10 ${
+                      className={`tap-target relative px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-colors z-10 ${
                         isActive
                           ? 'text-black font-bold'
                           : 'text-theme-textMuted hover:text-theme-text'
@@ -803,9 +852,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-theme-border bg-theme-surface/60 px-3 py-2 text-xs font-mono text-theme-textSec"
               >
                 {isDark ? (
-                  <Sun size={15} className="text-amber-400" aria-hidden="true" />
+                  <Sun size={15} className="text-theme-goldText" aria-hidden="true" />
                 ) : (
-                  <Moon size={15} className="text-indigo-600" aria-hidden="true" />
+                  <Moon size={15} className="text-theme-textSec" aria-hidden="true" />
                 )}
                 <span>{isDark ? t('nav.themeLight') : t('nav.themeDark')}</span>
               </button>
@@ -815,7 +864,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-pressed={isHighContrast}
                 className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-mono ${
                   isHighContrast
-                    ? 'border-yellow-400 bg-black/60 text-yellow-400'
+                    ? 'border-theme-gold bg-theme-gold/10 text-theme-goldText'
                     : 'border-theme-border bg-theme-surface/60 text-theme-textSec'
                 }`}
               >
@@ -842,41 +891,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            {/* Supreme Court Accordion Section */}
-            <div className="p-3 rounded-2xl border border-theme-border bg-theme-surface/60">
-              <button
-                type="button"
-                onClick={() => setSupremeCourtOpen(!supremeCourtOpen)}
-                className="w-full flex items-center justify-between text-xs font-mono font-bold text-theme-textSec uppercase tracking-wider"
-              >
-                <span className="flex items-center gap-1.5">
-                  <Landmark size={14} />
-                  {language === 'tj' ? 'Суди Олии ҶТ (8 Бахш)' : language === 'en' ? 'Supreme Court Structure' : 'Верховный суд РТ'}
-                </span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${supremeCourtOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {supremeCourtOpen && (
-                <ul className="flex flex-col gap-1 list-none p-0 mt-3 pt-2 border-t border-theme-border/60">
-                  {supremeCourtMenu.map((item) => {
-                    const title = language === 'en' ? item.titleEn : language === 'tj' ? item.titleTj : item.titleRu;
-                    return (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={item.action}
-                          className="w-full text-left py-1.5 px-2 rounded-lg text-xs font-serif text-theme-textSec hover:text-theme-text hover:bg-theme-bg/80 flex items-center justify-between"
-                        >
-                          <span>{title}</span>
-                          <ChevronRight size={12} className="text-theme-textMuted" />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-
             {/* Mobile quick actions: the two citizen entry points. The AI
                 assistant stays available as a secondary row below. */}
             <div className="grid grid-cols-2 gap-2">
@@ -889,101 +903,94 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className="flex min-h-[44px] items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-theme-surface/60 border border-theme-border text-xs font-mono text-theme-textSec"
                 >
-                  <Search size={14} className="text-theme-textMuted" />
-                  <span>{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
+                  <Search size={14} className="text-theme-textMuted" aria-hidden="true" />
+                  <span>{tx('Поиск', 'Ҷустуҷӯ', 'Search')}</span>
                 </button>
               )}
-              {onOpenSectionModal && (
+              {(onOpenAppealCenter || onOpenSectionModal) && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenSectionModal('appeals');
-                  }}
-                  className="flex min-h-[44px] items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-theme-gold/15 border border-theme-gold/40 text-xs font-mono text-theme-goldText font-bold"
+                  onClick={() => openAppealCenter('hub')}
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 py-2.5 px-1.5 rounded-xl bg-theme-gold/15 border border-theme-gold/40 text-xs font-mono text-theme-goldText font-bold"
                 >
-                  <FileText size={14} />
-                  <span>{language === 'tj' ? 'Муроҷиат' : language === 'en' ? 'Appeal' : 'Обращение'}</span>
+                  <FileText size={14} className="shrink-0" aria-hidden="true" />
+                  <span className="truncate">{tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}</span>
                 </button>
               )}
             </div>
             {onOpenAiAssistant && (
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAiAssistant();
-                }}
+                onClick={openAiAssistant}
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-theme-border bg-theme-surface/60 px-3 text-xs font-mono text-theme-textSec"
               >
                 <Sparkles size={14} className="text-theme-textMuted" aria-hidden="true" />
-                <span>{language === 'tj' ? 'Ёвари ҳуқуқӣ' : language === 'en' ? 'AI Assistant' : 'AI-помощник'}</span>
+                <span>{tx('AI-помощник', 'Ёвари ҳуқуқӣ', 'AI assistant')}</span>
               </button>
             )}
 
-            {/* Mobile e-services accordion parity (same 6 services as desktop) */}
-            <div className="p-3 rounded-2xl border border-theme-border bg-theme-surface/60">
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                className="w-full flex items-center justify-between text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider"
-              >
-                <span className="flex items-center gap-1.5">
-                  <Gavel size={14} />
-                  {language === 'tj' ? 'Хизматрасониҳои электронӣ' : language === 'en' ? 'E-Services' : 'Э-услуги'}
-                </span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {mobileServicesOpen && (
-                <ul className="flex flex-col gap-1 list-none p-0 mt-3 pt-2 border-t border-theme-border/60">
-                  {eServices.map((service) => {
-                    const Icon = service.icon;
-                    const title = language === 'en' ? service.titleEn : language === 'tj' ? service.titleTj : service.titleRu;
-                    return (
-                      <li key={service.id}>
-                        <button
-                          type="button"
-                          onClick={() => openServiceTab(service.tab)}
-                          className="w-full text-left py-1.5 px-2 rounded-lg text-xs font-mono text-theme-textSec hover:text-theme-text hover:bg-theme-bg/80 flex items-center gap-2"
-                        >
-                          <Icon size={13} className="text-emerald-400 shrink-0" />
-                          <span className="truncate">{title}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-
-            {/* Portal Links */}
-            <div>
-              <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-widest block mb-2 px-1">
-                {language === 'tj' ? 'Бахшҳои асосии сомона' : language === 'en' ? 'Portal Navigation' : 'Навигация'}
-              </span>
-              <ul className="flex flex-col gap-1.5 list-none p-0 m-0">
-                {navLinks.map((item) => {
-                  const active = activeSection === item.href;
-                  return (
-                  <li key={item.key}>
-                    <a
-                      href={item.href}
-                      onClick={(e) => handleLinkClick(e, item)}
-                      aria-current={active ? 'true' : undefined}
-                      className={`flex items-center justify-between font-mono text-xs py-2 px-2.5 rounded-xl border transition-colors ${
-                        active
-                          ? 'text-theme-goldText bg-theme-gold/10 border-theme-gold/40'
-                          : 'text-theme-textSec hover:text-theme-text bg-theme-surface/40 border-theme-border/60'
-                      }`}
-                    >
-                      <span className="capitalize">{t(item.nameKey)}</span>
-                      <ArrowUpRight size={13} className="text-theme-textMuted" />
-                    </a>
-                  </li>
-                  );
-                })}
-              </ul>
-            </div>
+            {/* The same four categories as the desktop popover, as accordions:
+                one navigation source, so a link can never be missing on a phone. */}
+            {navCategories.map((category) => {
+              const Icon = category.icon;
+              const open = openMobileCategory === category.id;
+              return (
+                <div key={category.id} className="rounded-2xl border border-theme-border bg-theme-surface/60">
+                  <button
+                    type="button"
+                    onClick={() => setOpenMobileCategory(open ? null : category.id)}
+                    aria-expanded={open}
+                    aria-controls={`mobile-nav-${category.id}`}
+                    className="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-left"
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Icon size={15} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block text-xs font-mono font-bold uppercase tracking-wider text-theme-textSec">
+                          {category.label}
+                        </span>
+                        <span className="mt-0.5 block truncate font-mono text-2xs text-theme-textMuted">
+                          {category.hint}
+                        </span>
+                      </span>
+                    </span>
+                    <ChevronDown
+                      size={15}
+                      aria-hidden="true"
+                      className={`shrink-0 text-theme-textMuted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                  {open && (
+                    <div id={`mobile-nav-${category.id}`} className="border-t border-theme-border/60 px-3 pb-3 pt-2">
+                      {category.groups.map((group) => (
+                        <div key={group.id} className="mb-2 last:mb-0">
+                          <div className="px-2 pb-1 pt-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                            {group.label}
+                          </div>
+                          <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+                            {group.links.map((link) => {
+                              const LinkIcon = link.icon;
+                              return (
+                                <li key={link.id}>
+                                  <button
+                                    type="button"
+                                    onClick={link.action}
+                                    className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs text-theme-textSec transition-colors hover:bg-theme-bg/80 hover:text-theme-text"
+                                  >
+                                    <LinkIcon size={13} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
+                                    <span className="truncate">{link.label}</span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <div className="pt-4 border-t border-theme-border flex flex-col gap-2.5 mt-4">

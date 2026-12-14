@@ -9,6 +9,7 @@ const NotificationCenterModal = React.lazy(() => import('./digital-court/Notific
 const AILegalAssistantModal = React.lazy(() => import('./digital-court/AILegalAssistantModal').then(m => ({ default: m.AILegalAssistantModal })));
 const NewFilingModal = React.lazy(() => import('./digital-court/NewFilingModal').then(m => ({ default: m.NewFilingModal })));
 const GlobalSearchModal = React.lazy(() => import('./GlobalSearchModal').then(m => ({ default: m.GlobalSearchModal })));
+const AppealCenterModal = React.lazy(() => import('./appeal-center/AppealCenterModal').then(m => ({ default: m.AppealCenterModal })));
 import { CourtNodeData } from '../data/sudTjData';
 import { GlobalBackground } from './GlobalBackground';
 import { useCinematicScroll } from '../hooks/useCinematicScroll';
@@ -34,6 +35,14 @@ export const Layout: React.FC = () => {
   const [aiAssistantOpen, setAiAssistantOpen] = useState(false);
   const [globalFilingOpen, setGlobalFilingOpen] = useState(false);
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
+  // One citizen entry point: citizen appeal, claim filing, partner contacts.
+  const [appealCenterOpen, setAppealCenterOpen] = useState(false);
+  const [appealCenterView, setAppealCenterView] = useState<'hub' | 'organizations'>('hub');
+
+  const openAppealCenter = (view: 'hub' | 'organizations' = 'hub') => {
+    setAppealCenterView(view);
+    setAppealCenterOpen(true);
+  };
 
 
 
@@ -79,6 +88,7 @@ export const Layout: React.FC = () => {
           onOpenAiAssistant={() => setAiAssistantOpen(true)}
           onOpenESud={() => handleOpenSectionModal('esud')}
           onOpenFiling={() => setGlobalFilingOpen(true)}
+          onOpenAppealCenter={openAppealCenter}
         />
       )}
 
@@ -151,6 +161,17 @@ export const Layout: React.FC = () => {
           <NewFilingModal
             isOpen={globalFilingOpen}
             onClose={() => setGlobalFilingOpen(false)}
+          />
+        )}
+
+        {/* Citizen appeal centre: appeals, claims and partner organisations */}
+        {appealCenterOpen && (
+          <AppealCenterModal
+            isOpen={appealCenterOpen}
+            initialView={appealCenterView}
+            onClose={() => setAppealCenterOpen(false)}
+            onOpenAppeals={() => handleOpenSectionModal('appeals')}
+            onOpenFiling={() => setGlobalFilingOpen(true)}
           />
         )}
 

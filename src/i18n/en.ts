@@ -280,4 +280,58 @@ export const en = {
     copyright: '© 2026 Supreme Court of the Republic of Tajikistan',
     officialPortalNotice: 'Official Portal of the Judicial Power of the Republic of Tajikistan',
   },
+
+  // Appeal centre: one entry point for appeals, claims and partner contacts
+  appealCenter: {
+    badge: 'SUPREME COURT RECEPTION',
+    title1: 'Appeal',
+    title1Italic: 'to the court',
+    description:
+      'Choose what you need: send an appeal, file a claim, or contact an organisation that assists the court in your situation.',
+    optionAppealTitle: 'Citizen appeal',
+    optionAppealDesc: 'A complaint, request or message to the Supreme Court electronic reception.',
+    optionAppealAction: 'Open reception',
+    optionFilingTitle: 'File a claim',
+    optionFilingDesc: 'A statement of claim or a procedural request in your case.',
+    optionFilingAction: 'Start filing',
+    optionOrgsTitle: 'Partner organisations',
+    optionOrgsDesc: 'Advocacy, notary, forensic expertise, mediation and human-rights institutions.',
+    optionOrgsAction: 'View contacts',
+    hubNote:
+      'Every appeal is registered in the unified sud.tj system. Anonymous messages are not reviewed.',
+    back: 'Back',
+    orgsBadge: 'ORGANISATION CONTACTS',
+    orgsTitle: 'Who assists the court',
+    orgsDescription:
+      'Pick a sphere and an organisation that works with the court in that field. A request from the card is registered at the Supreme Court reception and routed to the addressee.',
+    allSpheres: 'All spheres',
+    sphereFilter: 'Area of assistance',
+    website: 'Official website',
+    viaPortal: 'Request via the portal',
+    viaPortalNote:
+      'No direct line is published: the request is registered at the court reception and forwarded to the organisation.',
+    requestCta: 'Send a request',
+    formBadge: 'REQUEST TO AN ORGANISATION',
+    formTitle: 'Write to the organisation',
+    formDescription:
+      'The message is registered at the Supreme Court reception with the selected organisation and sphere.',
+    name: 'Full name',
+    phone: 'Phone number',
+    email: 'Email (optional)',
+    message: 'Message',
+    messagePlaceholder: 'Describe the situation and the assistance you need…',
+    send: 'Send request',
+    sending: 'Sending…',
+    successTitle: 'Request registered',
+    successBody:
+      'It has been routed to the Supreme Court reception. A reply will follow within the statutory period.',
+    successNumber: 'Request number',
+    error: 'Could not send the request. Check the details and try again.',
+    rateLimited: 'Too many requests. Please try again later.',
+    invalidPhone: 'Enter the number as +992 (XX) XXX-XX-XX.',
+    courtContacts: 'Supreme Court reception',
+    courtSchedule: 'In-person reception: Monday, 09:00–12:00',
+    close: 'Close',
+    selectOrg: 'Select an organisation',
+  },
 };
