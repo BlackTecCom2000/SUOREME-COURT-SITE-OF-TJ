@@ -40,24 +40,28 @@ export const JudicialTreeView: React.FC<JudicialTreeViewProps> = ({
         if (response.ok) {
           const data = await response.json();
           if (isMounted && Array.isArray(data) && data.length > 0) {
-            const mappedCourts = data.map((c: any) => ({
-              id: c.id.toString(),
-              nameRu: c.name_ru || '',
-              nameTj: c.name_tj || c.name_ru || '',
-              nameEn: c.name_en || '',
-              shortNameRu: c.short_name_ru,
-              shortNameTj: c.short_name_tj,
-              shortNameEn: c.short_name_en,
-              regionId: c.region,
-              type: c.type,
-              domain: c.website || '',
-              url: c.website ? `https://${c.website}` : '#',
-              addressRu: c.address || '',
-              addressTj: c.address || '',
-              phone: c.phone || '',
-              email: c.email || '',
-              status: (c.status || 'online') as CourtNodeData['status'],
-            }));
+            const mappedCourts = data.map((c: any) => {
+              const website = String(c.website || '').trim();
+              return {
+                id: c.id.toString(),
+                nameRu: c.name_ru || '',
+                nameTj: c.name_tj || c.name_ru || '',
+                nameEn: c.name_en || '',
+                shortNameRu: c.short_name_ru,
+                shortNameTj: c.short_name_tj,
+                shortNameEn: c.short_name_en,
+                regionId: c.region,
+                type: c.type,
+                domain: website,
+                url: website ? (/^https?:\/\//i.test(website) ? website : `https://${website}`) : '#',
+                addressRu: c.address_ru || c.address || '',
+                addressTj: c.address_tj || c.address_ru || c.address || '',
+                addressEn: c.address_en || c.address_ru || c.address || '',
+                phone: c.phone || '',
+                email: c.email || '',
+                status: (c.status || 'online') as CourtNodeData['status'],
+              };
+            });
             setCourtsData(mappedCourts);
           }
         }

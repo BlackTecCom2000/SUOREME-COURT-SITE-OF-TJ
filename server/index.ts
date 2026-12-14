@@ -20,6 +20,8 @@ import { heroesRouter } from './routes/heroes';
 import { cache } from './utils/cache';
 import { sanitizeRich, sanitizeRichOrNull } from './utils/sanitizeHtml';
 import { getJwtSecret } from './config/secret';
+import { RAW_REGIONAL_CLUSTERS } from '../src/data/sudTjData';
+import { SHARED_LEGISLATION } from '../src/sites/shared';
 
 // M2: columns holding rich HTML rendered via dangerouslySetInnerHTML.
 const RICH_CONTENT_COLS = new Set(['content', 'content_ru', 'content_tj', 'content_en']);
@@ -528,6 +530,92 @@ const seedContentData = () => {
   seedRegional();
 };
 seedContentData();
+
+// The public map renders the judicial network from the same reference data in
+// src/data/sudTjData.ts, but /admin/courts and /api/stats read the `courts`
+// table — which stayed empty, so the admin registry showed nothing while the
+// site showed 76 courts. Seed on an empty database only; existing rows
+// (including any admin edits) are never overwritten.
+const seedCourtsData = () => {
+  try {
+    const count = (db.prepare('SELECT count(*) AS c FROM courts').get() as any).c;
+    if (count > 0) return;
+    const rows = RAW_REGIONAL_CLUSTERS.flatMap((cluster) => cluster.courts);
+    if (!rows.length) return;
+    const hostOf = (value?: string) => {
+      const host = String(value || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '').trim();
+      return host || null;
+    };
+    const stmt = db.prepare(`INSERT INTO courts(name_ru,name_tj,name_en,short_name_ru,short_name_tj,short_name_en,region,type,address_ru,address_tj,address_en,phone,email,website,status,active) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)`);
+    db.transaction(() => {
+      for (const court of rows) {
+        stmt.run(
+          court.nameRu,
+          court.nameTj || null,
+          court.nameEn || null,
+          court.shortNameRu || null,
+          court.shortNameTj || null,
+          court.shortNameEn || null,
+          court.regionId,
+          court.type,
+          court.addressRu || null,
+          court.addressTj || null,
+          court.addressEn || null,
+          court.phone || null,
+          court.email || null,
+          hostOf(court.domain || court.url),
+          court.status || 'online'
+        );
+      }
+    })();
+    console.log(`Seeded ${rows.length} courts from the reference judicial network`);
+  } catch (e) {
+    console.warn('[courts] seed skipped:', (e as Error).message);
+  }
+};
+seedCourtsData();
+
+// The e-library fell back to the static SHARED_LEGISLATION list on the site
+// while the admin shelf stayed empty. Seed the same documents (titles in three
+// languages, official source URL) so both surfaces read the same rows. Runs
+// only when the shelf is empty; imported or hand-created books are untouched.
+const seedShelfBooksData = () => {
+  try {
+    const count = (db.prepare('SELECT count(*) AS c FROM shelf_books').get() as any).c;
+    if (count > 0) return;
+    if (!SHARED_LEGISLATION.length) return;
+    const kindOf = (title: string) => {
+      const s = title.toLowerCase();
+      if (s.includes('конституционн')) return 'law';
+      if (s.includes('конституци')) return 'constitution';
+      if (s.includes('кодекс')) return 'code';
+      if (s.includes('закон')) return 'law';
+      return 'document';
+    };
+    const themeByKind: Record<string, number> = { constitution: 0, code: 2, law: 1, document: 3 };
+    const stmt = db.prepare('INSERT INTO shelf_books(title_ru,title_tj,title_en,url,badge,kind,source_url,cover_theme,sort_order,is_visible) VALUES(?,?,?,?,?,?,?,?,?,1)');
+    db.transaction(() => {
+      SHARED_LEGISLATION.forEach((doc, i) => {
+        const kind = kindOf(doc.title.ru);
+        stmt.run(
+          doc.title.ru,
+          doc.title.tj || null,
+          doc.title.en || null,
+          doc.url,
+          'PDF',
+          kind,
+          doc.url,
+          themeByKind[kind] ?? 4,
+          i
+        );
+      });
+    })();
+    console.log(`Seeded ${SHARED_LEGISLATION.length} documents into the e-library`);
+  } catch (e) {
+    console.warn('[library] seed skipped:', (e as Error).message);
+  }
+};
+seedShelfBooksData();
 
 import multer from 'multer';
 // M5: multer ≥2.2 no longer sniffs magic bytes (stream-file-type removed);

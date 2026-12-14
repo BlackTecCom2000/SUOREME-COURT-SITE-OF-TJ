@@ -61,6 +61,7 @@ const COVER_BY_KIND: Record<DocKind, number> = {
 
 export function detectKind(titleRu: string): DocKind {
   const s = (titleRu || '').toLowerCase();
+  if (s.includes('конституционн')) return 'law';
   if (s.includes('конституци')) return 'constitution';
   if (s.includes('кодекс')) return 'code';
   if (s.includes('закон')) return 'law';

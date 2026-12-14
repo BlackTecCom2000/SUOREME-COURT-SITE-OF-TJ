@@ -178,7 +178,7 @@ export const CourtsManager: React.FC = () => {
               </span>
               <span className="text-theme-textMuted">•</span>
               <span className="font-mono text-2xs text-theme-textMuted">
-                {row.website || `${row.id}.sud.tj`}
+                {row.website || '—'}
               </span>
             </div>
           </div>
@@ -190,7 +190,9 @@ export const CourtsManager: React.FC = () => {
       width: '140px',
       accessor: (row) => (
         <span className="font-mono text-xs text-theme-textSec uppercase">
-          {row.courtType === 'regional'
+          {row.courtType === 'supreme'
+            ? 'Верховный'
+            : row.courtType === 'regional'
             ? 'Областной'
             : row.courtType === 'city'
             ? 'Городской'
@@ -204,7 +206,7 @@ export const CourtsManager: React.FC = () => {
       header: 'Контакты / Телефон',
       width: '160px',
       accessor: (row) => (
-        <span className="font-mono text-xs text-theme-textMuted">{row.phone || '+992 (37) 221-00-00'}</span>
+        <span className="font-mono text-xs text-theme-textMuted">{row.phone || '—'}</span>
       ),
     },
     {
@@ -244,7 +246,7 @@ export const CourtsManager: React.FC = () => {
         <div>
           <h2 className="font-serif font-bold text-2xl text-theme-text">Судебная сеть Таджикистана</h2>
           <p className="font-sans text-xs text-theme-textMuted mt-1">
-            Координация 80 судебных органов, региональных коллегий и военных гарнизонов
+            Единый реестр судов, региональных коллегий и военных гарнизонов
           </p>
         </div>
         <AdminButton

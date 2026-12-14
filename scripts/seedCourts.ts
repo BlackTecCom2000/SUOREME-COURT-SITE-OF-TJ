@@ -10,6 +10,14 @@ const db = new Database(path.join(dataDir, 'sudtj.sqlite'));
 console.log('Starting Phase 1 Seeding: Judicial Network (Courts)');
 
 try {
+  // Idempotent: the server seeds an empty table on boot, and this script must
+  // never duplicate rows that already exist (including admin edits).
+  const existing = db.prepare('SELECT count(*) AS c FROM courts').get() as { c: number };
+  if (existing.c > 0) {
+    console.log(`Courts already present (${existing.c} rows); nothing to seed.`);
+    process.exit(0);
+  }
+
   const stmt = db.prepare(`
     INSERT INTO courts (name_ru, name_tj, name_en, region, type, address_ru, phone, email, website, active)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)

@@ -23,6 +23,33 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.111.0 - Fill the court registry and the e-library, expose all publication types
+- Released: 2026-12-15
+- Previous: v2.110.2
+- **Court registry.** The `courts` table was empty while the public map rendered
+  its 76 courts from `src/data/sudTjData.ts`, so `/admin/courts` and
+  `/api/stats` reported zero. The server now seeds the table from the same
+  reference network on an empty database (76 courts: 4 regional, 17 city,
+  51 district, 4 military; 10 GBAO / 27 Khatlon / 20 Sughd / 19 Dushanbe+RPP)
+  and never touches existing rows. `scripts/seedCourts.ts` is idempotent now.
+  The public map reads `address_ru/tj/en` and protocol-safe website URLs, so
+  database rows render like the static fallback. The admin no longer invents a
+  phone number or an `${id}.sud.tj` domain for courts without contacts.
+- **E-library.** `shelf_books` was empty and the site silently fell back to
+  `SHARED_LEGISLATION`. The server now seeds the same 15 official documents
+  (titles in TJ/RU/EN, source URL, kind, cover theme) when the shelf is empty,
+  so the admin and the site read one dataset. `detectKind` no longer labels a
+  "Конституционный закон" as the Constitution.
+- **Publications.** `/admin/news` requested `type=news` only, so the 10
+  announcements, 3 vacancies and 2 journal issues visible on the site had no
+  admin list. The page now has a type filter (all / news / announcement /
+  vacancy / journal), shows the type of each row, and searches across them.
+- Verified locally: `/admin/news` 43 rows by default and 28 / 10 / 3 / 2 per
+  type; `/admin/courts` 76 rows; `/admin/books` 15 rows; `/library` renders
+  18 documents (15 books + 3 acts); `/api/courts` returns 76 rows and the
+  homepage renders them; 0 px horizontal overflow at 1440 and 390; the type
+  select is 44 px tall.
+
 ## v2.110.2 - Make the admin media library resolve imported files
 - Released: 2026-12-14
 - Previous: v2.110.1
