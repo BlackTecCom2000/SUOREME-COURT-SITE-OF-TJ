@@ -15,7 +15,7 @@ import { LawBookshelf, useShelfBooks } from "../components/digital-court/LawBook
 const SectionHead: React.FC<{ kicker: string; title: string }> = ({ kicker, title }) => (
   <Reveal>
     <div className="border-l-2 border-theme-gold pl-4 py-1 mb-6">
-      <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">{kicker}</span>
+      <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">{kicker}</span>
       <h2 className="text-2xl sm:text-4xl font-medium text-theme-text tracking-tight mt-1 uppercase">{title}</h2>
     </div>
   </Reveal>
@@ -125,7 +125,7 @@ export const CourtSitePage: React.FC = () => {
 
         <div className="site-container relative z-10">
           <Reveal delay={120}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-xs mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-xs mb-4">
               <Sparkles size={13} />
               <span>
                 {language === 'tj' ? 'СОМОНАИ РАСМИИ СУД' : language === 'en' ? 'OFFICIAL COURT WEBSITE' : 'ОФИЦИАЛЬНЫЙ САЙТ СУДА'}
@@ -341,7 +341,7 @@ export const CourtSitePage: React.FC = () => {
                           <td className="py-3.5 px-4 text-sm font-medium text-theme-text">{pickTri(row.name, language)}</td>
                           <td className="py-3.5 px-4 font-mono text-[11px] uppercase tracking-wider text-theme-textSec">{pickTri(row.title, language)}</td>
                           <td className="py-3.5 px-4 text-sm text-theme-text">{pickTri(row.days, language)}</td>
-                          <td className="py-3.5 px-4 font-mono text-xs text-theme-gold whitespace-nowrap">{pickTri(row.time, language)}</td>
+                          <td className="py-3.5 px-4 font-mono text-xs text-theme-goldText whitespace-nowrap">{pickTri(row.time, language)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -408,7 +408,7 @@ export const CourtSitePage: React.FC = () => {
                 ) : news.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/news/' + item.slug} className="block group">
-                      <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-gold transition-colors">
+                      <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
                         {titleOf(item)}
                       </h4>
                       <span className="font-mono text-[11px] text-theme-textMuted">
@@ -434,7 +434,7 @@ export const CourtSitePage: React.FC = () => {
                 ) : announcements.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/announcements/' + item.slug} className="block group">
-                      <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-gold transition-colors">
+                      <h4 className="text-[13px] font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
                         {titleOf(item)}
                       </h4>
                       <span className="font-mono text-[11px] text-theme-textMuted">

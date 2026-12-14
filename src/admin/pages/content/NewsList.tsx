@@ -77,7 +77,7 @@ export const NewsList: React.FC = () => {
       header: 'Заголовок публикации',
       accessor: (row) => (
         <div className="flex flex-col text-left max-w-md">
-          <span className="font-serif font-bold text-sm text-theme-text group-hover:text-theme-gold transition-colors">
+          <span className="font-serif font-bold text-sm text-theme-text group-hover:text-theme-goldText transition-colors">
             {row.title_ru}
           </span>
           <span className="font-mono text-2xs text-theme-text mt-0.5">

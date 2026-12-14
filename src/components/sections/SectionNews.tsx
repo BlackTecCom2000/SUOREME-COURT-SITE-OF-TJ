@@ -111,7 +111,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
                       </span>
                       <span className="shrink-0">{formatDate(item.published_at)}</span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-medium text-theme-text group-hover:text-theme-gold transition-colors mb-2 line-clamp-2">
+                    <h3 className="text-sm sm:text-base font-medium text-theme-text group-hover:text-theme-goldText transition-colors mb-2 line-clamp-2">
                       {language === 'en'
                         ? item.title_en || item.title_ru
                         : language === 'tj'
@@ -127,7 +127,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
                             : item.body_ru) || ''
                       )}
                     </p>
-                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-theme-gold">
+                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-theme-goldText">
                       {language === 'tj' ? 'Хондан' : language === 'en' ? 'Read' : 'Читать'}
                       <ArrowUpRight
                         size={12}

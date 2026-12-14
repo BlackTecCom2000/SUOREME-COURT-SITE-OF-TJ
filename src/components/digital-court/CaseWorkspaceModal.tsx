@@ -80,7 +80,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
             <span className="font-mono text-base sm:text-lg font-bold px-3 py-1 rounded-xl bg-theme-bg border border-theme-border text-theme-gold">
               {caseData.caseNumber}
             </span>
-            <span className="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-medium">
+            <span className="font-mono text-xs px-3 py-1 rounded-full bg-status-success/15 text-status-success border border-status-success/30 font-medium">
               {language === 'tj' ? caseData.statusTj : language === 'en' ? caseData.statusEn : caseData.statusRu}
             </span>
             <span className="font-mono text-xs text-theme-textMuted hidden sm:inline">
@@ -97,7 +97,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
                     ? 'Showcase data, not a real case file'
                     : 'Демонстрационные данные, а не реальное дело'
               }
-              className="px-2 py-1 rounded-full border border-theme-gold/40 text-theme-gold font-mono text-2xs uppercase tracking-widest"
+              className="px-2 py-1 rounded-full border border-theme-gold/40 text-theme-goldText font-mono text-2xs uppercase tracking-widest"
             >
               Demo
             </span>
@@ -124,7 +124,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-[11px] text-theme-gold bg-theme-gold/10 px-3 py-1 rounded-lg border border-theme-gold/20">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-theme-goldText bg-theme-gold/10 px-3 py-1 rounded-lg border border-theme-gold/20">
             <span>{language === 'tj' ? 'Амали наздиктарин: 15.09.2026' : language === 'en' ? 'Next event: 15.09.2026' : 'Ближайшее событие: 15.09.2026'}</span>
           </div>
         </div>
@@ -141,7 +141,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 py-3 px-3.5 border-b-2 text-xs font-mono font-medium transition-all whitespace-nowrap ${
                   isActive
-                    ? 'border-theme-gold text-theme-gold font-bold bg-theme-gold/5'
+                    ? 'border-theme-gold text-theme-goldText font-bold bg-theme-gold/5'
                     : 'border-transparent text-theme-textMuted hover:text-theme-text hover:border-theme-border'
                 }`}
               >
@@ -157,7 +157,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
           {activeTab === 'overview' && (
             <div className="space-y-6">
               <div className="surface surface-card p-5">
-                <h4 className="font-mono text-xs uppercase text-theme-gold tracking-wider mb-2">
+                <h4 className="font-mono text-xs uppercase text-theme-goldText tracking-wider mb-2">
                   {language === 'tj' ? 'МОҲИЯТИ ДАЪВО' : language === 'en' ? 'CASE SUMMARY' : 'СУТЬ ИСКОВЫХ ТРЕБОВАНИЙ'}
                 </h4>
                 <p className="text-sm text-theme-text leading-relaxed">
@@ -170,16 +170,16 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
 
               {/* Complete Stage Timeline */}
               <div className="surface surface-card p-5">
-                <h4 className="font-mono text-xs uppercase text-theme-gold tracking-wider mb-4">
+                <h4 className="font-mono text-xs uppercase text-theme-goldText tracking-wider mb-4">
                   {language === 'tj' ? 'ХОДИ РАВАНДИ МУРОФИАВӢ' : language === 'en' ? 'PROCEDURAL TIMELINE' : 'ПРОЦЕССУАЛЬНЫЙ ТАЙМЛАЙН'}
                 </h4>
 
                 <div className="relative pl-6 border-l-2 border-theme-gold/40 space-y-6">
                   {/* Event 1 */}
                   <div className="relative">
-                    <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-theme-bg" />
+                    <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-status-success border-2 border-theme-bg" />
                     <div className="flex items-center justify-between text-xs font-mono text-theme-textMuted mb-1">
-                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">12.02.2026 • 10:14</span>
+                      <span className="text-status-success font-bold">12.02.2026 • 10:14</span>
                       <span>E-FILING #74921</span>
                     </div>
                     <p className="text-xs text-theme-text font-medium">
@@ -189,9 +189,9 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
 
                   {/* Event 2 */}
                   <div className="relative">
-                    <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-emerald-500 border-2 border-theme-bg" />
+                    <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-status-success border-2 border-theme-bg" />
                     <div className="flex items-center justify-between text-xs font-mono text-theme-textMuted mb-1">
-                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">14.02.2026 • 16:30</span>
+                      <span className="text-status-success font-bold">14.02.2026 • 16:30</span>
                       <span>AUTO-ASSIGNMENT</span>
                     </div>
                     <p className="text-xs text-theme-text font-medium">
@@ -203,7 +203,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
                   <div className="relative">
                     <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-theme-gold border-2 border-theme-bg animate-ping" />
                     <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-theme-gold border-2 border-theme-bg" />
-                    <div className="flex items-center justify-between text-xs font-mono text-theme-gold mb-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-theme-goldText mb-1">
                       <span className="font-bold">15.09.2026 • 10:00</span>
                       <span>SCHEDULED SESSION</span>
                     </div>
@@ -238,7 +238,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
                         <span>•</span>
                         <span>{doc.date}</span>
                         <span>•</span>
-                        <span className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-medium">
+                        <span className="text-status-success flex items-center gap-1 font-medium">
                           <Lock size={10} /> {doc.status}
                         </span>
                       </div>
@@ -294,7 +294,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
           {activeTab === 'parties' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 surface surface-card">
-                <span className="font-mono text-2xs uppercase text-sky-700 dark:text-sky-400 font-bold block mb-1">
+                <span className="font-mono text-2xs uppercase text-status-info font-bold block mb-1">
                   {language === 'tj' ? 'ДАЪВОГАР' : language === 'en' ? 'PLAINTIFF' : 'ИСТЕЦ'}
                 </span>
                 <h5 className="text-sm font-semibold text-theme-text">ООО «Сомон Строй»</h5>
@@ -302,7 +302,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
               </div>
 
               <div className="p-4 surface surface-card">
-                <span className="font-mono text-2xs uppercase text-amber-700 dark:text-amber-400 font-bold block mb-1">
+                <span className="font-mono text-2xs uppercase text-status-warning font-bold block mb-1">
                   {language === 'tj' ? 'ҶАВОБГАР' : language === 'en' ? 'DEFENDANT' : 'ОТВЕТЧИК'}
                 </span>
                 <h5 className="text-sm font-semibold text-theme-text">ОАО «Таджикгидро»</h5>
@@ -315,7 +315,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
             <div className="p-6 surface surface-card font-mono text-xs text-theme-textSec space-y-2">
               <div className="flex items-center justify-between py-2 border-b border-theme-border/40">
                 <span className="text-theme-text">SHA-256 System Event Integrity Verification</span>
-                <span className="text-emerald-700 dark:text-emerald-400 font-bold">100% VALID</span>
+                <span className="text-status-success font-bold">100% VALID</span>
               </div>
               <div className="flex items-center justify-between py-2 border-b border-theme-border/40">
                 <span>Timestamp Authority (TSA): National Judicial PKI</span>
@@ -323,7 +323,7 @@ export const CaseWorkspaceModal: React.FC<CaseWorkspaceModalProps> = ({
               </div>
               <div className="flex items-center justify-between py-2">
                 <span>Payment State Duty: 80 TJS</span>
-                <span className="text-emerald-700 dark:text-emerald-400 font-bold">PAID & SETTLED</span>
+                <span className="text-status-success font-bold">PAID & SETTLED</span>
               </div>
             </div>
           )}

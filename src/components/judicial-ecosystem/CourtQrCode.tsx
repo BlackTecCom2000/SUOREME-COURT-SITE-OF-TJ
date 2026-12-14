@@ -44,7 +44,7 @@ export const CourtQrCode: React.FC<CourtQrCodeProps> = ({
     >
       <Globe size={Math.max(20, Math.round(size / 3))} aria-hidden="true" />
       <span className="font-mono text-2xs leading-tight break-all text-center px-1">{host}</span>
-      <span className="inline-flex items-center gap-1 font-mono text-2xs font-bold uppercase text-theme-gold">
+      <span className="inline-flex items-center gap-1 font-mono text-2xs font-bold uppercase text-theme-goldText">
         <ExternalLink size={11} aria-hidden="true" />
         {open}
       </span>

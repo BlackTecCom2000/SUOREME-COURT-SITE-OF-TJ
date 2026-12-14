@@ -38,7 +38,7 @@ export const AboutCourtPage: React.FC = () => {
           <Reveal delay={100}>
             <div className="flex items-center gap-3 mb-4">
               <div className={`w-2.5 h-2.5 rounded-full bg-theme-gold ${motionOff ? '' : 'animate-pulse'}`} />
-              <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+              <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                 {language === 'en' ? 'About' : language === 'tj' ? 'Маълумот' : 'О суде'}
               </span>
             </div>

@@ -86,7 +86,7 @@ export const ContentDetailPage: React.FC = () => {
         ]}
       />
       <Reveal>
-        <Link to="/" className="inline-flex items-center gap-2 font-mono text-xs text-theme-textSec hover:text-theme-gold transition-[color] mb-6">
+        <Link to="/" className="inline-flex items-center gap-2 font-mono text-xs text-theme-textSec hover:text-theme-goldText transition-[color] mb-6">
           <ArrowLeft size={14} />
           <span>SUD.TJ</span>
         </Link>
@@ -101,7 +101,7 @@ export const ContentDetailPage: React.FC = () => {
         <Reveal delay={100}>
           <article className="article-full-width content-card relative overflow-hidden w-full">
             <div data-cinematic-stage="page" className="border-l-2 border-theme-gold pl-4 py-1 mb-5">
-              <span className="font-mono text-xs text-theme-gold tracking-widest uppercase flex items-center gap-1.5">
+              <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase flex items-center gap-1.5">
                 <Newspaper size={13} />
                 <span>{language === 'en' ? ALLOWED[type].en : language === 'tj' ? ALLOWED[type].tj : ALLOWED[type].ru}</span>
               </span>
@@ -169,7 +169,7 @@ export const ContentDetailPage: React.FC = () => {
             {/* Attribution to the original publication */}
             {item.source_url && (
               <div className="mt-7 rounded-xl border border-theme-gold/30 bg-theme-gold/10 p-4">
-                <div className="font-mono text-[11px] uppercase tracking-widest text-theme-gold mb-1.5">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-theme-goldText mb-1.5">
                   {language === 'tj' ? 'Сарчашма' : language === 'en' ? 'Source' : 'Источник'}
                 </div>
                 <p className="text-xs sm:text-sm text-theme-textSec mb-2">
@@ -180,7 +180,7 @@ export const ContentDetailPage: React.FC = () => {
                   href={item.source_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-theme-gold hover:underline underline-offset-4 break-all"
+                  className="inline-flex items-center gap-1.5 text-xs text-theme-goldText hover:underline underline-offset-4 break-all"
                 >
                   <ExternalLink size={13} aria-hidden="true" />
                   {item.source_url}

@@ -136,7 +136,7 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
           <button
             type="button"
             onClick={() => setShowQr(!showQr)}
-            className="p-2.5 rounded-xl border border-theme-border bg-theme-bg/80 text-theme-textSec hover:text-theme-gold hover:border-theme-gold/50 transition-all font-mono text-xs flex items-center gap-1.5"
+            className="p-2.5 rounded-xl border border-theme-border bg-theme-bg/80 text-theme-textSec hover:text-theme-goldText hover:border-theme-gold/50 transition-all font-mono text-xs flex items-center gap-1.5"
             title={
               language === 'tj'
                 ? 'Пайванди сомонаи расмии суд'
@@ -168,7 +168,7 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
             <CourtQrCode value={portalUrl} size={84} />
           </div>
           <div>
-            <span className="font-mono text-xs font-bold text-theme-gold uppercase tracking-wider block">
+            <span className="font-mono text-xs font-bold text-theme-goldText uppercase tracking-wider block">
               Официальный сайт суда
             </span>
             <p className="font-sans text-xs text-theme-textSec mt-1 leading-relaxed">
@@ -217,7 +217,7 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
         <div className="p-4 rounded-xl border border-theme-border bg-theme-bg/70 mb-6 flex items-start gap-3">
           <Newspaper size={18} className="text-theme-gold shrink-0 mt-0.5" />
           <div className="flex-1">
-            <div className="flex items-center justify-between text-2xs font-mono text-theme-gold uppercase tracking-wider mb-1">
+            <div className="flex items-center justify-between text-2xs font-mono text-theme-goldText uppercase tracking-wider mb-1">
               <span>Последняя публикация суда</span>
               <span className="text-theme-textMuted">Сегодня</span>
             </div>

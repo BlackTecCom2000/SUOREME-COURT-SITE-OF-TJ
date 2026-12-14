@@ -213,7 +213,7 @@ export const BlindModeBar: React.FC = () => {
           <button
             type="button"
             onClick={readPage}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-gold focus-visible:outline-none"
+            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
           >
             <Volume2 size={15} aria-hidden="true" />
             {copy.read}
@@ -221,7 +221,7 @@ export const BlindModeBar: React.FC = () => {
           <button
             type="button"
             onClick={stop}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-gold focus-visible:outline-none"
+            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
           >
             <Square size={14} aria-hidden="true" />
             {copy.stop}
@@ -231,7 +231,7 @@ export const BlindModeBar: React.FC = () => {
             type="button"
             onClick={() => setHelpOpen(true)}
             aria-haspopup="dialog"
-            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-gold focus-visible:outline-none"
+            className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-3 text-2xs font-mono font-semibold uppercase tracking-wider text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none"
           >
             <Keyboard size={15} aria-hidden="true" />
             {copy.keys}
@@ -281,7 +281,7 @@ export const BlindModeBar: React.FC = () => {
             <dl className="mt-4 space-y-2">
               {copy.shortcuts.map(([keys, description]) => (
                 <div key={keys} className="flex flex-col gap-0.5 rounded-xl border border-theme-border px-3 py-2 sm:flex-row sm:items-center sm:gap-4">
-                  <dt className="font-mono text-xs font-semibold text-theme-gold sm:w-40 sm:shrink-0">{keys}</dt>
+                  <dt className="font-mono text-xs font-semibold text-theme-goldText sm:w-40 sm:shrink-0">{keys}</dt>
                   <dd className="text-sm text-theme-textSec">{description}</dd>
                 </div>
               ))}

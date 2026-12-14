@@ -99,10 +99,10 @@ export const PrivacyPage: React.FC = () => {
 
       <Reveal delay={450}>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link to="/faq" className="inline-flex min-h-[44px] items-center text-sm text-theme-gold hover:underline underline-offset-4">
+          <Link to="/faq" className="inline-flex min-h-[44px] items-center text-sm text-theme-goldText hover:underline underline-offset-4">
             {L(language, 'Саволҳои зуд-зуд додашаванда', 'Частые вопросы', 'Frequently asked questions')}
           </Link>
-          <Link to="/contact" className="inline-flex min-h-[44px] items-center text-sm text-theme-textSec hover:text-theme-gold">
+          <Link to="/contact" className="inline-flex min-h-[44px] items-center text-sm text-theme-textSec hover:text-theme-goldText">
             {L(language, 'Тамос бо мо', 'Связаться с нами', 'Contact us')}
           </Link>
         </div>

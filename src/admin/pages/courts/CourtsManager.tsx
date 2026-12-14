@@ -166,7 +166,7 @@ export const CourtsManager: React.FC = () => {
         const cluster = REGIONAL_CLUSTERS.find((r) => r.id === row.regionId);
         return (
           <div className="flex flex-col text-left">
-            <span className="font-serif font-bold text-sm text-theme-text group-hover:text-theme-gold transition-colors">
+            <span className="font-serif font-bold text-sm text-theme-text group-hover:text-theme-goldText transition-colors">
               {row.nameRu}
             </span>
             <div className="flex items-center gap-2 mt-0.5">

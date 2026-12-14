@@ -529,7 +529,7 @@ export const ShelfBooksManager: React.FC = () => {
       width: '200px',
       accessor: (row) => (
         <div className="flex flex-col text-left gap-1">
-          <span className="font-mono text-2xs text-theme-gold border border-theme-gold/40 rounded px-1.5 py-0.5 w-fit">
+          <span className="font-mono text-2xs text-theme-goldText border border-theme-gold/40 rounded px-1.5 py-0.5 w-fit">
             {row.badge || 'PDF'}
           </span>
           <span className="font-mono text-2xs text-theme-textMuted truncate max-w-[180px]" title={row.url || ''}>
@@ -542,7 +542,7 @@ export const ShelfBooksManager: React.FC = () => {
       header: 'Категория',
       width: '130px',
       accessor: (row) => (
-        <span className="font-mono text-2xs text-theme-gold/90 uppercase">
+        <span className="font-mono text-2xs text-theme-goldText/90 uppercase">
           {kindLabel(row.kind || detectKind(row.title_ru || ''))}
         </span>
       ),
@@ -551,7 +551,7 @@ export const ShelfBooksManager: React.FC = () => {
       header: 'Язык',
       width: '90px',
       accessor: (row) => (
-        <span className="font-mono text-2xs text-theme-gold border border-theme-gold/30 bg-theme-gold/10 rounded px-1.5 py-0.5 uppercase">
+        <span className="font-mono text-2xs text-theme-goldText border border-theme-gold/30 bg-theme-gold/10 rounded px-1.5 py-0.5 uppercase">
           {(row.doc_lang || 'auto').toUpperCase()}
         </span>
       ),
@@ -625,7 +625,7 @@ export const ShelfBooksManager: React.FC = () => {
             Электронная библиотека суда: категории, порядок, обложки, видимость.
           </p>
           {!canEdit && (
-            <p className="font-mono text-2xs text-theme-gold/90 mt-2 inline-flex items-center gap-1.5">
+            <p className="font-mono text-2xs text-theme-goldText/90 mt-2 inline-flex items-center gap-1.5">
               <Lock size={12} /> Режим чтения — ваша роль ({user?.role}): изменение библиотеки недоступно
             </p>
           )}
@@ -730,7 +730,7 @@ export const ShelfBooksManager: React.FC = () => {
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-mono font-bold border w-fit ${color}`}>{lang.toUpperCase()} · {label}</span>
                       {urlVal ? (
                         <>
-                          <a href={urlVal} target="_blank" rel="noreferrer" className="text-xs font-mono text-theme-textSec truncate hover:text-theme-gold" title={urlVal}>{urlVal.split('/').pop()}</a>
+                          <a href={urlVal} target="_blank" rel="noreferrer" className="text-xs font-mono text-theme-textSec truncate hover:text-theme-goldText" title={urlVal}>{urlVal.split('/').pop()}</a>
                           <div className="flex gap-1.5">
                             <AdminButton variant="outline" size="sm" onClick={() => triggerFilePicker(lang)}>Заменить</AdminButton>
                             <button type="button" onClick={() => setFormData(prev => ({ ...prev, [`url_${lang}`]: '' } as any))} className="px-2.5 py-1.5 rounded-lg border border-theme-border text-theme-textMuted hover:text-red-400 hover:border-red-400/40 text-xs">Удалить</button>
@@ -744,7 +744,7 @@ export const ShelfBooksManager: React.FC = () => {
                 })}
               </div>
               <input ref={libFileRef} type="file" accept=".pdf,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.gif" className="hidden" aria-hidden="true" tabIndex={-1} onChange={handleLibFile} />
-              {uploadStatus && <span className="font-mono text-2xs text-theme-gold/90">{uploadStatus}</span>}
+              {uploadStatus && <span className="font-mono text-2xs text-theme-goldText/90">{uploadStatus}</span>}
               <span className="text-2xs text-theme-textMuted">Каждый язык — отдельный файл. В библиотеке показывается только файл текущего языка.</span>
             </div>
             <AdminSelect
@@ -802,7 +802,7 @@ export const ShelfBooksManager: React.FC = () => {
                   Импорт текста
                 </AdminButton>
                 {formData.importStatus && (
-                  <span className="font-mono text-2xs text-theme-gold/90">{formData.importStatus}</span>
+                  <span className="font-mono text-2xs text-theme-goldText/90">{formData.importStatus}</span>
                 )}
               </div>
               {!editing && (
@@ -814,7 +814,7 @@ export const ShelfBooksManager: React.FC = () => {
                     Синхронизировать с источником
                   </AdminButton>
                   {syncStatus && (
-                    <span className="font-mono text-2xs text-theme-gold/90">{syncStatus}</span>
+                    <span className="font-mono text-2xs text-theme-goldText/90">{syncStatus}</span>
                   )}
                   <AdminButton variant="outline" size="sm" onClick={() => loadVersions(editing.id)}>
                     История версий ({versions.length})
@@ -881,7 +881,7 @@ export const ShelfBooksManager: React.FC = () => {
                   onClick={() => setFormData({ ...formData, is_visible: formData.is_visible ? 0 : 1 })}
                   className={`h-10 px-3 rounded-xl border text-xs font-mono transition-colors ${
                     formData.is_visible
-                      ? 'border-theme-gold/60 text-theme-gold bg-theme-gold/10'
+                      ? 'border-theme-gold/60 text-theme-goldText bg-theme-gold/10'
                       : 'border-theme-border text-theme-textMuted bg-theme-bg'
                   }`}
                 >
@@ -978,7 +978,7 @@ export const ShelfBooksManager: React.FC = () => {
                     </>
                   )}
                   {coverUploadStatus && (
-                    <span className="font-mono text-2xs text-theme-gold/90">{coverUploadStatus}</span>
+                    <span className="font-mono text-2xs text-theme-goldText/90">{coverUploadStatus}</span>
                   )}
                 </div>
               </div>
@@ -994,13 +994,13 @@ export const ShelfBooksManager: React.FC = () => {
               <span className="leglib-book-inner" style={{ transform: 'rotateY(-18deg)' }}>
                 <span className="leglib-face leglib-spine" style={{ background: BOOK_THEMES[formData.cover_theme % BOOK_THEMES.length] }}>
                   <span className="leglib-spine-text">{formData.title_ru || 'Название книги'}</span>
-                  <span className="font-mono text-2xs tracking-[0.2em] text-theme-gold/80">
+                  <span className="font-mono text-2xs tracking-[0.2em] text-theme-goldText/80">
                     {String((formData.sort_order || 0) + 1).padStart(2, '0')}
                   </span>
                 </span>
               </span>
             </span>
-            <span className="font-mono text-2xs text-theme-gold border border-theme-gold/40 rounded px-1.5 py-0.5">
+            <span className="font-mono text-2xs text-theme-goldText border border-theme-gold/40 rounded px-1.5 py-0.5">
               {formData.badge || 'PDF'}
             </span>
           </div>

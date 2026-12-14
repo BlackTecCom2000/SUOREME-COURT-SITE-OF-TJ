@@ -122,7 +122,7 @@ export const LiquidGlassKit: React.FC<LiquidGlassKitProps> = ({
 
           <div className={`relative mt-4 grid gap-3 transition-opacity sm:grid-cols-2 ${enabled ? 'opacity-100' : 'opacity-45'}`}>
             <button type="button" className="surface surface-card lg-material lg-card flex min-h-16 items-center justify-between gap-3 p-4 text-left text-theme-text transition-colors">
-              <span><Sparkles size={16} className="mb-1 text-theme-gold" /><span className="block text-sm font-semibold">Start project</span></span>
+              <span><Sparkles size={16} className="mb-1 text-theme-goldText" /><span className="block text-sm font-semibold">Start project</span></span>
               <span
                 className="grid h-9 w-9 place-items-center rounded-full"
                 style={{ background: 'color-mix(in srgb, var(--bg-primary) 55%, transparent)', color: 'var(--text-primary)' }}
@@ -133,7 +133,7 @@ export const LiquidGlassKit: React.FC<LiquidGlassKitProps> = ({
               <AdminInput aria-label="Preview text field" placeholder="Text field" className="!min-h-10 !rounded-full !border-0 !bg-transparent !shadow-none" />
             </div>
             <button type="button" className="surface surface-card lg-material lg-card flex min-h-16 items-center justify-between p-4 text-left text-theme-text">
-              <span className="text-sm font-semibold">Select</span><Check size={18} className="text-theme-gold" />
+              <span className="text-sm font-semibold">Select</span><Check size={18} className="text-theme-goldText" />
             </button>
             <button type="button" onClick={() => setEnabled(!enabled)} className="surface surface-card lg-material lg-card flex min-h-16 items-center justify-between p-4 text-left text-theme-text">
               <span className="text-sm font-semibold">Switch</span>

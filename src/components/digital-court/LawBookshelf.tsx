@@ -252,7 +252,7 @@ const OpenBookReader: React.FC<{ book: ShelfBook; onClose: () => void }> = ({ bo
   const reader = (
     <div className={'leglib-reader-card rounded-2xl border border-theme-gold/40 bg-theme-surface/60 overflow-hidden' + (expanded ? ' is-fullscreen' : '')}>
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-theme-border">
-        <span className="font-mono text-[11px] text-theme-gold uppercase tracking-wider truncate">
+        <span className="font-mono text-[11px] text-theme-goldText uppercase tracking-wider truncate">
           {title}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -469,7 +469,7 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
               className="w-full bg-theme-bg border border-theme-border rounded-xl pl-10 pr-4 py-2.5 text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold font-mono transition-colors"
             />
           </div>
-          <span className="font-mono text-[11px] text-theme-gold uppercase tracking-wider">
+          <span className="font-mono text-[11px] text-theme-goldText uppercase tracking-wider">
             {pluralDocs(filtered.length, language)}
           </span>
         </div>
@@ -531,14 +531,14 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
                       className="leglib-face leglib-spine"
                       style={{ background: BOOK_THEMES[coverFor(b, idx)] }}
                     >
-                      <Scale size={15} className="text-theme-gold shrink-0" />
+                      <Scale size={15} className="text-theme-goldText shrink-0" />
                       <span className="leglib-spine-text">{title}</span>
-                      <span className="font-mono text-2xs tracking-[0.2em] text-theme-gold/80">
+                      <span className="font-mono text-2xs tracking-[0.2em] text-theme-goldText/80">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </span>
                     <span className={'leglib-face leglib-cover' + (b.coverImage ? ' has-custom' : '')} style={coverFaceStyle(b, idx)}>
-                      <span className="p-2 rounded-full border border-theme-gold/50 bg-theme-gold/15 text-theme-gold">
+                      <span className="p-2 rounded-full border border-theme-gold/50 bg-theme-gold/15 text-theme-goldText">
                         {(() => {
                           const ek = coverEmblem(b);
                           const EI = ek ? COVER_EMBLEMS[ek] : null;
@@ -548,7 +548,7 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
                       <span className="font-sans text-[13px] font-semibold leading-snug text-center text-theme-text line-clamp-4">
                         {coverTitle(b, language)}
                       </span>
-                      <span className="flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-theme-gold">
+                      <span className="flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-theme-goldText">
                         <span className="px-2 py-0.5 rounded border border-theme-gold/50 bg-theme-gold/10 inline-flex items-center gap-1">
                           <FileText size={11} aria-hidden="true" />
                           {b.badge || 'DOC'}

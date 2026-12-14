@@ -71,7 +71,7 @@ const { revealToggle } = useThemeReveal();
         <span className="truncate">{previewUrl}</span>
       </span>
       {!compact && (
-        <span className="font-mono text-2xs uppercase tracking-widest text-theme-gold shrink-0 hidden sm:inline">
+        <span className="font-mono text-2xs uppercase tracking-widest text-theme-goldText shrink-0 hidden sm:inline">
           {viewport}
         </span>
       )}
@@ -83,7 +83,7 @@ const { revealToggle } = useThemeReveal();
   const renderToolbar = () => (
     <div className="surface-navigation flex items-center justify-between p-3 border-b border-theme-border/50 sticky top-0 z-50 !rounded-none">
       <div className="flex items-center gap-2">
-        <span className="font-mono text-2xs text-theme-gold uppercase tracking-widest font-bold px-2">
+        <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest font-bold px-2">
           LIVE PREVIEW
         </span>
         <div className="h-4 w-px bg-theme-border mx-2" />
@@ -141,7 +141,7 @@ const { revealToggle } = useThemeReveal();
               key={lang}
               onClick={() => setLanguage(lang)}
               className={`relative px-2 py-1 rounded-md text-2xs font-bold uppercase transition-colors z-10 ${
-                language === lang ? 'text-theme-gold' : 'text-theme-textSec hover:text-theme-text'
+                language === lang ? 'text-theme-goldText' : 'text-theme-textSec hover:text-theme-text'
               }`}
             >
               {language === lang && (
@@ -217,7 +217,7 @@ const { revealToggle } = useThemeReveal();
             </div>
             {/* Current Draft */}
             <div className="flex-1 border border-theme-gold/50 rounded-xl overflow-hidden flex flex-col shadow-xl shadow-theme-gold/5 min-w-0">
-              <div className="bg-theme-gold/10 text-theme-gold text-2xs font-bold uppercase tracking-widest text-center py-1 border-b border-theme-gold/20">
+              <div className="bg-theme-gold/10 text-theme-goldText text-2xs font-bold uppercase tracking-widest text-center py-1 border-b border-theme-gold/20">
                 Current Draft
               </div>
               <div className="h-[560px] overflow-y-auto">

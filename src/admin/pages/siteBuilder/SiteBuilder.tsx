@@ -548,7 +548,7 @@ export const SiteBuilder: React.FC = () => {
             <div className="space-y-4">
               {/* Background */}
               <div>
-                <div className="font-mono text-2xs tracking-wide text-theme-gold mb-2">Background</div>
+                <div className="font-mono text-2xs tracking-wide text-theme-goldText mb-2">Background</div>
                 <div className="space-y-2">
                   {[
                     {k:'background_image_day', label:'День (/supreme-court-day.jpg)'},
@@ -565,7 +565,7 @@ export const SiteBuilder: React.FC = () => {
               </div>
               {/* Atmosphere */}
               <div>
-                <div className="font-mono text-2xs tracking-wide text-theme-gold mb-2">Atmosphere — слабый оверлей, здание всегда видно</div>
+                <div className="font-mono text-2xs tracking-wide text-theme-goldText mb-2">Atmosphere — слабый оверлей, здание всегда видно</div>
                 <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
                   <RangeRow label="White Overlay (cap 0.10)" value={design.bg_overlay_opacity || '0.12'} min={0} max={0.1} step={0.01} onChange={v=> setDesign({ bg_overlay_opacity: v })} onReset={()=> setDesign({ bg_overlay_opacity: '0.12' })} />
                   <RangeRow label="Background Blur" value={design.bg_blur || '0'} min={0} max={20} step={1} suffix="px" onChange={v=> setDesign({ bg_blur: v })} onReset={()=> setDesign({ bg_blur: '0' })} />
@@ -576,7 +576,7 @@ export const SiteBuilder: React.FC = () => {
               </div>
               {/* Theme transition */}
               <div>
-                <div className="font-mono text-2xs tracking-wide text-theme-gold mb-2">
+                <div className="font-mono text-2xs tracking-wide text-theme-goldText mb-2">
                   Переход темы
                 </div>
                 <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
@@ -655,7 +655,7 @@ export const SiteBuilder: React.FC = () => {
             title="Типографика"
             subtitle="Один стек, веса, масштаб и интерлиньяж — заголовки и текст всего сайта"
             headerAction={(
-              <button type="button" onClick={resetTypography} title="Сбросить типографику пресета" className="text-theme-textMuted hover:text-theme-gold">
+              <button type="button" onClick={resetTypography} title="Сбросить типографику пресета" className="text-theme-textMuted hover:text-theme-goldText">
                 <RotateCcw size={14} />
               </button>
             )}

@@ -585,7 +585,7 @@ export const Slider3DManager: React.FC = () => {
 
                       <div className="min-w-0 text-left">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="px-2 py-0.5 rounded text-2xs font-mono font-bold uppercase bg-theme-gold/10 text-theme-gold dark:text-theme-gold border border-theme-gold/30">
+                          <span className="px-2 py-0.5 rounded text-2xs font-mono font-bold uppercase bg-theme-gold/10 text-theme-goldText dark:text-theme-goldText border border-theme-gold/30">
                             {slide.categoryTj || slide.categoryRu}
                           </span>
                           <span className="text-2xs font-mono text-theme-text">
@@ -759,7 +759,7 @@ export const Slider3DManager: React.FC = () => {
                 <span className="text-sm font-bold text-theme-text">
                   Интервал смены слайдов
                 </span>
-                <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-1 rounded-md border border-theme-gold/30">
+                <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-1 rounded-md border border-theme-gold/30">
                   {config.interval || 6} секунд
                 </span>
               </div>
@@ -1001,7 +1001,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">3D Перспектива сцены</span>
-                  <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
+                  <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
                     {config.perspective || 1200}px
                   </span>
                 </div>
@@ -1020,7 +1020,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Высота сцены карусели</span>
-                  <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
+                  <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
                     {config.stageHeight || 400}px
                   </span>
                 </div>
@@ -1039,7 +1039,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Ширина карточки</span>
-                  <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
+                  <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
                     {config.cardWidth || 660}px
                   </span>
                 </div>
@@ -1058,7 +1058,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Высота карточки</span>
-                  <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
+                  <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
                     {config.cardHeight || 370}px
                   </span>
                 </div>
@@ -1172,7 +1172,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Скругление углов (Border Radius)</span>
-                  <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
+                  <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
                     {config.cardRadius || 24}px
                   </span>
                 </div>
@@ -1244,7 +1244,7 @@ export const Slider3DManager: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs">
                   <span className="text-theme-text font-bold">Затемнение фотографии (Overlay)</span>
-                  <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
+                  <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-0.5 rounded-md border border-theme-gold/30">
                     {config.imageOverlayOpacity ?? 60}%
                   </span>
                 </div>
@@ -1283,7 +1283,7 @@ export const Slider3DManager: React.FC = () => {
                     className={`px-3 py-1 rounded-md text-xs font-mono uppercase transition-colors ${
                       previewLang === lang
                         ? 'bg-theme-gold text-theme-bg font-bold shadow-sm'
-                        : 'text-theme-text hover:text-theme-gold'
+                        : 'text-theme-text hover:text-theme-goldText'
                     }`}
                   >
                     {lang}
@@ -1381,7 +1381,7 @@ export const Slider3DManager: React.FC = () => {
                   className={`px-3 py-1 rounded-md text-xs font-mono uppercase transition-colors ${
                     slideLangTab === lang
                       ? 'bg-theme-gold text-theme-bg font-bold shadow-sm'
-                      : 'text-theme-text hover:text-theme-gold bg-theme-bg dark:bg-theme-surface border border-theme-border dark:border-transparent'
+                      : 'text-theme-text hover:text-theme-goldText bg-theme-bg dark:bg-theme-surface border border-theme-border dark:border-transparent'
                   }`}
                 >
                   {lang === 'tj' ? 'Тоҷикӣ' : lang === 'ru' ? 'Русский' : 'English'}
@@ -1523,7 +1523,7 @@ export const Slider3DManager: React.FC = () => {
                   />
 
                   {/* Upload button */}
-                  <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-theme-border bg-theme-bg dark:bg-theme-surface text-xs font-mono text-theme-text hover:text-theme-gold font-bold cursor-pointer transition-colors shadow-sm dark:shadow-none">
+                  <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-theme-border bg-theme-bg dark:bg-theme-surface text-xs font-mono text-theme-text hover:text-theme-goldText font-bold cursor-pointer transition-colors shadow-sm dark:shadow-none">
                     <Upload size={13} />
                     <span>{isUploading ? 'Загрузка...' : 'Загрузить файл с компьютера'}</span>
                     <input
@@ -1550,8 +1550,8 @@ export const Slider3DManager: React.FC = () => {
                       onClick={() => setEditingSlide({ ...editingSlide, imageUrl: img.path })}
                       className={`px-2.5 py-1 rounded-lg border text-xs font-mono transition-colors ${
                         editingSlide.imageUrl === img.path
-                          ? 'border-theme-gold bg-theme-gold/10 text-theme-gold font-bold'
-                          : 'border-theme-border text-theme-text hover:text-theme-gold hover:bg-theme-bg dark:hover:bg-theme-surface'
+                          ? 'border-theme-gold bg-theme-gold/10 text-theme-goldText font-bold'
+                          : 'border-theme-border text-theme-text hover:text-theme-goldText hover:bg-theme-bg dark:hover:bg-theme-surface'
                       }`}
                     >
                       {img.label}
@@ -1602,7 +1602,7 @@ export const Slider3DManager: React.FC = () => {
                   className="p-3 rounded-xl border border-theme-border bg-theme-surface hover:bg-theme-bg/60 dark:bg-theme-surface dark:hover:bg-theme-surface flex items-center justify-between gap-4 transition-colors shadow-sm dark:shadow-none"
                 >
                   <div className="min-w-0 text-left">
-                    <span className="text-2xs font-mono text-theme-gold bg-theme-gold/10 px-2 py-0.5 rounded border border-theme-gold/30 uppercase font-bold">
+                    <span className="text-2xs font-mono text-theme-goldText bg-theme-gold/10 px-2 py-0.5 rounded border border-theme-gold/30 uppercase font-bold">
                       {news.category || 'НОВОСТЬ'}
                     </span>
                     <h5 className="font-serif font-bold text-sm text-theme-text truncate mt-1">

@@ -94,7 +94,7 @@ export const Dashboard: React.FC = () => {
         />
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-theme-gold uppercase tracking-wider mb-2 font-semibold">
+            <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText uppercase tracking-wider mb-2 font-semibold">
               <ShieldCheck size={16} />
               <span>Единая система администрирования портала</span>
             </div>
@@ -287,7 +287,7 @@ export const Dashboard: React.FC = () => {
                     <Activity size={14} className="text-theme-gold mt-0.5 shrink-0" />
                     <div className="flex-1 overflow-hidden">
                       <p className="text-theme-text font-medium truncate">
-                        <span className="text-theme-gold uppercase font-mono text-2xs">
+                        <span className="text-theme-goldText uppercase font-mono text-2xs">
                           {log.action}
                         </span>{' '}
                         {log.object_title || log.object_type}

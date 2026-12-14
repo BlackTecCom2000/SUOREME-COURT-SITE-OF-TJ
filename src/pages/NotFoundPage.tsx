@@ -18,7 +18,7 @@ export const NotFoundPage: React.FC = () => {
           <span className="mx-auto mb-4 flex w-14 h-14 items-center justify-center rounded-2xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold">
             <Scale size={26} />
           </span>
-          <p className="font-mono text-sm text-theme-gold tracking-widest">404</p>
+          <p className="font-mono text-sm text-theme-goldText tracking-widest">404</p>
           <h1 className="mt-2 text-xl font-medium">
             {L('Саҳифа ёфт нашуд', 'Страница не найдена', 'Page not found')}
           </h1>

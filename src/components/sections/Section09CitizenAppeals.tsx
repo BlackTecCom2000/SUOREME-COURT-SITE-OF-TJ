@@ -162,10 +162,10 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                         className="group p-3.5 rounded-xl surface-nest border hover:border-theme-gold transition-[border-color,box-shadow] cursor-pointer shadow-xs flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-mono text-2xs text-theme-gold uppercase mb-0.5">
+                          <div className="font-mono text-2xs text-theme-goldText uppercase mb-0.5">
                             {doc.category}
                           </div>
-                          <div className="text-xs font-medium text-theme-text group-hover:text-theme-gold transition-colors">
+                          <div className="text-xs font-medium text-theme-text group-hover:text-theme-goldText transition-colors">
                             {language === 'en' ? (doc.title_en || doc.title_ru) : language === 'tj' ? doc.title_tj : doc.title_ru}
                           </div>
                         </div>
@@ -183,7 +183,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
                 <button
                   type="button"
                   onClick={onOpenDocs}
-                  className="font-mono text-xs text-theme-gold hover:text-theme-text flex items-center gap-1.5 transition-colors"
+                  className="font-mono text-xs text-theme-goldText hover:text-theme-text flex items-center gap-1.5 transition-colors"
                 >
                   <span>{t('appeals.docsAll')}</span>
                   <ArrowUpRight size={13} />

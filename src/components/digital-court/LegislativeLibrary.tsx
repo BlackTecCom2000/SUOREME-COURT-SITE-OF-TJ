@@ -67,7 +67,7 @@ export const LegislativeLibrary: React.FC = () => {
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
           <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-[11px] font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-[11px] font-bold uppercase tracking-wider mb-4">
               <LibraryBig size={13} />
               <span>{t('leglib.badge')}</span>
             </div>

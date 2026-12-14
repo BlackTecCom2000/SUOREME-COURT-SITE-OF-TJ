@@ -83,7 +83,19 @@ export default {
           borderHover: 'var(--border-hover)',
           gold: 'var(--accent-gold)',
           goldDark: 'var(--accent-gold-dark)',
+          goldText: 'var(--accent-gold-text)',
           digital: 'var(--accent-digital)',
+        },
+        // Four status meanings, one palette (v2.102.0). The values are the
+        // rgb triplets in src/styles/tokens.css / index.css; `<alpha-value>`
+        // keeps `bg-status-danger/15` and `border-status-success/30` working.
+        // Use these instead of emerald/amber/rose/sky/indigo/purple in any
+        // place that reports a state.
+        status: {
+          success: 'rgb(var(--status-success-rgb) / <alpha-value>)',
+          warning: 'rgb(var(--status-warning-rgb) / <alpha-value>)',
+          danger: 'rgb(var(--status-danger-rgb) / <alpha-value>)',
+          info: 'rgb(var(--status-info-rgb) / <alpha-value>)',
         },
         // Court gold ramp
         gold: {

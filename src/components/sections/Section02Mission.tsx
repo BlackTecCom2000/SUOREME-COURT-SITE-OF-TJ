@@ -93,7 +93,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
             className="mb-8 p-5 sm:p-6 surface surface-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color]"
           >
             <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-theme-gold/5 rounded-full blur-2xl pointer-events-none" />
-            <div className="font-mono text-xs text-theme-gold uppercase tracking-wider mb-2">
+            <div className="font-mono text-xs text-theme-goldText uppercase tracking-wider mb-2">
               {t('mission.constArticle')}
             </div>
             <p className="text-base sm:text-xl font-serif italic text-theme-textSec leading-relaxed">

@@ -31,7 +31,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
           <button
             type="button"
             onClick={() => onOpenNewsModal?.('news')}
-            className="tap-target text-xs font-mono text-theme-gold hover:underline flex items-center gap-1"
+            className="tap-target text-xs font-mono text-theme-goldText hover:underline flex items-center gap-1"
           >
             <span>{language === 'tj' ? 'Ҳамаи хабарҳо' : language === 'en' ? 'View All' : 'Все новости'}</span>
             <ChevronRight size={13} />
@@ -90,7 +90,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
                 className="group p-4 surface surface-card sheen press-tactile hover:border-[var(--lg-rim-top)] transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
-                  <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-gold transition-colors leading-snug mb-3 line-clamp-3">
+                  <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-goldText transition-colors leading-snug mb-3 line-clamp-3">
                     {language === 'en' ? (item.titleEn || item.titleRu) : language === 'tj' ? item.titleTj : item.titleRu}
                   </h4>
                 </div>
@@ -120,7 +120,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
           <button
             type="button"
             onClick={() => onOpenNewsModal?.('news')}
-            className="tap-target text-xs font-mono text-theme-gold hover:underline flex items-center gap-1"
+            className="tap-target text-xs font-mono text-theme-goldText hover:underline flex items-center gap-1"
           >
             <span>{language === 'tj' ? 'Ҳамаи эълонҳо' : language === 'en' ? 'View All' : 'Все объявления'}</span>
             <ChevronRight size={13} />
@@ -136,7 +136,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
                 className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
               >
                 <div>
-                  <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-gold transition-colors leading-relaxed mb-3">
+                  <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-goldText transition-colors leading-relaxed mb-3">
                     {language === 'en' ? (ann.titleEn || ann.titleRu) : language === 'tj' ? ann.titleTj : ann.titleRu}
                   </h4>
                 </div>

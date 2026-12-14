@@ -63,7 +63,7 @@ export const CourtNode: React.FC<CourtNodeProps> = ({
 
       <div className="mt-1.5">
         <h5
-          className={`font-medium text-theme-text group-hover:text-theme-gold transition-colors leading-tight ${
+          className={`font-medium text-theme-text group-hover:text-theme-goldText transition-colors leading-tight ${
             compact ? 'text-xs line-clamp-2' : 'text-sm'
           }`}
           title={courtName}

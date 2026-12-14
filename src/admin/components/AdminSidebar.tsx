@@ -202,7 +202,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           </div>
           {!isCollapsed && (
             <div className="flex flex-col text-left overflow-hidden">
-              <span className="font-serif font-bold text-xs text-theme-gold leading-tight tracking-wider uppercase truncate">
+              <span className="font-serif font-bold text-xs text-theme-goldText leading-tight tracking-wider uppercase truncate">
                 СУДИ ОЛИИ ҶТ
               </span>
               <span className="font-mono text-2xs text-theme-text font-bold tracking-widest uppercase">
@@ -244,7 +244,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   transition-all duration-200 group relative
                   ${
                     isActive
-                      ? 'bg-theme-gold/15 text-theme-gold border border-theme-gold/30 shadow-[var(--surface-shadow)] font-bold'
+                      ? 'bg-theme-gold/15 text-theme-goldText border border-theme-gold/30 shadow-[var(--surface-shadow)] font-bold'
                       : 'text-theme-text hover:bg-theme-bg/60 dark:hover:bg-[var(--surface-fill-hover)] border border-transparent font-medium'
                   }
                   ${isCollapsed ? 'justify-center px-0' : ''}

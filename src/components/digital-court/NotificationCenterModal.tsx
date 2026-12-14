@@ -91,11 +91,11 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
   const getPriorityBadge = (p: CourtNotification['priority']) => {
     switch (p) {
       case 'critical':
-        return <span className="px-2 py-0.5 rounded-full text-2xs font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">CRITICAL</span>;
+        return <span className="px-2 py-0.5 rounded-full text-2xs font-mono font-bold bg-status-danger/15 text-status-danger border border-status-danger/30">CRITICAL</span>;
       case 'important':
-        return <span className="px-2 py-0.5 rounded-full text-2xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">IMPORTANT</span>;
+        return <span className="px-2 py-0.5 rounded-full text-2xs font-mono font-bold bg-status-warning/15 text-status-warning border border-status-warning/30">IMPORTANT</span>;
       default:
-        return <span className="px-2 py-0.5 rounded-full text-2xs font-mono text-sky-400 bg-sky-500/15 border border-sky-500/30">NORMAL</span>;
+        return <span className="px-2 py-0.5 rounded-full text-2xs font-mono text-status-info bg-status-info/15 border border-status-info/30">NORMAL</span>;
     }
   };
 
@@ -116,7 +116,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold relative">
               <BellRing size={20} />
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-status-danger animate-ping" />
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-semibold text-theme-text">
@@ -132,7 +132,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             <button
               type="button"
               onClick={markAllAsRead}
-              className="font-mono text-[11px] text-theme-gold hover:underline mr-2 hidden sm:inline"
+              className="font-mono text-[11px] text-theme-goldText hover:underline mr-2 hidden sm:inline"
             >
               {language === 'tj' ? 'Ҳама хонда шуд' : language === 'en' ? 'Mark all read' : 'Прочитать все'}
             </button>

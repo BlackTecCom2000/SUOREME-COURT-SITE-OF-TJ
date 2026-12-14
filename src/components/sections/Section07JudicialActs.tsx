@@ -67,7 +67,7 @@ export const Section07JudicialActs: React.FC<Section07JudicialActsProps> = ({
                   </span>
                   <span>{act.date}</span>
                 </div>
-                <h4 className="text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors line-clamp-2 leading-snug">
+                <h4 className="text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors line-clamp-2 leading-snug">
                   {language === 'en' ? (act.titleEn || act.titleRu) : language === 'tj' ? act.titleTj : act.titleRu}
                 </h4>
               </div>

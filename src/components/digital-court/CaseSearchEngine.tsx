@@ -190,10 +190,13 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
 
   const getStatusColor = (status: CaseRecord['status']) => {
     switch (status) {
-      case 'registered': return 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/30 font-semibold';
-      case 'assigned': return 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30 font-semibold';
-      case 'hearing_scheduled': return 'bg-purple-500/15 text-purple-700 dark:text-purple-200 border-purple-500/30 font-semibold';
-      case 'decision_rendered': return 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30 font-semibold';
+      case 'registered': return 'bg-status-info/15 text-status-info border-status-info/30 font-semibold';
+      case 'assigned': return 'bg-status-warning/15 text-status-warning border-status-warning/30 font-semibold';
+      // A scheduled hearing is information, not a fifth colour. This used to be
+      // purple, which is not in the brand and read as "error" to half the room.
+      case 'hearing_scheduled': return 'bg-status-info/15 text-status-info border-status-info/30 font-semibold';
+      case 'decision_rendered': return 'bg-status-success/15 text-status-success border-status-success/30 font-semibold';
+      case 'appealed': return 'bg-status-warning/20 text-status-warning border-status-warning/40 font-semibold';
       default: return 'bg-theme-bg text-theme-textMuted border-theme-border';
     }
   };
@@ -209,7 +212,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
         <Reveal delay={50}>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
             <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
-              <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
+              <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider">
                 <Search size={14} />
                 <span>
                   {language === 'tj' ? 'ФЕҲРИСТИ МУТТАТҲИДИ СУДӢ' : language === 'en' ? 'UNIVERSAL SEARCH' : 'ЕДИНЫЙ РЕЕСТР ДЕЛ'}
@@ -264,7 +267,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
                 onClick={() => setShowFilters(!showFilters)}
                 className={`h-12 sm:h-14 px-4 sm:px-5 rounded-2xl border flex items-center gap-2 font-mono text-xs transition-all ${
                   showFilters || selectedCategory !== 'all' || selectedStatus !== 'all'
-                    ? 'bg-theme-gold/15 border-theme-gold text-theme-gold font-bold'
+                    ? 'bg-theme-gold/15 border-theme-gold text-theme-goldText font-bold'
                     : 'bg-theme-bg/80 border-theme-border text-theme-textSec hover:border-theme-borderHover hover:text-theme-text'
                 }`}
               >
@@ -356,7 +359,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
               {language === 'tj' ? `Ёфт шуд: ${filteredCases.length}` : language === 'en' ? `Results found: ${filteredCases.length}` : `Найдено записей: ${filteredCases.length}`}
             </span>
             <span
-              className="text-[11px] text-theme-gold"
+              className="text-[11px] text-theme-goldText"
               title={
                 language === 'tj'
                   ? 'Маълумоти намоишӣ, на феҳристи воқеӣ'
@@ -400,13 +403,13 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
 
                   {/* h3, not h4: each result sits directly under the section's
                       h2, so h4 skipped a level and broke the document outline. */}
-                  <h3 className="text-sm font-semibold text-theme-text group-hover:text-theme-gold transition-colors truncate mb-1">
+                  <h3 className="text-sm font-semibold text-theme-text group-hover:text-theme-goldText transition-colors truncate mb-1">
                     {language === 'tj' ? caseItem.partiesTj : language === 'en' ? caseItem.partiesEn : caseItem.partiesRu}
                   </h3>
 
                   <div className="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs text-theme-textSec">
                     <span className="flex items-center gap-1">
-                      <Building size={12} className="text-theme-gold" />
+                      <Building size={12} className="text-theme-goldText" />
                       <span className="truncate max-w-xs">{language === 'tj' ? caseItem.courtTj : language === 'en' ? caseItem.courtEn : caseItem.courtRu}</span>
                     </span>
                     <span className="flex items-center gap-1">
@@ -422,12 +425,12 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({ onSelectCase
                       <div className="font-mono text-2xs text-theme-textMuted uppercase">
                         {language === 'tj' ? 'Маҷлиси навбатӣ' : language === 'en' ? 'Next Session' : 'Следующее заседание'}
                       </div>
-                      <div className="font-mono text-xs font-semibold text-theme-gold">
+                      <div className="font-mono text-xs font-semibold text-theme-goldText">
                         {caseItem.nextHearingDate}
                       </div>
                     </div>
                   )}
-                  <div className="btn-outline text-xs group-hover:border-theme-gold group-hover:text-theme-gold">
+                  <div className="btn-outline text-xs group-hover:border-theme-gold group-hover:text-theme-goldText">
                     <span>{language === 'tj' ? 'Муфассал' : language === 'en' ? 'View Case' : 'Открыть дело'}</span>
                     <ArrowRight size={12} />
                   </div>

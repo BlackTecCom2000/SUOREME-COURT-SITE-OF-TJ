@@ -90,7 +90,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
             <div className="content-card flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs text-theme-gold uppercase tracking-wider">
+                  <span className="font-mono text-xs text-theme-goldText uppercase tracking-wider">
                     {t('contacts.headquarterTitle')}
                   </span>
                   <span className="font-mono text-2xs text-theme-textMuted uppercase">
@@ -159,7 +159,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
             <div className="content-card flex flex-col justify-between h-full">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs text-theme-gold uppercase tracking-wider">
+                  <span className="font-mono text-xs text-theme-goldText uppercase tracking-wider">
                     {t('contacts.pressTitle')}
                   </span>
                   <button
@@ -188,7 +188,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                           <span>{new Date(item.published_at).toLocaleDateString()}</span>
                           <span className="text-theme-gold">МАТБУОТ</span>
                         </div>
-                        <h4 className="text-xs font-medium text-theme-text group-hover:text-theme-gold transition-colors leading-snug line-clamp-2">
+                        <h4 className="text-xs font-medium text-theme-text group-hover:text-theme-goldText transition-colors leading-snug line-clamp-2">
                           {language === 'en' ? (item.title_en || item.title_ru) : language === 'tj' ? item.title_tj : item.title_ru}
                         </h4>
                       </div>
@@ -244,7 +244,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
             <h3 className="text-xl sm:text-2xl font-serif tracking-tight text-theme-text mb-2">
               {t('contacts.title1')} {t('contacts.title2')}
             </h3>
-            <p className="font-mono text-xs sm:text-sm text-theme-gold tracking-widest uppercase">
+            <p className="font-mono text-xs sm:text-sm text-theme-goldText tracking-widest uppercase">
               {t('contacts.finalMotto')}
             </p>
           </div>

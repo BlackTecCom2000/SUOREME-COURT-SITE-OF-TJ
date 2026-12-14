@@ -59,7 +59,7 @@ export const JudicialSectionPage: React.FC = () => {
         { label: title },
       ]} />
       <div data-cinematic-stage="page" className="mb-6 max-w-3xl">
-        <p className="font-mono text-xs text-theme-gold mb-2">SUD.TJ / {language === 'en' ? 'THE COURT' : language === 'tj' ? 'СУДИ ОЛӢ' : 'ВЕРХОВНЫЙ СУД'}</p>
+        <p className="font-mono text-xs text-theme-goldText mb-2">SUD.TJ / {language === 'en' ? 'THE COURT' : language === 'tj' ? 'СУДИ ОЛӢ' : 'ВЕРХОВНЫЙ СУД'}</p>
         <h1 className="public-section-title type-halo text-3xl sm:text-4xl font-medium tracking-tight">{title}</h1>
         <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-theme-textSec">{intro}</p>
       </div>
@@ -71,7 +71,7 @@ export const JudicialSectionPage: React.FC = () => {
         onSelectTab={(next) => navigate(`/court-info/${next}`)}
       />
       <div className="mt-5">
-        <button type="button" onClick={() => navigate('/')} className="tap-target inline-flex items-center gap-2 rounded-lg px-3 text-sm text-theme-textSec hover:text-theme-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold">
+        <button type="button" onClick={() => navigate('/')} className="tap-target inline-flex items-center gap-2 rounded-lg px-3 text-sm text-theme-textSec hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold">
           <ArrowLeft size={15} aria-hidden="true" />
           {language === 'en' ? 'Back to home' : language === 'tj' ? 'Бозгашт ба саҳифаи асосӣ' : 'На главную'}
         </button>

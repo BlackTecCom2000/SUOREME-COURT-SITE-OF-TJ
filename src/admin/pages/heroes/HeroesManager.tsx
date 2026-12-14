@@ -171,7 +171,7 @@ export const HeroesManager: React.FC = () => {
           </div>
         }
       >
-        {msg && <p className="font-mono text-xs text-theme-gold mb-3">{msg}</p>}
+        {msg && <p className="font-mono text-xs text-theme-goldText mb-3">{msg}</p>}
         {open ? (
           <div className="space-y-6">
             {GROUPS.map((g) => (
@@ -283,7 +283,7 @@ export const HeroesManager: React.FC = () => {
                     </span>
                   ) : null}
                   {h.confidence && h.confidence !== 'verified' && (
-                    <span className="px-2 h-5 inline-flex items-center rounded-full border border-theme-gold/40 text-theme-gold text-2xs">
+                    <span className="px-2 h-5 inline-flex items-center rounded-full border border-theme-gold/40 text-theme-goldText text-2xs">
                       {h.confidence}
                     </span>
                   )}

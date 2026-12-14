@@ -1,7 +1,7 @@
 {
     "name":  "sud-tj",
     "private":  true,
-    "version":  "2.101.0",
+    "version":  "2.102.0",
     "type":  "module",
     "scripts":  {
                     "dev":  "vite",
@@ -11,7 +11,8 @@
                     "build:client":  "vite build --outDir dist/client",
                     "build:server":  "vite build --ssr src/entry-server.tsx --outDir dist/server",
                     "preview":  "vite preview",
-                    "start":  "cross-env NODE_ENV=production tsx server/index.ts"
+                    "start":  "cross-env NODE_ENV=production tsx server/index.ts",
+                    "check:colors":  "node scripts/check-colors.mjs"
                 },
     "dependencies":  {
                          "@dnd-kit/core":  "^6.3.1",

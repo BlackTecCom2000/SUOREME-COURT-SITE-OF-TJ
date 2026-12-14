@@ -72,7 +72,7 @@ export const ContactPage: React.FC = () => {
           </ul>
           <Link
             to="/faq"
-            className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-theme-gold hover:underline underline-offset-4"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-theme-goldText hover:underline underline-offset-4"
           >
             <HelpCircle size={16} />
             {L(language,'Саволҳои зуд-зуд додашаванда','Частые вопросы','Frequently asked questions')}

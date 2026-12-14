@@ -148,7 +148,7 @@ export const InteractiveProcessFlow: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <div className={`w-2 h-2 rounded-full bg-emerald-400 ${motionOff ? '' : 'animate-ping'}`} />
           <span className="font-mono text-xs tracking-wider uppercase text-theme-text font-semibold flex items-center gap-1.5">
-            <ShieldCheck size={14} className="text-theme-gold" />
+            <ShieldCheck size={14} className="text-theme-goldText" />
             {language === 'tj' ? 'РАВАНДИ РАҚАМИИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE PIPELINE' : 'ЦИФРОВОЙ СУДЕБНЫЙ ПРОЦЕСС'}
           </span>
         </div>
@@ -181,13 +181,13 @@ export const InteractiveProcessFlow: React.FC = () => {
                 ? 'Conceptual demo, not a live system'
                 : 'Концептуальное демо, а не действующая система'
             }
-            className="px-2 py-0.5 rounded-full border border-theme-gold/40 text-theme-gold text-2xs uppercase tracking-wider"
+            className="px-2 py-0.5 rounded-full border border-theme-gold/40 text-theme-goldText text-2xs uppercase tracking-wider"
           >
             Demo
           </span>
           <span>{steps[activeStep].stepNum} / 05</span>
           <span className="hidden sm:inline">•</span>
-          <span className="hidden sm:inline text-theme-gold">{steps[activeStep].statusBadge}</span>
+          <span className="hidden sm:inline text-theme-goldText">{steps[activeStep].statusBadge}</span>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export const InteractiveProcessFlow: React.FC = () => {
         >
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold">
+              <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-goldText">
                 {React.createElement(steps[activeStep].icon, { size: 22 })}
               </div>
               <div>
@@ -264,9 +264,9 @@ export const InteractiveProcessFlow: React.FC = () => {
                     levels in the document outline. */}
                 <h2 className="text-base sm:text-lg font-semibold text-theme-text flex items-center gap-2">
                   <span>{steps[activeStep].titleKey}</span>
-                  <Sparkles size={14} className="text-theme-gold" />
+                  <Sparkles size={14} className="text-theme-goldText" />
                 </h2>
-                <p className="text-xs text-theme-gold font-mono">
+                <p className="text-xs text-theme-goldText font-mono">
                   {steps[activeStep].subKey}
                 </p>
               </div>
@@ -274,7 +274,7 @@ export const InteractiveProcessFlow: React.FC = () => {
             
             <div className="shrink-0">
               <span className="inline-flex items-center gap-1 font-mono text-2xs px-2.5 py-1 rounded-full border border-theme-border bg-theme-surface text-theme-textMuted">
-                <Lock size={10} className="text-theme-gold" />
+                <Lock size={10} className="text-theme-goldText" />
                 <span>{steps[activeStep].techDetail}</span>
               </span>
             </div>
@@ -287,10 +287,10 @@ export const InteractiveProcessFlow: React.FC = () => {
           {/* Micro-flow visual footer */}
           <div className="pt-3 border-t border-theme-border/40 flex items-center justify-between text-[11px] font-mono text-theme-textMuted">
             <span className="flex items-center gap-1.5 text-theme-text">
-              <QrCode size={13} className="text-theme-gold" />
+              <QrCode size={13} className="text-theme-goldText" />
               <span>SUD.TJ // DIGITAL REPOSITORY</span>
             </span>
-            <div className="flex items-center gap-1 text-theme-gold">
+            <div className="flex items-center gap-1 text-theme-goldText">
               <span>{language === 'tj' ? 'Қадами навбатӣ' : language === 'en' ? 'Next step' : 'Следующий этап'}</span>
               <ArrowRight size={12} />
             </div>

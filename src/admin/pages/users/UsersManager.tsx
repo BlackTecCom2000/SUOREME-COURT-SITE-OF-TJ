@@ -127,7 +127,7 @@ export const UsersManager: React.FC = () => {
       header: 'Сайт',
       width: '200px',
       accessor: (row) => (
-        <span className="font-mono text-2xs text-theme-gold/90">{siteLabel(row.site_id)}</span>
+        <span className="font-mono text-2xs text-theme-goldText/90">{siteLabel(row.site_id)}</span>
       ),
     },
     {

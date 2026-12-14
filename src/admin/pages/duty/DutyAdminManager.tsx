@@ -92,7 +92,7 @@ export const DutyAdminManager: React.FC = () => {
             Управление ставками, формулами расчета и льготами для граждан и юридических лиц
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-xs font-semibold">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-xs font-semibold">
           <Scale size={14} />
           <span>ПОКАЗАТЕЛЬ ДЛЯ РАСЧЕТОВ: 72 TJS</span>
         </div>

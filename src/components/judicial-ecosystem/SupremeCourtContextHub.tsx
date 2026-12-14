@@ -58,7 +58,7 @@ export const SupremeCourtContextHub: React.FC<SupremeCourtContextHubProps> = ({
             <NationalEmblem size={44} />
           </div>
           <div>
-            <span className="font-mono text-2xs font-bold text-theme-gold uppercase tracking-widest block">
+            <span className="font-mono text-2xs font-bold text-theme-goldText uppercase tracking-widest block">
               КОНСТИТУЦИОННЫЙ ОРГАН СУДЕБНОЙ ВЛАСТИ
             </span>
             <h3 className="font-serif font-bold text-2xl text-theme-text tracking-wide leading-tight">

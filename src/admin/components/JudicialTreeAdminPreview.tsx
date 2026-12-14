@@ -29,7 +29,7 @@ export const JudicialTreeAdminPreview: React.FC<JudicialTreeAdminPreviewProps> =
 
       {/* Supreme Court Top Axis */}
       <div className="w-full flex justify-center mb-3">
-        <div className="px-3 py-1 rounded-lg border border-theme-gold/40 bg-theme-gold/10 text-theme-gold font-serif text-2xs font-bold flex items-center gap-1.5 shadow-sm">
+        <div className="px-3 py-1 rounded-lg border border-theme-gold/40 bg-theme-gold/10 text-theme-goldText font-serif text-2xs font-bold flex items-center gap-1.5 shadow-sm">
           <Landmark size={12} />
           СУДИ ОЛИИ ҶТ
         </div>

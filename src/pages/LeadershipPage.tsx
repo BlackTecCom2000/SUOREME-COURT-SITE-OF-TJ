@@ -106,7 +106,7 @@ export const LeadershipPage: React.FC = () => {
           <Reveal delay={100}>
             <div className="flex items-center gap-3 mb-6">
               <div className={`w-2.5 h-2.5 rounded-full bg-theme-gold shadow-[0_0_15px_rgba(202,138,4,0.6)] ${motionOff ? '' : 'animate-pulse'}`} />
-              <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+              <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                 {language === 'en' ? 'Leadership' : language === 'tj' ? 'Роҳбарият' : 'Руководство'}
               </span>
             </div>
@@ -137,7 +137,7 @@ export const LeadershipPage: React.FC = () => {
                       <h2 className="text-3xl sm:text-4xl font-medium text-theme-text">
                         {language === 'en' ? leader.name_en : language === 'tj' ? leader.name_tj : leader.name_ru}
                       </h2>
-                      <p className="text-theme-gold font-mono text-sm uppercase mt-3 tracking-wider flex items-center gap-2">
+                      <p className="text-theme-goldText font-mono text-sm uppercase mt-3 tracking-wider flex items-center gap-2">
                         <span className="w-8 h-[1px] bg-theme-gold/50" />
                         {language === 'en' ? leader.title_en : language === 'tj' ? leader.title_tj : leader.title_ru}
                       </p>

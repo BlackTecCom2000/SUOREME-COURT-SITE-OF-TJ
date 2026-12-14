@@ -103,7 +103,7 @@ export const AppealsManager: React.FC = () => {
       header: 'Заявитель / Номер',
       accessor: (row) => (
         <div className="flex flex-col text-left">
-          <span className="font-serif font-bold text-sm text-theme-text group-hover:text-theme-gold transition-colors">
+          <span className="font-serif font-bold text-sm text-theme-text group-hover:text-theme-goldText transition-colors">
             {row.full_name}
           </span>
           <span className="font-mono text-2xs text-theme-textMuted mt-0.5">

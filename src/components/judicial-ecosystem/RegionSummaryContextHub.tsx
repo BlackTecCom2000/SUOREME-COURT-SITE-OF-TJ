@@ -86,7 +86,7 @@ export const RegionSummaryContextHub: React.FC<RegionSummaryContextHubProps> = (
           <button
             type="button"
             onClick={() => onSelectCourt(regionalCourt)}
-            className="px-4 py-2 rounded-xl border border-theme-gold/40 bg-theme-gold/15 text-theme-gold hover:bg-theme-gold/25 font-mono text-xs font-semibold flex items-center gap-2 transition-all"
+            className="px-4 py-2 rounded-xl border border-theme-gold/40 bg-theme-gold/15 text-theme-goldText hover:bg-theme-gold/25 font-mono text-xs font-semibold flex items-center gap-2 transition-all"
           >
             <span>Карточка областного суда</span>
             <ChevronRight size={14} />
@@ -139,7 +139,7 @@ export const RegionSummaryContextHub: React.FC<RegionSummaryContextHubProps> = (
             <button
               key={court.id}
               onClick={() => onSelectCourt(court)}
-              className="px-3 py-1.5 rounded-lg border border-theme-border bg-theme-bg/80 hover:border-theme-gold hover:text-theme-gold text-theme-textSec font-serif text-xs transition-all text-left"
+              className="px-3 py-1.5 rounded-lg border border-theme-border bg-theme-bg/80 hover:border-theme-gold hover:text-theme-goldText text-theme-textSec font-serif text-xs transition-all text-left"
             >
               {getCourtName(court, language)}
             </button>

@@ -104,7 +104,7 @@ export const InteractiveJusticeScales: React.FC<InteractiveJusticeScalesProps> =
           className={`px-4 py-1.5 rounded-full border text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
             balanceState === 'restored'
               ? 'border-emerald-400 bg-emerald-400/20 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
-              : 'border-[#dfbe7e] bg-[#dfbe7e]/15 text-theme-gold hover:bg-[#dfbe7e]/30'
+              : 'border-[#dfbe7e] bg-[#dfbe7e]/15 text-theme-goldText hover:bg-[#dfbe7e]/30'
           }`}
         >
           <Scale size={13} />

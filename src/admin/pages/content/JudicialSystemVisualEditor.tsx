@@ -156,7 +156,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
       {/* 1. TOP HEADER & CMS ACTION TOOLBAR */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 rounded-3xl border border-theme-border bg-theme-surface shadow-2xl">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-theme-gold font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-xs font-mono text-theme-goldText font-bold uppercase tracking-wider mb-1">
             <Sparkles size={14} />
             <span>ВИЗУАЛЬНЫЙ РЕДАКТОР СТРУКТУРЫ // СУДИ ҶУМҲУРИИ ТОҶИКИСТОН</span>
           </div>
@@ -238,7 +238,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
         <div className="xl:col-span-3 space-y-4">
           <div className="p-4 rounded-2xl bg-theme-surface border border-theme-border space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs text-theme-gold font-bold uppercase tracking-wider">
+              <span className="font-mono text-xs text-theme-goldText font-bold uppercase tracking-wider">
                 ПОДРАЗДЕЛЕНИЯ ({filteredList.length})
               </span>
               <button
@@ -298,7 +298,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <span className="font-mono text-2xs text-theme-gold font-bold">{item.code}</span>
+                        <span className="font-mono text-2xs text-theme-goldText font-bold">{item.code}</span>
                         <span className="text-2xs font-mono text-theme-textMuted uppercase truncate">
                           [{item.category}]
                         </span>
@@ -344,7 +344,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
         <div className="xl:col-span-5 space-y-4">
           <div className="p-6 rounded-3xl bg-theme-surface border border-theme-border shadow-xl space-y-5">
             <div className="flex items-center justify-between border-b border-theme-border pb-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-theme-gold font-bold uppercase">
+              <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText font-bold uppercase">
                 <Sliders size={15} />
                 <span>РЕДАКТИРОВАНИЕ ПОДРАЗДЕЛЕНИЯ ({activeEntity.code})</span>
               </div>
@@ -470,7 +470,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
                   type="text"
                   value={activeEntity.code}
                   onChange={(e) => updateField('code', e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-xl bg-theme-bg border border-theme-border text-xs text-theme-gold font-mono font-bold focus:outline-none focus:border-theme-gold"
+                  className="w-full px-3 py-1.5 rounded-xl bg-theme-bg border border-theme-border text-xs text-theme-goldText font-mono font-bold focus:outline-none focus:border-theme-gold"
                 />
               </div>
             </div>
@@ -481,7 +481,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
         {/* RIGHT COLUMN: Live Interactive Realistic Preview */}
         <div className="xl:col-span-4 space-y-4">
           <div className="p-4 rounded-2xl bg-theme-surface border border-theme-border flex items-center justify-between">
-            <span className="font-mono text-xs text-theme-gold font-bold uppercase tracking-wider flex items-center gap-1.5">
+            <span className="font-mono text-xs text-theme-goldText font-bold uppercase tracking-wider flex items-center gap-1.5">
               <Eye size={14} />
               <span>ЖИВОЙ ПРЕДПРОСМОТР</span>
             </span>
@@ -535,10 +535,10 @@ export const JudicialSystemVisualEditor: React.FC = () => {
             {/* Rendered Live Card Preview */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-2xs text-theme-gold font-bold uppercase tracking-wider">
+                <span className="font-mono text-2xs text-theme-goldText font-bold uppercase tracking-wider">
                   {activeEntity.code} // {activeEntity.category.toUpperCase()}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-theme-gold/20 text-2xs font-mono text-theme-gold">
+                <span className="px-2 py-0.5 rounded-full bg-theme-gold/20 text-2xs font-mono text-theme-goldText">
                   {activeLang.toUpperCase()} PREVIEW
                 </span>
               </div>
@@ -547,7 +547,7 @@ export const JudicialSystemVisualEditor: React.FC = () => {
                 {activeLang === 'tj' ? activeEntity.titleTj : activeLang === 'en' ? activeEntity.titleEn : activeEntity.titleRu}
               </h3>
 
-              <p className="font-mono text-xs text-theme-gold/90 font-medium">
+              <p className="font-mono text-xs text-theme-goldText/90 font-medium">
                 {activeLang === 'tj' ? activeEntity.subtitleTj : activeLang === 'en' ? activeEntity.subtitleEn : activeEntity.subtitleRu}
               </p>
 

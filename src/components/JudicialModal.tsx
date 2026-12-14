@@ -402,7 +402,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'about' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Constitutional Status' : language === 'tj' ? 'Мақоми конститутсионӣ' : 'Конституционный статус'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -465,7 +465,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1 flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                  <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                     {language === 'en' ? 'Judicial Leadership' : language === 'tj' ? 'Ҳайати роҳбарикунанда' : 'Руководство Верховного суда'}
                   </span>
                   <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -543,7 +543,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       <h4 className="font-serif font-bold text-sm sm:text-base text-theme-text mb-1">
                         {language === 'en' ? person.nameEn : language === 'tj' ? person.nameTj : person.nameRu}
                       </h4>
-                      <p className="font-mono text-xs text-theme-gold font-medium">
+                      <p className="font-mono text-xs text-theme-goldText font-medium">
                         {language === 'en' ? person.roleEn : language === 'tj' ? person.roleTj : person.roleRu}
                       </p>
                     </div>
@@ -564,7 +564,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'plenum' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Highest Judicial Forum' : language === 'tj' ? 'Мақоми олии дастурии судӣ' : 'Высший руководящий орган'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -581,7 +581,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl surface-nest border">
-                  <div className="flex items-center gap-2 mb-2 text-theme-gold font-bold text-sm">
+                  <div className="flex items-center gap-2 mb-2 text-theme-goldText font-bold text-sm">
                     <Scale size={16} />
                     <span>{language === 'tj' ? 'Ваколатҳои асосии Пленум' : language === 'en' ? 'Plenum Authorities' : 'Полномочия Пленума'}</span>
                   </div>
@@ -600,11 +600,11 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   <div className="space-y-2 text-xs">
                     <div className="p-2 surface surface-chip flex items-center justify-between">
                       <span className="font-mono text-theme-text">№ 1-2026 // Оид ба мурофиаи рақамӣ</span>
-                      <span className="font-mono text-2xs text-theme-gold">02.2026</span>
+                      <span className="font-mono text-2xs text-theme-goldText">02.2026</span>
                     </div>
                     <div className="p-2 surface surface-chip flex items-center justify-between">
                       <span className="font-mono text-theme-text">№ 4-2025 // Оид ба баҳсҳои молумулкӣ</span>
-                      <span className="font-mono text-2xs text-theme-gold">12.2025</span>
+                      <span className="font-mono text-2xs text-theme-goldText">12.2025</span>
                     </div>
                   </div>
                 </div>
@@ -625,7 +625,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
               {/* Exact Hierarchical Official Blueprint Reference */}
               <div className="p-4 sm:p-6 surface surface-card space-y-6">
                 <div className="flex items-center justify-between border-b border-theme-border pb-3">
-                  <span className="font-mono text-xs text-theme-gold uppercase tracking-widest font-bold">
+                  <span className="font-mono text-xs text-theme-goldText uppercase tracking-widest font-bold">
                     [ СХЕМАИ ИЕРАРХИЯИ ДАСТГОҲ ВА ҲАЙАТҲО // BLUEPRINT ]
                   </span>
                   <span className="font-mono text-2xs text-theme-textMuted uppercase">
@@ -674,7 +674,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
                 {/* Level 3: 5 Judicial Collegiums */}
                 <div className="pt-2 border-t border-theme-border/60">
-                  <span className="font-mono text-2xs text-theme-gold uppercase tracking-widest block mb-2 text-center">ҲАЙАТҲОИ СУДИИ СУДИ ОЛӢ</span>
+                  <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest block mb-2 text-center">ҲАЙАТҲОИ СУДИИ СУДИ ОЛӢ</span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-center text-xs">
                     <button
                       type="button"
@@ -754,7 +754,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'collegiums' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Specialized Benches' : language === 'tj' ? 'Ҳайатҳои тахассусии судӣ' : 'Специализированные коллегии'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -772,7 +772,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 ].map((col, idx) => (
                   <div key={idx} className="p-4 rounded-2xl surface-nest border hover:border-theme-gold/40 transition-colors">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono text-2xs text-theme-gold">{col.code}</span>
+                      <span className="font-mono text-2xs text-theme-goldText">{col.code}</span>
                       <Shield size={14} className="text-theme-gold" />
                     </div>
                     <h4 className="font-serif font-bold text-sm text-theme-text mb-1">{col.name}</h4>
@@ -787,7 +787,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'presidium' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Supervisory & Executive Board' : language === 'tj' ? 'Мақоми назоратӣ ва роҳбарӣ' : 'Президиум'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -804,7 +804,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   </div>
                   <div>
                     <h4 className="font-serif font-bold text-sm sm:text-base text-theme-text">Мирзозода Рустам Пираҳмад</h4>
-                    <p className="font-mono text-xs text-theme-gold font-medium">Раиси Раёсат</p>
+                    <p className="font-mono text-xs text-theme-goldText font-medium">Раиси Раёсат</p>
                   </div>
                 </div>
 
@@ -824,7 +824,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       </div>
                       <div>
                         <h5 className="font-serif font-bold text-xs text-theme-text">{m.name}</h5>
-                        <p className="font-mono text-[11px] text-theme-gold">{m.role}</p>
+                        <p className="font-mono text-[11px] text-theme-goldText">{m.role}</p>
                       </div>
                     </div>
                   ))}
@@ -837,7 +837,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'history' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Chronicle of Justice' : language === 'tj' ? 'Таърихи адолати судӣ' : 'Летопись правосудия'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -864,7 +864,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   }
                 ].map((item, idx) => (
                   <div key={idx} className="p-4 rounded-2xl surface-nest border flex flex-col sm:flex-row gap-3 items-start">
-                    <span className="font-mono text-xs font-bold text-theme-gold bg-theme-gold/10 px-2.5 py-1 rounded-lg shrink-0">
+                    <span className="font-mono text-xs font-bold text-theme-goldText bg-theme-gold/10 px-2.5 py-1 rounded-lg shrink-0">
                       {item.year}
                     </span>
                     <div>
@@ -881,7 +881,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'training' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Judicial Excellence' : language === 'tj' ? 'Такмили касбии судяҳо' : 'Профессиональное обучение'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -917,7 +917,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'reception' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Direct Citizen Access' : language === 'tj' ? 'Қабули шахсии шаҳрвандон' : 'Личный приём граждан'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1032,14 +1032,14 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
               {/* Title Section */}
               <div className="border-l-2 border-theme-gold pl-4 py-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                  <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                     {language === 'en' ? 'Legal Framework' : language === 'tj' ? 'Пояи қонунгузории ҶТ' : 'Законодательная база РТ'}
                   </span>
                   <h3 className="text-2xl font-medium text-theme-text tracking-tight mt-1">
                     {language === 'en' ? 'Legislative Acts of the Republic of Tajikistan' : language === 'tj' ? 'Санадҳои Қонунгузорӣ' : 'Законодательные акты Республики Таджикистан'}
                   </h3>
                 </div>
-                <div className="font-mono text-xs px-3 py-1.5 rounded-xl bg-theme-gold/10 border border-theme-gold/30 text-theme-gold shrink-0">
+                <div className="font-mono text-xs px-3 py-1.5 rounded-xl bg-theme-gold/10 border border-theme-gold/30 text-theme-goldText shrink-0">
                   {language === 'tj' ? '24 Санади меъёрӣ' : language === 'en' ? '24 Legislative Acts' : '24 Нормативных акта'}
                 </div>
               </div>
@@ -1071,7 +1071,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     key={act.id}
                     className="p-4 surface surface-card group flex items-start gap-3.5 cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-theme-gold/15 text-theme-gold border border-theme-gold/30 flex items-center justify-center font-mono font-bold text-xs shrink-0 group-hover:scale-105 group-hover:bg-theme-gold group-hover:text-black transition-all">
+                    <div className="w-8 h-8 rounded-xl bg-theme-gold/15 text-theme-goldText border border-theme-gold/30 flex items-center justify-center font-mono font-bold text-xs shrink-0 group-hover:scale-105 group-hover:bg-theme-gold group-hover:text-black transition-all">
                       {act.id}
                     </div>
 
@@ -1086,7 +1086,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                         </span>
                       </div>
 
-                      <h4 className="font-serif font-semibold text-xs sm:text-sm text-theme-text leading-snug group-hover:text-theme-gold transition-colors">
+                      <h4 className="font-serif font-semibold text-xs sm:text-sm text-theme-text leading-snug group-hover:text-theme-goldText transition-colors">
                         {language === 'en' ? act.titleEn : language === 'tj' ? act.titleTj : act.titleRu}
                       </h4>
                     </div>
@@ -1160,11 +1160,11 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                         <span className="uppercase">{court.regionId}</span>
                         <ExternalLink size={12} className="group-hover:text-theme-gold transition-colors" />
                       </div>
-                      <h4 className="text-xs font-medium text-theme-text group-hover:text-theme-gold">
+                      <h4 className="text-xs font-medium text-theme-text group-hover:text-theme-goldText">
                         {language === 'en' ? (court.nameEn || court.nameRu) : language === 'tj' ? court.nameTj : court.nameRu}
                       </h4>
                     </div>
-                    <div className="mt-3 pt-2 border-t border-theme-border font-mono text-2xs text-theme-textMuted group-hover:text-theme-gold flex items-center justify-between gap-2">
+                    <div className="mt-3 pt-2 border-t border-theme-border font-mono text-2xs text-theme-textMuted group-hover:text-theme-goldText flex items-center justify-between gap-2">
                       <span>{court.domain}</span>
                       {siteId && (
                         <a
@@ -1188,7 +1188,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'hearings' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Open Court Proceedings' : language === 'tj' ? 'Мурофиаи кушодаи судӣ' : 'Открытое судопроизводство'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1285,7 +1285,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       </span>
                       <span>{new Date(act.published_at).toLocaleDateString()}</span>
                     </div>
-                    <h4 className="text-sm text-theme-text font-medium mb-2 group-hover:text-theme-gold font-sans">
+                    <h4 className="text-sm text-theme-text font-medium mb-2 group-hover:text-theme-goldText font-sans">
                       {language === 'en' ? (act.title_en || act.title_ru) : language === 'tj' ? act.title_tj : act.title_ru}
                     </h4>
                     <div className="flex items-center justify-between text-xs text-theme-textSec font-mono">
@@ -1307,7 +1307,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'news' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {t('contacts.pressTitle')}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1376,7 +1376,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'announcements' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Official Notices' : language === 'tj' ? 'Эълонҳои расмӣ' : 'Официальные объявления'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1426,7 +1426,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'vacancies' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Civil Service Competition' : language === 'tj' ? 'Озмуни хизмати давлатӣ' : 'Конкурс на госслужбу'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1476,7 +1476,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'stats' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Judicial Statistics' : language === 'tj' ? 'Омори судӣ' : 'Судебная статистика'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1518,7 +1518,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'journal' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Official Periodical' : language === 'tj' ? 'Нашрияи расмӣ' : 'Официальное издание'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1567,7 +1567,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'questionnaire' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {language === 'en' ? 'Your Opinion Matters' : language === 'tj' ? 'Андешаи шумо муҳим аст' : 'Ваше мнение важно'}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1657,7 +1657,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'docs' && (
             <div className="space-y-5">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {t('appeals.docsTitle')}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1714,7 +1714,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'esud' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {t('eservices.badge')}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1764,7 +1764,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'appeals' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {t('appeals.badge')}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">
@@ -1843,7 +1843,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
           {activeTab === 'contacts' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
-                <span className="font-mono text-xs text-theme-gold tracking-widest uppercase">
+                <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase">
                   {t('contacts.badge')}
                 </span>
                 <h3 className="text-xl font-medium text-theme-text tracking-tight mt-1">

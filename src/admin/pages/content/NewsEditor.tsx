@@ -469,7 +469,7 @@ export const NewsEditor: React.FC = () => {
               {magicResult && (
                 <div className="rounded-xl border border-theme-gold/40 bg-theme-bg p-3.5 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-2xs uppercase tracking-widest text-theme-gold">
+                    <span className="font-mono text-2xs uppercase tracking-widest text-theme-goldText">
                       Черновик ({magicResult.lang.toUpperCase()}) — проверьте
                     </span>
                     <div className="flex gap-2">

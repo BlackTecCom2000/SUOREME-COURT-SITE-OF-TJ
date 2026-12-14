@@ -214,7 +214,7 @@ export const HeroesPage: React.FC = () => {
             aria-pressed={officialOnly}
             className={`tap-target inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border text-sm transition-colors ${
               officialOnly
-                ? 'bg-theme-gold/15 border-theme-gold/50 text-theme-gold'
+                ? 'bg-theme-gold/15 border-theme-gold/50 text-theme-goldText'
                 : 'bg-theme-surface/60 border-theme-border text-theme-textSec hover:border-theme-gold/40'
             }`}
           >
@@ -293,7 +293,7 @@ export const HeroesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => { setQ(''); setCategory(''); setOfficialOnly(false); }}
-                className="tap-target mt-4 inline-flex items-center justify-center gap-2 rounded-lg px-4 text-sm text-theme-gold hover:bg-theme-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+                className="tap-target mt-4 inline-flex items-center justify-center gap-2 rounded-lg px-4 text-sm text-theme-goldText hover:bg-theme-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
               >
                 <X size={14} aria-hidden="true" />
                 {L(language, 'Пок кардан', 'Сбросить фильтры', 'Clear filters')}
@@ -332,7 +332,7 @@ export const HeroesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => { setQ(''); setCategory(''); setOfficialOnly(false); }}
-              className="tap-target inline-flex items-center gap-2 rounded-lg px-3 text-sm text-theme-gold hover:bg-theme-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+              className="tap-target inline-flex items-center gap-2 rounded-lg px-3 text-sm text-theme-goldText hover:bg-theme-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
             >
               <X size={14} aria-hidden="true" />
               {L(language, 'Пок кардан', 'Сбросить фильтры', 'Clear filters')}
@@ -407,7 +407,7 @@ export const HeroesPage: React.FC = () => {
                   {years && (
                     <p className="font-mono text-xs text-theme-textMuted mt-2 tracking-[0.2em]">{years}</p>
                   )}
-                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-theme-gold">
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-theme-goldText">
                     {L(language, 'Тарҷумаи ҳолро хондан', 'Читать биографию', 'Read biography')}
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </span>

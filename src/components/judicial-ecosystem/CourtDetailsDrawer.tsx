@@ -118,7 +118,7 @@ export const CourtDetailsDrawer: React.FC<CourtDetailsDrawerProps> = ({
               <span className="text-2xs font-mono text-theme-textMuted uppercase tracking-wider">
                 {t('network.drawerSubdomain')}
               </span>
-              <span className="text-sm font-mono font-medium text-theme-text group-hover:text-theme-gold transition-colors">
+              <span className="text-sm font-mono font-medium text-theme-text group-hover:text-theme-goldText transition-colors">
                 {court.url}
               </span>
             </div>
@@ -191,7 +191,7 @@ export const CourtDetailsDrawer: React.FC<CourtDetailsDrawerProps> = ({
           {/* Latest News / Announcements for this court */}
           {(court.latestNewsRu || court.latestNewsTj) && (
             <div className="p-4 surface surface-chip mb-6">
-              <div className="flex items-center gap-2 font-mono text-2xs text-theme-gold uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 font-mono text-2xs text-theme-goldText uppercase tracking-wider mb-2">
                 <Newspaper size={12} />
                 <span>{t('network.drawerLatestNews')}</span>
               </div>

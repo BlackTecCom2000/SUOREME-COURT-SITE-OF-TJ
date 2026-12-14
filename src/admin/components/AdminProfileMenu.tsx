@@ -47,7 +47,7 @@ export const AdminProfileMenu: React.FC = () => {
           <span className="text-xs font-semibold text-theme-text leading-tight truncate max-w-[120px]">
             {user?.name || 'Administrator'}
           </span>
-          <span className="text-2xs font-mono text-theme-gold uppercase tracking-wider">
+          <span className="text-2xs font-mono text-theme-goldText uppercase tracking-wider">
             {user?.role || 'super_admin'}
           </span>
         </div>
@@ -60,7 +60,7 @@ export const AdminProfileMenu: React.FC = () => {
           <div className="p-2 pb-3 border-b border-theme-border">
             <div className="flex items-center gap-2 mb-1">
               <ShieldCheck size={14} className="text-theme-gold" />
-              <span className="font-mono text-2xs font-bold text-theme-gold uppercase tracking-wider">
+              <span className="font-mono text-2xs font-bold text-theme-goldText uppercase tracking-wider">
                 {roleLabel}
               </span>
             </div>

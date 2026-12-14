@@ -18,19 +18,22 @@ export const AdminBadge: React.FC<AdminBadgeProps> = ({
   const content = label || children;
 
   const variantStyles = {
+    // Neutral states read as text, not as a signal.
     draft: 'bg-theme-bg text-theme-textSec border-theme-border',
-pending: 'bg-theme-gold/15 text-theme-gold border-theme-gold/30',
-  pending_review: 'bg-theme-gold/15 text-theme-gold border-theme-gold/30',
-    approved: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/30',
-    rejected: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
-    published: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
-    scheduled: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/30',
     archived: 'bg-theme-bg text-theme-textMuted border-theme-border',
-    new: 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/40 animate-pulse',
-    active: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
-    inactive: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
-    error: 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/40',
-    role: 'bg-theme-gold/10 text-theme-gold border-theme-gold/30 font-serif',
+    // Gold means "the court has work to do" — brand, not a status colour.
+    pending: 'bg-theme-gold/15 text-theme-goldText border-theme-gold/30',
+    pending_review: 'bg-theme-gold/15 text-theme-goldText border-theme-gold/30',
+    role: 'bg-theme-gold/10 text-theme-goldText border-theme-gold/30 font-serif',
+    // The four meanings. One set of tokens, both themes.
+    approved: 'bg-status-success/15 text-status-success border-status-success/30',
+    published: 'bg-status-success/15 text-status-success border-status-success/30',
+    active: 'bg-status-success/15 text-status-success border-status-success/30',
+    scheduled: 'bg-status-info/15 text-status-info border-status-info/30',
+    new: 'bg-status-info/20 text-status-info border-status-info/40',
+    rejected: 'bg-status-danger/15 text-status-danger border-status-danger/30',
+    inactive: 'bg-status-danger/15 text-status-danger border-status-danger/30',
+    error: 'bg-status-danger/20 text-status-danger border-status-danger/40',
   }[variant];
 
   const sizeStyles = {

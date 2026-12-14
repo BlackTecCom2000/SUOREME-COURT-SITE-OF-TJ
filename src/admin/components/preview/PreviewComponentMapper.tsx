@@ -181,7 +181,7 @@ export const PreviewComponentMapper: React.FC<PreviewComponentMapperProps> = ({ 
       <div className="max-w-3xl mx-auto px-4 py-6">
         <article className="content-card relative overflow-hidden">
           <div className="border-l-2 border-theme-gold pl-4 py-1 mb-5">
-            <span className="font-mono text-xs text-theme-gold tracking-widest uppercase flex items-center gap-1.5">
+            <span className="font-mono text-xs text-theme-goldText tracking-widest uppercase flex items-center gap-1.5">
               <BadgeIcon size={13} />
               <span>{badgeLabel}</span>
             </span>
@@ -224,7 +224,7 @@ export const PreviewComponentMapper: React.FC<PreviewComponentMapperProps> = ({ 
           <div className="max-w-3xl mx-auto px-4 py-8 sm:px-6 lg:px-8 text-theme-text">
             {/* Category / Type Badge */}
             <div className="mb-6 flex items-center gap-3">
-              <span className="px-3 py-1 bg-theme-gold/10 text-theme-gold text-xs font-bold uppercase tracking-wider rounded-md border border-theme-gold/20">
+              <span className="px-3 py-1 bg-theme-gold/10 text-theme-goldText text-xs font-bold uppercase tracking-wider rounded-md border border-theme-gold/20">
                 {data.category || type.replace('_', ' ')}
               </span>
               {data.published_at && (
@@ -273,7 +273,7 @@ export const PreviewComponentMapper: React.FC<PreviewComponentMapperProps> = ({ 
             <div className="bg-theme-surface border border-theme-border rounded-2xl p-8 shadow-2xl">
               <div className="flex items-center justify-between mb-8 pb-6 border-b border-theme-border/50">
                 <div className="flex flex-col gap-2">
-                  <span className="text-theme-gold font-mono text-sm tracking-widest uppercase">
+                  <span className="text-theme-goldText font-mono text-sm tracking-widest uppercase">
                     Judicial Act
                   </span>
                   <h1 className="text-2xl sm:text-3xl font-bold text-theme-text">

@@ -149,7 +149,7 @@ export const AiDashboard: React.FC = () => {
             <div className="space-y-4">
                <div className="flex justify-between items-center pb-3 border-b border-theme-border">
                   <span className="text-theme-textMuted">Модель:</span>
-                  <span className="font-mono text-xs px-2 py-1 bg-theme-gold/10 text-theme-gold rounded border border-theme-gold/20">
+                  <span className="font-mono text-xs px-2 py-1 bg-theme-gold/10 text-theme-goldText rounded border border-theme-gold/20">
                     HYBRID-RAG / OPENAI
                   </span>
                </div>

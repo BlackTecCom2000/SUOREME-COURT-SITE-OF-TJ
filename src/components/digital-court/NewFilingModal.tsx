@@ -314,7 +314,7 @@ export const NewFilingModal: React.FC<NewFilingModalProps> = ({
               <h3 className="text-xl font-bold text-theme-text">
                 {language === 'tj' ? 'Муроҷиат сабт шуд!' : language === 'en' ? 'Appeal Registered!' : 'Обращение зарегистрировано!'}
               </h3>
-              <div className="font-mono text-sm p-3 rounded-2xl bg-theme-surface border border-theme-border inline-block text-theme-gold font-bold">
+              <div className="font-mono text-sm p-3 rounded-2xl bg-theme-surface border border-theme-border inline-block text-theme-goldText font-bold">
                 {language === 'tj' ? 'Рақами муроҷиат' : language === 'en' ? 'Appeal No.' : 'Обращение №'} {submittedCaseNum}
               </div>
               <p className="text-xs text-theme-textSec max-w-md mx-auto">

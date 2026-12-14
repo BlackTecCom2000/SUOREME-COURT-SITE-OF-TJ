@@ -134,7 +134,7 @@ export const Section05DigitalRegistry: React.FC<Section05DigitalRegistryProps> =
                     {cluster.courts.length} {t('registry.totalCourts')}
                   </span>
                 </div>
-                <div className="text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors">
+                <div className="text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors">
                   {getRegionName(cluster, language)}
                 </div>
               </div>

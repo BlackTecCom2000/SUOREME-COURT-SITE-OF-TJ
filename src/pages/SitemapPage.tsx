@@ -107,7 +107,7 @@ export const SitemapPage: React.FC = () => {
           <Card
             key={g.title}
             title={
-              <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-theme-gold">
+              <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-theme-goldText">
                 <LibraryBig size={14} />
                 {g.title}
               </span>
@@ -119,7 +119,7 @@ export const SitemapPage: React.FC = () => {
                 <li key={i}>
                   <Link
                     to={l.to}
-                    className="group inline-flex items-center gap-1.5 text-sm text-theme-textSec hover:text-theme-gold transition-[color] py-1"
+                    className="group inline-flex items-center gap-1.5 text-sm text-theme-textSec hover:text-theme-goldText transition-[color] py-1"
                   >
                     <span>{l.label}</span>
                     <ArrowUpRight

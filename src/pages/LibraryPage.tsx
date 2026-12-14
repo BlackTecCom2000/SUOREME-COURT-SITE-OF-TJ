@@ -443,7 +443,7 @@ export const LibraryPage: React.FC = () => {
             <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4 md:p-6">
               <div className="max-w-[980px] mx-auto">
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <button type="button" onClick={() => setSelectedKey(null)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-theme-gold/30 bg-theme-gold/15 text-theme-gold font-mono text-xs hover:bg-theme-gold hover:text-black transition-colors">
+                  <button type="button" onClick={() => setSelectedKey(null)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-theme-gold/30 bg-theme-gold/15 text-theme-goldText font-mono text-xs hover:bg-theme-gold hover:text-black transition-colors">
                     <ChevronLeft size={14} /> {L(language, 'Ба китобҳо', 'К книгам', 'Back to books')}
                   </button>
                   <div className="flex items-center gap-1.5">

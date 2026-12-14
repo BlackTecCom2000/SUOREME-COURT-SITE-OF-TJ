@@ -69,9 +69,34 @@
    --surface-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   --court-gold: #d4a42d;
   --court-navy: #050f1e;
-  --status-success: #10b981;
-  --status-warning: #d4a42d;
-  --status-error: #ef4444;
+
+  /* ── Status semantics: exactly four meanings ──
+     success | warning | danger | info. Nothing else is a status: live,
+     approved, signed or "normal" are all success; scheduled, new, registered
+     and "digital" notices are info. Purple is not in the brand and no longer
+     encodes anything (a scheduled hearing is info, not violet).
+     The rgb triplets are the single source: Tailwind maps them with
+     `<alpha-value>` so `bg-status-danger/15` works, and `--status-*` is the
+     plain colour for CSS and inline styles. Light values are the dark ends of
+     each hue, chosen so the label stays readable *on its own 15% tint*
+     (>= 5.5:1), not just on the bare field; the dark theme swaps to the light
+     ends in index.css. */
+  --status-success-rgb: 22 101 52;     /* green-800, 5.8:1 on its own tint */
+  --status-warning-rgb: 146 64 14;     /* amber-800, 5.6:1 on its own tint */
+  --status-danger-rgb: 153 27 27;      /* red-800, 6.4:1 on its own tint */
+  --status-info-rgb: 30 64 175;        /* blue-800, 6.8:1 on its own tint */
+  --status-success: rgb(var(--status-success-rgb));
+  --status-warning: rgb(var(--status-warning-rgb));
+  --status-danger: rgb(var(--status-danger-rgb));
+  --status-info: rgb(var(--status-info-rgb));
+  /* Legacy name kept for the focus/error rules in index.css. */
+  --status-error: var(--status-danger);
+
+  /* Small gold text (11-13px). #9a6b12 sits at 4.9:1 on the light field,
+     which is too tight for a label; this is the readable step and it is the
+     only token small gold type may use. The dark theme maps it back to the
+     bright accent. */
+  --accent-gold-text: var(--accent-gold-dark);
 
   /* Cross-browser deterministic fallback — used when backdrop-filter unsupported.
      Spec fallback_surface 0.88 keeps card readable without milky veil on clean bg. */

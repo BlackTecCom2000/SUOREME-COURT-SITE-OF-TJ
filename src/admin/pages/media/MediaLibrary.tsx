@@ -187,7 +187,7 @@ export const MediaLibrary: React.FC = () => {
                 <input
                   readOnly
                   value={selectedItem.url || `/uploads/${selectedItem.filename}`}
-                  className="w-full h-10 px-3 rounded-lg bg-theme-bg border border-theme-border font-mono text-xs text-theme-gold"
+                  className="w-full h-10 px-3 rounded-lg bg-theme-bg border border-theme-border font-mono text-xs text-theme-goldText"
                 />
                 <AdminButton
                   variant="primary"

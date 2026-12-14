@@ -235,7 +235,7 @@ export const HeroProfilePage: React.FC = () => {
                   href={portraitInfo.credit.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-xs text-theme-gold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold rounded"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-xs text-theme-goldText hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold rounded"
                 >
                   {portraitInfo.credit.label}
                   <ArrowUpRight size={13} aria-hidden="true" />
@@ -259,7 +259,7 @@ export const HeroProfilePage: React.FC = () => {
 
           {decree && (
             <div className="rounded-2xl border border-theme-gold/40 bg-theme-gold/10 p-4">
-              <div className="font-mono text-2xs font-bold uppercase tracking-[0.18em] text-theme-gold mb-1.5">
+              <div className="font-mono text-2xs font-bold uppercase tracking-[0.18em] text-theme-goldText mb-1.5">
                 {L(language, 'Унвони олӣ', 'Высшее звание', 'Supreme title')}
               </div>
               <p className="text-xs sm:text-sm leading-relaxed text-theme-text">{decree}</p>
@@ -336,7 +336,7 @@ export const HeroProfilePage: React.FC = () => {
                           href={g.source}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-1.5 font-mono text-[10px] uppercase tracking-wider text-theme-gold/80 hover:text-theme-gold"
+                          className="inline-block mt-1.5 font-mono text-[10px] uppercase tracking-wider text-theme-goldText/80 hover:text-theme-goldText"
                         >
                           {g.license || 'Wikimedia Commons'}
                         </a>
@@ -359,7 +359,7 @@ export const HeroProfilePage: React.FC = () => {
               <ol className="surface surface-card rounded-2xl border p-5 sm:p-6 space-y-3">
                 {timeline.map((t, i) => (
                   <li key={i} className="flex gap-4">
-                    <span className="font-mono text-xs text-theme-gold shrink-0 w-20 pt-0.5">{t.year || ''}</span>
+                    <span className="font-mono text-xs text-theme-goldText shrink-0 w-20 pt-0.5">{t.year || ''}</span>
                     <span className="text-sm sm:text-[15px] leading-relaxed text-theme-textSec">{t.event || ''}</span>
                   </li>
                 ))}
@@ -428,7 +428,7 @@ export const HeroProfilePage: React.FC = () => {
 
           <Link
             to="/heroes"
-            className="inline-flex items-center gap-2 text-sm text-theme-gold hover:underline underline-offset-4"
+            className="inline-flex items-center gap-2 text-sm text-theme-goldText hover:underline underline-offset-4"
           >
             <ArrowLeft size={15} />
             {L(language, 'Бозгашт ба архив', 'Вернуться в архив', 'Back to the archive')}

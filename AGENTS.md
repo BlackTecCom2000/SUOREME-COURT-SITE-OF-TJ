@@ -88,6 +88,36 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   sections. Section separation is done with spacing and background, not borders.
 - Touch targets ≥ 44px. No horizontal overflow at 320px.
 
+## Palette rules (v2.102.0)
+
+- **Three background levels, no fourth.** Background → `--bg-primary`,
+  surface → `--surface-solid`, raised → `--surface-solid-alt`. There is no
+  second background value: `--bg-secondary` is the background itself in every
+  dark preset, and the light preset's soft band is the only exception. Do not
+  add `#05080f`-style one-off section backgrounds.
+- **Four status meanings, nothing else.** `success`, `warning`, `danger`,
+  `info` — in Tailwind as `status-success` / `status-warning` / `status-danger`
+  / `status-info` (opacity modifiers work). Live, approved, signed, paid and
+  active are all `success`; scheduled, registered, new and digital notices are
+  `info`; anything the user must fix is `danger`. **Never** encode a state with
+  `emerald`/`amber`/`rose`/`sky`/`indigo`/`purple` directly, and never use
+  purple for a status: it is not in the brand. A scheduled hearing used to be
+  purple; it is `info` now.
+- The four tokens come from the theme preset (`colors.success|warning|danger|
+  info` in `src/theme/presets.ts`) through `--status-*-rgb` in
+  `src/theme/cssVars.ts`. Change the preset, not the components.
+- **Gold.** `--accent-gold` is for fills, borders and icons. Small gold text
+  (11–13px) uses `--accent-gold-text` (`text-theme-goldText`): the plain accent
+  is 4.9:1 on the light field, which is too tight for a label.
+- **Digital cyan** is a brand accent (`--accent-digital` / `text-theme-digital`),
+  not a status.
+- **One source of colour.** No hex literals in components and no Tailwind
+  arbitrary colour values (`text-[#...]`, `bg-purple-500/15`). Read a token.
+  Review enforces it mechanically: `node scripts/check-colors.mjs` compares the
+  arbitrary / palette / hex counts with `.color-baseline.json` and fails if the
+  debt grows. Convert a component, run `--update`, and the ceiling ratchets
+  down. Never raise a baseline number to make a check pass.
+
 ## Never do
 
 - Never commit `data/`, `.env`, secrets, or `node_modules`.

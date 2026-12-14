@@ -123,7 +123,7 @@ export const JudicialActsManager: React.FC = () => {
       width: '180px',
       accessor: (row) => (
         <div className="flex flex-col text-left">
-          <span className="font-mono font-bold text-xs text-theme-gold">
+          <span className="font-mono font-bold text-xs text-theme-goldText">
             {row.doc_number || `№ ${row.id}`}
           </span>
           <span className="font-sans text-2xs text-theme-textMuted mt-0.5">

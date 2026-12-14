@@ -569,7 +569,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setMenuPopoverOpen(!menuPopoverOpen)}
               className={`btn-ghost tap-target px-2.5 sm:px-3 text-xs font-mono flex items-center gap-1.5 ${
-                menuPopoverOpen ? 'border-theme-gold text-theme-gold' : ''
+                menuPopoverOpen ? 'border-theme-gold text-theme-goldText' : ''
               }`}
             >
               <Compass size={14} />
@@ -660,7 +660,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               aria-current={active ? 'true' : undefined}
                               className={`flex items-center justify-between p-1.5 px-2 rounded-xl text-xs font-mono transition-colors ${
                                 active
-                                  ? 'text-theme-gold bg-theme-gold/10 border border-theme-gold/30'
+                                  ? 'text-theme-goldText bg-theme-gold/10 border border-theme-gold/30'
                                   : 'text-theme-textSec hover:text-theme-text hover:bg-white/10 border border-transparent'
                               }`}
                             >
@@ -827,7 +827,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-pressed={isBlindMode}
                 className={`col-span-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-mono ${
                   isBlindMode
-                    ? 'border-theme-gold bg-theme-gold/10 text-theme-gold'
+                    ? 'border-theme-gold bg-theme-gold/10 text-theme-goldText'
                     : 'border-theme-border bg-theme-surface/60 text-theme-textSec'
                 }`}
               >
@@ -894,7 +894,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileMenuOpen(false);
                     onOpenSectionModal('appeals');
                   }}
-                  className="flex min-h-[44px] items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-theme-gold/15 border border-theme-gold/40 text-xs font-mono text-theme-gold font-bold"
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-theme-gold/15 border border-theme-gold/40 text-xs font-mono text-theme-goldText font-bold"
                 >
                   <FileText size={14} />
                   <span>{language === 'tj' ? 'Муроҷиат' : language === 'en' ? 'Appeal' : 'Обращение'}</span>
@@ -966,7 +966,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       aria-current={active ? 'true' : undefined}
                       className={`flex items-center justify-between font-mono text-xs py-2 px-2.5 rounded-xl border transition-colors ${
                         active
-                          ? 'text-theme-gold bg-theme-gold/10 border-theme-gold/40'
+                          ? 'text-theme-goldText bg-theme-gold/10 border-theme-gold/40'
                           : 'text-theme-textSec hover:text-theme-text bg-theme-surface/40 border-theme-border/60'
                       }`}
                     >

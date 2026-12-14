@@ -75,7 +75,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                         <span>•</span>
                         <span className="text-theme-textSec">{act.date}</span>
                       </div>
-                      <h3 className="text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors line-clamp-2">
+                      <h3 className="text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors line-clamp-2">
                         {language === 'en' ? (act.titleEn || act.titleRu) : language === 'tj' ? (act.titleTj || act.titleRu) : act.titleRu}
                       </h3>
                     </div>

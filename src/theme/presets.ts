@@ -9,6 +9,13 @@ import type { ThemeConfig } from './types';
  *
  * All five share one material model. They differ in palette and weight, never in
  * construction, which is what keeps the site looking like a single system.
+ *
+ * v2.102.0: the dark presets no longer carry a second background value. There
+ * are three levels — background, surface, raised — and the old
+ * `backgroundSecondary` was a fourth one no eye could resolve but every
+ * component had to keep in sync. It now equals the background; the light
+ * preset keeps its soft band because there the two values are actually
+ * distinguishable.
  */
 
 const GLASS_GEOMETRY = {
@@ -71,7 +78,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       scheme: 'dark',
       colors: {
         background: '#05080f',
-        backgroundSecondary: '#070d1c',
+        backgroundSecondary: '#05080f',
         // v2.19.3: neutral achromatic glass — the old moonlight-blue tints
         // (158,190,240…) drifted with the photograph under 180% saturation.
         // Alphas are unchanged, so weight and depth stay identical.
@@ -132,10 +139,10 @@ export const THEME_PRESETS: ThemePreset[] = [
         borderStrong: 'rgba(154, 107, 18, 0.55)',
         accent: '#9a6b12',
         accentSecondary: '#1d4ed8',
-        success: '#15803d',
-        warning: '#b45309',
-        danger: '#b91c1c',
-        info: '#1d4ed8',
+        success: '#166534',
+        warning: '#92400e',
+        danger: '#991b1b',
+        info: '#1e40af',
       },
       glass: { ...GLASS_GEOMETRY, saturation: '150%', borderOpacity: 0.14, transparency: 0.5 },
       radius: { ...RADIUS },
@@ -165,7 +172,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       scheme: 'dark',
       colors: {
         background: '#04101f',
-        backgroundSecondary: '#061a33',
+        backgroundSecondary: '#04101f',
         surface: 'rgba(125, 178, 245, 0.14)',
         surfaceSecondary: 'rgba(110, 165, 235, 0.10)',
         surfaceGlass: 'rgba(140, 190, 250, 0.16)',
@@ -209,7 +216,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       scheme: 'dark',
       colors: {
         background: '#03140f',
-        backgroundSecondary: '#052018',
+        backgroundSecondary: '#03140f',
         surface: 'rgba(120, 220, 185, 0.12)',
         surfaceSecondary: 'rgba(105, 200, 170, 0.09)',
         surfaceGlass: 'rgba(135, 230, 195, 0.15)',
@@ -253,7 +260,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       scheme: 'dark',
       colors: {
         background: '#0a0618',
-        backgroundSecondary: '#150c2e',
+        backgroundSecondary: '#0a0618',
         surface: 'rgba(178, 150, 245, 0.13)',
         surfaceSecondary: 'rgba(160, 130, 235, 0.10)',
         surfaceGlass: 'rgba(195, 170, 255, 0.16)',

@@ -66,7 +66,7 @@ export const Section08Heroes: React.FC = () => {
         <Reveal delay={100}>
           <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-8">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
-              <span className="tracking-widest text-theme-gold font-semibold">( 08 )</span>
+              <span className="tracking-widest text-theme-goldText font-semibold">( 08 )</span>
               <span className="text-theme-textMuted">[ 008 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-theme-gold ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
             </div>
@@ -75,7 +75,7 @@ export const Section08Heroes: React.FC = () => {
             </h2>
             <Link
               to="/heroes"
-              className="inline-flex items-center gap-2 text-sm text-theme-gold hover:underline underline-offset-4"
+              className="inline-flex items-center gap-2 text-sm text-theme-goldText hover:underline underline-offset-4"
             >
               {language === 'tj'
                 ? 'Барчаи қаҳрамонон ва архиви биографиҳо'

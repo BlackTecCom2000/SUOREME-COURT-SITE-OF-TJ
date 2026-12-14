@@ -97,7 +97,7 @@ export const UsefulSitesManager: React.FC = () => {
                 <div className="text-xs text-theme-text truncate">{it.label_ru} <span className="text-theme-textMuted">• {it.url}</span></div>
                 <div className="text-2xs font-mono text-theme-textMuted truncate">{it.label_tj} / {it.label_en}</div>
               </div>
-              <span className={`px-2 py-0.5 rounded-full text-2xs font-mono border ${it.status==='published'?'bg-emerald-500/20 text-emerald-300 border-emerald-500/30':'bg-theme-gold/20 text-theme-gold border-theme-gold/30'}`}>{it.status}</span>
+              <span className={`px-2 py-0.5 rounded-full text-2xs font-mono border ${it.status==='published'?'bg-emerald-500/20 text-emerald-300 border-emerald-500/30':'bg-theme-gold/20 text-theme-goldText border-theme-gold/30'}`}>{it.status}</span>
               <AdminButton size="sm" variant="ghost" onClick={()=> setEditing(editing===it.id?null:it.id)}>{editing===it.id?'Закрыть':' Edit'}</AdminButton>
               <AdminButton size="sm" variant="ghost" onClick={()=> dup(it.id)}><Copy size={12}/></AdminButton>
               <button onClick={()=> update(it.id, {status: it.status==='published'?'draft':'published'})} className="p-1.5 rounded-lg border border-theme-border text-theme-textMuted hover:text-theme-text" title="активировать/деактивировать">{it.status==='published'?<EyeOff size={14}/>:<Eye size={14}/>}</button>

@@ -68,7 +68,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
             
             <div className="title-pod p-5 sm:p-6 md:p-7 mb-5">
               <Reveal delay={120}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-gold font-mono text-xs mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-xs mb-4">
                   <Sparkles size={13} />
                   <span>
                     {language === 'tj' ? 'НИЗОМИ «СУДИ ЭЛЕКТРОНӢ»' : language === 'en' ? 'E-JUSTICE ECOSYSTEM' : 'СИСТЕМА «ЭЛЕКТРОННЫЙ СУД»'}
@@ -229,7 +229,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
             },
           ].map((card) => (
             <div key={card.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
-              <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
+              <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-goldText">
                 <card.icon size={18} />
               </div>
               <h3 className="text-sm font-semibold text-theme-text">{card.title}</h3>
@@ -246,7 +246,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
           <button
             type="button"
             onClick={onScrollNext}
-            className="tap-target flex items-center gap-1.5 text-theme-textSec hover:text-theme-gold transition-colors"
+            className="tap-target flex items-center gap-1.5 text-theme-textSec hover:text-theme-goldText transition-colors"
           >
             <span>{language === 'tj' ? 'Ба пеш' : language === 'en' ? 'Explore' : 'Исследовать'}</span>
             <ArrowDown size={13} className={`text-theme-gold ${motionOff ? '' : 'animate-bounce'}`} />

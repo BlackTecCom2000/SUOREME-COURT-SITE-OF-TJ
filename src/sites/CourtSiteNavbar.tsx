@@ -169,7 +169,7 @@ const { isDark, revealToggle } = useThemeReveal();
             type="button"
             onClick={onOpenSearch}
             title={language === 'tj' ? '?����??' : language === 'en' ? 'Search' : '�����'}
-            className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-gold transition-colors flex items-center gap-1.5 text-xs font-mono"
+            className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-goldText transition-colors flex items-center gap-1.5 text-xs font-mono"
           >
             <Search size={14} />
             <span className="hidden md:inline">{language === 'tj' ? '?����??' : language === 'en' ? 'Search' : '�����'}</span>
@@ -179,7 +179,7 @@ const { isDark, revealToggle } = useThemeReveal();
             type="button"
             onClick={onOpenAiAssistant}
             title={language === 'tj' ? '����� ?�?�??' : language === 'en' ? 'AI Legal Assistant' : '����������� AI-��������'}
-            className="tap-target p-2 sm:px-3 sm:py-2 rounded-2xl bg-theme-gold/15 backdrop-blur-xl border border-theme-gold/40 text-theme-gold hover:bg-theme-gold/25 transition-colors flex items-center gap-1.5 text-xs font-mono font-bold shadow-md"
+            className="tap-target p-2 sm:px-3 sm:py-2 rounded-2xl bg-theme-gold/15 backdrop-blur-xl border border-theme-gold/40 text-theme-goldText hover:bg-theme-gold/25 transition-colors flex items-center gap-1.5 text-xs font-mono font-bold shadow-md"
           >
             <Sparkles size={14} />
             <span className="hidden sm:inline">{language === 'tj' ? '����' : language === 'en' ? 'AI Assistant' : 'AI-��������'}</span>
@@ -188,7 +188,7 @@ const { isDark, revealToggle } = useThemeReveal();
           <div className="relative group hidden sm:block">
             <a
               href={'/courts/' + config.id + '/admin'}
-              className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-gold transition-colors flex items-center gap-1.5 text-xs font-mono"
+              className="tap-target p-2 sm:px-3 sm:py-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-goldText transition-colors flex items-center gap-1.5 text-xs font-mono"
             >
               <Settings size={14} />
               <span className="hidden lg:inline">{language === 'tj' ? '�����' : language === 'en' ? 'Admin' : '�����'}</span>
@@ -224,7 +224,7 @@ const { isDark, revealToggle } = useThemeReveal();
               <div className="absolute right-0 top-12 w-[92vw] sm:w-[640px] content-card z-50">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
                   <div className="sm:col-span-7 sm:border-r sm:border-theme-border/60 sm:pr-4">
-                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-theme-gold font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-theme-border/60 text-[11px] font-mono text-theme-goldText font-bold uppercase tracking-wider">
                       <Landmark size={14} />
                       <span>{pickTri(config.shortName, language)}</span>
                     </div>
@@ -241,7 +241,7 @@ const { isDark, revealToggle } = useThemeReveal();
                               <div className="min-w-0 pr-1 flex items-center gap-2">
                                 <Icon size={13} className="text-theme-gold shrink-0" />
                                 <div className="min-w-0">
-                                  <div className="text-xs font-serif font-bold text-theme-text group-hover:text-theme-gold transition-colors truncate">
+                                  <div className="text-xs font-serif font-bold text-theme-text group-hover:text-theme-goldText transition-colors truncate">
                                     {language === 'en' ? item.titleEn : language === 'tj' ? item.titleTj : item.titleRu}
                                   </div>
                                   <div className="text-2xs font-mono text-theme-textMuted leading-tight truncate">

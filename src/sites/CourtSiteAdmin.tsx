@@ -11,7 +11,7 @@ const inputCls =
 const btnPrimary =
   "inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-theme-gold text-black font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-40 disabled:pointer-events-none";
 const btnGhost =
-  "inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-theme-border text-theme-textSec hover:text-theme-gold hover:border-theme-gold font-mono text-xs transition-colors";
+  "inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-theme-border text-theme-textSec hover:text-theme-goldText hover:border-theme-gold font-mono text-xs transition-colors";
 const btnDanger =
   "inline-flex items-center justify-center gap-1 p-2 rounded-lg border border-theme-border text-theme-textMuted hover:text-red-400 hover:border-red-400/60 transition-colors";
 
@@ -208,7 +208,7 @@ export const CourtSiteAdmin: React.FC = () => {
     return (
       <div className="min-h-screen bg-theme-bg text-theme-text flex items-center justify-center p-4">
         <div className="w-full max-w-sm content-card p-6 space-y-4">
-          <div className="font-mono text-xs uppercase tracking-widest text-theme-gold">
+          <div className="font-mono text-xs uppercase tracking-widest text-theme-goldText">
             {language === 'tj' ? 'Админкаи суд' : language === 'en' ? 'Court admin' : 'Админка суда'}
           </div>
           <div className="font-sans font-bold text-lg text-theme-text">{pickTri(cfg.shortName, language)}</div>
@@ -218,7 +218,7 @@ export const CourtSiteAdmin: React.FC = () => {
           <button type="button" className={btnPrimary + ' w-full !py-3'} onClick={doLogin}>
             {language === 'en' ? 'Sign in' : language === 'tj' ? 'Воридшавӣ' : 'Войти'}
           </button>
-          <Link to={'/courts/' + cfg.id} className="flex items-center justify-center gap-1.5 font-mono text-xs text-theme-textMuted hover:text-theme-gold">
+          <Link to={'/courts/' + cfg.id} className="flex items-center justify-center gap-1.5 font-mono text-xs text-theme-textMuted hover:text-theme-goldText">
             <ArrowLeft size={13} />
             <span>{language === 'en' ? 'Back to site' : language === 'tj' ? 'Ба сомона' : 'На сайт'}</span>
           </Link>
@@ -274,7 +274,7 @@ export const CourtSiteAdmin: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-5">
         <div className="content-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-widest text-theme-gold">
+            <div className="font-mono text-[11px] uppercase tracking-widest text-theme-goldText">
               {language === 'tj' ? 'Админкаи суд' : language === 'en' ? 'Court admin panel' : 'Админка суда'}
             </div>
             <div className="font-sans font-bold text-xl text-theme-text mt-0.5">{pickTri(cfg.name, language)}</div>
@@ -443,7 +443,7 @@ const HearingsManager: React.FC<{
   const columns: SiteColumn[] = [
     { header: 'Date', accessor: (row) => <span className="font-mono text-xs text-theme-text">{row.hearing_date} {row.hearing_time || ''}</span>, width: '150px' },
     { header: 'Category', accessor: (row) => <span className="text-theme-text">{row.category_ru || ''}</span> },
-    { header: 'Room', accessor: (row) => <span className="font-mono text-xs text-theme-gold">{row.room || ''}</span>, width: '110px' },
+    { header: 'Room', accessor: (row) => <span className="font-mono text-xs text-theme-goldText">{row.room || ''}</span>, width: '110px' },
     {
       header: '',
       width: '70px',

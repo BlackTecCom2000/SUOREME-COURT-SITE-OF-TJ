@@ -56,7 +56,7 @@ export const Section06JudicialNetwork: React.FC<Section06JudicialNetworkProps> =
                 type="button"
                 onClick={() => setIsImmersiveOpen(true)}
                 aria-label={t('network.fullscreenBtn')}
-                className="flex items-center gap-1.5 font-mono text-xs text-theme-gold hover:text-theme-text px-3.5 py-1.5 rounded-full surface border-theme-gold/40 hover:border-theme-gold transition-all"
+                className="flex items-center gap-1.5 font-mono text-xs text-theme-goldText hover:text-theme-text px-3.5 py-1.5 rounded-full surface border-theme-gold/40 hover:border-theme-gold transition-all"
               >
                 <Maximize2 size={13} />
                 <span className="hidden sm:inline">

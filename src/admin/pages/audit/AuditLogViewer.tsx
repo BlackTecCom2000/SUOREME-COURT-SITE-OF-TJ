@@ -60,7 +60,7 @@ export const AuditLogViewer: React.FC = () => {
         <div className="flex items-center gap-2 text-left">
           <Activity size={14} className="text-theme-gold shrink-0" />
           <div className="flex flex-col">
-            <span className="font-mono font-bold text-xs text-theme-gold uppercase">
+            <span className="font-mono font-bold text-xs text-theme-goldText uppercase">
               {row.action}
             </span>
             <span className="font-mono text-2xs text-theme-textMuted uppercase">

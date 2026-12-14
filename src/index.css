@@ -84,7 +84,10 @@
   /* DARK THEME ([data-theme="dark"] / .dark — Pure Crisp White Typography) */
   [data-theme="dark"] {
     --bg-primary: #05080f;
-    --bg-secondary: #08111f;
+    /* Three background levels, no fourth: background, surface, raised.
+       --bg-secondary used to be a separate #08111f, a step nobody could see
+       but everybody had to maintain. It is now the background itself. */
+    --bg-secondary: var(--bg-primary);
     --surface-card: rgba(8, 18, 36, 0.88);
     --surface-card-hover: rgba(13, 27, 52, 0.96);
     --text-primary: #f5f7fc;
@@ -94,7 +97,14 @@
     --border-hover: rgba(223, 190, 126, 0.65);
     --accent-gold: #dfbe7e;
     --accent-gold-dark: #c5a059;
+    --accent-gold-text: var(--accent-gold);
     --accent-digital: #38bdf8;
+    /* Status semantics on the dark field: the light ends of the same four
+       hues, all above 6:1 on --surface-solid. */
+    --status-success-rgb: 52 211 153;    /* emerald-400 */
+    --status-warning-rgb: 251 191 36;    /* amber-400 */
+    --status-danger-rgb: 248 113 113;    /* red-400 */
+    --status-info-rgb: 56 189 248;       /* sky-400 */
     --glow-gold: 0 0 35px rgba(223, 190, 126, 0.22);
     --card-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
     --video-overlay: rgba(5, 8, 15, 0.90);
@@ -112,12 +122,18 @@
        unchanged; only the hue drift is gone. Liquid glass only looks like
        glass when light passes through it, so alphas stay low. White body
        text keeps a large contrast margin over a dark photograph. */
-    --surface-fill: rgba(255, 255, 255, 0.11);
-    --surface-fill-strong: rgba(255, 255, 255, 0.16);
-    --surface-fill-hover: rgba(255, 255, 255, 0.22);
-    --surface-fill-active: rgba(255, 255, 255, 0.18);
+    /* One white, one weight. The dark layer used to carry 7/11/16/18/22%
+       white fills and 10/13/20% pod tints: nine numbers for one material,
+       which is how a card and a chip ended up looking like different systems.
+       --surface-haze is the only white in the surface layer; every weight
+       derives from it. Background, surface and raised are the three levels. */
+    --surface-haze: 0.14;
+    --surface-fill: rgba(255, 255, 255, calc(var(--surface-haze) * 0.8));
+    --surface-fill-strong: rgba(255, 255, 255, calc(var(--surface-haze) * 1.15));
+    --surface-fill-hover: rgba(255, 255, 255, calc(var(--surface-haze) * 1.3));
+    --surface-fill-active: rgba(255, 255, 255, calc(var(--surface-haze) * 1.2));
     --surface-fill-dark: rgba(9, 16, 32, 0.72);
-    --surface-fill-subtle: rgba(255, 255, 255, 0.07);
+    --surface-fill-subtle: rgba(255, 255, 255, calc(var(--surface-haze) * 0.5));
     --surface-fill-tint: rgba(223, 190, 126, 0.12);
     --surface-fill-scene: rgba(255, 255, 255, 0.14);
     --surface-border: rgba(255, 255, 255, 0.16);
@@ -132,9 +148,9 @@
     /* The dark material tints slightly more than the light one so it separates
        from the night sky instead of dissolving into it. Neutral white since
        v2.19.3 (was moonlight blue). */
-    --lg-tint: rgba(255, 255, 255, 0.13);
-    --lg-tint-hover: rgba(255, 255, 255, 0.20);
-    --lg-tint-press: rgba(255, 255, 255, 0.10);
+    --lg-tint: rgba(255, 255, 255, var(--surface-haze));
+    --lg-tint-hover: rgba(255, 255, 255, calc(var(--surface-haze) * 1.4));
+    --lg-tint-press: rgba(255, 255, 255, calc(var(--surface-haze) * 0.7));
 
     /* Atmospheric field: cool moonlight and a warm court-gold bloom over deep
        navy. Low alpha on purpose - this is atmosphere, not a scrim. */
@@ -147,7 +163,7 @@
     /* Hero pod: neutral white veil over the night sky (was a navy-blue
        gradient that tinted the whole pod). White body text keeps a very
        wide contrast margin because the sky behind it is nearly black. */
-    --lg-pod-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.09) 100%);
+    --lg-pod-surface: linear-gradient(135deg, rgba(255, 255, 255, calc(var(--surface-haze) * 1.15)) 0%, rgba(255, 255, 255, calc(var(--surface-haze) * 0.65)) 100%);
     --lg-pod-ink: #ffffff;
 
     --ring-offset: var(--bg-primary);

@@ -191,10 +191,10 @@ export const FaqPage: React.FC = () => {
             )}
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/contact" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-theme-gold hover:underline underline-offset-4">
+            <Link to="/contact" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-theme-goldText hover:underline underline-offset-4">
               <Mail size={16} /> {L(language, 'Шакли муроҷиат', 'Форма обращения', 'Appeal form')}
             </Link>
-            <a href="tel:+992372331415" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-theme-textSec hover:text-theme-gold">
+            <a href="tel:+992372331415" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-theme-textSec hover:text-theme-goldText">
               <Phone size={16} /> +992 (37) 233-14-15
             </a>
           </div>

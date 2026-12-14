@@ -23,6 +23,40 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.102.0 - Palette consolidation
+- Released: 2026-12-14 12:25
+- Previous: v2.101.0
+- P1 gold: small gold text (11-13px) now reads `--accent-gold-text`
+  (`text-theme-goldText`) instead of the plain accent. In the light theme that
+  is `#7a550c` — 6.7:1 on the field instead of 4.9:1, and 5.5:1 even on a gold
+  tint. Dark keeps the bright `#dfbe7e` (10.1:1). 269 labels across 87 files.
+- P2 backgrounds: three levels only — background `--bg-primary`, surface
+  `--surface-solid`, raised `--surface-solid-alt`. The fourth dark value
+  (`--bg-secondary`, `#08111f`) is gone from the stylesheet and from all four
+  dark presets, and the dark surface layer now derives every white weight from
+  one `--surface-haze` (14%) instead of nine alphas between 7% and 22%.
+  Measured painted backgrounds in dark: `#05080f`, `#0b1728`, `#101f36`.
+- P2 statuses: exactly four meanings — `success`, `warning`, `danger`, `info` —
+  as `status-*` Tailwind colours with working opacity modifiers, backed by
+  `--status-*-rgb` tokens. AdminBadge's 12 variants, case-status pills, document
+  statuses, notification severity, timeline dots and the contacts "live" dot
+  now read those tokens. Purple no longer encodes anything: a scheduled hearing
+  is `info`, and the dead `--jm-green` / `--jm-purple` pair is deleted.
+- One source: the four status colours come from the theme preset
+  (`colors.success|warning|danger|info`) through `--status-*-rgb` in
+  `src/theme/cssVars.ts`, so a CMS/preset edit reaches every badge. Light
+  status inks moved one step darker (`#166534`, `#92400e`, `#991b1b`,
+  `#1e40af`) so a label passes on its own 15% tint: 4.38:1 -> 5.6-6.8:1.
+- P3 enforcement: `scripts/check-colors.mjs` (npm `check:colors`) counts
+  Tailwind arbitrary colour values, raw status-hue classes and hex literals in
+  components, compares them with `.color-baseline.json` and fails when the debt
+  grows, so a new `text-[#...]` or `bg-purple-500/15` cannot land. Baseline is
+  a ratchet, never a budget. AGENTS.md gained a full palette rules section.
+- Footer region list: the court count used `opacity-60` on 11px text, which
+  measured 4.0:1; it uses `text-theme-muted` now.
+- QA: `tsc 0`, client and server builds, `check:colors` OK (109/495/494 at the
+  ceiling), smoke 200 on 11 routes, axe 0 on `/` at 1366 and 390 in both
+  themes, on `/about` and `/faq` in light, overflow 0 at 320/390/1366.
 ## v2.101.0 - Design hierarchy cleanup
 - Released: 2026-12-13 23:00
 - Previous: v2.100.0

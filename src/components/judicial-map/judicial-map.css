@@ -2,7 +2,9 @@
    v2.48.0: the private opaque palette (#050B14 / #091321) is gone; every
    --jm-* token now aliases a shared portal token, so light, dark and a11y
    mode all render this block identically in voice to the rest of the site.
-   The aliases stay so consumers don't churn. */
+   The aliases stay so consumers don't churn. v2.102.0 dropped the dead
+   --jm-green / --jm-purple pair: nothing read them, and a status colour that
+   no component uses is just a second palette waiting to happen. */
 .judmap {
   --jm-surface: var(--surface-solid);
   --jm-surface-2: var(--surface-solid-alt);
@@ -12,8 +14,6 @@
   --jm-muted: var(--text-muted);
   --jm-gold: var(--accent-gold);
   --jm-cyan: var(--accent-digital);
-  --jm-green: #10b981;
-  --jm-purple: #7e22ce;
 }
 .judmap-panel {
   background: var(--surface-solid-alt, #f8fafc);

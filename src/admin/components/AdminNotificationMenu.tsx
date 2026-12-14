@@ -88,7 +88,7 @@ export const AdminNotificationMenu: React.FC = () => {
             <span className="font-mono text-xs font-bold text-theme-textSec uppercase tracking-wider">
               Системные события
             </span>
-            <span className="text-2xs font-mono text-theme-gold">
+            <span className="text-2xs font-mono text-theme-goldText">
               {unreadCount} новых
             </span>
           </div>

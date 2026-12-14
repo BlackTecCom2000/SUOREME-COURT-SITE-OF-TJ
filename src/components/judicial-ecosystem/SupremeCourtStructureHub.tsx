@@ -531,7 +531,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
       {/* 1. Header with Search Bar and Counter */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:content-card">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-1">
+          <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText mb-1">
             <Sparkles size={14} />
             <span className="uppercase tracking-wider font-bold">
               {language === 'tj' ? 'СОХТОРИ РАСМИИ СУДИ ОЛӢ' : language === 'en' ? 'OFFICIAL STRUCTURE MATRIX' : 'ОФИЦИАЛЬНАЯ СТРУКТУРА'}
@@ -573,7 +573,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-2xs font-mono text-theme-textMuted hover:text-theme-gold"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-2xs font-mono text-theme-textMuted hover:text-theme-goldText"
             >
               ✕
             </button>
@@ -651,13 +651,13 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                       }`}>
                         <IconComp size={16} />
                       </div>
-                      <span className="font-mono text-2xs text-theme-gold font-bold">
+                      <span className="font-mono text-2xs text-theme-goldText font-bold">
                         {entity.code}
                       </span>
                     </div>
 
                     <h4 className={`font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2 mb-1 ${
-                      isSelected ? 'text-theme-text font-black' : 'text-theme-text group-hover:text-theme-gold'
+                      isSelected ? 'text-theme-text font-black' : 'text-theme-text group-hover:text-theme-goldText'
                     }`}>
                       {getTitle(entity)}
                     </h4>
@@ -703,13 +703,13 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
               {/* Header of Detail Card */}
               <div className="border-b border-theme-border pb-4">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-[11px] text-theme-gold uppercase tracking-widest font-bold">
+                  <span className="font-mono text-[11px] text-theme-goldText uppercase tracking-widest font-bold">
                     {selectedEntity.code} // {selectedEntity.category.toUpperCase()}
                   </span>
                   {selectedEntity.badges && selectedEntity.badges.length > 0 && (
                     <div className="flex items-center gap-1">
                       {selectedEntity.badges.map((b, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded-full bg-theme-gold/15 border border-theme-gold/30 text-2xs font-mono text-theme-gold">
+                        <span key={i} className="px-2 py-0.5 rounded-full bg-theme-gold/15 border border-theme-gold/30 text-2xs font-mono text-theme-goldText">
                           {b}
                         </span>
                       ))}
@@ -720,7 +720,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                 <h3 className="font-serif font-bold text-lg sm:text-xl text-theme-text leading-tight">
                   {getTitle(selectedEntity)}
                 </h3>
-                <p className="text-xs text-theme-gold font-medium mt-1 font-mono">
+                <p className="text-xs text-theme-goldText font-medium mt-1 font-mono">
                   {getSubtitle(selectedEntity)}
                 </p>
               </div>
@@ -740,7 +740,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                     <button
                       type="button"
                       onClick={onOpenLeadershipModal}
-                      className="px-3 py-1.5 rounded-xl border border-theme-gold/40 bg-theme-gold/10 text-theme-gold hover:bg-theme-gold hover:text-black font-mono text-[11px] font-bold transition-colors"
+                      className="px-3 py-1.5 rounded-xl border border-theme-gold/40 bg-theme-gold/10 text-theme-goldText hover:bg-theme-gold hover:text-black font-mono text-[11px] font-bold transition-colors"
                     >
                       {language === 'tj' ? 'Тарҷумаи ҳол' : 'Биография'}
                     </button>

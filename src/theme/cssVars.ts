@@ -24,6 +24,24 @@ const withAlpha = (color: string, alpha: number): string => {
 const clamp01 = (n: number): number => Math.min(1, Math.max(0, n));
 
 /**
+ * `#047857` or `rgb(4, 120, 87)` -> `4 120 87`, the space-separated form
+ * `rgb(var(--status-x-rgb) / <alpha-value>)` needs so Tailwind opacity
+ * modifiers keep working on a themed colour.
+ */
+const toRgbTriplet = (color: string): string => {
+  const rgb = color.match(/^rgba?\(\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})/i);
+  if (rgb) return `${rgb[1]} ${rgb[2]} ${rgb[3]}`;
+  const hex = color.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hex) {
+    let h = hex[1];
+    if (h.length === 3) h = h.split('').map((ch) => ch + ch).join('');
+    const n = parseInt(h, 16);
+    return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+  }
+  return color;
+};
+
+/**
  * Projects a ThemeConfig onto CSS custom properties.
  *
  * This is the single bridge between the configuration and the stylesheets. It
@@ -71,6 +89,15 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--theme-warning': c.warning,
     '--theme-danger': c.danger,
     '--theme-info': c.info,
+
+    /* Status semantics, one source. These four triplets are what the
+       `status-*` Tailwind colours resolve to; a CMS edit to a preset's status
+       colour therefore reaches every badge, dot and pill without touching a
+       component. The stylesheets only carry the fallback for first paint. */
+    '--status-success-rgb': toRgbTriplet(c.success),
+    '--status-warning-rgb': toRgbTriplet(c.warning),
+    '--status-danger-rgb': toRgbTriplet(c.danger),
+    '--status-info-rgb': toRgbTriplet(c.info),
 
     '--theme-surface-blur': g.blur,
     '--theme-surface-saturation': g.saturation,

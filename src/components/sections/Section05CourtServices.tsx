@@ -145,7 +145,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-medium text-theme-text group-hover:text-theme-gold transition-colors mb-1.5">
+                    <h3 className="text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors mb-1.5">
                       {t(item.titleKey)}
                     </h3>
 
@@ -211,7 +211,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
             <Reveal delay={300}>
               <div className="content-card flex flex-col justify-between h-full">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-xs text-theme-gold uppercase tracking-wider mb-4">
+                  <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText uppercase tracking-wider mb-4">
                     <Calculator size={16} />
                     <span>{t('eservices.service3Title')}</span>
                   </div>
@@ -256,7 +256,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
               <div className="content-card flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2 font-mono text-xs text-theme-gold uppercase tracking-wider">
+                    <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText uppercase tracking-wider">
                       <Send size={16} />
                       <span>{t('appeals.receptionTitle')}</span>
                     </div>

@@ -161,7 +161,7 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
               className={`px-2.5 py-1 rounded-full font-mono text-[11px] whitespace-nowrap border transition-colors ${
                 tab === t
                   ? 'bg-theme-gold text-black border-theme-gold font-bold'
-                  : 'border-theme-border text-theme-textMuted hover:text-theme-gold hover:border-theme-gold/50'
+                  : 'border-theme-border text-theme-textMuted hover:text-theme-goldText hover:border-theme-gold/50'
               }`}
             >
               {t === 'all'
@@ -181,7 +181,7 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
             type="button"
             onClick={() => setShowFilters((v) => !v)}
             aria-expanded={showFilters}
-            className="font-mono text-[11px] text-theme-textMuted hover:text-theme-gold transition-colors"
+            className="font-mono text-[11px] text-theme-textMuted hover:text-theme-goldText transition-colors"
           >
             {showFilters ? '− ' : '+ '}
             {L('Филтрҳо: сана, категория, суд', 'Фильтры: дата, категория, суд', 'Filters: date, category, court')}

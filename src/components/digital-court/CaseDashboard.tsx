@@ -26,7 +26,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
       <Reveal delay={50}>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
           <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-theme-gold mb-2 uppercase tracking-wider">
+            <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider">
               <FolderKanban size={14} />
               <span>
                 {language === 'tj' ? 'ДЕЛАҲОИ ШАХСӢ' : language === 'en' ? 'CITIZEN WORKSPACE' : 'ЛИЧНЫЙ КАБИНЕТ'}
@@ -42,7 +42,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
                       ? 'Demo data: personal workspace unlocks after sign-in'
                       : 'Демо-данные: личный кабинет станет доступен после входа'
                 }
-                className="align-middle ml-1 px-2 py-0.5 rounded-full border border-theme-gold/40 text-theme-gold font-mono text-2xs uppercase tracking-widest"
+                className="align-middle ml-1 px-2 py-0.5 rounded-full border border-theme-gold/40 text-theme-goldText font-mono text-2xs uppercase tracking-widest"
               >
                 Demo
               </span>
@@ -75,7 +75,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
                     <span className="font-mono text-sm font-bold text-theme-text bg-theme-bg px-3 py-1 rounded-xl border border-theme-border">
                       {caseItem.caseNumber}
                     </span>
-                    <span className="font-mono text-2xs uppercase px-2.5 py-1 rounded-full bg-theme-gold/15 text-theme-gold border border-theme-gold/30">
+                    <span className="font-mono text-2xs uppercase px-2.5 py-1 rounded-full bg-theme-gold/15 text-theme-goldText border border-theme-gold/30">
                       {language === 'tj' ? caseItem.categoryTj : language === 'en' ? caseItem.categoryEn : caseItem.categoryRu}
                     </span>
                   </div>
@@ -123,7 +123,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
                       <CircleDot size={15} className="text-theme-gold animate-pulse shrink-0" />
                       <div className="flex-1 flex items-center justify-between">
                         <span className="text-theme-gold font-medium">{language === 'tj' ? 'Маҷлиси судӣ таъин гардид' : language === 'en' ? 'Hearing Scheduled' : 'Назначено судебное заседание'}</span>
-                        <span className="font-mono text-2xs text-theme-gold font-bold">{caseItem.nextHearingDate}</span>
+                        <span className="font-mono text-2xs text-theme-goldText font-bold">{caseItem.nextHearingDate}</span>
                       </div>
                     </div>
                   </div>
@@ -145,7 +145,7 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({ onSelectCase, onNe
                 <button
                   type="button"
                   onClick={() => onSelectCase(caseItem)}
-                  className="btn-outline tap-target text-xs group-hover:border-theme-gold group-hover:text-theme-gold"
+                  className="btn-outline tap-target text-xs group-hover:border-theme-gold group-hover:text-theme-goldText"
                 >
                   <span>{language === 'tj' ? 'Кабинети парванда' : language === 'en' ? 'Workspace' : 'Кабинет дела'}</span>
                   <ArrowRight size={13} />

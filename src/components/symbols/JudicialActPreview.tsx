@@ -31,7 +31,7 @@ export const JudicialActPreview: React.FC<JudicialActPreviewProps> = ({
             <FileText size={15} />
           </div>
           <div>
-            <span className="font-mono text-2xs text-theme-gold uppercase tracking-widest block font-bold">
+            <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest block font-bold">
               {language === 'tj' ? 'САНАДИ СУДӢ / НАМУНА' : language === 'en' ? 'JUDICIAL ACT / SAMPLE' : 'СУДЕБНЫЙ АКТ / ОБРАЗЕЦ'}
             </span>
             <span className="font-mono text-[11px] text-theme-text font-semibold block">

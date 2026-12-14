@@ -64,7 +64,7 @@ export const Section04ThemisScales: React.FC = () => {
             <Reveal delay={400}>
               <div className="p-5 sm:p-6 surface surface-chip flex items-center justify-between gap-4">
                 <div>
-                  <div className="font-mono text-xs text-theme-gold uppercase tracking-wider mb-1">
+                  <div className="font-mono text-xs text-theme-goldText uppercase tracking-wider mb-1">
                     {t('themisScales.constArticle5')}
                   </div>
                   <div className="text-xs sm:text-sm font-serif italic text-theme-textSec">
