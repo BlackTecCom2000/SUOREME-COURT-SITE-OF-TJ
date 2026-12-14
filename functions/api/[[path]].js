@@ -119,7 +119,7 @@ export async function onRequest(context) {
 
   let upstream;
   try {
-    upstream = await fetch(new URL(path + url.search, API_ORIGIN), {
+    upstream = await fetch(new URL(url.pathname + url.search, API_ORIGIN), {
       method,
       headers: upstreamHeaders(request, withSession),
       body: method === 'GET' || method === 'HEAD' ? undefined : request.body,

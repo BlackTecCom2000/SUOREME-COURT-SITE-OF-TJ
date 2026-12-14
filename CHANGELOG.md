@@ -23,6 +23,18 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.110.1 - Fix the hardened proxy upstream path
+- Released: 2026-12-14
+- Previous: v2.110.0
+- The new `/api/*` Pages Function validated `path` without the `/api` prefix
+  and then built the upstream URL from it, so `/api/health` reached the worker
+  as `/health` and every real API call got the wrong route. The upstream URL
+  now uses the original `url.pathname`: `/api/health` → 200 JSON,
+  `/api/news` → 200 with its own `Cache-Control`, `/api/admin/auth/me`
+  without a cookie → 401 JSON, unknown segment → 404 JSON.
+- No other change; the allowlists, cookie scoping, deadline and edge cache
+  from v2.110.0 stay as shipped.
+
 ## v2.110.0 - Hardened Pages proxy, self-hosted favicons, tighter CSP
 - Released: 2026-12-14
 - Previous: v2.109.0
