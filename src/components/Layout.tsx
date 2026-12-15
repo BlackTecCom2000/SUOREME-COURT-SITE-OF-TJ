@@ -37,9 +37,9 @@ export const Layout: React.FC = () => {
   const [globalSearchOpen, setGlobalSearchOpen] = useState(false);
   // One citizen entry point: citizen appeal, claim filing, partner contacts.
   const [appealCenterOpen, setAppealCenterOpen] = useState(false);
-  const [appealCenterView, setAppealCenterView] = useState<'hub' | 'organizations'>('hub');
+  const [appealCenterView, setAppealCenterView] = useState<'hub' | 'cooperation'>('hub');
 
-  const openAppealCenter = (view: 'hub' | 'organizations' = 'hub') => {
+  const openAppealCenter = (view: 'hub' | 'cooperation' = 'hub') => {
     setAppealCenterView(view);
     setAppealCenterOpen(true);
   };

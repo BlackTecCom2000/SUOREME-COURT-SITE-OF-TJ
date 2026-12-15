@@ -1,317 +1,176 @@
 /**
- * Institutions that assist the Supreme Court in specialised spheres and are
- * reachable from the public portal.
+ * How organisations offer support to the Supreme Court.
  *
- * Contact policy: a card never invents a phone line. It either links to an
- * official website that was verified, or routes the citizen's request through
- * the Supreme Court reception (`viaPortal`), where it is registered and handed
- * to the organisation. `SUPPORT_DESK` is the one place with the court's own
- * verified public contacts.
+ * The portal is not a directory of vendors: an organisation (an international
+ * programme, an NGO, a university or a company) opens the cooperation form,
+ * picks the spheres where it can help — equipment, digitalisation, training,
+ * expertise — and the offer is registered in the court's reception.
+ *
+ * `SUPPORT_DESK` is the one place with the court's own verified public contacts.
  */
 
-export type SupportSphereId =
-  | 'advocacy'
-  | 'notary'
+export type CooperationSphereId =
+  | 'technical'
+  | 'innovation'
+  | 'training'
   | 'expertise'
-  | 'mediation'
-  | 'rights'
-  | 'international';
+  | 'research'
+  | 'publications'
+  | 'other';
 
-export interface SupportSphere {
-  id: SupportSphereId;
+export interface CooperationSphere {
+  id: CooperationSphereId;
+  titleRu: string;
+  titleTj: string;
+  titleEn: string;
+  noteRu: string;
+  noteTj: string;
+  noteEn: string;
+}
+
+export const COOPERATION_SPHERES: CooperationSphere[] = [
+  {
+    id: 'technical',
+    titleRu: 'Техническая помощь',
+    titleTj: 'Кӯмаки техникӣ',
+    titleEn: 'Technical assistance',
+    noteRu: 'Оборудование, серверы, рабочие места, связь и расходные материалы.',
+    noteTj: 'Таҷҳизот, серверҳо, ҷойҳои корӣ, алоқа ва маводи сарфшаванда.',
+    noteEn: 'Equipment, servers, workstations, connectivity and consumables.',
+  },
+  {
+    id: 'innovation',
+    titleRu: 'Инновации и цифровизация',
+    titleTj: 'Инноватсия ва рақамикунонӣ',
+    titleEn: 'Innovation and digitalisation',
+    noteRu: 'Электронное правосудие, искусственный интеллект, аналитика данных, кибербезопасность.',
+    noteTj: 'Адолати судии электронӣ, зеҳни сунъӣ, таҳлили маълумот, амнияти киберӣ.',
+    noteEn: 'E-justice, artificial intelligence, data analytics and cybersecurity.',
+  },
+  {
+    id: 'training',
+    titleRu: 'Обучение и семинары',
+    titleTj: 'Омӯзиш ва семинарҳо',
+    titleEn: 'Training and seminars',
+    noteRu: 'Тренинги для судей и аппарата, стажировки, учебные программы и материалы.',
+    noteTj: 'Тренингҳо барои судяҳо ва дастгоҳ, таҷрибаомӯзӣ, барнома ва маводи таълимӣ.',
+    noteEn: 'Training for judges and court staff, internships, curricula and materials.',
+  },
+  {
+    id: 'expertise',
+    titleRu: 'Экспертиза и консультирование',
+    titleTj: 'Экспертиза ва машварат',
+    titleEn: 'Expertise and advice',
+    noteRu: 'Правовые заключения, методология, оценка законопроектов и практики.',
+    noteTj: 'Хулосаҳои ҳуқуқӣ, методология, арзёбии лоиҳаҳои қонун ва амалия.',
+    noteEn: 'Legal opinions, methodology, review of draft laws and court practice.',
+  },
+  {
+    id: 'research',
+    titleRu: 'Исследования и аналитика',
+    titleTj: 'Тадқиқот ва таҳлил',
+    titleEn: 'Research and analytics',
+    noteRu: 'Статистика, мониторинг, оценка эффективности правосудия.',
+    noteTj: 'Омор, мониторинг, арзёбии самаранокии адолати судӣ.',
+    noteEn: 'Statistics, monitoring and evaluation of judicial performance.',
+  },
+  {
+    id: 'publications',
+    titleRu: 'Публикации и переводы',
+    titleTj: 'Нашрияҳо ва тарҷумаҳо',
+    titleEn: 'Publications and translations',
+    noteRu: 'Сборники практики, кодексы, переводы международных стандартов.',
+    noteTj: 'Маҷмӯаҳои амалия, кодексҳо, тарҷумаи стандартҳои байналмилалӣ.',
+    noteEn: 'Case digests, codes and translations of international standards.',
+  },
+  {
+    id: 'other',
+    titleRu: 'Другое',
+    titleTj: 'Дигар',
+    titleEn: 'Other',
+    noteRu: 'Иное направление — опишите предложение в сообщении.',
+    noteTj: 'Самти дигар — пешниҳодро дар паём шарҳ диҳед.',
+    noteEn: 'Another area — describe the proposal in the message.',
+  },
+];
+
+export type CooperationFormatId =
+  | 'equipment'
+  | 'software'
+  | 'experts'
+  | 'training'
+  | 'grant'
+  | 'proBono'
+  | 'other';
+
+export interface CooperationFormat {
+  id: CooperationFormatId;
   titleRu: string;
   titleTj: string;
   titleEn: string;
 }
 
-export const SUPPORT_SPHERES: SupportSphere[] = [
-  {
-    id: 'advocacy',
-    titleRu: 'Адвокатура и правовая помощь',
-    titleTj: 'Адвокатура ва кӯмаки ҳуқуқӣ',
-    titleEn: 'Advocacy and legal aid',
-  },
-  {
-    id: 'notary',
-    titleRu: 'Нотариат',
-    titleTj: 'Нотариат',
-    titleEn: 'Notary',
-  },
-  {
-    id: 'expertise',
-    titleRu: 'Судебная экспертиза',
-    titleTj: 'Экспертизаи судӣ',
-    titleEn: 'Forensic expertise',
-  },
-  {
-    id: 'mediation',
-    titleRu: 'Медиация и примирение',
-    titleTj: 'Миёнаравӣ ва оштӣ',
-    titleEn: 'Mediation and reconciliation',
-  },
-  {
-    id: 'rights',
-    titleRu: 'Права человека и ребёнка',
-    titleTj: 'Ҳуқуқи инсон ва кӯдак',
-    titleEn: 'Human and child rights',
-  },
-  {
-    id: 'international',
-    titleRu: 'Международные партнёры',
-    titleTj: 'Шарикони байналмилалӣ',
-    titleEn: 'International partners',
-  },
+export const COOPERATION_FORMATS: CooperationFormat[] = [
+  { id: 'equipment', titleRu: 'Оборудование', titleTj: 'Таҷҳизот', titleEn: 'Equipment' },
+  { id: 'software', titleRu: 'ПО и лицензии', titleTj: 'Нармафзор ва литсензияҳо', titleEn: 'Software and licences' },
+  { id: 'experts', titleRu: 'Экспертная миссия', titleTj: 'Ҳайати экспертӣ', titleEn: 'Expert mission' },
+  { id: 'training', titleRu: 'Тренинг или семинар', titleTj: 'Тренинг ё семинар', titleEn: 'Training or seminar' },
+  { id: 'grant', titleRu: 'Грант или финансирование', titleTj: 'Грант ё маблағгузорӣ', titleEn: 'Grant or funding' },
+  { id: 'proBono', titleRu: 'Безвозмездная помощь', titleTj: 'Кӯмаки ройгон', titleEn: 'Pro bono support' },
+  { id: 'other', titleRu: 'Другое', titleTj: 'Дигар', titleEn: 'Other' },
 ];
 
-export interface SupportOrganization {
-  id: string;
-  sphere: SupportSphereId;
-  nameRu: string;
-  nameTj: string;
-  nameEn: string;
-  roleRu: string;
-  roleTj: string;
-  roleEn: string;
-  descriptionRu: string;
-  descriptionTj: string;
-  descriptionEn: string;
-  /** Verified official website. Omitted when no public site could be confirmed. */
-  website?: string;
-  locationRu?: string;
-  locationTj?: string;
-  locationEn?: string;
-  /**
-   * The request is registered at the Supreme Court reception and forwarded to
-   * this organisation. Used whenever no direct public line is published.
-   */
-  viaPortal: boolean;
+export type OrganizationTypeId =
+  | 'international'
+  | 'ngo'
+  | 'university'
+  | 'business'
+  | 'state'
+  | 'other';
+
+export interface OrganizationType {
+  id: OrganizationTypeId;
+  titleRu: string;
+  titleTj: string;
+  titleEn: string;
 }
 
-export const SUPPORT_ORGANIZATIONS: SupportOrganization[] = [
+export const ORGANIZATION_TYPES: OrganizationType[] = [
   {
-    id: 'union-of-advocates',
-    sphere: 'advocacy',
-    nameRu: 'Союз адвокатов Республики Таджикистан',
-    nameTj: 'Иттифоқи адвокатҳои Ҷумҳурии Тоҷикистон',
-    nameEn: 'Union of Advocates of the Republic of Tajikistan',
-    roleRu: 'Защита и представительство в суде',
-    roleTj: 'Ҳимоя ва намояндагӣ дар суд',
-    roleEn: 'Defence and representation in court',
-    descriptionRu:
-      'Профессиональная защита по уголовным, гражданским и административным делам, представительство интересов доверителя на всех стадиях процесса.',
-    descriptionTj:
-      'Ҳимояи касбӣ оид ба парвандаҳои ҷиноятӣ, гражданӣ ва маъмурӣ, намояндагии манфиатҳои мизоҷ дар ҳамаи марҳилаҳои мурофиа.',
-    descriptionEn:
-      'Professional defence in criminal, civil and administrative cases, and representation of the client at every stage of proceedings.',
-    website: 'https://advokat.tj',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: false,
+    id: 'international',
+    titleRu: 'Международная организация',
+    titleTj: 'Ташкилоти байналмилалӣ',
+    titleEn: 'International organisation',
   },
   {
-    id: 'legal-clinics',
-    sphere: 'advocacy',
-    nameRu: 'Юридические клиники юридических вузов',
-    nameTj: 'Клиникаҳои ҳуқуқии донишгоҳҳои ҳуқуқшиносӣ',
-    nameEn: 'Legal clinics of law schools',
-    roleRu: 'Бесплатная юридическая помощь',
-    roleTj: 'Кӯмаки ройгони ҳуқуқӣ',
-    roleEn: 'Free legal assistance',
-    descriptionRu:
-      'Консультации для социально незащищённых граждан: подготовка обращений, разъяснение порядка обращения в суд, помощь с документами.',
-    descriptionTj:
-      'Машварат барои шаҳрвандони осебпазир: омодасозии муроҷиатҳо, шарҳи тартиби муроҷиат ба суд, кӯмак дар ҳуҷҷатҳо.',
-    descriptionEn:
-      'Consultations for vulnerable citizens: preparing requests, explaining court procedures, and help with documents.',
-    locationRu: 'г. Душанбе и областные центры',
-    locationTj: 'ш. Душанбе ва марказҳои вилоятҳо',
-    locationEn: 'Dushanbe and regional centres',
-    viaPortal: true,
+    id: 'ngo',
+    titleRu: 'НКО или общественная организация',
+    titleTj: 'Ташкилоти ғайритиҷоратӣ ё ҷамъиятӣ',
+    titleEn: 'NGO or civil society',
   },
   {
-    id: 'notarial-community',
-    sphere: 'notary',
-    nameRu: 'Нотариальное сообщество Республики Таджикистан',
-    nameTj: 'Ҷамъияти нотариусҳои Ҷумҳурии Тоҷикистон',
-    nameEn: 'Notarial Community of the Republic of Tajikistan',
-    roleRu: 'Нотариальные действия и удостоверение документов',
-    roleTj: 'Амалҳои нотариалӣ ва тасдиқи ҳуҷҷатҳо',
-    roleEn: 'Notarial acts and document certification',
-    descriptionRu:
-      'Удостоверение сделок и доверенностей, оформление наследственных прав, свидетельствование копий документов для суда.',
-    descriptionTj:
-      'Тасдиқи аҳдҳо ва ваколатномаҳо, расмиёти ҳуқуқи мерос, шаҳодатдиҳии нусхаҳои ҳуҷҷатҳо барои суд.',
-    descriptionEn:
-      'Certification of transactions and powers of attorney, inheritance formalities, and certified document copies for court.',
-    locationRu: 'г. Душанбе и районные центры',
-    locationTj: 'ш. Душанбе ва марказҳои ноҳияҳо',
-    locationEn: 'Dushanbe and district centres',
-    viaPortal: true,
+    id: 'university',
+    titleRu: 'Вуз или научное учреждение',
+    titleTj: 'Донишгоҳ ё муассисаи илмӣ',
+    titleEn: 'University or research institute',
   },
   {
-    id: 'forensic-centre',
-    sphere: 'expertise',
-    nameRu: 'Центр судебных экспертиз при Министерстве юстиции',
-    nameTj: 'Маркази экспертизаҳои судии назди Вазорати адлия',
-    nameEn: 'Forensic Expertise Centre under the Ministry of Justice',
-    roleRu: 'Экспертные заключения для суда',
-    roleTj: 'Хулосаҳои экспертӣ барои суд',
-    roleEn: 'Expert findings for the court',
-    descriptionRu:
-      'Проведение назначенных судом экспертиз: почерковедческих, товароведческих, строительных, технических и иных видов исследований.',
-    descriptionTj:
-      'Гузаронидани экспертизаҳои аз ҷониби суд таъиншуда: хатшиносӣ, молшиносӣ, сохтмонӣ, техникӣ ва дигар намудҳои тадқиқот.',
-    descriptionEn:
-      'Court-ordered examinations: handwriting, commodity, construction, technical and other types of forensic research.',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: true,
+    id: 'business',
+    titleRu: 'Компания или бизнес',
+    titleTj: 'Ширкат ё тиҷорат',
+    titleEn: 'Company or business',
   },
   {
-    id: 'mediators',
-    sphere: 'mediation',
-    nameRu: 'Совет медиаторов Республики Таджикистан',
-    nameTj: 'Шӯрои миёнаравҳои Ҷумҳурии Тоҷикистон',
-    nameEn: 'Council of Mediators of the Republic of Tajikistan',
-    roleRu: 'Примирение сторон и медиация',
-    roleTj: 'Оштӣ кардани тарафҳо ва миёнаравӣ',
-    roleEn: 'Reconciliation of parties and mediation',
-    descriptionRu:
-      'Досудебное и судебное примирение по семейным, гражданским и коммерческим спорам, помощь в заключении мирового соглашения.',
-    descriptionTj:
-      'Оштӣ дар пеш ва ҳангоми мурофиа оид ба баҳсҳои оилавӣ, гражданӣ ва тиҷоратӣ, кӯмак дар бастани созишномаи сулҳ.',
-    descriptionEn:
-      'Pre-trial and in-court reconciliation in family, civil and commercial disputes, and support in concluding a settlement agreement.',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: true,
+    id: 'state',
+    titleRu: 'Государственный орган',
+    titleTj: 'Мақомоти давлатӣ',
+    titleEn: 'State body',
   },
   {
-    id: 'human-rights-commissioner',
-    sphere: 'rights',
-    nameRu: 'Уполномоченный по правам человека в Республике Таджикистан',
-    nameTj: 'Ваколатдор оид ба ҳуқуқи инсон дар Ҷумҳурии Тоҷикистон',
-    nameEn: 'Human Rights Commissioner of the Republic of Tajikistan',
-    roleRu: 'Защита прав и рассмотрение жалоб',
-    roleTj: 'Ҳимояи ҳуқуқҳо ва баррасии шикоятҳо',
-    roleEn: 'Protection of rights and review of complaints',
-    descriptionRu:
-      'Рассмотрение жалоб на решения и действия государственных органов, содействие восстановлению нарушенных прав и свобод.',
-    descriptionTj:
-      'Баррасии шикоятҳо нисбати қарорҳо ва амалҳои мақомоти давлатӣ, мусоидат ба барқарорсозии ҳуқуқ ва озодиҳои вайроншуда.',
-    descriptionEn:
-      'Review of complaints about decisions and actions of state bodies, and assistance in restoring violated rights and freedoms.',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: true,
-  },
-  {
-    id: 'child-rights-commissioner',
-    sphere: 'rights',
-    nameRu: 'Уполномоченный по правам ребёнка в Республике Таджикистан',
-    nameTj: 'Ваколатдор оид ба ҳуқуқи кӯдак дар Ҷумҳурии Тоҷикистон',
-    nameEn: "Children's Rights Commissioner of the Republic of Tajikistan",
-    roleRu: 'Защита интересов ребёнка',
-    roleTj: 'Ҳимояи манфиатҳои кӯдак',
-    roleEn: "Protection of the child's interests",
-    descriptionRu:
-      'Защита прав несовершеннолетних в семейных спорах, вопросах опеки, образования и доступа к правосудию.',
-    descriptionTj:
-      'Ҳимояи ҳуқуқи ноболиғон дар баҳсҳои оилавӣ, масъалаҳои парасторӣ, маълумот ва дастрасӣ ба адолати судӣ.',
-    descriptionEn:
-      'Protection of minors’ rights in family disputes, guardianship, education and access to justice.',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: true,
-  },
-  {
-    id: 'unicef',
-    sphere: 'international',
-    nameRu: 'ЮНИСЕФ в Таджикистане',
-    nameTj: 'ЮНИСЕФ дар Тоҷикистон',
-    nameEn: 'UNICEF in Tajikistan',
-    roleRu: 'Правосудие, дружественное к ребёнку',
-    roleTj: 'Адолати судии ба кӯдак мусоид',
-    roleEn: 'Child-friendly justice',
-    descriptionRu:
-      'Поддержка ювенальной юстиции, дружественных к ребёнку процедур и защиты интересов несовершеннолетних в судебной системе.',
-    descriptionTj:
-      'Дастгирии юститсияи ноболиғон, мурофиаҳои ба кӯдак мусоид ва ҳимояи манфиатҳои ноболиғон дар низоми судӣ.',
-    descriptionEn:
-      'Support for juvenile justice, child-friendly procedures and the protection of minors’ interests in the judiciary.',
-    website: 'https://www.unicef.org/tajikistan',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: false,
-  },
-  {
-    id: 'unhcr',
-    sphere: 'international',
-    nameRu: 'УВКБ ООН (Агентство по делам беженцев) в Таджикистане',
-    nameTj: 'Агентии Паймони Милали Муттаҳид оид ба гурезаҳо дар Тоҷикистон',
-    nameEn: 'UNHCR (UN Refugee Agency) in Tajikistan',
-    roleRu: 'Доступ к правосудию для беженцев и лиц без гражданства',
-    roleTj: 'Дастрасӣ ба адолати судӣ барои гурезаҳо ва шахсони бешаҳрванд',
-    roleEn: 'Access to justice for refugees and stateless persons',
-    descriptionRu:
-      'Правовая поддержка беженцев, лиц, ищущих убежище, и лиц без гражданства при обращении в суды Республики Таджикистан.',
-    descriptionTj:
-      'Дастгирии ҳуқуқии гурезаҳо, паноҳҷӯён ва шахсони бешаҳрванд ҳангоми муроҷиат ба судҳои Ҷумҳурии Тоҷикистон.',
-    descriptionEn:
-      'Legal support for refugees, asylum seekers and stateless persons when they approach the courts of Tajikistan.',
-    website: 'https://www.unhcr.org/countries/tajikistan',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: false,
-  },
-  {
-    id: 'osce',
-    sphere: 'international',
-    nameRu: 'Программный офис ОБСЕ в Душанбе',
-    nameTj: 'Дафтари барномавии САҲШ дар Душанбе',
-    nameEn: 'OSCE Programme Office in Dushanbe',
-    roleRu: 'Судебная реформа и справедливый процесс',
-    roleTj: 'Ислоҳоти судӣ ва мурофиаи одилона',
-    roleEn: 'Judicial reform and fair trial',
-    descriptionRu:
-      'Содействие реформе правосудия, независимости судей и повышению доступа граждан к справедливому судебному разбирательству.',
-    descriptionTj:
-      'Мусоидат ба ислоҳоти адолати судӣ, мустақилияти судяҳо ва баланд бардоштани дастрасии шаҳрвандон ба мурофиаи одилона.',
-    descriptionEn:
-      'Support for justice reform, judicial independence and broader access to a fair trial.',
-    website: 'https://www.osce.org/programme-office-in-dushanbe',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: false,
-  },
-  {
-    id: 'idlo',
-    sphere: 'international',
-    nameRu: 'Международная организация по вопросам развития права (IDLO)',
-    nameTj: 'Ташкилоти байналмилалии рушди ҳуқуқ (IDLO)',
-    nameEn: 'International Development Law Organization (IDLO)',
-    roleRu: 'Развитие правовых институтов',
-    roleTj: 'Рушди институтҳои ҳуқуқӣ',
-    roleEn: 'Development of legal institutions',
-    descriptionRu:
-      'Программы укрепления потенциала судей, доступа к правовой помощи и развития институтов верховенства закона.',
-    descriptionTj:
-      'Барномаҳои таҳкими иқтидори судяҳо, дастрасӣ ба кӯмаки ҳуқуқӣ ва рушди институтҳои волоияти қонун.',
-    descriptionEn:
-      'Programmes strengthening judicial capacity, access to legal aid and the institutions of the rule of law.',
-    website: 'https://www.idlo.int',
-    locationRu: 'г. Душанбе',
-    locationTj: 'ш. Душанбе',
-    locationEn: 'Dushanbe',
-    viaPortal: false,
+    id: 'other',
+    titleRu: 'Другое',
+    titleTj: 'Дигар',
+    titleEn: 'Other',
   },
 ];
 
@@ -323,6 +182,14 @@ export const SUPPORT_DESK = {
   emailHref: 'mailto:info@sud.tj',
 } as const;
 
-export function supportSphere(id: SupportSphereId): SupportSphere {
-  return SUPPORT_SPHERES.find((sphere) => sphere.id === id) || SUPPORT_SPHERES[0];
+export function cooperationSphere(id: CooperationSphereId): CooperationSphere {
+  return COOPERATION_SPHERES.find((sphere) => sphere.id === id) || COOPERATION_SPHERES[0];
+}
+
+export function cooperationFormat(id: CooperationFormatId): CooperationFormat {
+  return COOPERATION_FORMATS.find((format) => format.id === id) || COOPERATION_FORMATS[0];
+}
+
+export function organizationType(id: OrganizationTypeId): OrganizationType {
+  return ORGANIZATION_TYPES.find((type) => type.id === id) || ORGANIZATION_TYPES[0];
 }

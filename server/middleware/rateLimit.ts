@@ -70,6 +70,8 @@ export const loginLimiter = () =>
   rateLimit({ windowMs: 15 * 60 * 1000, max: 10, prefix: 'login' });
 export const appealsLimiter = () =>
   rateLimit({ windowMs: 15 * 60 * 1000, max: 5, prefix: 'appeals' });
+export const cooperationLimiter = () =>
+  rateLimit({ windowMs: 15 * 60 * 1000, max: 5, prefix: 'cooperation' });
 export const questionnaireLimiter = () =>
   rateLimit({ windowMs: 15 * 60 * 1000, max: 5, prefix: 'questionnaire' });
 export const dutyLimiter = () =>

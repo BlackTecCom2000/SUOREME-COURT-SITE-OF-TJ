@@ -13,7 +13,7 @@ import { saveStoredFile, readStoredFile, storedFileExists, serveStoredFiles, isW
 import { aiRouter } from './routes/ai';
 import { fetchCapped } from './utils/fetch';
 import { translateText, magicGenerate, magicImprove, magicTransform, detectLang } from './editorTools';
-import { loginLimiter, appealsLimiter, questionnaireLimiter, editorLimiter, dutyLimiter, subscribeLimiter } from './middleware/rateLimit';
+import { loginLimiter, appealsLimiter, cooperationLimiter, questionnaireLimiter, editorLimiter, dutyLimiter, subscribeLimiter } from './middleware/rateLimit';
 import { requirePerm, hasPerm, permissionsFor, permForContentStatus, roleOf } from './middleware/rbac';
 import { searchRouter } from './routes/search';
 import { systemRouter } from './routes/system';
@@ -95,6 +95,10 @@ try {
   if (!cols.some((c) => c.name === 'expires_at')) db.exec("ALTER TABLE content ADD COLUMN expires_at TEXT");
 } catch { /* already migrated */ }
 db.exec(`CREATE TABLE IF NOT EXISTS questionnaire_responses (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT, topic TEXT, rating INTEGER, message TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
+// Organisations offering the court equipment, digitalisation, training or
+// expertise. Kept separate from citizen appeals: an offer is not a legal
+// request and is reviewed by the court administration, not by the reception.
+db.exec(`CREATE TABLE IF NOT EXISTS cooperation_offers (id INTEGER PRIMARY KEY, organization TEXT NOT NULL, org_type TEXT NOT NULL, country TEXT, website TEXT, contact_name TEXT NOT NULL, position TEXT, email TEXT NOT NULL, phone TEXT, spheres TEXT NOT NULL, formats TEXT, message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', internal_note TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
 // P1 (audit §13): consenting newsletter addresses. Kept separate from appeals
 // so notification mail can never be mixed with legally significant requests.
 db.exec(`CREATE TABLE IF NOT EXISTS subscribers (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL COLLATE NOCASE, language TEXT, status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','unsubscribed')), created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
@@ -1019,6 +1023,33 @@ app.get('/api/content/:type/:slug/related', cache(60), (req,res) => {
 
 app.post('/api/questionnaire', questionnaireLimiter(), (req,res) => { const p=z.object({name:z.string().min(2).max(120),phone:z.string().max(40).optional(),topic:z.string().max(120).optional(),rating:z.number().int().min(1).max(5).optional(),message:z.string().max(2000).optional()}).safeParse(req.body); if(!p.success)return res.status(400).json({error:'Invalid questionnaire'}); const row=db.prepare('INSERT INTO questionnaire_responses(name,phone,topic,rating,message) VALUES(?,?,?,?,?)').run(p.data.name,p.data.phone||null,p.data.topic||null,p.data.rating??null,p.data.message||null); res.status(201).json({id:row.lastInsertRowid,status:'received'}); });
 app.post('/api/appeals', appealsLimiter(), (req,res) => { const p=z.object({fullName:z.string().min(2).max(160),phone:z.string().min(5).max(40),email:z.string().email().optional().or(z.literal('')),subject:z.string().max(200).optional(),message:z.string().min(10).max(5000)}).safeParse(req.body); if(!p.success)return res.status(400).json({error:'Invalid appeal'}); const row=db.prepare('INSERT INTO appeals(full_name,phone,email,subject,message) VALUES(?,?,?,?,?)').run(p.data.fullName,p.data.phone,p.data.email || null,p.data.subject || null,p.data.message); res.status(201).json({id:row.lastInsertRowid,status:'new'}); });
+
+// Organisations (an international programme, an NGO, a university or a company)
+// offer the court equipment, digitalisation, training or expertise. The offer is
+// structured — spheres and formats are closed enums — because the court routes
+// it by sphere, and free text would make that impossible to filter.
+const COOPERATION_SPHERE_IDS = ['technical','innovation','training','expertise','research','publications','other'] as const;
+const COOPERATION_FORMAT_IDS = ['equipment','software','experts','training','grant','proBono','other'] as const;
+app.post('/api/cooperation', cooperationLimiter(), (req,res) => {
+  const p = z.object({
+    organization: z.string().trim().min(2).max(200),
+    orgType: z.enum(['international','ngo','university','business','state','other']),
+    country: z.string().trim().max(120).optional().or(z.literal('')),
+    website: z.string().trim().max(200).optional().or(z.literal('')),
+    contactName: z.string().trim().min(2).max(160),
+    position: z.string().trim().max(120).optional().or(z.literal('')),
+    email: z.string().trim().email().max(200),
+    phone: z.string().trim().min(5).max(40),
+    spheres: z.array(z.enum(COOPERATION_SPHERE_IDS)).min(1).max(7),
+    formats: z.array(z.enum(COOPERATION_FORMAT_IDS)).max(7).optional(),
+    message: z.string().trim().min(10).max(5000),
+  }).safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid cooperation offer' });
+  const d = p.data;
+  const row = db.prepare('INSERT INTO cooperation_offers(organization,org_type,country,website,contact_name,position,email,phone,spheres,formats,message) VALUES(?,?,?,?,?,?,?,?,?,?,?)')
+    .run(d.organization, d.orgType, d.country || null, d.website || null, d.contactName, d.position || null, d.email, d.phone, d.spheres.join(','), (d.formats || []).join(','), d.message);
+  res.status(201).json({ id: row.lastInsertRowid, status: 'new' });
+});
 // P1 (audit §13): a real subscription endpoint behind a limiter. Consent is a
 // literal true, not a default, and an address can be re-activated after an
 // explicit unsubscribe. 409 keeps repeat submissions idempotent for the UI.
@@ -1087,6 +1118,28 @@ app.post('/api/editor/magic', auth, editorLimiter(), async (req:Auth,res) => {
 });
 app.get('/api/admin/appeals', auth, requirePerm('appeals.manage'), (req:Auth,res) => { if (denyScoped(req,res)) return; const q = req.query as any; const where:string[]=[]; const vals:any[]=[]; if (q.status) { where.push('status=?'); vals.push(String(q.status)); } const sql = `SELECT * FROM appeals${where.length ? ' WHERE ' + where.join(' AND ') : ''} ORDER BY created_at DESC LIMIT 200`; const items = db.prepare(sql).all(...vals); return res.json({ items, total: items.length }); });
 app.patch('/api/admin/appeals/:id', auth, requirePerm('appeals.manage'), (req:Auth,res) => { if (denyScoped(req,res)) return; const p=z.object({status:z.enum(['new','in_review','assigned','answered','closed']).optional(),internal_note:z.string().max(5000).nullable().optional(),assigned_to:z.number().int().nullable().optional()}).safeParse(req.body || {}); if(!p.success)return res.status(400).json({error:'Invalid appeal', details: p.error}); const x=p.data; const sets:string[]=[]; const vals:any[]=[]; if(x.status!==undefined){sets.push('status=?');vals.push(x.status);} if(x.internal_note!==undefined){sets.push('internal_note=?');vals.push(x.internal_note);} if(x.assigned_to!==undefined){sets.push('assigned_to=?');vals.push(x.assigned_to);} if(sets.length===0)return res.status(400).json({error:'Nothing to update'}); vals.push(req.params.id); db.prepare(`UPDATE appeals SET ${sets.join(',')} WHERE id=?`).run(...vals); audit(req.user!.id,'update','appeal',Number(req.params.id)); res.sendStatus(204); });
+app.get('/api/admin/cooperation', auth, requirePerm('appeals.manage'), (req:Auth,res) => {
+  if (denyScoped(req,res)) return;
+  const items = db.prepare('SELECT * FROM cooperation_offers ORDER BY created_at DESC LIMIT 200').all();
+  return res.json({ items, total: items.length });
+});
+app.patch('/api/admin/cooperation/:id', auth, requirePerm('appeals.manage'), (req:Auth,res) => {
+  if (denyScoped(req,res)) return;
+  const p = z.object({
+    status: z.enum(['new','in_review','assigned','answered','closed']).optional(),
+    internal_note: z.string().max(5000).nullable().optional(),
+  }).safeParse(req.body || {});
+  if (!p.success) return res.status(400).json({ error: 'Invalid cooperation offer' });
+  const sets: string[] = [];
+  const vals: any[] = [];
+  if (p.data.status !== undefined) { sets.push('status=?'); vals.push(p.data.status); }
+  if (p.data.internal_note !== undefined) { sets.push('internal_note=?'); vals.push(p.data.internal_note); }
+  if (sets.length === 0) return res.status(400).json({ error: 'Nothing to update' });
+  vals.push(req.params.id);
+  db.prepare(`UPDATE cooperation_offers SET ${sets.join(',')} WHERE id=?`).run(...vals);
+  audit(req.user!.id, 'update', 'cooperation', Number(req.params.id));
+  res.sendStatus(204);
+});
   app.get('/api/admin/dashboard', auth, (req:Auth,res) => { if (denyScoped(req,res)) return; return res.json({ news:db.prepare("SELECT count(*) count FROM content WHERE type='news' AND deleted_at IS NULL").get(), pending:db.prepare("SELECT count(*) count FROM content WHERE status='pending_review'").get(), appeals:db.prepare("SELECT count(*) count FROM appeals WHERE status='new'").get(), activity:(hasPerm(roleOf(req),'users.manage') ? db.prepare('SELECT * FROM audit_log ORDER BY created_at DESC LIMIT 8').all() : []) }); });
   app.get('/api/admin/audit', auth, requirePerm('users.manage'), (req:Auth,res) => {
     if (denyScoped(req,res)) return;

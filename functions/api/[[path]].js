@@ -23,7 +23,7 @@ const ALLOWED_METHODS = ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'];
 // Top-level /api/ segments that exist in server/index.ts. A new endpoint has
 // to be added here as well; an unknown segment is a 404, not a tunnel request.
 const ALLOWED_SEGMENTS = new Set([
-  'admin', 'ai', 'announcements', 'appeals', 'content', 'courts',
+  'admin', 'ai', 'announcements', 'appeals', 'cooperation', 'content', 'courts',
   'design-settings', 'duty', 'editor', 'health', 'hearings', 'heroes',
   'journal', 'judicial_acts', 'leadership', 'library', 'marquee-config',
   'news', 'portraits', 'questionnaire', 'region_clusters', 'sample_docs',

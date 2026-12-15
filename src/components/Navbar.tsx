@@ -25,7 +25,8 @@ import {
   BookOpen,
   Settings,
   Scale,
-  Users
+  Users,
+  Handshake
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
@@ -79,8 +80,8 @@ interface NavbarProps {
   onOpenAiAssistant?: () => void;
   onOpenESud?: () => void;
   onOpenFiling?: () => void;
-  /** Citizen appeal centre: hub, or straight to the partner organisations. */
-  onOpenAppealCenter?: (view?: 'hub' | 'organizations') => void;
+  /** Citizen appeal centre: hub, or straight to the organisation cooperation form. */
+  onOpenAppealCenter?: (view?: 'hub' | 'cooperation') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -242,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }, 450);
   };
 
-  const openAppealCenter = (view: 'hub' | 'organizations') => {
+  const openAppealCenter = (view: 'hub' | 'cooperation') => {
     closeMenus();
     if (onOpenAppealCenter) onOpenAppealCenter(view);
     else if (onOpenSectionModal) onOpenSectionModal('appeals');
@@ -345,7 +346,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           links: [
             { id: 'appeal-center', label: tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to court'), icon: FileText, action: () => openAppealCenter('hub') },
             { id: 'filing', label: tx('Подать заявление', 'Пешниҳоди ариза', 'File a claim'), icon: Scale, action: openFilingWizard },
-            { id: 'organizations', label: tx('Организации-партнёры', 'Ташкилотҳои шарик', 'Partner organisations'), icon: Building, action: () => openAppealCenter('organizations') },
+            { id: 'cooperation', label: tx('Сотрудничество с судом', 'Ҳамкорӣ бо суд', 'Cooperation with the court'), icon: Handshake, action: () => openAppealCenter('cooperation') },
             { id: 'reception-online', label: tx('Электронная приёмная', 'Қабулгоҳи электронӣ', 'Electronic reception'), icon: HelpCircle, action: () => openServiceTab('appeals') },
           ],
         },
@@ -398,7 +399,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           id: 'law-help',
           label: tx('Помощь', 'Кӯмак', 'Assistance'),
           links: [
-            { id: 'orgs-law', label: tx('Организации-партнёры', 'Ташкилотҳои шарик', 'Partner organisations'), icon: Building, action: () => openAppealCenter('organizations') },
+            { id: 'coop-law', label: tx('Сотрудничество с судом', 'Ҳамкорӣ бо суд', 'Cooperation with the court'), icon: Handshake, action: () => openAppealCenter('cooperation') },
             { id: 'duty-law', label: tx('Калькулятор госпошлины', 'Ҳисобкунаки боҷи давлатӣ', 'State duty calculator'), icon: Calculator, action: () => openServiceTab('duties') },
             { id: 'training-law', label: tx('Учебный центр судей', 'Маркази таълимии судяҳо', 'Judicial training centre'), icon: Compass, action: () => go('/court-info/training') },
           ],

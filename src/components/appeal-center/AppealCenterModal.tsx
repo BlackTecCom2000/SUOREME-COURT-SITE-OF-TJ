@@ -1,14 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Building2,
+  Check,
   CheckCircle2,
-  ExternalLink,
   FileText,
-  Globe2,
+  Handshake,
   Mail,
-  MapPin,
   Phone,
   Scale,
   Send,
@@ -16,20 +14,21 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import {
+  COOPERATION_FORMATS,
+  COOPERATION_SPHERES,
+  CooperationFormatId,
+  CooperationSphereId,
+  ORGANIZATION_TYPES,
+  OrganizationTypeId,
   SUPPORT_DESK,
-  SUPPORT_ORGANIZATIONS,
-  SUPPORT_SPHERES,
-  SupportOrganization,
-  SupportSphereId,
-  supportSphere,
+  cooperationSphere,
 } from '../../data/courtSupport';
-import { formatTjPhone, isTjPhoneComplete } from '../../lib/phone';
 
-export type AppealCenterEntryView = 'hub' | 'organizations';
+export type AppealCenterEntryView = 'hub' | 'cooperation';
 
 interface AppealCenterModalProps {
   isOpen: boolean;
-  /** Which screen the entry point opens: the hub or the organisation list. */
+  /** Which screen the entry point opens: the hub or the cooperation form. */
   initialView?: AppealCenterEntryView;
   onClose: () => void;
   /** Existing citizen reception (JudicialModal → appeals tab). */
@@ -38,17 +37,20 @@ interface AppealCenterModalProps {
   onOpenFiling: () => void;
 }
 
-type View = AppealCenterEntryView | 'request' | 'success';
+type View = AppealCenterEntryView | 'success';
+type CooperationStep = 1 | 2;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * One entry point for everything a citizen can send to the court:
- * a citizen appeal, a claim, or a request to an organisation that assists
- * the court. Organisation cards never invent a phone line — they link to a
- * verified website or route the request through the court reception.
+ * One entry point for everything addressed to the court:
+ * a citizen appeal, a claim, or an offer of support from an organisation that
+ * wants to help the court — equipment, digitalisation, training, expertise.
+ *
+ * The cooperation form is deliberately not a list of vendors. An organisation
+ * picks its spheres, describes the proposal, and the reception registers it.
  */
 export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
   isOpen,
@@ -62,11 +64,17 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
     language === 'tj' ? tj : language === 'en' ? en : ru;
 
   const [view, setView] = useState<View>(initialView);
-  const [sphere, setSphere] = useState<SupportSphereId | 'all'>('all');
-  const [orgId, setOrgId] = useState<string | null>(null);
-  const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [step, setStep] = useState<CooperationStep>(1);
+  const [spheres, setSpheres] = useState<CooperationSphereId[]>([]);
+  const [formats, setFormats] = useState<CooperationFormatId[]>([]);
+  const [organization, setOrganization] = useState('');
+  const [orgType, setOrgType] = useState<OrganizationTypeId>('international');
+  const [country, setCountry] = useState('');
+  const [website, setWebsite] = useState('');
+  const [contactName, setContactName] = useState('');
+  const [position, setPosition] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,40 +82,36 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const phoneRef = useRef<HTMLInputElement>(null);
+  const spheresRef = useRef<HTMLDivElement>(null);
+  const organizationRef = useRef<HTMLInputElement>(null);
+  const contactNameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  const selectedOrg = useMemo(
-    () => SUPPORT_ORGANIZATIONS.find((org) => org.id === orgId) || null,
-    [orgId]
-  );
+  const isSphereSelected = (id: CooperationSphereId) => spheres.includes(id);
+  const isFormatSelected = (id: CooperationFormatId) => formats.includes(id);
 
-  const visibleOrganizations = useMemo(
-    () =>
-      sphere === 'all'
-        ? SUPPORT_ORGANIZATIONS
-        : SUPPORT_ORGANIZATIONS.filter((org) => org.sphere === sphere),
-    [sphere]
-  );
-
-  const orgName = (org: SupportOrganization) => pick(org.nameRu, org.nameTj, org.nameEn);
-  const orgRole = (org: SupportOrganization) => pick(org.roleRu, org.roleTj, org.roleEn);
-  const orgDescription = (org: SupportOrganization) =>
-    pick(org.descriptionRu, org.descriptionTj, org.descriptionEn);
-  const orgLocation = (org: SupportOrganization) =>
-    org.locationRu ? pick(org.locationRu, org.locationTj || org.locationRu, org.locationEn || org.locationRu) : '';
+  const selectedSphereTitles = spheres.map((id) => {
+    const sphere = cooperationSphere(id);
+    return pick(sphere.titleRu, sphere.titleTj, sphere.titleEn);
+  });
 
   // Reopening always starts from the entry screen the caller asked for.
   useEffect(() => {
     if (!isOpen) return;
     setView(initialView);
-    setSphere('all');
-    setOrgId(null);
-    setFullName('');
-    setPhone('');
+    setStep(1);
+    setSpheres([]);
+    setFormats([]);
+    setOrganization('');
+    setOrgType('international');
+    setCountry('');
+    setWebsite('');
+    setContactName('');
+    setPosition('');
     setEmail('');
+    setPhone('');
     setMessage('');
     setSending(false);
     setError(null);
@@ -133,17 +137,26 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
 
   if (!isOpen) return null;
 
-  const startRequest = (org: SupportOrganization) => {
-    setOrgId(org.id);
+  const toggleSphere = (id: CooperationSphereId) => {
     setError(null);
-    setView('request');
-    window.requestAnimationFrame(() => nameRef.current?.focus());
+    setSpheres((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    );
+  };
+
+  const toggleFormat = (id: CooperationFormatId) => {
+    setFormats((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    );
   };
 
   const goBack = () => {
     setError(null);
-    if (view === 'request') setView('organizations');
-    else setView('hub');
+    if (view === 'cooperation' && step === 2) {
+      setStep(1);
+      return;
+    }
+    setView('hub');
   };
 
   // Keyboard users stay inside the dialog while it is open.
@@ -166,55 +179,68 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
     }
   };
 
-  const submitRequest = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!selectedOrg) {
-      setView('organizations');
+  const goToDetails = () => {
+    if (spheres.length === 0) {
+      setError(t('appealCenter.selectSphereError'));
+      spheresRef.current?.focus();
       return;
     }
-    const cleanName = fullName.trim();
+    setError(null);
+    setStep(2);
+    window.requestAnimationFrame(() => organizationRef.current?.focus());
+  };
+
+  const submitOffer = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const cleanOrganization = organization.trim();
+    const cleanContact = contactName.trim();
     const cleanEmail = email.trim();
     const cleanMessage = message.trim();
+    const phoneDigits = phone.replace(/\D/g, '');
 
-    if (cleanName.length < 2) {
-      setError(t('appealCenter.error'));
-      nameRef.current?.focus();
+    if (cleanOrganization.length < 2) {
+      setError(t('appealCenter.invalidOrganization'));
+      organizationRef.current?.focus();
       return;
     }
-    if (!isTjPhoneComplete(phone)) {
+    if (cleanContact.length < 2) {
+      setError(t('appealCenter.invalidContact'));
+      contactNameRef.current?.focus();
+      return;
+    }
+    if (!EMAIL_RE.test(cleanEmail)) {
+      setError(t('appealCenter.invalidEmail'));
+      emailRef.current?.focus();
+      return;
+    }
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
       setError(t('appealCenter.invalidPhone'));
       phoneRef.current?.focus();
       return;
     }
-    if (cleanEmail && !EMAIL_RE.test(cleanEmail)) {
-      setError(t('appealCenter.error'));
-      emailRef.current?.focus();
-      return;
-    }
     if (cleanMessage.length < 10) {
-      setError(t('appealCenter.error'));
+      setError(t('appealCenter.invalidMessage'));
       messageRef.current?.focus();
       return;
     }
 
-    const sphereTitle = pick(
-      supportSphere(selectedOrg.sphere).titleRu,
-      supportSphere(selectedOrg.sphere).titleTj,
-      supportSphere(selectedOrg.sphere).titleEn
-    );
-    const subject = `${orgName(selectedOrg)} — ${sphereTitle}`.slice(0, 200);
-
     setSending(true);
     setError(null);
     try {
-      const res = await fetch('/api/appeals', {
+      const res = await fetch('/api/cooperation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          fullName: cleanName,
-          phone,
-          email: cleanEmail || undefined,
-          subject,
+          organization: cleanOrganization,
+          orgType,
+          country: country.trim() || undefined,
+          website: website.trim() || undefined,
+          contactName: cleanContact,
+          position: position.trim() || undefined,
+          email: cleanEmail,
+          phone: phone.trim(),
+          spheres,
+          formats,
           message: cleanMessage,
         }),
       });
@@ -236,22 +262,15 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
   };
 
   const header = (() => {
-    if (view === 'organizations') {
+    if (view === 'cooperation') {
       return {
-        badge: t('appealCenter.orgsBadge'),
-        title: t('appealCenter.orgsTitle'),
-        description: t('appealCenter.orgsDescription'),
-      };
-    }
-    if (view === 'request') {
-      return {
-        badge: t('appealCenter.formBadge'),
-        title: t('appealCenter.formTitle'),
-        description: t('appealCenter.formDescription'),
+        badge: t('appealCenter.coopBadge'),
+        title: t('appealCenter.coopTitle'),
+        description: t('appealCenter.coopDescription'),
       };
     }
     if (view === 'success') {
-      return { badge: t('appealCenter.badge'), title: t('appealCenter.successTitle'), description: '' };
+      return { badge: t('appealCenter.badge'), title: t('appealCenter.successCoopTitle'), description: '' };
     }
     return {
       badge: t('appealCenter.badge'),
@@ -275,9 +294,9 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
         onKeyDown={onDialogKeyDown}
         className="my-auto flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden surface surface-premium"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-theme-border px-4 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-3 border-b border-theme-border px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex min-w-0 items-start gap-3">
-            {view !== 'hub' && (
+            {view === 'cooperation' && (
               <button
                 type="button"
                 onClick={goBack}
@@ -289,7 +308,11 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
               </button>
             )}
             <div className="min-w-0">
-              <div className="font-mono text-2xs uppercase tracking-widest text-theme-goldText">
+              <div
+                className={`font-mono text-2xs uppercase tracking-widest text-theme-goldText ${
+                  view === 'cooperation' ? 'hidden sm:block' : ''
+                }`}
+              >
                 {header.badge}
               </div>
               <h2
@@ -299,7 +322,11 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                 {header.title}
               </h2>
               {header.description && (
-                <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-theme-textSec">
+                <p
+                  className={`mt-1.5 max-w-2xl text-xs leading-relaxed text-theme-textSec ${
+                    view === 'cooperation' ? 'hidden sm:block' : ''
+                  }`}
+                >
                   {header.description}
                 </p>
               )}
@@ -376,20 +403,23 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => setView('organizations')}
-                  className="group flex h-full flex-col rounded-2xl surface surface-card p-4 text-left transition-colors hover:border-theme-gold/60"
+                  onClick={() => {
+                    setView('cooperation');
+                    setStep(1);
+                  }}
+                  className="group flex h-full flex-col rounded-2xl surface surface-card p-4 text-left transition-colors hover:border-theme-digital/60"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-theme-digital/40 bg-theme-digital/15 text-theme-digital">
-                    <Building2 size={16} aria-hidden="true" />
+                    <Handshake size={16} aria-hidden="true" />
                   </span>
                   <span className="mt-3 text-sm font-semibold text-theme-text">
-                    {t('appealCenter.optionOrgsTitle')}
+                    {t('appealCenter.optionCoopTitle')}
                   </span>
                   <span className="mt-1 text-xs leading-relaxed text-theme-textSec">
-                    {t('appealCenter.optionOrgsDesc')}
+                    {t('appealCenter.optionCoopDesc')}
                   </span>
                   <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-digital">
-                    {t('appealCenter.optionOrgsAction')}
+                    {t('appealCenter.optionCoopAction')}
                     <ArrowRight
                       size={12}
                       aria-hidden="true"
@@ -431,208 +461,280 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
             </div>
           )}
 
-          {view === 'organizations' && (
+          {view === 'cooperation' && (
             <div className="space-y-4">
-              <div
-                className="flex flex-wrap gap-2"
-                role="group"
-                aria-label={t('appealCenter.sphereFilter')}
-              >
+              <ol className="grid grid-cols-2 gap-2" aria-label={t('appealCenter.coopSteps')}>
                 {(
                   [
-                    { id: 'all' as const, label: t('appealCenter.allSpheres') },
-                    ...SUPPORT_SPHERES.map((item) => ({
-                      id: item.id,
-                      label: pick(item.titleRu, item.titleTj, item.titleEn),
-                    })),
-                  ] as Array<{ id: SupportSphereId | 'all'; label: string }>
+                    { id: 1 as const, label: t('appealCenter.coopStep1') },
+                    { id: 2 as const, label: t('appealCenter.coopStep2') },
+                  ]
                 ).map((item) => {
-                  const active = sphere === item.id;
+                  const active = step === item.id;
+                  const done = step > item.id;
                   return (
-                    <button
+                    <li
                       key={item.id}
-                      type="button"
-                      onClick={() => setSphere(item.id)}
-                      aria-pressed={active}
-                      className={`min-h-[44px] rounded-full border px-3 py-1.5 font-mono text-2xs transition-colors ${
+                      aria-current={active ? 'step' : undefined}
+                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${
                         active
-                          ? 'border-theme-gold/60 bg-theme-gold/15 text-theme-goldText'
-                          : 'border-theme-border bg-theme-surface/40 text-theme-textSec hover:border-theme-borderHover hover:text-theme-text'
+                          ? 'border-theme-gold/60 bg-theme-gold/15'
+                          : 'border-theme-border bg-theme-surface/40'
                       }`}
                     >
-                      {item.label}
-                    </button>
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-2xs ${
+                          active || done
+                            ? 'border-theme-gold/60 bg-theme-gold/20 text-theme-goldText'
+                            : 'border-theme-border text-theme-textMuted'
+                        }`}
+                      >
+                        {done ? <Check size={12} aria-hidden="true" /> : item.id}
+                      </span>
+                      <span
+                        className={`text-2xs leading-tight ${
+                          active ? 'text-theme-text' : 'text-theme-textMuted'
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {visibleOrganizations.map((org) => {
-                  const orgSphere = supportSphere(org.sphere);
-                  return (
-                    <article
-                      key={org.id}
-                      className="flex h-full flex-col rounded-2xl surface surface-card p-4"
-                    >
-                      <div className="font-mono text-2xs uppercase tracking-wider text-theme-goldText">
-                        {pick(orgSphere.titleRu, orgSphere.titleTj, orgSphere.titleEn)}
-                      </div>
-                      <h3 className="mt-1.5 text-sm font-semibold leading-snug text-theme-text">
-                        {orgName(org)}
+              {step === 1 && (
+                <div className="space-y-4">
+                  <div
+                    ref={spheresRef}
+                    tabIndex={-1}
+                    className="space-y-2 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/60"
+                  >
+                    <div>
+                      <h3 className="text-sm font-semibold text-theme-text">
+                        {t('appealCenter.spheresLabel')}
                       </h3>
-                      <p className="mt-1 font-mono text-2xs text-theme-textMuted">{orgRole(org)}</p>
-                      <p className="mt-2 text-xs leading-relaxed text-theme-textSec">
-                        {orgDescription(org)}
+                      <p className="mt-0.5 text-xs leading-relaxed text-theme-textSec">
+                        {t('appealCenter.spheresHint')}
                       </p>
-                      {orgLocation(org) && (
-                        <p className="mt-2 flex items-center gap-1.5 font-mono text-2xs text-theme-textMuted">
-                          <MapPin size={11} aria-hidden="true" />
-                          {orgLocation(org)}
-                        </p>
-                      )}
-
-                      <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                        <button
-                          type="button"
-                          onClick={() => startRequest(org)}
-                          className="btn-primary min-h-[44px] flex-1 justify-center text-xs"
-                        >
-                          <Send size={12} aria-hidden="true" />
-                          <span>{t('appealCenter.requestCta')}</span>
-                        </button>
-                        {org.website && (
-                          <a
-                            href={org.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t('appealCenter.website')}
-                            className="btn-outline min-h-[44px] text-xs"
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {COOPERATION_SPHERES.map((sphere) => {
+                        const active = isSphereSelected(sphere.id);
+                        return (
+                          <button
+                            key={sphere.id}
+                            type="button"
+                            onClick={() => toggleSphere(sphere.id)}
+                            aria-pressed={active}
+                            className={`flex h-full items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
+                              active
+                                ? 'border-theme-gold/60 bg-theme-gold/10'
+                                : 'border-theme-border bg-theme-surface/40 hover:border-theme-borderHover'
+                            }`}
                           >
-                            <Globe2 size={12} aria-hidden="true" />
-                            <span>{t('appealCenter.website')}</span>
-                            <ExternalLink size={11} aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
+                            <span
+                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                                active
+                                  ? 'border-theme-gold bg-theme-gold/20 text-theme-goldText'
+                                  : 'border-theme-border text-transparent'
+                              }`}
+                            >
+                              <Check size={12} aria-hidden="true" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-xs font-semibold leading-snug text-theme-text">
+                                {pick(sphere.titleRu, sphere.titleTj, sphere.titleEn)}
+                              </span>
+                              <span className="mt-1 block text-2xs leading-relaxed text-theme-textSec">
+                                {pick(sphere.noteRu, sphere.noteTj, sphere.noteEn)}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-                      {org.viaPortal && (
-                        <p className="mt-2 font-mono text-2xs leading-relaxed text-theme-textMuted">
-                          {t('appealCenter.viaPortalNote')}
-                        </p>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {view === 'request' && selectedOrg && (
-            <div className="space-y-4">
-              <div className="surface surface-nest rounded-xl border border-theme-border p-3">
-                <div className="font-mono text-2xs uppercase tracking-wider text-theme-goldText">
-                  {pick(
-                    supportSphere(selectedOrg.sphere).titleRu,
-                    supportSphere(selectedOrg.sphere).titleTj,
-                    supportSphere(selectedOrg.sphere).titleEn
-                  )}
+                  <div className="space-y-2">
+                    <h3 className="text-sm font-semibold text-theme-text">
+                      {t('appealCenter.formatsLabel')}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-theme-textSec">
+                      {t('appealCenter.formatsHint')}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {COOPERATION_FORMATS.map((format) => {
+                        const active = isFormatSelected(format.id);
+                        return (
+                          <button
+                            key={format.id}
+                            type="button"
+                            onClick={() => toggleFormat(format.id)}
+                            aria-pressed={active}
+                            className={`min-h-[44px] rounded-full border px-3 py-1.5 font-mono text-2xs transition-colors ${
+                              active
+                                ? 'border-theme-gold/60 bg-theme-gold/15 text-theme-goldText'
+                                : 'border-theme-border bg-theme-surface/40 text-theme-textSec hover:border-theme-borderHover hover:text-theme-text'
+                            }`}
+                          >
+                            {pick(format.titleRu, format.titleTj, format.titleEn)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-1 text-sm font-semibold text-theme-text">{orgName(selectedOrg)}</div>
-                <p className="mt-1 font-mono text-2xs leading-relaxed text-theme-textMuted">
-                  {selectedOrg.website
-                    ? selectedOrg.website.replace(/^https?:\/\//, '')
-                    : t('appealCenter.viaPortal')}
-                </p>
-              </div>
+              )}
 
-              <form onSubmit={submitRequest} className="space-y-3" noValidate>
-                <label className="block">
-                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
-                    {t('appealCenter.name')} *
-                  </span>
-                  <input
-                    ref={nameRef}
-                    type="text"
-                    value={fullName}
-                    onChange={(event) => setFullName(event.target.value)}
-                    className="surface-input"
-                    autoComplete="name"
-                    maxLength={160}
-                    required
-                  />
-                </label>
+              {step === 2 && (
+                <form id="cooperation-form" onSubmit={submitOffer} className="space-y-3" noValidate>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="block sm:col-span-2">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.organization')} *
+                      </span>
+                      <input
+                        ref={organizationRef}
+                        type="text"
+                        value={organization}
+                        onChange={(event) => setOrganization(event.target.value)}
+                        className="surface-input"
+                        autoComplete="organization"
+                        maxLength={200}
+                        required
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.orgType')} *
+                      </span>
+                      <select
+                        value={orgType}
+                        onChange={(event) => setOrgType(event.target.value as OrganizationTypeId)}
+                        className="surface-input"
+                        required
+                      >
+                        {ORGANIZATION_TYPES.map((type) => (
+                          <option key={type.id} value={type.id}>
+                            {pick(type.titleRu, type.titleTj, type.titleEn)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.country')}
+                      </span>
+                      <input
+                        type="text"
+                        value={country}
+                        onChange={(event) => setCountry(event.target.value)}
+                        className="surface-input"
+                        autoComplete="country-name"
+                        maxLength={120}
+                      />
+                    </label>
+                    <label className="block sm:col-span-2">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.website')}
+                      </span>
+                      <input
+                        type="url"
+                        value={website}
+                        onChange={(event) => setWebsite(event.target.value)}
+                        className="surface-input"
+                        placeholder="https://"
+                        autoComplete="url"
+                        maxLength={200}
+                      />
+                    </label>
+                  </div>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.contactName')} *
+                      </span>
+                      <input
+                        ref={contactNameRef}
+                        type="text"
+                        value={contactName}
+                        onChange={(event) => setContactName(event.target.value)}
+                        className="surface-input"
+                        autoComplete="name"
+                        maxLength={160}
+                        required
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.position')}
+                      </span>
+                      <input
+                        type="text"
+                        value={position}
+                        onChange={(event) => setPosition(event.target.value)}
+                        className="surface-input"
+                        autoComplete="organization-title"
+                        maxLength={120}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.email')} *
+                      </span>
+                      <input
+                        ref={emailRef}
+                        type="email"
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        className="surface-input"
+                        autoComplete="email"
+                        maxLength={200}
+                        required
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {t('appealCenter.phone')} *
+                      </span>
+                      <input
+                        ref={phoneRef}
+                        type="tel"
+                        inputMode="tel"
+                        value={phone}
+                        onChange={(event) => setPhone(event.target.value)}
+                        placeholder="+992 (__) ___-__-__"
+                        className="surface-input font-mono"
+                        autoComplete="tel"
+                        maxLength={40}
+                        required
+                      />
+                    </label>
+                  </div>
+
                   <label className="block">
                     <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
-                      {t('appealCenter.phone')} *
+                      {t('appealCenter.offer')} *
                     </span>
-                    <input
-                      ref={phoneRef}
-                      type="tel"
-                      inputMode="tel"
-                      value={phone}
-                      onChange={(event) => setPhone(formatTjPhone(event.target.value))}
-                      placeholder="+992 (__) ___-__-__"
-                      className="surface-input font-mono"
-                      autoComplete="tel"
+                    <textarea
+                      ref={messageRef}
+                      value={message}
+                      onChange={(event) => setMessage(event.target.value)}
+                      rows={5}
+                      maxLength={5000}
+                      placeholder={t('appealCenter.offerPlaceholder')}
+                      className="surface-input resize-y"
                       required
                     />
                   </label>
-                  <label className="block">
-                    <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
-                      {t('appealCenter.email')}
-                    </span>
-                    <input
-                      ref={emailRef}
-                      type="email"
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      className="surface-input"
-                      autoComplete="email"
-                    />
-                  </label>
-                </div>
 
-                <label className="block">
-                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
-                    {t('appealCenter.message')} *
-                  </span>
-                  <textarea
-                    ref={messageRef}
-                    value={message}
-                    onChange={(event) => setMessage(event.target.value)}
-                    rows={5}
-                    maxLength={5000}
-                    placeholder={t('appealCenter.messagePlaceholder')}
-                    className="surface-input resize-y"
-                    required
-                  />
-                </label>
-
-                {error && (
-                  <p
-                    role="alert"
-                    className="rounded-xl border border-status-danger/40 bg-status-danger/10 px-3 py-2 text-xs text-status-danger"
-                  >
-                    {error}
+                  <p className="font-mono text-2xs leading-relaxed text-theme-textMuted">
+                    {t('appealCenter.coopNotice')}
                   </p>
-                )}
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="btn-primary min-h-[44px] justify-center text-xs disabled:opacity-60"
-                  >
-                    <Send size={13} aria-hidden="true" />
-                    <span>{sending ? t('appealCenter.sending') : t('appealCenter.send')}</span>
-                  </button>
-                  <span className="font-mono text-2xs text-theme-textMuted">
-                    {t('appealCenter.selectOrg')}: {orgRole(selectedOrg)}
-                  </span>
-                </div>
-              </form>
+                </form>
+              )}
             </div>
           )}
 
@@ -641,11 +743,9 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-status-success bg-status-success/15 text-status-success">
                 <CheckCircle2 size={32} aria-hidden="true" />
               </div>
-              <div>
-                <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-theme-textSec">
-                  {t('appealCenter.successBody')}
-                </p>
-              </div>
+              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-theme-textSec">
+                {t('appealCenter.successCoopBody')}
+              </p>
               {resultId != null && (
                 <div className="inline-flex flex-col items-center gap-1 rounded-xl border border-theme-border bg-theme-surface/40 px-4 py-2">
                   <span className="font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
@@ -662,6 +762,61 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
             </div>
           )}
         </div>
+
+        {view === 'cooperation' && (
+          <div className="border-t border-theme-border bg-theme-surface/60 px-4 py-3 sm:px-6">
+            {error && (
+              <p
+                role="alert"
+                className="mb-2 rounded-lg border border-status-danger/40 bg-status-danger/10 px-3 py-2 text-xs text-status-danger"
+              >
+                {error}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {step === 1 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={goToDetails}
+                    className="btn-primary min-h-[44px] justify-center text-xs"
+                  >
+                    <span>{t('appealCenter.next')}</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </button>
+                  {selectedSphereTitles.length > 0 && (
+                    <span className="min-w-0 truncate font-mono text-2xs text-theme-textMuted">
+                      {selectedSphereTitles.join(' · ')}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError(null);
+                      setStep(1);
+                    }}
+                    className="btn-outline min-h-[44px] text-xs"
+                  >
+                    <ArrowLeft size={13} aria-hidden="true" />
+                    <span>{t('appealCenter.back')}</span>
+                  </button>
+                  <button
+                    type="submit"
+                    form="cooperation-form"
+                    disabled={sending}
+                    className="btn-primary min-h-[44px] justify-center text-xs disabled:opacity-60"
+                  >
+                    <Send size={13} aria-hidden="true" />
+                    <span>{sending ? t('appealCenter.sending') : t('appealCenter.sendCoop')}</span>
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-theme-border px-4 py-3 font-mono text-2xs text-theme-textMuted sm:px-6">
           <a
