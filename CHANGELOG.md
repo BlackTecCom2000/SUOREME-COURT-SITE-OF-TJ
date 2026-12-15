@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.115.1 - Immediate Durable Object code updates on deploy
+- Released: 2026-12-15 08:44
+- Previous: v2.115.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.115.0 - Court cooperation offers
 - Released: 2026-12-15 08:36
 - Previous: v2.114.1

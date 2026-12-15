@@ -12,7 +12,12 @@
     "process.env.NODE_ENV": "\"production\""
   },
   "durable_objects": {
-    "bindings": [{ "class_name": "SudApi", "name": "API" }]
+    "bindings": [{ "class_name": "SudApi", "name": "API" }],
+    // A deploy must not leave the API running the previous code: the cron
+    // trigger keeps the object warm, and a deferred update waits for
+    // hibernation that never comes. The API has no long-lived connections,
+    // so an immediate reset on deploy is the safe choice.
+    "code_update_strategy": { "mode": "immediate" }
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SudApi"] }],
   "vars": {
