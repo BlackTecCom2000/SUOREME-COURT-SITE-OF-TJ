@@ -98,11 +98,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { revealToggle, isDark } = useThemeReveal('circle', 'top-right', true);
   const { isBlindMode, toggleBlindMode } = useA11y();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [menuPopoverOpen, setMenuPopoverOpen] = useState(false);
+  const [openNavCategory, setOpenNavCategory] = useState<string | null>(null);
   const [a11yOpen, setA11yOpen] = useState(false);
   const a11yRef = useRef<HTMLDivElement>(null);
-  const navPopoverRef = useRef<HTMLDivElement>(null);
-  const [activeNavCategory, setActiveNavCategory] = useState('court');
+  const navShellRef = useRef<HTMLDivElement>(null);
+  const navCloseTimer = useRef<number | null>(null);
   const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -128,9 +128,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   // A route change from any link must not leave the overlay open.
   useEffect(() => {
     setMobileMenuOpen(false);
-    setMenuPopoverOpen(false);
+    setOpenNavCategory(null);
     setA11yOpen(false);
   }, [location.pathname]);
+
+  // Clear a pending hover-close timer when the navbar unmounts.
+  useEffect(() => {
+    return () => {
+      if (navCloseTimer.current) window.clearTimeout(navCloseTimer.current);
+    };
+  }, []);
 
   // Accessibility popover: Escape and an outside click close it, same as the
   // navigation popover. Without this it would sit over the page after a
@@ -153,17 +160,20 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [a11yOpen]);
 
-  // Desktop navigation popover: Escape and an outside click close it. Before
-  // this the 760px panel stayed open over the page until the trigger was
-  // clicked again.
+  // Desktop category panel: Escape and an outside click close it, and Escape
+  // returns focus to the category tab that opened the panel.
   useEffect(() => {
-    if (!menuPopoverOpen) return;
+    if (!openNavCategory) return;
+    const openedId = openNavCategory;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuPopoverOpen(false);
+      if (event.key === 'Escape') {
+        setOpenNavCategory(null);
+        document.getElementById(`nav-tab-${openedId}`)?.focus();
+      }
     };
     const onPointerDown = (event: MouseEvent) => {
-      if (navPopoverRef.current && !navPopoverRef.current.contains(event.target as Node)) {
-        setMenuPopoverOpen(false);
+      if (navShellRef.current && !navShellRef.current.contains(event.target as Node)) {
+        setOpenNavCategory(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -172,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       window.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('mousedown', onPointerDown);
     };
-  }, [menuPopoverOpen]);
+  }, [openNavCategory]);
 
   // Scroll-spy: highlight the anchor section currently in view (home only).
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -209,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const openServiceTab = (tab: string) => {
-    setMenuPopoverOpen(false);
+    setOpenNavCategory(null);
     setMobileMenuOpen(false);
     if (onOpenSectionModal) onOpenSectionModal(tab);
   };
@@ -217,8 +227,30 @@ export const Navbar: React.FC<NavbarProps> = ({
   const tx = (ru: string, tj: string, en: string) =>
     language === 'tj' ? tj : language === 'en' ? en : ru;
 
+  const cancelNavClose = () => {
+    if (navCloseTimer.current) {
+      window.clearTimeout(navCloseTimer.current);
+      navCloseTimer.current = null;
+    }
+  };
+
+  const scheduleNavClose = () => {
+    cancelNavClose();
+    navCloseTimer.current = window.setTimeout(() => setOpenNavCategory(null), 140);
+  };
+
+  /** Hover opens the panel only on real pointer devices: on touch a tap
+   *  fires mouseenter before click, which would toggle it straight shut. */
+  const openNavOnHover = (id: string) => {
+    if (typeof window === 'undefined') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    cancelNavClose();
+    setOpenNavCategory(id);
+  };
+
   const closeMenus = () => {
-    setMenuPopoverOpen(false);
+    setOpenNavCategory(null);
+    cancelNavClose();
     setMobileMenuOpen(false);
   };
 
@@ -437,358 +469,372 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
   ];
 
-  const activeCategory =
-    navCategories.find((category) => category.id === activeNavCategory) || navCategories[0];
+  const activeNavCategory = openNavCategory
+    ? navCategories.find((category) => category.id === openNavCategory) ?? null
+    : null;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      <div className="site-container relative z-[60] px-4 md:px-6 pt-3 md:pt-4 flex flex-wrap items-center justify-between gap-y-2">
-        
-        {/* Top Left: Emblem, Title & Quick Controls */}
-        <div className="navbar-brand-shell pointer-events-auto flex min-w-0 max-w-[calc(100vw-4.25rem)] sm:max-w-[calc(100vw-122px)] items-center gap-1 surface surface-card p-1 md:gap-3 md:p-2">
-          <a
-            href="/"
-            aria-label={t('nav.title')}
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              setMenuPopoverOpen(false);
-              if (location.pathname !== '/') {
-                navigate('/');
-                return;
-              }
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="flex min-w-0 items-center gap-1 px-1 py-1 rounded-xl hover:bg-white/10 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group md:gap-3 md:px-2"
+      {/* Long public navigation panel. Row one carries identity and actions;
+          row two is the always-visible category bar on tablets and desktops.
+          Each category opens its links in a full-width panel beneath it. */}
+      <div
+        ref={navShellRef}
+        className="pointer-events-auto relative z-[60] surface-navigation !rounded-none !border-x-0 !border-t-0"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setOpenNavCategory(null);
+          }
+        }}
+      >
+        <div className="site-container px-4 md:px-6">
+          <div className="flex min-h-[56px] items-center justify-between gap-2 md:h-11 md:min-h-0">
+            {/* Brand + quick controls */}
+            <div className="flex min-w-0 items-center gap-1 md:gap-2 lg:gap-3">
+              <a
+                href="/"
+                aria-label={t('nav.title')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeMenus();
+                  if (location.pathname !== '/') {
+                    navigate('/');
+                    return;
+                  }
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="flex min-h-[44px] min-w-0 items-center gap-1 px-0.5 py-1 rounded-xl hover:bg-theme-surface/50 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group md:gap-2.5"
+              >
+                <div className="relative w-8 h-8 md:w-9 md:h-9 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
+                  <img
+                    src={`/emblems/emblem-${language}.png`}
+                    alt={
+                      language === 'tj'
+                        ? 'Нишони Суди Олии Ҷумҳурии Тоҷикистон'
+                        : language === 'en'
+                          ? 'Emblem of the Supreme Court of the Republic of Tajikistan'
+                          : 'Эмблема Верховного Суда Республики Таджикистан'
+                    }
+                    className="w-full h-full object-contain rounded-full drop-shadow-sm"
+                  />
+                </div>
+                <div className="w-[68px] min-[380px]:w-[92px] md:w-[150px] lg:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
+                  {/* The court name is an identity, not a paragraph. Truncating it
+                      to "(ВЕРХОВНЫЙ СУД)" with an ellipsis looked like a bug, so it
+                      wraps to a second line instead. */}
+                  <div className="font-display text-xs md:text-sm font-semibold text-theme-text leading-tight group-hover:text-theme-textSec transition-colors line-clamp-2">
+                    {t('nav.title')}
+                  </div>
+                  <div className="u-meta leading-none mt-1 line-clamp-1 hidden lg:block">
+                    {t('nav.subtitle')}
+                  </div>
+                </div>
+              </a>
+
+              <div className="h-6 w-px bg-theme-border mx-0.5 hidden sm:block" />
+
+              {/* Multilingual Selector with Smooth Sliding Morph Indicator */}
+              <div className="relative flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
+                <span className="hidden sm:inline pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
+                  <Globe2 size={11} />
+                </span>
+                {(['ru', 'tj', 'en'] as Language[]).map((l) => {
+                  const isActive = language === l;
+                  const label = l === 'ru' ? 'RU' : l === 'tj' ? 'TJ' : 'EN';
+                  return (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => setLanguage(l)}
+                      // 29x20 visually; tap-target expands the hit area to 44px
+                      // without changing the compact look of the switcher.
+                      className={`tap-target relative px-1.5 sm:px-2 py-0.5 rounded-lg text-2xs font-mono font-medium transition-colors z-10 ${
+                        isActive
+                          ? 'text-black font-bold'
+                          : 'text-theme-textMuted hover:text-theme-text'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeLanguagePill"
+                          className="absolute inset-0 bg-theme-gold rounded-lg shadow-xs -z-10"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 420,
+                            damping: 32,
+                          }}
+                        />
+                      )}
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* One accessibility control instead of three competing icons:
+                  theme, high contrast and blind mode live inside. */}
+              <div className="relative" ref={a11yRef}>
+                <button
+                  type="button"
+                  onClick={() => setA11yOpen((open) => !open)}
+                  aria-expanded={a11yOpen}
+                  aria-controls="a11y-popover"
+                  aria-label={t('nav.a11yMenu')}
+                  className={`hidden sm:flex tap-target items-center justify-center gap-1 rounded-xl border px-2 py-1.5 shadow-xs transition-colors ${
+                    a11yOpen
+                      ? 'border-theme-borderHover bg-theme-surface/60 text-theme-text'
+                      : 'border-theme-border bg-theme-bg/60 text-theme-textSec hover:border-theme-borderHover hover:text-theme-text'
+                  }`}
+                  title={t('nav.a11yMenu')}
+                >
+                  <Eye size={13} aria-hidden="true" />
+                  <span className="hidden xl:inline font-mono text-2xs">{t('nav.a11yMenu')}</span>
+                  <ChevronDown
+                    size={11}
+                    aria-hidden="true"
+                    className={`hidden xl:block transition-transform ${a11yOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+
+                {a11yOpen && (
+                  <div
+                    id="a11y-popover"
+                    role="group"
+                    aria-label={t('nav.a11yMenu')}
+                    className="absolute left-0 top-11 z-[70] w-64 content-card p-2"
+                  >
+                    <p className="px-2 pb-2 pt-1 font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
+                      {t('nav.a11yMenu')}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => revealToggle()}
+                      className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs text-theme-textSec transition-colors hover:bg-theme-surface/70 hover:text-theme-text"
+                    >
+                      {isDark ? (
+                        <Sun size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
+                      ) : (
+                        <Moon size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
+                      )}
+                      <span className="flex-1">{isDark ? t('nav.themeLight') : t('nav.themeDark')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onToggleContrast}
+                      aria-pressed={isHighContrast}
+                      className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs transition-colors ${
+                        isHighContrast
+                          ? 'bg-theme-surface/70 text-theme-text'
+                          : 'text-theme-textSec hover:bg-theme-surface/70 hover:text-theme-text'
+                      }`}
+                    >
+                      <Eye size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
+                      <span className="flex-1">{t('nav.contrast')}</span>
+                      <span className="font-mono text-2xs text-theme-textMuted">
+                        {isHighContrast ? 'ON' : 'OFF'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleBlindMode}
+                      aria-pressed={isBlindMode}
+                      className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs transition-colors ${
+                        isBlindMode
+                          ? 'bg-theme-surface/70 text-theme-text'
+                          : 'text-theme-textSec hover:bg-theme-surface/70 hover:text-theme-text'
+                      }`}
+                    >
+                      <Volume2 size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
+                      <span className="flex-1">{t('nav.blindMode')}</span>
+                      <span className="font-mono text-2xs text-theme-textMuted">
+                        {isBlindMode ? 'ON' : 'OFF'}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right: citizen actions and the mobile menu trigger */}
+            <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:gap-2 relative">
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenus();
+                    onOpenSearch();
+                  }}
+                  title={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
+                  aria-label={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
+                  className="btn-ghost tap-target hidden md:flex px-2.5 sm:px-3 text-xs font-mono"
+                >
+                  <Search size={14} />
+                  <span className="hidden xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
+                </button>
+              )}
+
+              {(onOpenAppealCenter || onOpenSectionModal) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenus();
+                    if (onOpenAppealCenter) onOpenAppealCenter('hub');
+                    else onOpenSectionModal?.('appeals');
+                  }}
+                  title={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
+                  className="btn-primary tap-target text-xs px-2.5 sm:px-3 xl:px-4 hidden md:inline-flex"
+                >
+                  <FileText size={13} aria-hidden="true" />
+                  <span className="whitespace-nowrap">{tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}</span>
+                </button>
+              )}
+
+              {/* Direct E-Court Sign In CTA */}
+              {onOpenESud && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenus();
+                    onOpenESud();
+                  }}
+                  className="btn-secondary tap-target text-xs px-3 sm:px-4 hidden md:inline-flex"
+                >
+                  <Lock size={12} aria-hidden="true" />
+                  <span>{language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}</span>
+                </button>
+              )}
+
+              {/* Mobile Hamburger Button — stays above the overlay (z-40) so it is
+                  always the visible close control when the menu is open. */}
+              <div className="pointer-events-auto relative z-[60] md:hidden">
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  aria-label={mobileMenuOpen ? t('nav.close') : 'Menu'}
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="mobile-nav"
+                  className="tap-target press-tactile p-2 surface surface-chip text-theme-text transition-colors"
+                >
+                  {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Category bar — always visible, one equal-width tab per category. */}
+          <nav
+            id="public-nav-menu"
+            aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
+            onMouseEnter={cancelNavClose}
+            onMouseLeave={scheduleNavClose}
+            className="hidden w-full grid-cols-4 border-t border-theme-border/60 md:grid"
           >
-            <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
-              <img
-                src={`/emblems/emblem-${language}.png`}
-                alt={
-                  language === 'tj'
-                    ? 'Нишони Суди Олии Ҷумҳурии Тоҷикистон'
-                    : language === 'en'
-                      ? 'Emblem of the Supreme Court of the Republic of Tajikistan'
-                      : 'Эмблема Верховного Суда Республики Таджикистан'
-                }
-                className="w-full h-full object-contain rounded-full drop-shadow-sm"
-              />
-            </div>
-            <div className="w-[68px] min-[380px]:w-[92px] md:hidden lg:flex lg:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
-              {/* The court name is an identity, not a paragraph. Truncating it
-                  to "(ВЕРХОВНЫЙ СУД)" with an ellipsis looked like a bug, so it
-                  wraps to a second line instead. */}
-              <div className="font-display text-xs md:text-sm font-semibold text-theme-text leading-tight group-hover:text-theme-textSec transition-colors line-clamp-2">
-                {t('nav.title')}
-              </div>
-              <div className="u-meta leading-none mt-1 line-clamp-1 hidden lg:block">
-                {t('nav.subtitle')}
-              </div>
-            </div>
-          </a>
-
-          <div className="h-6 w-px bg-theme-border mx-0.5 hidden sm:block" />
-
-          {/* Multilingual Selector with Smooth Sliding Morph Indicator */}
-          <div className="relative flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
-            <span className="hidden sm:inline pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
-              <Globe2 size={11} />
-            </span>
-            {(['ru', 'tj', 'en'] as Language[]).map((l) => {
-              const isActive = language === l;
-              const label = l === 'ru' ? 'RU' : l === 'tj' ? 'TJ' : 'EN';
+            {navCategories.map((category) => {
+              const Icon = category.icon;
+              const open = openNavCategory === category.id;
               return (
                 <button
-                  key={l}
+                  key={category.id}
+                  id={`nav-tab-${category.id}`}
                   type="button"
-                  onClick={() => setLanguage(l)}
-                  // 29x20 visually; tap-target expands the hit area to 44px
-                  // without changing the compact look of the switcher.
-                  className={`tap-target relative px-1.5 sm:px-2 py-0.5 rounded-lg text-2xs font-mono font-medium transition-colors z-10 ${
-                    isActive
-                      ? 'text-black font-bold'
-                      : 'text-theme-textMuted hover:text-theme-text'
+                  onClick={() =>
+                    setOpenNavCategory((current) => (current === category.id ? null : category.id))
+                  }
+                  onMouseEnter={() => openNavOnHover(category.id)}
+                  aria-expanded={open}
+                  aria-haspopup="true"
+                  aria-controls={`public-nav-panel-${category.id}`}
+                  className={`relative flex min-h-[44px] items-center justify-center gap-1.5 border-r border-theme-border/40 px-2 text-xs font-semibold transition-colors last:border-r-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-theme-gold ${
+                    open
+                      ? 'bg-theme-gold/10 text-theme-goldText'
+                      : 'text-theme-textSec hover:bg-theme-surface/50 hover:text-theme-text'
                   }`}
                 >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeLanguagePill"
-                      className="absolute inset-0 bg-theme-gold rounded-lg shadow-xs -z-10"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 420,
-                        damping: 32,
-                      }}
-                    />
+                  <Icon
+                    size={14}
+                    aria-hidden="true"
+                    className={`shrink-0 ${open ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
+                  />
+                  <span className="truncate">{category.label}</span>
+                  <ChevronDown
+                    size={12}
+                    aria-hidden="true"
+                    className={`shrink-0 transition-transform duration-150 ${
+                      open ? 'rotate-180 text-theme-goldText' : 'text-theme-textMuted'
+                    }`}
+                  />
+                  {open && (
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-theme-gold" />
                   )}
-                  <span>{label}</span>
                 </button>
               );
             })}
-          </div>
-
-          {/* One accessibility control instead of three competing icons:
-              theme, high contrast and blind mode live inside. */}
-          <div className="relative" ref={a11yRef}>
-            <button
-              type="button"
-              onClick={() => setA11yOpen((open) => !open)}
-              aria-expanded={a11yOpen}
-              aria-controls="a11y-popover"
-              aria-label={t('nav.a11yMenu')}
-              className={`hidden sm:flex tap-target items-center justify-center gap-1 rounded-xl border px-2 py-1.5 shadow-xs transition-colors ${
-                a11yOpen
-                  ? 'border-theme-borderHover bg-theme-surface/60 text-theme-text'
-                  : 'border-theme-border bg-theme-bg/60 text-theme-textSec hover:border-theme-borderHover hover:text-theme-text'
-              }`}
-              title={t('nav.a11yMenu')}
-            >
-              <Eye size={13} aria-hidden="true" />
-              <span className="hidden xl:inline font-mono text-2xs">{t('nav.a11yMenu')}</span>
-              <ChevronDown
-                size={11}
-                aria-hidden="true"
-                className={`hidden xl:block transition-transform ${a11yOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-
-            {a11yOpen && (
-              <div
-                id="a11y-popover"
-                role="group"
-                aria-label={t('nav.a11yMenu')}
-                className="absolute left-0 top-11 z-[70] w-64 content-card p-2"
-              >
-                <p className="px-2 pb-2 pt-1 font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
-                  {t('nav.a11yMenu')}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => revealToggle()}
-                  className="flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs text-theme-textSec transition-colors hover:bg-theme-surface/70 hover:text-theme-text"
-                >
-                  {isDark ? (
-                    <Sun size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
-                  ) : (
-                    <Moon size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
-                  )}
-                  <span className="flex-1">{isDark ? t('nav.themeLight') : t('nav.themeDark')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onToggleContrast}
-                  aria-pressed={isHighContrast}
-                  className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs transition-colors ${
-                    isHighContrast
-                      ? 'bg-theme-surface/70 text-theme-text'
-                      : 'text-theme-textSec hover:bg-theme-surface/70 hover:text-theme-text'
-                  }`}
-                >
-                  <Eye size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
-                  <span className="flex-1">{t('nav.contrast')}</span>
-                  <span className="font-mono text-2xs text-theme-textMuted">
-                    {isHighContrast ? 'ON' : 'OFF'}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleBlindMode}
-                  aria-pressed={isBlindMode}
-                  className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-left text-xs transition-colors ${
-                    isBlindMode
-                      ? 'bg-theme-surface/70 text-theme-text'
-                      : 'text-theme-textSec hover:bg-theme-surface/70 hover:text-theme-text'
-                  }`}
-                >
-                  <Volume2 size={14} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
-                  <span className="flex-1">{t('nav.blindMode')}</span>
-                  <span className="font-mono text-2xs text-theme-textMuted">
-                    {isBlindMode ? 'ON' : 'OFF'}
-                  </span>
-                </button>
-              </div>
-            )}
-          </div>
+          </nav>
         </div>
 
-        {/* Top Right: Compact Action Buttons & Menu Button */}
-        <div className="pointer-events-auto ml-auto sm:ml-0 flex items-center gap-1.5 xl:gap-2 relative">
-          
-          {/* Citizen actions, in priority order: Search, Appeal, Sign in.
-              AI and Admin moved into the navigation popover. */}
-          {onOpenSearch && (
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              title={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
-              aria-label={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
-              className="btn-ghost tap-target hidden md:flex px-2.5 sm:px-3 text-xs font-mono"
-            >
-              <Search size={14} />
-              <span className="hidden xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
-            </button>
-          )}
-
-          {(onOpenAppealCenter || onOpenSectionModal) && (
-            <button
-              type="button"
-              onClick={() => (onOpenAppealCenter ? onOpenAppealCenter('hub') : onOpenSectionModal?.('appeals'))}
-              title={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
-              className="btn-primary tap-target text-xs px-2.5 sm:px-3 xl:px-4 hidden md:inline-flex"
-            >
-              <FileText size={13} aria-hidden="true" />
-              <span className="whitespace-nowrap">{tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}</span>
-            </button>
-          )}
-
-          {/* Direct E-Court Sign In CTA */}
-          {onOpenESud && (
-            <button
-              type="button"
-              onClick={onOpenESud}
-              className="btn-secondary tap-target text-xs px-3 sm:px-4 hidden md:inline-flex"
-            >
-              <Lock size={12} aria-hidden="true" />
-              <span>{language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}</span>
-            </button>
-          )}
-
-          {/* Desktop Navigation Popover Menu Trigger */}
-          <div className="relative hidden md:block" ref={navPopoverRef}>
-            <button
-              type="button"
-              onClick={() => setMenuPopoverOpen(!menuPopoverOpen)}
-              aria-expanded={menuPopoverOpen}
-              aria-controls="public-nav-menu"
-              aria-label={tx('Навигация', 'Мундариҷа', 'Explore')}
-              title={tx('Навигация', 'Мундариҷа', 'Explore')}
-              className={`btn-ghost tap-target px-2.5 sm:px-3 text-xs font-mono flex items-center gap-1.5 ${
-                menuPopoverOpen ? 'border-theme-gold text-theme-goldText' : ''
-              }`}
-            >
-              <Compass size={14} />
-              <span className="hidden xl:inline">{tx('Навигация', 'Мундариҷа', 'Explore')}</span>
-            </button>
-
-            {/* Popover: a category rail on the left, the groups of the selected
-                category on the right. */}
-            {menuPopoverOpen && (
-              <div
-                id="public-nav-menu"
-                className="absolute right-0 top-12 z-50 max-h-[calc(100dvh-5.5rem)] w-[min(880px,calc(100vw-2rem))] overflow-y-auto overscroll-contain content-card animate-in fade-in zoom-in-95 duration-150"
-              >
-                <div className="grid grid-cols-12 gap-4">
-                  <div className="col-span-4 flex flex-col gap-1 border-r border-theme-border/60 pr-3">
-                    {navCategories.map((category) => {
-                      const Icon = category.icon;
-                      const active = activeCategory.id === category.id;
-                      return (
-                        <button
-                          key={category.id}
-                          type="button"
-                          onClick={() => setActiveNavCategory(category.id)}
-                          aria-pressed={active}
-                          aria-controls={`nav-panel-${category.id}`}
-                          className={`flex w-full items-center gap-2 rounded-xl border px-2 py-2 text-left transition-colors ${
-                            active
-                              ? 'border-theme-gold/40 bg-theme-gold/10 text-theme-text'
-                              : 'border-transparent text-theme-textSec hover:border-theme-border hover:bg-theme-surface/50 hover:text-theme-text'
-                          }`}
-                        >
-                          <Icon
-                            size={15}
-                            aria-hidden="true"
-                            className={`shrink-0 ${active ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
-                          />
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-xs font-semibold leading-snug">{category.label}</span>
-                            <span className="mt-0.5 block truncate font-mono text-2xs text-theme-textMuted">
-                              {category.hint}
-                            </span>
-                          </span>
-                          <ChevronRight
-                            size={13}
-                            aria-hidden="true"
-                            className={`shrink-0 ${active ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="col-span-8" id={`nav-panel-${activeCategory.id}`} role="group" aria-label={activeCategory.label}>
-                    <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
-                      {activeCategory.groups.map((group) => (
-                        <div key={group.id} className="min-w-0">
-                          <div className="mb-1.5 border-b border-theme-border/60 pb-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
-                            {group.label}
-                          </div>
-                          <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
-                            {group.links.map((link) => {
-                              const Icon = link.icon;
-                              return (
-                                <li key={link.id}>
-                                  <button
-                                    type="button"
-                                    onClick={link.action}
-                                    aria-current={link.active ? 'true' : undefined}
-                                    className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg border px-2 py-1 text-left text-xs transition-colors ${
-                                      link.active
-                                        ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
-                                        : 'border-transparent text-theme-textSec hover:border-theme-border hover:bg-theme-surface/60 hover:text-theme-text'
-                                    }`}
-                                  >
-                                    <Icon size={13} aria-hidden="true" className="shrink-0 text-theme-textMuted" />
-                                    <span className="truncate">{link.label}</span>
-                                  </button>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      ))}
+        {/* Category links: full-width panel directly under the tab bar. */}
+        {activeNavCategory && (
+          <div
+            id={`public-nav-panel-${activeNavCategory.id}`}
+            role="region"
+            aria-label={activeNavCategory.label}
+            onMouseEnter={cancelNavClose}
+            onMouseLeave={scheduleNavClose}
+            className="max-h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain border-t border-theme-border/60 animate-in fade-in duration-150"
+          >
+            <div className="site-container px-4 md:px-6 py-5">
+              <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                {activeNavCategory.groups.map((group) => (
+                  <div key={group.id} className="min-w-0">
+                    <div className="mb-2 border-b border-theme-border/60 pb-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                      {group.label}
                     </div>
+                    <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+                      {group.links.map((link) => {
+                        const LinkIcon = link.icon;
+                        return (
+                          <li key={link.id}>
+                            <button
+                              type="button"
+                              onClick={link.action}
+                              aria-current={link.active ? 'true' : undefined}
+                              className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg border px-2.5 py-1 text-left text-xs transition-colors ${
+                                link.active
+                                  ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                  : 'border-transparent text-theme-textSec hover:border-theme-border hover:bg-theme-surface/60 hover:text-theme-text'
+                              }`}
+                            >
+                              <LinkIcon size={13} aria-hidden="true" className="shrink-0 text-theme-textMuted" />
+                              <span className="truncate">{link.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-theme-border/60 pt-3">
-                  <a
-                    href="/admin"
-                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border px-2 text-xs font-mono text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
-                  >
-                    <Settings size={12} aria-hidden="true" />
-                    <span>{tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={openECourt}
-                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface/60 px-2 text-xs font-mono font-semibold text-theme-text transition-colors hover:border-theme-borderHover"
-                  >
-                    <Lock size={12} aria-hidden="true" />
-                    <span>{tx('Электронный суд', 'Суди электронӣ', 'E-Court')}</span>
-                  </button>
-                </div>
+                ))}
               </div>
-            )}
+
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-theme-border/60 pt-4">
+                <a
+                  href="/admin"
+                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border px-2 text-xs font-mono text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
+                >
+                  <Settings size={12} aria-hidden="true" />
+                  <span>{tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={openECourt}
+                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface/60 px-2 text-xs font-mono font-semibold text-theme-text transition-colors hover:border-theme-borderHover"
+                >
+                  <Lock size={12} aria-hidden="true" />
+                  <span>{tx('Электронный суд', 'Суди электронӣ', 'E-Court')}</span>
+                </button>
+              </div>
+            </div>
           </div>
-
-          {/* Mobile Hamburger Button — stays above the overlay (z-40) so it is
-              always the visible close control when the menu is open. */}
-          <div className="pointer-events-auto relative z-[60] md:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? t('nav.close') : 'Menu'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav"
-              className="tap-target press-tactile p-2 surface surface-chip text-theme-text transition-colors"
-            >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-
-        </div>
-
+        )}
       </div>
 
       {/* Mobile Slide-down Overlay Navigation */}
