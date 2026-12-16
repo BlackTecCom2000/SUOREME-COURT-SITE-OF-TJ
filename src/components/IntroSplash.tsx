@@ -43,8 +43,10 @@ const VIDEO_SOURCES = [
 const POSTER_SRC = '/video/sud-intro-251-poster.jpg';
 /** The clip is ~13s; give it slack for slow connections, then bail out. */
 const HARD_TIMEOUT_MS = 22000;
-/** Duration of the closing transition that reveals the site again. */
-const CLOSE_MS = 320;
+/** Duration of the closing fade that reveals the site again. The last ~2s
+    of the clip already dissolve into the site (see onTimeUpdate), so the
+    closing phase is normally invisible — this only covers skip/timeout. */
+const CLOSE_MS = 650;
 
 /* One intro per page load, even if React mounts the component twice. */
 let introStarted = false;
@@ -61,10 +63,16 @@ export const IntroSplash: React.FC = () => {
   const toggleIconTimer = useRef<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<number | null>(null);
   const activatedRef = useRef(false);
 
   const close = useCallback(() => {
+    const overlay = overlayRef.current;
+    if (overlay) {
+      overlay.style.transition = 'opacity 600ms ease';
+      overlay.style.opacity = '0';
+    }
     setPhase((current) => (current === 'closing' || current === 'hidden' ? current : 'closing'));
   }, []);
 
@@ -189,23 +197,14 @@ export const IntroSplash: React.FC = () => {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 transition-opacity duration-300 ease-out motion-reduce:transition-none sm:p-6 ${
+      ref={overlayRef}
+      className={`fixed inset-0 z-[100] overflow-hidden bg-[#04070d] transition-opacity duration-500 ease-out motion-reduce:transition-none ${
         isOpen ? 'opacity-100' : 'opacity-0'
       }`}
-      style={{
-        background:
-          'radial-gradient(120% 90% at 50% 38%, rgba(12, 22, 40, 0.62) 0%, rgba(3, 7, 15, 0.82) 100%)',
-        backdropFilter: 'blur(6px) saturate(1.15)',
-        WebkitBackdropFilter: 'blur(6px) saturate(1.15)',
-      }}
       aria-hidden={!isOpen}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) close();
-      }}
     >
-      {/* The portal stays visible behind the dialog — this is a window on the
-          site, not a takeover of it. */}
-      <div className="w-full max-w-6xl rounded-[28px] bg-gradient-to-br from-theme-gold/50 via-theme-border/30 to-theme-gold/10 p-[1px] shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
+      {/* Full-bleed stage: no frame or edges — the clip itself is a layer of
+          the site, and the final seconds dissolve straight into it. */}
       <div
         ref={dialogRef}
         role="dialog"
@@ -213,17 +212,19 @@ export const IntroSplash: React.FC = () => {
         aria-label="Вступительная заставка Верховного суда"
         tabIndex={-1}
         data-intro-splash={isOpen ? 'playing' : 'closing'}
-        className={`relative overflow-hidden rounded-[27px] shadow-[0_30px_90px_rgba(0,0,0,0.55)] outline-none transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          isOpen ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-[0.97] opacity-0'
-        }`}
-        style={{ background: 'rgba(6, 12, 22, 0.96)' }}
+        className="absolute inset-0 outline-none"
       >
-        {/* 16:9 stage — the clip's own ratio, never stretched. The poster is
-            present in SSR HTML; sources are attached by activate() only. */}
-        <div className="relative w-full aspect-video bg-black">
+        {/* Full-bleed stage: the clip covers the viewport (object-cover), so
+            there is no frame to notice. The poster is present in SSR HTML;
+            sources are attached by activate() only. Clicking toggles pause. */}
+        <div
+          className={`absolute inset-0 transition-transform duration-[1400ms] ease-out motion-reduce:transition-none ${
+            isOpen ? 'scale-100' : 'scale-[1.04]'
+          }`}
+        >
           <video
             ref={videoRef}
-            className="h-full w-full cursor-pointer object-contain"
+            className="absolute inset-0 h-full w-full cursor-pointer object-cover"
             poster={POSTER_SRC}
             muted
             playsInline
@@ -237,6 +238,15 @@ export const IntroSplash: React.FC = () => {
               if (el.duration) {
                 const next = Math.round((el.currentTime / el.duration) * 100);
                 setProgress((prev) => (prev === next ? prev : next));
+                // Seamless ending: over the final ~2s the whole overlay
+                // dissolves into the already-rendered site underneath, so
+                // there is no visible "intro ended" moment.
+                const remaining = el.duration - el.currentTime;
+                if (remaining < 2.2 && overlayRef.current) {
+                  overlayRef.current.style.opacity = String(
+                    Math.max(0, Math.min(1, remaining / 2)),
+                  );
+                }
               }
             }}
             onClick={(event) => {
@@ -259,7 +269,7 @@ export const IntroSplash: React.FC = () => {
             }}
           />
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
             aria-hidden="true"
           />
           {toggleIcon && (
@@ -280,10 +290,10 @@ export const IntroSplash: React.FC = () => {
           </div>
         </div>
 
-        {/* Footer strip: identity + skip */}
-        <div className="flex items-center justify-between gap-4 border-t border-theme-gold/20 px-4 py-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-theme-gold/40 bg-theme-gold/10">
+        {/* Footer overlay: identity + skip, floating over the clip */}
+        <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 px-5 pb-7 sm:px-10 sm:pb-9">
+          <div className="flex min-w-0 items-center gap-3 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/35 backdrop-blur-sm">
               <img
                 src="/emblems/emblem-tj.png"
                 alt=""
@@ -296,26 +306,25 @@ export const IntroSplash: React.FC = () => {
               <div className="font-mono text-[11px] uppercase leading-tight tracking-[0.22em] text-theme-goldText">
                 Суди Олии Ҷумҳурии Тоҷикистон
               </div>
-              <div className="truncate font-sans text-xs leading-tight text-theme-textSec">
+              <div className="truncate font-sans text-xs leading-tight text-white/75">
                 Единая цифровая среда судебной власти
               </div>
             </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
-            <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-theme-textMuted sm:flex">
-              <kbd className="rounded border border-theme-border px-1.5 py-0.5">Esc</kbd>
+            <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-white/60 sm:flex">
+              <kbd className="rounded border border-white/25 bg-black/30 px-1.5 py-0.5">Esc</kbd>
             </span>
             <button
               type="button"
               onClick={close}
-              className="min-h-[44px] shrink-0 rounded-full border border-theme-gold/40 bg-theme-gold/10 px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-theme-goldText transition-colors duration-200 hover:bg-theme-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+              className="min-h-[44px] shrink-0 rounded-full border border-white/25 bg-black/35 px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm transition-colors duration-200 hover:border-theme-gold/60 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
             >
               Пропустить
             </button>
           </div>
         </div>
-      </div>
       </div>
     </div>
   );
