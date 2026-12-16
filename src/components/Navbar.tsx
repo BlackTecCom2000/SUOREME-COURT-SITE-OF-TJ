@@ -650,15 +650,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      {/* Floating public navigation shell: a rounded surface inset from every
-          viewport edge. Row one is a three-column grid — identity on the left,
-          language/accessibility capsule in the centre, citizen actions on the
-          right; row two is a compact centred category rail. The open category
-          renders as a content-sized popover anchored below its trigger. */}
+      {/* Floating public navigation: no header shell background, border or
+          shadow, so the identity, utility pills and category rail sit directly
+          on the page background. Row one is a three-column grid — identity on
+          the left, language/accessibility capsule in the centre, citizen
+          actions on the right; row two is a compact centred category rail. The
+          open category renders as a content-sized popover with its own surface. */}
       <div className="site-container px-3 pt-2 md:px-4 md:pt-3">
         <div
           ref={navShellRef}
-          className="pointer-events-auto relative z-[60] surface-navigation !shadow-2xl"
+          className="pointer-events-auto relative z-[60]"
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
               setOpenNavCategory(null);
