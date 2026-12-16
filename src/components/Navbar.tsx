@@ -1129,7 +1129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           return (
                             <li
                               key={link.id}
-                              className={link.id === 'collegiums' ? 'relative flex items-stretch' : undefined}
+                              className={link.id === 'collegiums' ? 'relative' : undefined}
                             >
                               <button
                                 type="button"
@@ -1153,7 +1153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 aria-expanded={link.preview ? (previewActive ? 'true' : 'false') : undefined}
                                 aria-controls={link.preview ? `nav-preview-${link.id}` : undefined}
                                 aria-current={link.active ? 'true' : undefined}
-                                className={`group/link flex min-h-[44px] ${link.id === 'collegiums' ? 'flex-1 min-w-0' : 'w-full'} items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
+                                className={`group/link flex min-h-[44px] ${link.id === 'collegiums' ? 'w-full pr-12' : 'w-full'} items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
                                   link.active || previewActive
                                     ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
                                     : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
@@ -1206,19 +1206,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                                         ),
                                       });
                                     }}
-                                    className={`flex min-h-[44px] w-11 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
+                                    className={`absolute right-0 top-0 flex h-full w-11 items-center justify-end pr-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
                                       extraMenu
                                         ? 'text-theme-goldText'
                                         : 'text-theme-textMuted hover:text-theme-goldText'
                                     }`}
                                   >
-                                    <ChevronDown
-                                      size={16}
-                                      aria-hidden="true"
-                                      className={`transition-transform duration-200 ${
-                                        extraMenu ? 'rotate-180' : ''
-                                      }`}
-                                    />
+                                    <ChevronRight size={12} aria-hidden="true" className="shrink-0" />
                                   </button>
                                   {extraMenu && (
                                     <div
