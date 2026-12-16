@@ -136,11 +136,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (fromHover && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     cancelExtraMenuClose();
     const rect = anchor.getBoundingClientRect();
-    const width = 260;
-    setExtraMenu({
-      top: rect.bottom + 6,
-      left: Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8)),
-    });
+    // Same placement as the link previews: beside the row, flipped to the
+    // left when the right side would leave the viewport.
+    const width = Math.min(340, Math.max(240, window.innerWidth - 24));
+    let left = rect.right + 10;
+    if (left + width > window.innerWidth - 12) {
+      const leftSide = rect.left - width - 10;
+      left = leftSide >= 12 ? leftSide : window.innerWidth - width - 12;
+    }
+    left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+    const top = Math.max(12, Math.min(rect.top - 6, Math.max(12, window.innerHeight - 340)));
+    setExtraMenu({ top, left });
   };
   // How the current category was opened: hover-opened menus are pinned (not
   // toggled shut) by the first click on their tab — hover already opened
@@ -1247,22 +1253,53 @@ export const Navbar: React.FC<NavbarProps> = ({
                                       onMouseEnter={cancelExtraMenuClose}
                                       onMouseLeave={() => scheduleExtraMenuClose(180)}
                                       style={{ position: 'fixed', top: extraMenu.top, left: extraMenu.left }}
-                                      className="surface surface-card fixed z-[90] w-[260px] rounded-xl p-1.5 shadow-2xl"
+                                      className="content-card !p-0 fixed z-[80] w-[340px] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-2xl shadow-2xl"
                                     >
-                                      {collegiumMenuItems.map((item) => (
-                                        <button
-                                          key={item.code}
-                                          type="button"
-                                          role="menuitem"
-                                          onClick={() => {
-                                            setExtraMenu(null);
-                                            go(`/court-info/collegiums?collegium=${item.code}`);
-                                          }}
-                                          className="flex min-h-[44px] w-full items-center rounded-lg px-2.5 py-1.5 text-left text-xs text-theme-textSec transition-colors hover:bg-theme-bg/60 hover:text-theme-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                                      <div className="flex items-start gap-2.5 px-3.5 pb-2 pt-3">
+                                        <span
+                                          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText"
+                                          aria-hidden="true"
                                         >
-                                          {item.name}
-                                        </button>
-                                      ))}
+                                          <Scale size={15} />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                          <div className="truncate text-xs font-semibold leading-snug text-theme-text">
+                                            {link.label}
+                                          </div>
+                                          <div className="mt-0.5 truncate font-mono text-2xs uppercase tracking-[0.12em] text-theme-textMuted">
+                                            {tx('Судебная сеть', 'Шабакаи судҳо', 'Judicial network')}
+                                          </div>
+                                        </div>
+                                        <span className="shrink-0 rounded-full border border-theme-border px-1.5 py-0.5 font-mono text-2xs text-theme-textMuted">
+                                          {collegiumMenuItems.length}
+                                        </span>
+                                      </div>
+                                      <ul className="m-0 list-none px-1.5 pb-1.5">
+                                        {collegiumMenuItems.map((item) => (
+                                          <li key={item.code}>
+                                            <button
+                                              type="button"
+                                              role="menuitem"
+                                              onClick={() => {
+                                                setExtraMenu(null);
+                                                go(`/court-info/collegiums?collegium=${item.code}`);
+                                              }}
+                                              className="group/preview flex min-h-[44px] w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-theme-bg/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                                            >
+                                              <span className="min-w-0 flex-1">
+                                                <span className="block text-xs leading-snug text-theme-text group-hover/preview:text-theme-goldText">
+                                                  {item.name}
+                                                </span>
+                                              </span>
+                                              <ChevronRight
+                                                size={13}
+                                                aria-hidden="true"
+                                                className="mt-1 shrink-0 text-theme-textMuted opacity-50 transition-opacity group-hover/preview:opacity-100"
+                                              />
+                                            </button>
+                                          </li>
+                                        ))}
+                                      </ul>
                                     </div>
                                   )}
                                 </>
