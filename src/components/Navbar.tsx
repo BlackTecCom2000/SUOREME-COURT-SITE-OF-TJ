@@ -807,9 +807,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </div>
                   <span
                     aria-hidden="true"
-                    className="hidden h-1 w-1 shrink-0 rounded-full bg-theme-gold xl:block"
+                    className="hidden h-1 w-1 shrink-0 rounded-full bg-theme-gold 2xl:block"
                   />
-                  <div className="u-meta hidden shrink-0 whitespace-nowrap leading-none xl:block">
+                  <div className="u-meta hidden shrink-0 whitespace-nowrap leading-none 2xl:block">
                     {t('nav.subtitle')}
                   </div>
                 </div>
@@ -823,7 +823,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="public-nav-menu"
               aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
               onMouseEnter={cancelNavClose}
-              className="order-2 mx-auto hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-2.5 lg:flex lg:gap-3"
+              className="order-2 mx-auto hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-2.5 xl:flex"
             >
               {navCategories.map((category) => {
                 const Icon = category.icon;
@@ -1011,7 +1011,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="btn-ghost tap-target hidden shrink-0 items-center justify-center px-2.5 text-xs font-mono sm:px-3 md:flex"
                 >
                   <Search size={14} />
-                  <span className="hidden xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
+                  <span className="hidden 2xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
                 </button>
               )}
 
@@ -1055,7 +1055,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Mobile Hamburger Button — stays above the overlay (z-40) so it is
                   always the visible close control when the menu is open. */}
-              <div className="pointer-events-auto relative z-[60] lg:hidden">
+              <div className="pointer-events-auto relative z-[60] xl:hidden">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
