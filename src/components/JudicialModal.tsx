@@ -183,12 +183,15 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock body scroll when modal is open (counted lock: overlapping overlays
-  // release in any order without leaving the page stuck unscrollable).
+  // Lock body scroll when the modal overlay is open (counted lock:
+  // overlapping overlays release in any order without leaving the page stuck
+  // unscrollable). In page mode the component is inline page content (the
+  // /court-info/:tab routes), not an overlay — locking the body there made
+  // those pages impossible to scroll.
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || displayMode === 'page') return;
     return lockBodyScroll();
-  }, [isOpen]);
+  }, [isOpen, displayMode]);
 
   useEffect(() => {
     if (isOpen && activeTab === 'news') {
