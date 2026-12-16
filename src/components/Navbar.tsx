@@ -1206,7 +1206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                         ),
                                       });
                                     }}
-                                    className={`absolute right-0 top-0 flex h-full w-11 items-center justify-end pr-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
+                                    className={`absolute right-0 top-0 flex h-full w-11 items-center justify-end pr-[9px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
                                       extraMenu
                                         ? 'text-theme-goldText'
                                         : 'text-theme-textMuted hover:text-theme-goldText'
