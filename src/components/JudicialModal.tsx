@@ -21,6 +21,7 @@ import {
   Scale,
   BookOpen,
   Award,
+  ArrowLeft,
   ArrowUpRight,
   Megaphone,
   Briefcase,
@@ -90,6 +91,27 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState(courtContext?.shortNameRu || '');
   const [selectedCollegium, setSelectedCollegium] = useState<string>('all');
+  // Collegiums tab navigation: null = overview with collegium names only;
+  // a code = inside that collegium, showing its people.
+  const [openedCollegium, setOpenedCollegium] = useState<string | null>(null);
+  useEffect(() => {
+    setOpenedCollegium(null);
+  }, [activeTab]);
+  const COLLEGIUMS = [
+    { name: t('mission.civilName'), desc: t('mission.civilDesc'), code: 'COL-CIVIL', chair: 'Ҳаким Р.А.' },
+    { name: t('mission.familyName'), desc: t('mission.familyDesc'), code: 'COL-FAMILY', chair: 'Ҳаким Р.А.' },
+    { name: t('mission.criminalName'), desc: t('mission.criminalDesc'), code: 'COL-CRIMINAL', chair: 'Ҳафиззода Т.Ҷ.' },
+    { name: t('mission.adminName'), desc: t('mission.adminDesc'), code: 'COL-ADMIN', chair: 'Ҳафиззода Т.Ҷ.' },
+    { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY', chair: 'Раҷабзода Ҳ.Н.' },
+  ];
+  const initialsForPerson = (name: string) =>
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => (part.replace(/[^A-Za-zА-Яа-яЁёҲҳҶҷҒғҚқЎў]/g, '')[0] || ''))
+      .join('')
+      .toUpperCase();
   // Collegium compositions as supplied by the court (names in Tajik, as on
   // the official roster). The chair of the civil collegium is the same person
   // as the family collegium chair; the military chair is the Deputy Chairman
@@ -840,7 +862,8 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
             </div>
           )}
 
-          {/* TAB: Collegiums */}
+          {/* TAB: Collegiums — overview shows collegium names only; clicking
+              a name enters that collegium and shows its people. */}
           {activeTab === 'collegiums' && (
             <div className="space-y-6">
               <div className="border-l-2 border-theme-gold pl-4 py-1">
@@ -852,67 +875,97 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[
-                  { name: t('mission.civilName'), desc: t('mission.civilDesc'), code: 'COL-CIVIL', chair: 'Ҳаким Р.А.' },
-                  { name: t('mission.familyName'), desc: t('mission.familyDesc'), code: 'COL-FAMILY', chair: 'Ҳаким Р.А.' },
-                  { name: t('mission.criminalName'), desc: t('mission.criminalDesc'), code: 'COL-CRIMINAL', chair: 'Ҳафиззода Т.Ҷ.' },
-                  { name: t('mission.adminName'), desc: t('mission.adminDesc'), code: 'COL-ADMIN', chair: 'Ҳафиззода Т.Ҷ.' },
-                  { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY', chair: 'Раҷабзода Ҳ.Н.' },
-                ].map((col, idx) => {
-                  // No picture block: inside the collegium card is its people
-                  // list (chair, deputy, judges) from COLLEGIUM_PEOPLE.
-                  const people = COLLEGIUM_PEOPLE[col.code] || [];
+              {openedCollegium ? (
+                (() => {
+                  const col = COLLEGIUMS.find((c) => c.code === openedCollegium);
+                  const people = col ? COLLEGIUM_PEOPLE[col.code] || [] : [];
+                  const chair = people.find((p) => p.role === 'chair');
+                  const rest = people.filter((p) => p.role !== 'chair');
+                  if (!col) return null;
                   return (
-                  <div
-                    key={idx}
-                    className="group relative rounded-2xl bg-gradient-to-br from-theme-gold/30 via-theme-border/20 to-transparent p-[1px]"
-                  >
-                    <div className="surface surface-card relative z-10 flex h-full flex-col rounded-2xl p-4">
-                      <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="space-y-5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenedCollegium(null)}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 font-mono text-xs uppercase tracking-wider text-theme-goldText transition-colors hover:text-theme-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                      >
+                        <ArrowLeft size={14} aria-hidden="true" />
+                        {language === 'tj'
+                          ? 'Ҳамаи коллегияҳо'
+                          : language === 'en'
+                            ? 'All collegiums'
+                            : 'Все коллегии'}
+                      </button>
+
+                      <div>
                         <span className="font-mono text-2xs text-theme-goldText">{col.code}</span>
-                        <Shield size={14} className="shrink-0 text-theme-gold" />
+                        <h4 className="mt-1 font-serif text-xl font-bold leading-snug text-theme-text sm:text-2xl">
+                          {col.name}
+                        </h4>
+                        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-theme-textSec">{col.desc}</p>
                       </div>
-                      <h4 className="font-serif text-base font-bold leading-snug text-theme-text sm:text-lg">
-                        {col.name}
-                      </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-theme-textSec">{col.desc}</p>
-                      <div className="mt-3 border-t border-theme-border/50 pt-3">
-                        <p className="mb-1 font-mono text-2xs uppercase tracking-widest text-theme-goldText">
-                          {language === 'tj'
-                            ? 'Ҳайати коллегия'
-                            : language === 'en'
-                              ? 'Collegium members'
-                              : 'Состав коллегии'}
-                        </p>
-                        <ul className="divide-y divide-theme-border/40">
-                          {people.map((person) => (
-                            <li
-                              key={person.name}
-                              className="flex items-baseline justify-between gap-3 py-2"
-                            >
-                              <span className="min-w-0">
-                                <span className="block font-serif text-sm font-bold leading-snug text-theme-text">
-                                  {person.name}
-                                </span>
-                                {person.note && (
-                                  <span className="mt-0.5 block text-[11px] leading-snug text-theme-textMuted">
-                                    {person.note}
-                                  </span>
-                                )}
-                              </span>
-                              <span className="shrink-0 text-right font-mono text-[11px] uppercase tracking-wider text-theme-goldText">
+
+                      {chair && (
+                        <div className="flex items-center gap-4 rounded-2xl border border-theme-gold/40 bg-theme-surface p-4">
+                          <div className="flex h-20 w-16 shrink-0 items-center justify-center rounded-xl border border-theme-border bg-gradient-to-br from-slate-800 to-slate-900 font-serif text-xl font-bold text-theme-gold">
+                            {initialsForPerson(chair.name)}
+                          </div>
+                          <div className="min-w-0">
+                            <h5 className="font-serif text-base font-bold leading-snug text-theme-text sm:text-lg">
+                              {chair.name}
+                            </h5>
+                            <p className="font-mono text-xs font-medium text-theme-goldText">
+                              {collegiumRoleLabel(chair.role)}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {rest.map((person) => (
+                          <div
+                            key={person.name}
+                            className="surface-nest flex items-center gap-3 rounded-2xl border p-3"
+                          >
+                            <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded-xl border border-theme-border bg-gradient-to-br from-slate-800 to-slate-900 font-serif text-base font-bold text-theme-gold">
+                              {initialsForPerson(person.name)}
+                            </div>
+                            <div className="min-w-0">
+                              <h5 className="font-serif text-sm font-bold leading-snug text-theme-text">
+                                {person.name}
+                              </h5>
+                              <p className="font-mono text-2xs text-theme-goldText">
                                 {collegiumRoleLabel(person.role)}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
+                              </p>
+                              {person.note && (
+                                <p className="mt-0.5 text-[11px] leading-snug text-theme-textMuted">
+                                  {person.note}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  </div>
                   );
-                })}
-              </div>
+                })()
+              ) : (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {COLLEGIUMS.map((col) => (
+                    <button
+                      key={col.code}
+                      type="button"
+                      onClick={() => setOpenedCollegium(col.code)}
+                      aria-label={col.name}
+                      className="surface-nest flex min-h-[88px] w-full items-center justify-center rounded-2xl border p-6 text-center transition-colors hover:border-theme-gold/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                    >
+                      <span className="font-serif text-lg font-bold leading-snug text-theme-text sm:text-xl">
+                        {col.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
