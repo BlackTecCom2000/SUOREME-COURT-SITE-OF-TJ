@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.127.12 - Do not lock scroll on court-info pages (JudicialModal page mode)
+- Released: 2026-12-17 03:04
+- Previous: v2.127.11
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.127.11 - Counted body scroll lock fixes stuck unscrollable pages
 - Released: 2026-12-17 03:01
 - Previous: v2.127.10
