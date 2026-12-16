@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.127.16 - Collegium overview by name, click to enter people list
+- Released: 2026-12-17 03:21
+- Previous: v2.127.15
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.127.15 - List collegium members inside each collegium card
 - Released: 2026-12-17 03:17
 - Previous: v2.127.14
