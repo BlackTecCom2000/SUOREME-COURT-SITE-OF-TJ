@@ -46,8 +46,8 @@ export const Section07Contacts: React.FC = () => {
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
           <div className="grid-12 items-stretch mb-8">
-            <div className="lg:col-span-9 title-pod flex flex-col justify-center p-5 sm:p-6 md:p-8 text-center">
-              <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+            <div className="lg:col-span-9 title-pod flex flex-col justify-center p-4 sm:p-6 md:p-7 text-center">
+              <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-3">
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
                 <span className={`w-1.5 h-1.5 rounded-full bg-status-success ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -56,7 +56,7 @@ export const Section07Contacts: React.FC = () => {
                 </span>
               </div>
 
-              <h1 className="public-section-title text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-4 drop-shadow-sm text-theme-text">
+              <h1 className="public-section-title text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight mb-3 drop-shadow-sm text-theme-text">
                 {t('contacts.title1')}{' '}
                 <span className="italic font-light text-theme-textSec">
                   {t('contacts.title1Italic')}
@@ -67,6 +67,36 @@ export const Section07Contacts: React.FC = () => {
               <p className="w-full text-center text-sm sm:text-base leading-relaxed text-theme-textSec font-normal">
                 {t('contacts.description')}
               </p>
+
+              {/* Quick actions: the useful part of this pod — call, write,
+                  or jump straight to the reception schedule below. */}
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <a
+                  href="tel:+992372331415"
+                  className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold text-theme-text transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                >
+                  <Phone size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
+                  <span>{language === 'tj' ? 'Занг занед' : language === 'en' ? 'Call' : 'Позвонить'}</span>
+                  <span className="font-mono text-theme-textMuted">+992 (37) 233-14-15</span>
+                </a>
+                <a
+                  href="mailto:info@sud.tj"
+                  className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold text-theme-text transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                >
+                  <Mail size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
+                  <span>{language === 'tj' ? 'Навиштан' : language === 'en' ? 'Write to us' : 'Написать нам'}</span>
+                  <span className="font-mono text-theme-textMuted">info@sud.tj</span>
+                </a>
+                <a
+                  href="#reception-schedule"
+                  className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold text-theme-text transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                >
+                  <Calendar size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
+                  <span>
+                    {language === 'tj' ? 'Ҷадвали қабул' : language === 'en' ? 'Reception hours' : 'График приёма'}
+                  </span>
+                </a>
+              </div>
 
             </div>
 
@@ -191,7 +221,7 @@ export const Section07Contacts: React.FC = () => {
           {/* Right: Citizens Personal Reception Schedule */}
           <div className="lg:col-span-4">
             <Reveal delay={250}>
-              <div className="p-5 content-card flex flex-col justify-between h-full">
+              <div id="reception-schedule" className="p-5 content-card flex flex-col justify-between h-full scroll-mt-44">
                 <div>
                   <div className="flex items-center justify-center gap-2 font-mono text-xs text-theme-textSec uppercase tracking-wider font-semibold mb-4 text-center">
                     <Calendar size={16} className="shrink-0" />

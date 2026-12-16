@@ -353,6 +353,11 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   const handlePointerDown = (event: React.PointerEvent) => {
     if (!config.dragEnabled) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    try {
+      (event.currentTarget as Element).setPointerCapture?.(event.pointerId);
+    } catch {
+      // Capture is a reliability nicety; the drag still works without it.
+    }
     didDragRef.current = false;
     setIsDragging(true);
     setDragStartX(event.clientX);
@@ -488,7 +493,7 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
           setIsFocusWithin(false);
         }
       }}
-      className="relative w-full overflow-hidden select-none py-4 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:ring-offset-2 focus-visible:ring-offset-theme-bg rounded-3xl"
+      className="relative w-full touch-pan-y overflow-hidden select-none py-4 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:ring-offset-2 focus-visible:ring-offset-theme-bg rounded-3xl"
       style={{
         perspective: `${perspectivePx}px`,
         ['--slide-stage-h' as string]: `${stageHeightPx}px`,
@@ -679,11 +684,11 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
                   )}
                 </div>
 
-                <h2 className="slide-3d-title w-full text-center font-serif font-bold text-base sm:text-lg lg:text-xl text-white leading-snug mb-2">
+                <h2 className="slide-3d-title mb-2 w-full text-center font-serif text-[15px] font-bold leading-snug text-white line-clamp-3 sm:text-lg sm:line-clamp-none lg:text-xl">
                   {title}
                 </h2>
 
-                <p className="slide-3d-summary w-full text-center font-sans text-xs sm:text-sm text-white/90 leading-relaxed mb-3 sm:mb-4">
+                <p className="slide-3d-summary mb-3 w-full text-center font-sans text-xs leading-relaxed text-white/90 line-clamp-2 sm:mb-4 sm:text-sm sm:line-clamp-3">
                   {summary}
                 </p>
 

@@ -2420,12 +2420,14 @@ html[data-a11y="true"] .content-card::before {
   height: var(--slide-stage-h, 400px);
 }
 .slide-3d-scrim {
+  /* Lighter than before so the photograph stays visible above the text
+     block; the bottom stop plus text shadows keep white type readable. */
   background: linear-gradient(
     to top,
-    rgb(3 8 18 / 0.97) 0%,
-    rgb(3 8 18 / 0.9) 38%,
-    rgb(3 8 18 / 0.62) 66%,
-    rgb(3 8 18 / 0.14) 100%
+    rgb(3 8 18 / 0.84) 0%,
+    rgb(3 8 18 / 0.62) 42%,
+    rgb(3 8 18 / 0.34) 72%,
+    rgb(3 8 18 / 0.05) 100%
   );
 }
 .slide-3d-ink {
