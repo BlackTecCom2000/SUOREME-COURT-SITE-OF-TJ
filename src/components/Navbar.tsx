@@ -490,7 +490,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           }}
         >
         <div className="site-container px-4 md:px-6">
-          <div className="flex min-h-[56px] items-center justify-between gap-2 md:h-11 md:min-h-0">
+          <div className="flex min-h-[56px] items-center justify-between gap-2 md:h-14 md:min-h-0">
             {/* Brand + quick controls */}
             <div className="flex min-w-0 items-center gap-1 md:gap-2 lg:gap-3">
               <a
@@ -507,7 +507,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="flex min-h-[44px] min-w-0 items-center gap-1 px-0.5 py-1 rounded-xl hover:bg-theme-surface/50 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group md:gap-2.5"
               >
-                <div className="relative w-8 h-8 md:w-9 md:h-9 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
+                <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
                   <img
                     src={`/emblems/emblem-${language}.png`}
                     alt={
@@ -524,21 +524,26 @@ export const Navbar: React.FC<NavbarProps> = ({
                     the republic line sits beside it on wide screens instead of
                     stacking into a second row. */}
                 <div className="flex min-w-0 items-center gap-1.5 overflow-hidden md:gap-2">
-                  <div className="min-w-0 truncate font-display text-xs font-semibold leading-none text-theme-text transition-colors group-hover:text-theme-textSec md:text-sm">
+                  <div className="min-w-0 truncate font-display text-xs font-semibold leading-none text-theme-text transition-colors group-hover:text-theme-textSec md:text-sm lg:text-base">
                     {t('nav.title')}
                   </div>
-                  <div className="u-meta hidden shrink-0 whitespace-nowrap border-l border-theme-border/60 pl-2 leading-none xl:block">
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-1 w-1 shrink-0 rounded-full bg-theme-gold xl:block"
+                  />
+                  <div className="u-meta hidden shrink-0 whitespace-nowrap leading-none xl:block">
                     {t('nav.subtitle')}
                   </div>
                 </div>
               </a>
 
-              <div className="h-6 w-px bg-theme-border mx-0.5 hidden sm:block" />
+              <div className="h-7 w-px bg-theme-border/70 mx-0.5 hidden sm:block" />
 
-              {/* Multilingual Selector with Smooth Sliding Morph Indicator.
-                  Below 380px it moves into the mobile menu so the court name
-                  can stay on a single line. */}
-              <div className="relative hidden min-[380px]:flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
+              {/* Utility capsule: language and accessibility share one quiet
+                  bordered group, so the row reads as identity | settings |
+                  actions instead of four competing boxes. Below 380px it moves
+                  into the mobile menu so the court name stays on one line. */}
+              <div className="relative hidden h-9 min-[380px]:flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
                 <span className="hidden sm:inline pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
                   <Globe2 size={11} />
                 </span>
@@ -550,9 +555,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={l}
                       type="button"
                       onClick={() => setLanguage(l)}
-                      // 29x20 visually; tap-target expands the hit area to 44px
-                      // without changing the compact look of the switcher.
-                      className={`tap-target relative px-1.5 sm:px-2 py-0.5 rounded-lg text-2xs font-mono font-medium transition-colors z-10 ${
+                      // 32px tall inside the 36px capsule; tap-target expands
+                      // the hit area without changing the compact look.
+                      className={`tap-target relative flex h-8 items-center rounded-lg px-1.5 sm:px-2 text-2xs font-mono font-medium transition-colors z-10 ${
                         isActive
                           ? 'text-black font-bold'
                           : 'text-theme-textMuted hover:text-theme-text'
@@ -573,24 +578,28 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </button>
                   );
                 })}
-              </div>
 
-              {/* One accessibility control instead of three competing icons:
-                  theme, high contrast and blind mode live inside. */}
-              <div className="relative" ref={a11yRef}>
-                <button
-                  type="button"
-                  onClick={() => setA11yOpen((open) => !open)}
-                  aria-expanded={a11yOpen}
-                  aria-controls="a11y-popover"
-                  aria-label={t('nav.a11yMenu')}
-                  className={`hidden sm:flex tap-target items-center justify-center gap-1 rounded-xl border px-2 py-1.5 shadow-xs transition-colors ${
-                    a11yOpen
-                      ? 'border-theme-borderHover bg-theme-surface/60 text-theme-text'
-                      : 'border-theme-border bg-theme-bg/60 text-theme-textSec hover:border-theme-borderHover hover:text-theme-text'
-                  }`}
-                  title={t('nav.a11yMenu')}
-                >
+                <span
+                  aria-hidden="true"
+                  className="mx-0.5 hidden h-5 w-px bg-theme-border/70 sm:block"
+                />
+
+                {/* One accessibility control instead of three competing icons:
+                    theme, high contrast and blind mode live inside. */}
+                <div className="relative" ref={a11yRef}>
+                  <button
+                    type="button"
+                    onClick={() => setA11yOpen((open) => !open)}
+                    aria-expanded={a11yOpen}
+                    aria-controls="a11y-popover"
+                    aria-label={t('nav.a11yMenu')}
+                    className={`hidden h-8 tap-target items-center justify-center gap-1 rounded-lg px-2 transition-colors sm:flex ${
+                      a11yOpen
+                        ? 'bg-theme-surface/70 text-theme-text'
+                        : 'text-theme-textSec hover:bg-theme-surface/60 hover:text-theme-text'
+                    }`}
+                    title={t('nav.a11yMenu')}
+                  >
                   <Eye size={13} aria-hidden="true" />
                   <span className="hidden xl:inline font-mono text-2xs">{t('nav.a11yMenu')}</span>
                   <ChevronDown
@@ -656,6 +665,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </button>
                   </div>
                 )}
+                </div>
               </div>
             </div>
 
