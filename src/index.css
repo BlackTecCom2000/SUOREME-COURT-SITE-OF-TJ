@@ -25,6 +25,16 @@
     --court-navy: #1b2436;
     --court-gold: #9a6b12;
 
+    /* Main navigation category buttons (v2.125.0): each category is its own
+       quiet surface; the rail itself has no shared fill or shadow. */
+    --nav-category-bg: rgba(27, 36, 54, 0.05);
+    --nav-category-bg-hover: rgba(154, 107, 18, 0.10);
+    --nav-category-bg-active: rgba(201, 170, 105, 0.12);
+    --nav-category-border: rgba(15, 23, 42, 0.12);
+    --nav-category-border-hover: rgba(154, 107, 18, 0.42);
+    --nav-category-border-active: rgba(201, 170, 105, 0.55);
+    --nav-category-glow: 0 0 18px rgba(154, 107, 18, 0.16);
+
     /* Soft glass halo for display type over photographs. Layered blurred
        shadows (never a hard stroke): a bright rim lifts glyphs off the
        photo, a deep veil grounds them. Both alphas stay low so letterforms
@@ -113,6 +123,15 @@
     --data-accent-color: #dfbe7e;
     --court-navy: #f5f7fc;
     --court-gold: #dfbe7e;
+    /* Main navigation category buttons: transparent dark navy on the navy
+       shell, gold-tinted hover, exact gold active state. */
+    --nav-category-bg: rgba(8, 18, 36, 0.62);
+    --nav-category-bg-hover: rgba(201, 170, 105, 0.10);
+    --nav-category-bg-active: rgba(201, 170, 105, 0.12);
+    --nav-category-border: rgba(255, 255, 255, 0.12);
+    --nav-category-border-hover: rgba(201, 170, 105, 0.42);
+    --nav-category-border-active: rgba(201, 170, 105, 0.55);
+    --nav-category-glow: 0 0 18px rgba(201, 170, 105, 0.20);
     --type-halo-rim: 0 0 1px rgba(245, 247, 252, 0.40);
     --type-halo-veil: 0 1px 16px rgba(0, 0, 0, 0.60);
 
@@ -229,6 +248,13 @@
     --surface-card-hover: #ffffff;
     --card-shadow: none;
     --video-overlay: rgba(255, 255, 255, 0.96);
+    --nav-category-bg: #ffffff;
+    --nav-category-bg-hover: #ffffff;
+    --nav-category-bg-active: #ffffff;
+    --nav-category-border: rgba(0, 0, 0, 0.55);
+    --nav-category-border-hover: rgba(0, 0, 0, 0.75);
+    --nav-category-border-active: rgba(0, 0, 0, 0.75);
+    --nav-category-glow: none;
   }
   html[data-a11y="true"][data-theme="dark"] body {
     --text-primary: #ffffff;
@@ -242,6 +268,13 @@
     --surface-card: #0a0a0a;
     --surface-card-hover: #0a0a0a;
     --video-overlay: rgba(0, 0, 0, 0.96);
+    --nav-category-bg: #000000;
+    --nav-category-bg-hover: #000000;
+    --nav-category-bg-active: #000000;
+    --nav-category-border: rgba(255, 255, 255, 0.6);
+    --nav-category-border-hover: rgba(255, 255, 255, 0.85);
+    --nav-category-border-active: rgba(255, 255, 255, 0.85);
+    --nav-category-glow: none;
   }
   html[data-a11y="true"] * {
     text-shadow: none !important;
@@ -2521,6 +2554,69 @@ html[data-a11y="true"] .content-card::before {
   .slide-3d-title,
   .slide-3d-action,
   .slide-3d-ghost {
+    transition: none;
+  }
+}
+
+/* ===================================================================
+   v2.125.0 MAIN NAVIGATION CATEGORY BUTTONS
+   Independent buttons under the header row: no shared capsule, fill or
+   shadow. Colours are the nav tokens above so light, dark and a11y modes
+   keep their contrast without per-component palette values.
+   =================================================================== */
+.nav-category-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--nav-category-border);
+  border-radius: var(--radius-sm, 12px);
+  background: var(--nav-category-bg);
+  color: var(--text-secondary);
+  font-size: var(--text-xs, 13px);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+.nav-category-button:hover {
+  background: var(--nav-category-bg-hover);
+  border-color: var(--nav-category-border-hover);
+  color: var(--accent-gold-text);
+  box-shadow: var(--nav-category-glow);
+}
+.nav-category-button[aria-expanded="true"] {
+  background: var(--nav-category-bg-active);
+  border-color: var(--nav-category-border-active);
+  color: var(--accent-gold-text);
+  box-shadow: var(--nav-category-glow);
+}
+.nav-category-button:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+.nav-category-button .nav-category-icon,
+.nav-category-button .nav-category-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 200ms ease, transform 200ms ease;
+}
+.nav-category-button:hover .nav-category-icon,
+.nav-category-button:hover .nav-category-chevron,
+.nav-category-button[aria-expanded="true"] .nav-category-icon,
+.nav-category-button[aria-expanded="true"] .nav-category-chevron {
+  color: var(--accent-gold-text);
+}
+.nav-category-button[aria-expanded="true"] .nav-category-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-category-button,
+  .nav-category-button .nav-category-icon,
+  .nav-category-button .nav-category-chevron {
     transition: none;
   }
 }

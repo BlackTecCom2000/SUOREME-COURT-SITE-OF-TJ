@@ -922,15 +922,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category rail — a compact centered capsule. One shared pill
-              slides between the four tabs, so the rail reads as a single
-              control with tight, balanced spacing instead of four wide cells. */}
+          {/* Category rail — four independent buttons centered under the
+              header row. The rail itself has no shared capsule, fill or shadow;
+              each category carries its own quiet navy surface and gold states. */}
           <nav
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
             onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
-            className="mx-auto mb-1.5 hidden w-fit items-center gap-0.5 rounded-full border border-theme-border/60 bg-theme-bg/40 p-0.5 md:flex"
+            className="mx-auto mb-1 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 md:flex"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;
@@ -947,39 +947,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-expanded={open}
                   aria-haspopup="true"
                   aria-controls={`public-nav-panel-${category.id}`}
-                  className={`tap-target group relative isolate flex min-h-[44px] items-center justify-center rounded-full px-2.5 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold lg:px-3.5 ${
-                    open
-                      ? 'text-theme-goldText'
-                      : 'text-theme-textSec hover:bg-theme-surface/50 hover:text-theme-text'
-                  }`}
+                  className="nav-category-button tap-target"
                 >
-                  {open && (
-                    <motion.span
-                      layoutId="navCategoryPill"
-                      aria-hidden="true"
-                      className="absolute inset-0 -z-10 rounded-full bg-theme-gold/10"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 380, damping: 32 }
-                      }
-                    />
-                  )}
-                  <span className="relative flex items-center gap-2">
-                    <Icon
-                      size={15}
-                      aria-hidden="true"
-                      className={`shrink-0 ${open ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
-                    />
-                    <span className="whitespace-nowrap">{category.label}</span>
-                    <ChevronDown
-                      size={12}
-                      aria-hidden="true"
-                      className={`shrink-0 transition-transform duration-200 ${
-                        open ? 'rotate-180 text-theme-goldText' : 'text-theme-textMuted'
-                      }`}
-                    />
-                  </span>
+                  <Icon size={15} aria-hidden="true" className="nav-category-icon" />
+                  <span className="whitespace-nowrap">{category.label}</span>
+                  <ChevronDown size={12} aria-hidden="true" className="nav-category-chevron" />
                 </button>
               );
             })}

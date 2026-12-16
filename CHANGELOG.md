@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.125.0 - Independent main navigation buttons
+- Released: 2026-12-16 22:00
+- Previous: v2.124.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.124.0 - Navigation panel refinement
 - Released: 2026-12-16 18:04
 - Previous: v2.123.0
