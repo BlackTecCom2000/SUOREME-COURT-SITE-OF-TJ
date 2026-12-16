@@ -475,18 +475,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      {/* Long public navigation panel. Row one carries identity and actions;
-          row two is the always-visible category bar on tablets and desktops.
-          Each category opens its links in a full-width panel beneath it. */}
-      <div
-        ref={navShellRef}
-        className="pointer-events-auto relative z-[60] surface-navigation !rounded-none !border-x-0 !border-t-0"
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-            setOpenNavCategory(null);
-          }
-        }}
-      >
+      {/* Floating public navigation panel: a rounded surface inset from every
+          viewport edge, with the category bar attached underneath. Row one
+          carries identity and actions; row two opens the links of a category
+          in a full-width panel inside the same floating surface. */}
+      <div className="site-container px-3 pt-2 md:px-4 md:pt-3">
+        <div
+          ref={navShellRef}
+          className="pointer-events-auto relative z-[60] surface-navigation !shadow-2xl"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setOpenNavCategory(null);
+            }
+          }}
+        >
         <div className="site-container px-4 md:px-6">
           <div className="flex min-h-[56px] items-center justify-between gap-2 md:h-11 md:min-h-0">
             {/* Brand + quick controls */}
@@ -727,7 +729,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
             onMouseLeave={scheduleNavClose}
-            className="hidden w-full grid-cols-4 border-t border-theme-border/60 md:grid"
+            className="hidden w-full grid-cols-4 overflow-hidden rounded-b-3xl border-t border-theme-border/60 md:grid"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;
@@ -780,7 +782,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={activeNavCategory.label}
             onMouseEnter={cancelNavClose}
             onMouseLeave={scheduleNavClose}
-            className="max-h-[calc(100dvh-5.75rem)] overflow-y-auto overscroll-contain border-t border-theme-border/60 animate-in fade-in duration-150"
+            className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-theme-border/60 animate-in fade-in duration-150"
           >
             <div className="site-container px-4 md:px-6 py-5">
               <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -835,6 +837,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* Mobile Slide-down Overlay Navigation */}

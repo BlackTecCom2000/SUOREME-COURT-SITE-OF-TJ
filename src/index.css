@@ -198,7 +198,13 @@
     html {
     /* Native browser smooth scrolling — no JS wheel interception, no jelly. */
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    /* Clear the floating public navigation when an anchor is followed. */
+    scroll-padding-top: 4.5rem;
+  }
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 7rem;
+    }
   }
 
   /* Capability Tier Fallbacks */
@@ -2169,6 +2175,19 @@ html[data-a11y="true"] .content-card::before {
 @media (min-width: 1440px) {
   .site-container {
     max-width: var(--container-2xl);
+  }
+}
+
+/* The public navigation floats above the page with a small top inset. Reserve
+   exactly that inset here so the first section keeps its own rhythm and is not
+   covered by the panel. Standalone court sites render their own navigation and
+   never receive this class. */
+.public-nav-offset {
+  padding-top: 8px;
+}
+@media (min-width: 768px) {
+  .public-nav-offset {
+    padding-top: 12px;
   }
 }
 

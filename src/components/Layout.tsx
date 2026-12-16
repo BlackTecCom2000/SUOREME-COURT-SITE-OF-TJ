@@ -105,7 +105,9 @@ export const Layout: React.FC = () => {
       <main
         id="main-content"
         tabIndex={-1}
-        className="public-readable relative z-10 flex flex-col space-y-0 min-h-screen focus:outline-none"
+        className={`public-readable relative z-10 flex flex-col space-y-0 min-h-screen focus:outline-none ${
+          isStandalone ? '' : 'public-nav-offset'
+        }`}
       >
         {/* Blind mode announcements for screen readers. The text is injected by
             BlindModeBar (chapter jumps, speech start/stop). It lives inside the
