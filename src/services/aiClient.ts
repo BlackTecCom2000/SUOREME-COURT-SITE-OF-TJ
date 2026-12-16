@@ -18,7 +18,8 @@ export class AiClient {
     onCitations: (citations: Citation[]) => void,
     onError: (error: string) => void,
     onComplete: (conversationId?: string) => void,
-    conversationId?: string
+    conversationId?: string,
+    signal?: AbortSignal
   ) {
     try {
       const response = await fetch(`${this.baseUrl}/chat`, {
@@ -26,7 +27,8 @@ export class AiClient {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ message, history, conversationId })
+        body: JSON.stringify({ message, history, conversationId }),
+        signal,
       });
 
       if (!response.ok) {
@@ -48,7 +50,7 @@ export class AiClient {
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\\n');
+        const lines = buffer.split('\n');
         buffer = lines.pop() || '';
 
         for (const line of lines) {
@@ -75,6 +77,12 @@ export class AiClient {
         }
       }
     } catch (err: any) {
+      // An aborted request is a deliberate user action (the stop button or
+      // closing the widget), not a failure worth showing as an error.
+      if (err?.name === 'AbortError') {
+        onComplete();
+        return;
+      }
       onError(err.message || 'Connection failed');
       onComplete();
     }

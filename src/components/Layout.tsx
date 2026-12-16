@@ -6,7 +6,7 @@ import { BlindModeBar } from './BlindModeBar';
 import { useA11y } from '../context/A11yContext';
 import { JudicialModal, ModalTab } from './JudicialModal';
 const NotificationCenterModal = React.lazy(() => import('./digital-court/NotificationCenterModal').then(m => ({ default: m.NotificationCenterModal })));
-const AILegalAssistantModal = React.lazy(() => import('./digital-court/AILegalAssistantModal').then(m => ({ default: m.AILegalAssistantModal })));
+const AILiveChat = React.lazy(() => import('./digital-court/AILiveChat').then(m => ({ default: m.AILiveChat })));
 const NewFilingModal = React.lazy(() => import('./digital-court/NewFilingModal').then(m => ({ default: m.NewFilingModal })));
 const GlobalSearchModal = React.lazy(() => import('./GlobalSearchModal').then(m => ({ default: m.GlobalSearchModal })));
 const AppealCenterModal = React.lazy(() => import('./appeal-center/AppealCenterModal').then(m => ({ default: m.AppealCenterModal })));
@@ -150,14 +150,6 @@ export const Layout: React.FC = () => {
           />
         )}
 
-        {/* AI Legal Assistant Modal */}
-        {aiAssistantOpen && (
-          <AILegalAssistantModal
-            isOpen={aiAssistantOpen}
-            onClose={() => setAiAssistantOpen(false)}
-          />
-        )}
-
         {/* Global Filing Modal */}
         {globalFilingOpen && (
           <NewFilingModal
@@ -184,6 +176,16 @@ export const Layout: React.FC = () => {
             onClose={() => setGlobalSearchOpen(false)}
           />
         )}
+      </React.Suspense>
+
+      {/* The assistant keeps its launcher in the corner on every public page;
+          the panel opens above it and the conversation survives closing. */}
+      <React.Suspense fallback={null}>
+        <AILiveChat
+          isOpen={aiAssistantOpen}
+          onOpen={() => setAiAssistantOpen(true)}
+          onClose={() => setAiAssistantOpen(false)}
+        />
       </React.Suspense>
     </div>
   );

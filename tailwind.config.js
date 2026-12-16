@@ -97,6 +97,7 @@ export default {
         theme: {
           bg: role('--bg-primary'),
           bgSec: role('--bg-secondary'),
+          solid: role('--surface-solid'),
           surface: role('--surface-card'),
           surfaceHover: role('--surface-card-hover'),
           text: role('--text-primary'),
