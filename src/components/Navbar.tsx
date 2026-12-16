@@ -30,13 +30,15 @@ import {
   Newspaper,
   BarChart3,
   MapPin,
-  Send
+  Send,
+  Briefcase
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
 import { useThemeReveal } from '../hooks/useThemeReveal';
 import { Language } from '../i18n';
 import { motion, useReducedMotion } from 'motion/react';
+import NavLinkPreview, { type NavPreviewKind } from './NavLinkPreview';
 
 interface NavItem {
   key: string;
@@ -51,6 +53,8 @@ interface NavMenuLink {
   label: string;
   icon: any;
   action: () => void;
+  /** Catalogue-like destination whose list preview opens on hover/focus. */
+  preview?: NavPreviewKind;
   /** Scroll-spy highlight for homepage anchors. */
   active?: boolean;
 }
@@ -106,7 +110,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [a11yOpen, setA11yOpen] = useState(false);
   const a11yRef = useRef<HTMLDivElement>(null);
   const navShellRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const navCloseTimer = useRef<number | null>(null);
+  const previewCloseTimer = useRef<number | null>(null);
+  const [navPreview, setNavPreview] = useState<{
+    id: string;
+    label: string;
+    kind: NavPreviewKind;
+    top: number;
+    left: number;
+    width: number;
+    maxHeight: number;
+  } | null>(null);
   const reduceMotion = useReducedMotion();
   const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(null);
   const location = useLocation();
@@ -134,15 +149,41 @@ export const Navbar: React.FC<NavbarProps> = ({
   useEffect(() => {
     setMobileMenuOpen(false);
     setOpenNavCategory(null);
+    setNavPreview(null);
     setA11yOpen(false);
   }, [location.pathname]);
 
-  // Clear a pending hover-close timer when the navbar unmounts.
+  // Clear pending hover-close timers when the navbar unmounts.
   useEffect(() => {
     return () => {
       if (navCloseTimer.current) window.clearTimeout(navCloseTimer.current);
+      if (previewCloseTimer.current) window.clearTimeout(previewCloseTimer.current);
     };
   }, []);
+
+  // Closing or switching a category always dismisses the link preview.
+  useEffect(() => {
+    if (!openNavCategory) {
+      setNavPreview(null);
+      if (previewCloseTimer.current) {
+        window.clearTimeout(previewCloseTimer.current);
+        previewCloseTimer.current = null;
+      }
+    }
+  }, [openNavCategory]);
+
+  // A fixed-position preview must follow its row: scrolling or resizing closes
+  // it rather than leaving it floating over unrelated content.
+  useEffect(() => {
+    if (!navPreview) return;
+    const close = () => setNavPreview(null);
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', close, true);
+    return () => {
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', close, true);
+    };
+  }, [navPreview]);
 
   // Accessibility popover: Escape and an outside click close it, same as the
   // navigation popover. Without this it would sit over the page after a
@@ -239,9 +280,91 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  const scheduleNavClose = () => {
+  const scheduleNavClose = (delay = 140) => {
     cancelNavClose();
-    navCloseTimer.current = window.setTimeout(() => setOpenNavCategory(null), 140);
+    navCloseTimer.current = window.setTimeout(() => {
+      setOpenNavCategory(null);
+      setNavPreview(null);
+    }, delay);
+  };
+
+  const cancelPreviewClose = () => {
+    if (previewCloseTimer.current) {
+      window.clearTimeout(previewCloseTimer.current);
+      previewCloseTimer.current = null;
+    }
+  };
+
+  const schedulePreviewClose = (delay = 140) => {
+    cancelPreviewClose();
+    previewCloseTimer.current = window.setTimeout(() => {
+      previewCloseTimer.current = null;
+      setNavPreview(null);
+    }, delay);
+  };
+
+  /** Open the list preview beside the hovered/focused row, clamped to the viewport. */
+  const openNavPreviewFor = (link: NavMenuLink, element: HTMLElement) => {
+    if (!link.preview || typeof window === 'undefined') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    cancelPreviewClose();
+    const rect = element.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const width = Math.min(340, Math.max(240, vw - 24));
+    const maxHeight = Math.min(460, vh - 24);
+    let left = rect.right + 10;
+    if (left + width > vw - 12) {
+      const leftSide = rect.left - width - 10;
+      left = leftSide >= 12 ? leftSide : vw - width - 12;
+    }
+    left = Math.max(12, Math.min(left, vw - width - 12));
+    const top = Math.max(12, Math.min(rect.top - 6, vh - maxHeight - 12));
+    setNavPreview({ id: link.id, label: link.label, kind: link.preview, top, left, width, maxHeight });
+  };
+
+  const runPreviewFooter = (kind: NavPreviewKind) => {
+    switch (kind) {
+      case 'acts':
+        openServiceTab('acts');
+        break;
+      case 'docs':
+        openServiceTab('docs');
+        break;
+      case 'legislation':
+        go('/court-info/legislation');
+        break;
+      case 'vacancies':
+        go('/vacancies');
+        break;
+      case 'journal':
+        openServiceTab('journal');
+        break;
+      case 'news':
+        goAnchor('#news');
+        break;
+      case 'hearings':
+        openServiceTab('hearings');
+        break;
+      case 'courts':
+        openServiceTab('courts');
+        break;
+      case 'stats':
+        openServiceTab('stats');
+        break;
+      case 'leadership':
+        go('/leadership');
+        break;
+      case 'heroes':
+        go('/heroes');
+        break;
+      case 'library':
+        go('/library');
+        break;
+      case 'faq':
+        go('/faq');
+        break;
+    }
   };
 
   /** Hover opens the panel only on real pointer devices: on touch a tap
@@ -255,7 +378,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const closeMenus = () => {
     setOpenNavCategory(null);
+    setNavPreview(null);
     cancelNavClose();
+    cancelPreviewClose();
     setMobileMenuOpen(false);
   };
 
@@ -344,7 +469,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           id: 'court-supreme',
           label: tx('Верховный суд', 'Суди Олӣ', 'Supreme Court'),
           links: [
-            { id: 'leadership', label: tx('Руководство', 'Роҳбарият', 'Leadership'), icon: Users, action: () => go('/leadership') },
+            { id: 'leadership', label: tx('Руководство', 'Роҳбарият', 'Leadership'), icon: Users, action: () => go('/leadership'), preview: 'leadership' },
             { id: 'plenum', label: tx('Пленум', 'Пленум', 'Plenum'), icon: Gavel, action: () => go('/court-info/plenum') },
             { id: 'structure', label: tx('Структура', 'Сохтор', 'Structure'), icon: Layers, action: () => go('/court-info/structure') },
             { id: 'collegiums', label: tx('Судебные коллегии', 'Коллегияҳои судӣ', 'Judicial collegiums'), icon: Scale, action: () => go('/court-info/collegiums') },
@@ -357,17 +482,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           links: [
             { id: 'history', label: tx('История суда', 'Таърихи суд', 'Court history'), icon: BookOpen, action: () => go('/court-info/history') },
             { id: 'training', label: tx('Учебный центр судей', 'Маркази таълимии судяҳо', 'Judicial training centre'), icon: Compass, action: () => go('/court-info/training') },
-            { id: 'heroes', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes') },
-            { id: 'journal', label: tx('Журнал Верховного суда', 'Нашрияи Суди Олӣ', 'Supreme Court journal'), icon: Newspaper, action: () => openServiceTab('journal') },
-            { id: 'stats', label: tx('Судебная статистика', 'Омори судӣ', 'Judicial statistics'), icon: BarChart3, action: () => openServiceTab('stats') },
+            { id: 'heroes', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes'), preview: 'heroes' },
+            { id: 'journal', label: tx('Журнал Верховного суда', 'Нашрияи Суди Олӣ', 'Supreme Court journal'), icon: Newspaper, action: () => openServiceTab('journal'), preview: 'journal' },
+            { id: 'stats', label: tx('Судебная статистика', 'Омори судӣ', 'Judicial statistics'), icon: BarChart3, action: () => openServiceTab('stats'), preview: 'stats' },
           ],
         },
         {
           id: 'court-network',
           label: tx('Сеть и приём', 'Шабака ва қабул', 'Network and reception'),
           links: [
-            { id: 'courts', label: tx('Сеть судов', 'Шабакаи судҳо', 'Court network'), icon: Building, action: () => visitTarget('#courts'), active: activeSection === '#courts' },
-            { id: 'network-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: MapPin, action: () => openServiceTab('courts') },
+            { id: 'courts', label: tx('Сеть судов', 'Шабакаи судҳо', 'Court network'), icon: Building, action: () => visitTarget('#courts'), preview: 'courts', active: activeSection === '#courts' },
+            { id: 'network-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: MapPin, action: () => openServiceTab('courts'), preview: 'courts' },
             { id: 'reception', label: tx('График приёма граждан', 'Ҷадвали қабули шаҳрвандон', 'Citizen reception'), icon: Calendar, action: () => go('/court-info/reception') },
             { id: 'network-reception', label: tx('Электронная приёмная', 'Қабулгоҳи электронӣ', 'Electronic reception'), icon: Send, action: () => openServiceTab('appeals') },
             { id: 'contacts', label: tx('Контакты', 'Тамос', 'Contacts'), icon: Building, action: () => visitTarget('#contacts'), active: activeSection === '#contacts' },
@@ -395,10 +520,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           id: 'services-digital',
           label: tx('Электронные сервисы', 'Хизматҳои электронӣ', 'E-services'),
           links: [
-            { id: 'hearings', label: tx('График заседаний', 'Рӯйхати мурофиаҳо', 'Hearings schedule'), icon: Calendar, action: () => openServiceTab('hearings') },
-            { id: 'acts', label: tx('Банк судебных актов', 'Бонки санадҳои судӣ', 'Judicial acts'), icon: BookOpen, action: () => openServiceTab('acts') },
+            { id: 'hearings', label: tx('График заседаний', 'Рӯйхати мурофиаҳо', 'Hearings schedule'), icon: Calendar, action: () => openServiceTab('hearings'), preview: 'hearings' },
+            { id: 'acts', label: tx('Банк судебных актов', 'Бонки санадҳои судӣ', 'Judicial acts'), icon: BookOpen, action: () => openServiceTab('acts'), preview: 'acts' },
             { id: 'duties', label: tx('Калькулятор госпошлины', 'Ҳисобкунаки боҷи давлатӣ', 'State duty calculator'), icon: Calculator, action: () => openServiceTab('duties') },
-            { id: 'templates', label: tx('Образцы заявлений', 'Ҳуҷҷатҳои намунавӣ', 'Document templates'), icon: FileText, action: () => openServiceTab('docs') },
+            { id: 'templates', label: tx('Образцы заявлений', 'Ҳуҷҷатҳои намунавӣ', 'Document templates'), icon: FileText, action: () => openServiceTab('docs'), preview: 'docs' },
           ],
         },
         {
@@ -407,7 +532,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           links: [
             { id: 'esud', label: tx('Электронный суд', 'Суди электронӣ', 'E-Court'), icon: Lock, action: openECourt },
             { id: 'ai', label: tx('AI-помощник', 'Ёвари ҳуқуқӣ', 'AI assistant'), icon: Sparkles, action: openAiAssistant },
-            { id: 'court-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: MapPin, action: () => openServiceTab('courts') },
+            { id: 'court-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: MapPin, action: () => openServiceTab('courts'), preview: 'courts' },
             { id: 'accessibility', label: tx('Доступность сайта', 'Дастрасии сомона', 'Website accessibility'), icon: Eye, action: () => go('/accessibility') },
           ],
         },
@@ -423,18 +548,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           id: 'law-base',
           label: tx('Нормативная база', 'Пойгоҳи меъёрӣ', 'Legal base'),
           links: [
-            { id: 'legislation', label: tx('Законодательные акты', 'Санадҳои қонунгузорӣ', 'Legislative acts'), icon: BookOpen, action: () => go('/court-info/legislation') },
-            { id: 'acts-bank', label: tx('Судебные акты', 'Санадҳои судӣ', 'Judicial acts'), icon: Gavel, action: () => openServiceTab('acts') },
-            { id: 'doc-templates', label: tx('Образцы документов', 'Ҳуҷҷатҳои намунавӣ', 'Document templates'), icon: FileText, action: () => openServiceTab('docs') },
+            { id: 'legislation', label: tx('Законодательные акты', 'Санадҳои қонунгузорӣ', 'Legislative acts'), icon: BookOpen, action: () => go('/court-info/legislation'), preview: 'legislation' },
+            { id: 'acts-bank', label: tx('Судебные акты', 'Санадҳои судӣ', 'Judicial acts'), icon: Gavel, action: () => openServiceTab('acts'), preview: 'acts' },
+            { id: 'doc-templates', label: tx('Образцы документов', 'Ҳуҷҷатҳои намунавӣ', 'Document templates'), icon: FileText, action: () => openServiceTab('docs'), preview: 'docs' },
           ],
         },
         {
           id: 'law-library',
           label: tx('Библиотека', 'Китобхона', 'Library'),
           links: [
-            { id: 'library', label: tx('Правовая библиотека', 'Китобхонаи ҳуқуқӣ', 'Legal library'), icon: BookOpen, action: () => go('/library') },
-            { id: 'heroes-law', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes') },
-            { id: 'faq', label: tx('Частые вопросы', 'Саволҳои маъмул', 'FAQ'), icon: HelpCircle, action: () => go('/faq') },
+            { id: 'library', label: tx('Правовая библиотека', 'Китобхонаи ҳуқуқӣ', 'Legal library'), icon: BookOpen, action: () => go('/library'), preview: 'library' },
+            { id: 'heroes-law', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes'), preview: 'heroes' },
+            { id: 'faq', label: tx('Частые вопросы', 'Саволҳои маъмул', 'FAQ'), icon: HelpCircle, action: () => go('/faq'), preview: 'faq' },
           ],
         },
         {
@@ -469,7 +594,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           id: 'portal-pages',
           label: tx('Страницы', 'Саҳифаҳо', 'Pages'),
           links: [
-            { id: 'news', label: tx('Новости и пресс-центр', 'Хабарҳо ва маркази матбуот', 'News and press centre'), icon: FileText, action: () => goAnchor('#news') },
+            { id: 'news', label: tx('Новости и пресс-центр', 'Хабарҳо ва маркази матбуот', 'News and press centre'), icon: FileText, action: () => goAnchor('#news'), preview: 'news' },
+            { id: 'vacancies', label: tx('Вакансии', 'Ҷойҳои корӣ', 'Vacancies'), icon: Briefcase, action: () => go('/vacancies'), preview: 'vacancies' },
             { id: 'about', label: tx('О суде', 'Дар бораи суд', 'About the court'), icon: Landmark, action: () => go('/about') },
             { id: 'sitemap', label: tx('Карта сайта', 'Харитаи сомона', 'Site map'), icon: Compass, action: () => go('/sitemap') },
             { id: 'admin', label: tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel'), icon: Settings, action: () => go('/admin') },
@@ -767,7 +893,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
-            onMouseLeave={scheduleNavClose}
+            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 140)}
             className="hidden w-full grid-cols-4 rounded-b-3xl bg-theme-bg/40 px-2 py-1.5 md:grid"
           >
             {navCategories.map((category) => {
@@ -833,7 +959,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             role="region"
             aria-label={activeNavCategory.label}
             onMouseEnter={cancelNavClose}
-            onMouseLeave={scheduleNavClose}
+            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 140)}
             className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain animate-in fade-in duration-150"
           >
             <div className="site-container px-4 pb-5 pt-4 md:px-6">
@@ -907,21 +1033,40 @@ export const Navbar: React.FC<NavbarProps> = ({
                         >
                           {group.links.map((link) => {
                             const LinkIcon = link.icon;
+                            const previewActive = !!link.preview && navPreview?.id === link.id;
                             return (
                               <li key={link.id}>
                                 <button
                                   type="button"
                                   onClick={link.action}
+                                  onMouseEnter={
+                                    link.preview
+                                      ? (event) => openNavPreviewFor(link, event.currentTarget)
+                                      : undefined
+                                  }
+                                  onMouseLeave={link.preview ? () => schedulePreviewClose(150) : undefined}
+                                  onFocus={
+                                    link.preview
+                                      ? (event) => {
+                                          if (event.currentTarget.matches(':focus-visible')) {
+                                            openNavPreviewFor(link, event.currentTarget);
+                                          }
+                                        }
+                                      : undefined
+                                  }
+                                  aria-haspopup={link.preview ? 'true' : undefined}
+                                  aria-expanded={link.preview ? (previewActive ? 'true' : 'false') : undefined}
+                                  aria-controls={link.preview ? `nav-preview-${link.id}` : undefined}
                                   aria-current={link.active ? 'true' : undefined}
                                   className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors ${
-                                    link.active
+                                    link.active || previewActive
                                       ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
                                       : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
                                   }`}
                                 >
                                   <span
                                     className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors ${
-                                      link.active
+                                      link.active || previewActive
                                         ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
                                         : 'border-theme-border/60 bg-theme-surface/40 text-theme-textMuted group-hover/link:border-theme-gold/40 group-hover/link:text-theme-goldText'
                                     }`}
@@ -929,11 +1074,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     <LinkIcon size={13} aria-hidden="true" />
                                   </span>
                                   <span className="truncate">{link.label}</span>
-                                  <ChevronRight
-                                    size={12}
-                                    aria-hidden="true"
-                                    className="ml-auto shrink-0 text-theme-textMuted opacity-0 transition-opacity group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
-                                  />
+                                  {link.preview && (
+                                    <ChevronRight
+                                      size={12}
+                                      aria-hidden="true"
+                                      className={`ml-auto shrink-0 transition-colors ${
+                                        previewActive ? 'text-theme-goldText' : 'text-theme-textMuted'
+                                      }`}
+                                    />
+                                  )}
                                 </button>
                               </li>
                             );
@@ -964,6 +1113,33 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             </div>
           </div>
+        )}
+        {activeNavCategory && navPreview && (
+          <NavLinkPreview
+            id={`nav-preview-${navPreview.id}`}
+            kind={navPreview.kind}
+            linkLabel={navPreview.label}
+            previewRef={previewRef}
+            style={{
+              position: 'fixed',
+              top: navPreview.top,
+              left: navPreview.left,
+              width: navPreview.width,
+              maxHeight: navPreview.maxHeight,
+            }}
+            onEnter={() => {
+              cancelPreviewClose();
+              cancelNavClose();
+            }}
+            onLeave={() => {
+              schedulePreviewClose(140);
+              scheduleNavClose(240);
+            }}
+            onGo={(path) => go(path)}
+            onOpenTab={(tab) => openServiceTab(tab)}
+            onGoAnchor={(href) => goAnchor(href)}
+            onFooterAction={() => runPreviewFooter(navPreview.kind)}
+          />
         )}
         </div>
       </div>

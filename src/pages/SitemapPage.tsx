@@ -56,9 +56,9 @@ export const SitemapPage: React.FC = () => {
       title: L(language, 'Ахборот', 'Информация', 'Information'),
       links: [
         { to: '/news/news-1', label: L(language, 'Хабарҳо', 'Новости', 'News') },
-        { to: '/announcements/ann-1', label: L(language, 'Эълонҳо', 'Объявления', 'Announcements') },
-        { to: '/vacancies/vac-1', label: L(language, 'Ҷойҳои холӣ', 'Вакансии', 'Vacancies') },
-        { to: '/journal/journal-1', label: L(language, 'Маҷалла', 'Журнал', 'Journal') },
+        { to: '/announcements/ozmun-2026', label: L(language, 'Эълонҳо', 'Объявления', 'Announcements') },
+        { to: '/vacancies', label: L(language, 'Ҷойҳои холӣ', 'Вакансии', 'Vacancies') },
+        { to: '/journal/nashriya-2026-2', label: L(language, 'Маҷалла', 'Журнал', 'Journal') },
       ],
     },
     {

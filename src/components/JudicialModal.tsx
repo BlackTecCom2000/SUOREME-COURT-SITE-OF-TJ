@@ -1535,6 +1535,16 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 </h3>
               </div>
 
+              <div className="flex justify-end">
+                <a
+                  href="/vacancies"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-theme-goldText hover:underline underline-offset-4"
+                >
+                  <span>{language === 'en' ? 'All vacancies' : language === 'tj' ? 'Ҳамаи ҷойҳои корӣ' : 'Все вакансии'}</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+
               <div className="space-y-3 pt-2">
                 {loadingExtra ? (
                   <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
@@ -1561,7 +1571,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     <div className="mt-3 pt-2 border-t border-theme-border flex items-center justify-end">
                       <a
                         href={`/vacancies/${item.slug}`}
-                        className="font-mono text-xs px-3 py-1.5 rounded-lg border border-theme-border hover:bg-theme-gold hover:text-black transition-colors inline-flex items-center gap-1.5"
+                        className="font-mono text-xs px-3 py-1.5 rounded-lg border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText hover:bg-theme-gold/20 transition-colors inline-flex min-h-[44px] items-center gap-1.5"
                       >
                         <span>{language === 'en' ? 'Open' : language === 'tj' ? 'Кушодан' : 'Открыть'}</span>
                         <ArrowUpRight size={13} />

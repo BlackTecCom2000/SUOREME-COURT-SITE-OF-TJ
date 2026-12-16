@@ -11,6 +11,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutCourtPage } from './pages/AboutCourtPage';
 import { LeadershipPage } from './pages/LeadershipPage';
 import { ContentDetailPage } from './pages/ContentDetailPage';
+import { VacanciesPage } from './pages/VacanciesPage';
 import { CourtSitePage } from './sites/CourtSitePage';
 import { CourtSiteAdmin } from './sites/CourtSiteAdmin';
 import { LibraryPage } from './pages/LibraryPage';
@@ -42,6 +43,7 @@ export const App: React.FC = () => {
             <Route path="court-info/:tab" element={<JudicialSectionPage />} />
             <Route path="news/:slug" element={<ContentDetailPage />} />
             <Route path="announcements/:slug" element={<ContentDetailPage />} />
+            <Route path="vacancies" element={<VacanciesPage />} />
             <Route path="vacancies/:slug" element={<ContentDetailPage />} />
             <Route path="journal/:slug" element={<ContentDetailPage />} />
             <Route path="courts/:courtId" element={<CourtSitePage />} />

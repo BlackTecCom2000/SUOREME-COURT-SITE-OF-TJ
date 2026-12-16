@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.123.0 - Nav preview flyouts and vacancy pages
+- Released: 2026-12-16 17:43
+- Previous: v2.122.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.122.0 - Compact developer button and larger footer map
 - Released: 2026-12-16 17:19
 - Previous: v2.121.0
