@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Pause, Play } from 'lucide-react';
 import { lockBodyScroll } from '../lib/scrollLock';
 
 /**
@@ -55,6 +56,9 @@ export const IntroSplash: React.FC = () => {
   /* Deterministic on the server AND on the client's first render. Client-only
      gates must never influence this value during render. */
   const [phase, setPhase] = useState<Phase>('opening');
+  const [progress, setProgress] = useState(0);
+  const [toggleIcon, setToggleIcon] = useState<'play' | 'pause' | null>(null);
+  const toggleIconTimer = useRef<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -177,16 +181,31 @@ export const IntroSplash: React.FC = () => {
 
   const isOpen = phase === 'opening' || phase === 'playing';
 
+  const flashToggleIcon = (icon: 'play' | 'pause') => {
+    setToggleIcon(icon);
+    if (toggleIconTimer.current) window.clearTimeout(toggleIconTimer.current);
+    toggleIconTimer.current = window.setTimeout(() => setToggleIcon(null), 450);
+  };
+
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 transition-opacity duration-300 ease-out ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-3 transition-opacity duration-300 ease-out motion-reduce:transition-none sm:p-6 ${
         isOpen ? 'opacity-100' : 'opacity-0'
       }`}
-      style={{ background: 'rgba(3, 7, 15, 0.55)', backdropFilter: 'blur(3px)' }}
+      style={{
+        background:
+          'radial-gradient(120% 90% at 50% 38%, rgba(12, 22, 40, 0.62) 0%, rgba(3, 7, 15, 0.82) 100%)',
+        backdropFilter: 'blur(6px) saturate(1.15)',
+        WebkitBackdropFilter: 'blur(6px) saturate(1.15)',
+      }}
       aria-hidden={!isOpen}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
     >
       {/* The portal stays visible behind the dialog — this is a window on the
           site, not a takeover of it. */}
+      <div className="w-full max-w-6xl rounded-[28px] bg-gradient-to-br from-theme-gold/50 via-theme-border/30 to-theme-gold/10 p-[1px] shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
       <div
         ref={dialogRef}
         role="dialog"
@@ -194,17 +213,17 @@ export const IntroSplash: React.FC = () => {
         aria-label="Вступительная заставка Верховного суда"
         tabIndex={-1}
         data-intro-splash={isOpen ? 'playing' : 'closing'}
-        className={`relative w-full max-w-4xl overflow-hidden rounded-3xl border border-theme-gold/30 shadow-[0_30px_90px_rgba(0,0,0,0.55)] outline-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-[0.97] translate-y-2'
+        className={`relative overflow-hidden rounded-[27px] shadow-[0_30px_90px_rgba(0,0,0,0.55)] outline-none transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          isOpen ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-[0.97] opacity-0'
         }`}
-        style={{ background: 'rgba(6, 12, 22, 0.92)' }}
+        style={{ background: 'rgba(6, 12, 22, 0.96)' }}
       >
         {/* 16:9 stage — the clip's own ratio, never stretched. The poster is
             present in SSR HTML; sources are attached by activate() only. */}
         <div className="relative w-full aspect-video bg-black">
           <video
             ref={videoRef}
-            className="h-full w-full object-contain"
+            className="h-full w-full cursor-pointer object-contain"
             poster={POSTER_SRC}
             muted
             playsInline
@@ -213,6 +232,23 @@ export const IntroSplash: React.FC = () => {
             controlsList="nodownload noplaybackrate"
             onEnded={close}
             onError={close}
+            onTimeUpdate={(event) => {
+              const el = event.currentTarget;
+              if (el.duration) {
+                const next = Math.round((el.currentTime / el.duration) * 100);
+                setProgress((prev) => (prev === next ? prev : next));
+              }
+            }}
+            onClick={(event) => {
+              const el = event.currentTarget;
+              if (el.paused) {
+                void el.play().catch(() => undefined);
+                flashToggleIcon('play');
+              } else {
+                el.pause();
+                flashToggleIcon('pause');
+              }
+            }}
             onCanPlay={(event) => {
               // Some browsers defer playback until data is ready; nudge it.
               const el = event.currentTarget;
@@ -222,36 +258,64 @@ export const IntroSplash: React.FC = () => {
               }
             }}
           />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent"
+            aria-hidden="true"
+          />
+          {toggleIcon && (
+            <div
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-theme-gold/40 bg-black/55 text-theme-goldText">
+                {toggleIcon === 'play' ? <Play size={26} /> : <Pause size={26} />}
+              </span>
+            </div>
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10" aria-hidden="true">
+            <div
+              className="h-full bg-gradient-to-r from-theme-gold/70 via-theme-gold to-theme-gold/70 transition-[width] duration-200 ease-linear"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
 
         {/* Footer strip: identity + skip */}
-        <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 border-t border-theme-gold/20">
-          <div className="flex items-center gap-3 min-w-0">
-            <img
-              src="/emblems/emblem-tj.png"
-              alt=""
-              aria-hidden="true"
-              className="w-7 h-7 object-contain shrink-0"
-              loading="lazy"
-            />
+        <div className="flex items-center justify-between gap-4 border-t border-theme-gold/20 px-4 py-3.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-theme-gold/40 bg-theme-gold/10">
+              <img
+                src="/emblems/emblem-tj.png"
+                alt=""
+                aria-hidden="true"
+                className="h-7 w-7 object-contain"
+                loading="lazy"
+              />
+            </span>
             <div className="min-w-0">
-              <div className="font-mono text-2xs uppercase tracking-[0.22em] text-theme-goldText leading-tight">
+              <div className="font-mono text-[11px] uppercase leading-tight tracking-[0.22em] text-theme-goldText">
                 Суди Олии Ҷумҳурии Тоҷикистон
               </div>
-              <div className="font-sans text-2xs text-theme-textSec leading-tight truncate">
+              <div className="truncate font-sans text-xs leading-tight text-theme-textSec">
                 Единая цифровая среда судебной власти
               </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={close}
-            className="shrink-0 min-h-[44px] px-4 rounded-full border border-theme-border bg-theme-surface/70 text-theme-text font-mono text-2xs uppercase tracking-[0.18em] hover:border-theme-gold hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold transition-colors duration-200"
-          >
-            Пропустить
-          </button>
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-theme-textMuted sm:flex">
+              <kbd className="rounded border border-theme-border px-1.5 py-0.5">Esc</kbd>
+            </span>
+            <button
+              type="button"
+              onClick={close}
+              className="min-h-[44px] shrink-0 rounded-full border border-theme-gold/40 bg-theme-gold/10 px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-theme-goldText transition-colors duration-200 hover:bg-theme-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+            >
+              Пропустить
+            </button>
+          </div>
         </div>
+      </div>
       </div>
     </div>
   );
