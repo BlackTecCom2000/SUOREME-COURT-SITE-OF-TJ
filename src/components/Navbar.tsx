@@ -928,13 +928,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     title={t('nav.a11yMenu')}
                   >
                     <Eye size={14} aria-hidden="true" />
-                    <span className="hidden font-mono text-[11px] tracking-[0.06em] xl:inline">
+                    <span className="hidden font-mono text-[11px] tracking-[0.06em] 2xl:inline">
                       {t('nav.a11yMenu')}
                     </span>
                     <ChevronDown
                       size={12}
                       aria-hidden="true"
-                      className={`hidden transition-transform xl:block ${a11yOpen ? 'rotate-180' : ''}`}
+                      className={`hidden transition-transform 2xl:block ${a11yOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
 
@@ -1025,10 +1025,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   title={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
                   aria-label={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
-                  className="btn-primary tap-target hidden shrink-0 items-center justify-center text-xs md:inline-flex md:w-11 md:px-0 xl:w-auto xl:px-4"
+                  className="btn-primary tap-target hidden shrink-0 items-center justify-center text-xs md:inline-flex md:w-11 md:px-0 2xl:w-auto 2xl:px-4"
                 >
                   <FileText size={13} aria-hidden="true" />
-                  <span className="hidden whitespace-nowrap xl:inline">
+                  <span className="hidden whitespace-nowrap 2xl:inline">
                     {tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
                   </span>
                 </button>
