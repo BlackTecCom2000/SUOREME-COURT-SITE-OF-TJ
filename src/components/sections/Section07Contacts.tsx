@@ -12,13 +12,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { PRESIDENT_MESSAGE } from '../../data/portalLinks';
 
-interface Section07ContactsProps {
-  onOpenContacts: () => void;
-}
-
-export const Section07Contacts: React.FC<Section07ContactsProps> = ({
-  onOpenContacts,
-}) => {
+export const Section07Contacts: React.FC = () => {
   const { language, t } = useLanguage();
   const { tier, isReducedMotion } = useDeviceCapability();
   const motionOff = tier === 'low-end' || isReducedMotion;
@@ -44,7 +38,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
     <section
       id="contacts"
       aria-label={t('nav.contacts')}
-      className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden select-none"
+      className="relative section-rhythm !pt-10 px-4 md:px-6 text-theme-text overflow-hidden select-none"
     >
 
       <div className="site-container relative z-10 space-y-6">
@@ -191,14 +185,6 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={onOpenContacts}
-                  className="btn-secondary w-full"
-                >
-                  <span>{t('contacts.ctaAllContacts')}</span>
-                  <ArrowUpRight size={14} />
-                </button>
               </div>
             </Reveal>
           </div>

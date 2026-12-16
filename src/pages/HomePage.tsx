@@ -220,7 +220,7 @@ export const HomePage: React.FC = () => {
         ) : null;
       case 'contacts':
         return isVisible('contacts') ? (
-          <Section07Contacts onOpenContacts={() => handleOpenSectionModal('contacts')} />
+          <Section07Contacts />
         ) : null;
       case 'heroes':
         return isVisible('heroes') ? <Section08Heroes /> : null;
