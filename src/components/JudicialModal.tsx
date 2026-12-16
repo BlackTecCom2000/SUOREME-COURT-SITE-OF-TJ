@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { lockBodyScroll } from '../lib/scrollLock';
-import { DEFAULT_LEADERS, mergeLeader } from '../pages/LeadershipPage';
 import {
   X,
   FileText,
@@ -91,33 +90,79 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState(courtContext?.shortNameRu || '');
   const [selectedCollegium, setSelectedCollegium] = useState<string>('all');
-  // Leadership profiles (photo/initials, full name, bio) reused by the
-  // collegium chair cards so they look like the Leadership page cards.
-  const [leaders, setLeaders] = useState<any[]>(DEFAULT_LEADERS);
-  useEffect(() => {
-    fetch('/api/leadership')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setLeaders(data.map(mergeLeader));
-        }
-      })
-      .catch(() => undefined);
-  }, []);
-  const leaderForChair = (chair: string) => {
-    const surname = chair.trim().split(/\s+/)[0];
-    if (!surname) return undefined;
-    return leaders.find(
-      (l) =>
-        [l.name_tj, l.name_ru, l.name_en].some(
-          (n) => typeof n === 'string' && n.includes(surname),
-        ),
-    );
+  // Collegium compositions as supplied by the court (names in Tajik, as on
+  // the official roster). The chair of the civil collegium is the same person
+  // as the family collegium chair; the military chair is the Deputy Chairman
+  // of the Supreme Court who heads that collegium.
+  type CollegiumPerson = { name: string; role: 'chair' | 'deputy' | 'judge'; note?: string };
+  const COLLEGIUM_PEOPLE: Record<string, CollegiumPerson[]> = {
+    'COL-CIVIL': [
+      { name: 'Ҳаким Рухшона Аскар', role: 'chair' },
+      { name: 'Аланазарзода Шароф', role: 'judge' },
+      { name: 'Курбониён Сафаралӣ Алихон', role: 'judge' },
+      { name: 'Солеҳзода Зарина Тағойназар', role: 'judge' },
+      { name: 'Бобозода Матин Давлат', role: 'judge' },
+      { name: 'Азизӣ Ҷалолиддин Азизхоҷа', role: 'judge' },
+      { name: 'Саидзода Марзия Файзалӣ', role: 'judge' },
+      { name: 'Шухратзода Улуғбек', role: 'judge' },
+      { name: 'Мирзозода Мавлудахон Зайнӣ', role: 'judge' },
+    ],
+    'COL-FAMILY': [
+      { name: 'Ҳаким Рухшона Аскар', role: 'chair' },
+      { name: 'Шарифзода Иноятулло Шарифҷон', role: 'judge' },
+      { name: 'Қамарзода Рошуддин', role: 'judge' },
+      {
+        name: 'Холиқмуродзода Далер Абдуғаффор',
+        role: 'judge',
+        note: 'Судя, раиси Кумитаи иттифоқи касаба ва котиби Пленум',
+      },
+      { name: 'Амонзода Намози Шариф', role: 'judge' },
+      { name: 'Шерзода Ҷурабек Сангинмурод', role: 'judge' },
+    ],
+    'COL-CRIMINAL': [
+      { name: 'Ҳафиззода Тимур Ҷамшед', role: 'chair' },
+      { name: 'Раҳимзода Хисрав Абдураҳмон', role: 'judge' },
+      { name: 'Ёқубзода Абдураҳмон Холдор', role: 'judge' },
+      { name: 'Баротзода Ҳусейн Наҷот', role: 'judge' },
+      { name: 'Раҳмонзода Маҳмад Шариф', role: 'judge' },
+      { name: 'Бобоҷонзода Аъзамҷон Абдуазиз', role: 'judge' },
+      { name: 'Шукурзод Назрулло', role: 'judge' },
+      { name: 'Назарзода Даврон Қувват', role: 'judge' },
+    ],
+    'COL-ADMIN': [
+      { name: 'Ҳафиззода Тимур Ҷамшед', role: 'chair' },
+      { name: 'Давлатзода Исмоил Раҳим', role: 'judge' },
+      { name: 'Иброҳимзода Шамсиддин Саймудин', role: 'judge' },
+    ],
+    'COL-MILITARY': [
+      { name: 'Раҷабзода Ҳотам Назар', role: 'chair' },
+      { name: 'Ализода Наби Искандар', role: 'deputy' },
+      { name: 'Давлатзода Хусрав Лутфулло', role: 'judge' },
+      { name: 'Комилзода Илҳом Сайдаҳмад', role: 'judge' },
+      { name: 'Усмонзода Тоҷиддин', role: 'judge' },
+      { name: 'Маҳмадзода Хуршед Бобохон', role: 'judge' },
+      { name: 'Бекзода Абдураҳим Абдулло', role: 'judge' },
+      { name: 'Мирзозода Манучер Ҳасан', role: 'judge' },
+    ],
   };
-  // Full name attested elsewhere on the site (Presidium roster) for a chair
-  // who is not part of the leadership profiles.
-  const fullNameForChair = (chair: string) =>
-    chair.startsWith('Ҳафиззода') ? 'Ҳафиззода Тимур Ҷамшед' : chair;
+  const collegiumRoleLabel = (role: CollegiumPerson['role']) =>
+    role === 'chair'
+      ? language === 'tj'
+        ? 'Раиси коллегия'
+        : language === 'en'
+          ? 'Chairman of the collegium'
+          : 'Председатель коллегии'
+      : role === 'deputy'
+        ? language === 'tj'
+          ? 'Муовини раиси коллегия'
+          : language === 'en'
+            ? 'Deputy chairman of the collegium'
+            : 'Заместитель председателя коллегии'
+        : language === 'tj'
+          ? 'Судя'
+          : language === 'en'
+            ? 'Judge'
+            : 'Судья';
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [appealSubmitted, setAppealSubmitted] = useState(false);
   const [appealId, setAppealId] = useState<number | null>(null);
@@ -816,22 +861,8 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY', chair: 'Раҷабзода Ҳ.Н.' },
                 ].map((col, idx) => {
                   // No picture block: inside the collegium card is its people
-                  // list — initially the chair (full name where the site has
-                  // it); more members are added here as their names arrive.
-                  const leader = leaderForChair(col.chair);
-                  const chairName = leader
-                    ? language === 'en'
-                      ? leader.name_en
-                      : language === 'tj'
-                        ? leader.name_tj
-                        : leader.name_ru
-                    : fullNameForChair(col.chair);
-                  const chairRole =
-                    language === 'tj'
-                      ? 'Раиси коллегия'
-                      : language === 'en'
-                        ? 'Chairman of the collegium'
-                        : 'Председатель коллегии';
+                  // list (chair, deputy, judges) from COLLEGIUM_PEOPLE.
+                  const people = COLLEGIUM_PEOPLE[col.code] || [];
                   return (
                   <div
                     key={idx}
@@ -855,14 +886,26 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                               : 'Состав коллегии'}
                         </p>
                         <ul className="divide-y divide-theme-border/40">
-                          <li className="flex items-baseline justify-between gap-3 py-2">
-                            <span className="font-serif text-sm font-bold leading-snug text-theme-text">
-                              {chairName}
-                            </span>
-                            <span className="shrink-0 text-right font-mono text-[11px] uppercase tracking-wider text-theme-goldText">
-                              {chairRole}
-                            </span>
-                          </li>
+                          {people.map((person) => (
+                            <li
+                              key={person.name}
+                              className="flex items-baseline justify-between gap-3 py-2"
+                            >
+                              <span className="min-w-0">
+                                <span className="block font-serif text-sm font-bold leading-snug text-theme-text">
+                                  {person.name}
+                                </span>
+                                {person.note && (
+                                  <span className="mt-0.5 block text-[11px] leading-snug text-theme-textMuted">
+                                    {person.note}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="shrink-0 text-right font-mono text-[11px] uppercase tracking-wider text-theme-goldText">
+                                {collegiumRoleLabel(person.role)}
+                              </span>
+                            </li>
+                          ))}
                         </ul>
                       </div>
                     </div>
