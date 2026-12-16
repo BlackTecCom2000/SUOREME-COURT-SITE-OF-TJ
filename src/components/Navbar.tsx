@@ -325,6 +325,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
+  // Link previews are hover surfaces: they hide shortly after the pointer
+  // leaves both the row and the preview itself (the category menu above them
+  // stays sticky until click / outside scroll, unlike the previews).
+  const schedulePreviewClose = (delay = 140) => {
+    cancelPreviewClose();
+    previewCloseTimer.current = window.setTimeout(() => {
+      previewCloseTimer.current = null;
+      setNavPreview(null);
+    }, delay);
+  };
+
   /** Open the list preview beside the hovered/focused row, clamped to the viewport. */
   const openNavPreviewFor = (link: NavMenuLink, element: HTMLElement) => {
     if (!link.preview || typeof window === 'undefined') return;
@@ -1088,6 +1099,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     ? (event) => openNavPreviewFor(link, event.currentTarget)
                                     : undefined
                                 }
+                                onMouseLeave={link.preview ? () => schedulePreviewClose(180) : undefined}
                                 onFocus={
                                   link.preview
                                     ? (event) => {
@@ -1157,12 +1169,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               cancelNavClose();
             }}
             onLeave={() => {
-              // Sticky menu: leaving the preview with the pointer does not
-              // close it (or the category panel). Closing happens on click
-              // actions, outside click, Escape, or page scroll outside the
-              // menu window (see the scroll effect above).
-              cancelPreviewClose();
-              cancelNavClose();
+              // Leaving the preview (or the courts sub-panel) hides the
+              // preview after a short grace period; the category menu itself
+              // stays sticky until click / outside scroll.
+              schedulePreviewClose(160);
             }}
             onGo={(path) => go(path)}
             onOpenTab={(tab) => openServiceTab(tab)}
