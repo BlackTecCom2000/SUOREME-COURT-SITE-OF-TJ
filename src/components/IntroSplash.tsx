@@ -62,6 +62,7 @@ export const IntroSplash: React.FC = () => {
   const [toggleIcon, setToggleIcon] = useState<'play' | 'pause' | null>(null);
   const toggleIconTimer = useRef<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -85,14 +86,32 @@ export const IntroSplash: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    for (const source of VIDEO_SOURCES) {
-      const element = document.createElement('source');
-      element.src = source.src;
-      element.type = source.type;
-      video.appendChild(element);
+    const attachSources = (el: HTMLVideoElement | null) => {
+      if (!el || el.dataset.introAttached) return;
+      el.dataset.introAttached = '1';
+      for (const source of VIDEO_SOURCES) {
+        const element = document.createElement('source');
+        element.src = source.src;
+        element.type = source.type;
+        el.appendChild(element);
+      }
+      el.preload = 'auto';
+      el.load();
+    };
+    attachSources(video);
+    // Portrait screens letterbox the clip (object-contain) over a blurred,
+    // darkened copy of the same video so nothing is ever cropped and there
+    // are no hard bars. The backdrop copy only exists in portrait.
+    const bgVideo = window.matchMedia('(orientation: portrait)').matches
+      ? bgVideoRef.current
+      : null;
+    attachSources(bgVideo);
+    if (bgVideo) {
+      const bgAttempt = bgVideo.play();
+      if (bgAttempt && typeof bgAttempt.catch === 'function') {
+        bgAttempt.catch(() => undefined);
+      }
     }
-    video.preload = 'auto';
-    video.load();
 
     const attempt = video.play();
     if (attempt && typeof attempt.catch === 'function') {
@@ -223,8 +242,19 @@ export const IntroSplash: React.FC = () => {
           }`}
         >
           <video
+            ref={bgVideoRef}
+            aria-hidden="true"
+            tabIndex={-1}
+            muted
+            loop
+            playsInline
+            preload="none"
+            disablePictureInPicture
+            className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-90 saturate-150 brightness-[0.55] blur-xl portrait:block"
+          />
+          <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full cursor-pointer object-cover"
+            className="absolute inset-0 h-full w-full cursor-pointer object-cover portrait:object-contain"
             poster={POSTER_SRC}
             muted
             playsInline
