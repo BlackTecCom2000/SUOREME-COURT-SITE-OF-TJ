@@ -21,7 +21,10 @@ export const LegislativeLibrary: React.FC = () => {
   const shelfBooks = useShelfBooks();
   const showcaseBooks = useMemo(() => shelfBooks.slice(0, 3), [shelfBooks]);
 
-  // Split-Type animated title (re-split on language change)
+  // Split-Type animated title (re-split on language change). Split by words,
+  // not chars: per-character inline-block spans create a break opportunity
+  // between every letter, so the browser could tear a word across lines
+  // ("Ре / спублики") once the title wrapped.
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -32,13 +35,13 @@ export const LegislativeLibrary: React.FC = () => {
     }
     let split: SplitType | null = null;
     if (titleRef.current) {
-      split = new SplitType(titleRef.current, { types: 'chars' });
+      split = new SplitType(titleRef.current, { types: 'words' });
       splitRef.current = split;
-      gsap.from(split.chars || [], {
+      gsap.from(split.words || [], {
         yPercent: 55,
         opacity: 0,
         rotateX: -55,
-        stagger: 0.016,
+        stagger: 0.07,
         duration: 0.6,
         ease: 'power3.out',
         scrollTrigger: { trigger: rootRef.current, start: 'top 82%' },

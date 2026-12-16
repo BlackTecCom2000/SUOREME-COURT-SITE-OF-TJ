@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.127.3 - Fix library title word break, remove act preview strip
+- Released: 2026-12-17 00:31
+- Previous: v2.127.2
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.127.2 - Left-aligned case card, compact digital justice, merged translucent header
 - Released: 2026-12-17 00:21
 - Previous: v2.127.1

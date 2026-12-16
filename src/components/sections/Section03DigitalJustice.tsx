@@ -11,7 +11,6 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { JusticeStoryNavigator, JusticeStage } from '../symbols/JusticeStoryNavigator';
 import { JusticeStoryTimeline } from '../symbols/JusticeStoryTimeline';
-import { JudicialActPreview } from '../symbols/JudicialActPreview';
 import { JusticeScene3D } from '../symbols/JusticeScene3D';
 
 interface Section03DigitalJusticeProps {
@@ -217,11 +216,6 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           </div>
 
         </div>
-
-        {/* Sample act — one compact horizontal strip under the composition */}
-        <Reveal delay={120}>
-          <JudicialActPreview onOpenActs={onOpenActs} />
-        </Reveal>
 
         {/* Three justice pillars — quick insight chips */}
         <Reveal delay={300}>
