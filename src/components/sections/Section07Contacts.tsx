@@ -46,7 +46,7 @@ export const Section07Contacts: React.FC = () => {
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
           <div className="grid-12 items-stretch mb-8">
-            <div className="lg:col-span-8 min-[1440px]:col-span-9 title-pod flex flex-col justify-center p-5 sm:p-6 md:p-8 text-center">
+            <div className="lg:col-span-9 min-[1440px]:col-span-10 title-pod flex flex-col justify-center p-5 sm:p-6 md:p-8 text-center">
               <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
@@ -73,7 +73,7 @@ export const Section07Contacts: React.FC = () => {
             {/* Presidential card — separate glass card beside the header pod.
                 The portrait is always shown whole: the frame follows the
                 image's own 1712:2048 ratio instead of cropping it. */}
-            <div className="lg:col-span-4 min-[1440px]:col-span-3 flex">
+            <div className="lg:col-span-3 min-[1440px]:col-span-2 flex">
               <div className="flex w-full flex-col overflow-hidden rounded-2xl surface">
                 <a
                   href={PRESIDENT_MESSAGE.url}
