@@ -32,7 +32,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
 import { useThemeReveal } from '../hooks/useThemeReveal';
 import { Language } from '../i18n';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface NavItem {
   key: string;
@@ -103,6 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const a11yRef = useRef<HTMLDivElement>(null);
   const navShellRef = useRef<HTMLDivElement>(null);
   const navCloseTimer = useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
   const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -537,41 +538,47 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               </a>
 
-              <div className="h-7 w-px bg-theme-border/70 mx-0.5 hidden sm:block" />
+              <div className="mx-0.5 hidden h-8 w-px bg-theme-border/60 sm:block" />
 
               {/* Utility capsule: language and accessibility share one quiet
                   bordered group, so the row reads as identity | settings |
-                  actions instead of four competing boxes. Below 380px it moves
-                  into the mobile menu so the court name stays on one line. */}
-              <div className="relative hidden h-9 min-[380px]:flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
-                <span className="hidden sm:inline pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
-                  <Globe2 size={11} />
+                  actions instead of four competing boxes. Controls are 36px
+                  tall inside a 44px capsule, so the labels get room to breathe
+                  instead of being squeezed into a 32px strip. Below 380px the
+                  capsule moves into the mobile menu so the court name stays on
+                  one line. */}
+              <div className="relative hidden h-11 items-center rounded-xl border border-theme-border bg-theme-bg/60 p-1 shadow-inner min-[380px]:flex">
+                <span className="pointer-events-none hidden select-none pl-2 pr-1 text-theme-textMuted lg:inline">
+                  <Globe2 size={12} />
                 </span>
                 {(['ru', 'tj', 'en'] as Language[]).map((l) => {
                   const isActive = language === l;
                   const label = l === 'ru' ? 'RU' : l === 'tj' ? 'TJ' : 'EN';
+                  const name = l === 'ru' ? 'Русский' : l === 'tj' ? 'Тоҷикӣ' : 'English';
                   return (
                     <button
                       key={l}
                       type="button"
                       onClick={() => setLanguage(l)}
-                      // 32px tall inside the 36px capsule; tap-target expands
-                      // the hit area without changing the compact look.
-                      className={`tap-target relative flex h-8 items-center rounded-lg px-1.5 sm:px-2 text-2xs font-mono font-medium transition-colors z-10 ${
+                      aria-pressed={isActive}
+                      aria-label={`${label} — ${name}`}
+                      title={name}
+                      lang={l === 'tj' ? 'tg' : l}
+                      className={`tap-target relative z-10 flex h-9 min-w-[32px] items-center justify-center rounded-lg px-2 font-mono text-[11px] font-semibold tracking-[0.08em] transition-colors lg:min-w-[34px] lg:px-2.5 ${
                         isActive
-                          ? 'text-black font-bold'
+                          ? 'text-theme-onGold'
                           : 'text-theme-textMuted hover:text-theme-text'
                       }`}
                     >
                       {isActive && (
                         <motion.div
                           layoutId="activeLanguagePill"
-                          className="absolute inset-0 bg-theme-gold rounded-lg shadow-xs -z-10"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 420,
-                            damping: 32,
-                          }}
+                          className="absolute inset-0 -z-10 rounded-lg bg-theme-gold shadow-xs"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 420, damping: 32 }
+                          }
                         />
                       )}
                       <span>{label}</span>
@@ -581,7 +588,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 <span
                   aria-hidden="true"
-                  className="mx-0.5 hidden h-5 w-px bg-theme-border/70 sm:block"
+                  className="mx-1 hidden h-6 w-px bg-theme-border/60 sm:block"
                 />
 
                 {/* One accessibility control instead of three competing icons:
@@ -593,29 +600,31 @@ export const Navbar: React.FC<NavbarProps> = ({
                     aria-expanded={a11yOpen}
                     aria-controls="a11y-popover"
                     aria-label={t('nav.a11yMenu')}
-                    className={`hidden h-8 tap-target items-center justify-center gap-1 rounded-lg px-2 transition-colors sm:flex ${
+                    className={`tap-target hidden h-9 items-center justify-center gap-1.5 rounded-lg px-2.5 transition-colors sm:flex ${
                       a11yOpen
                         ? 'bg-theme-surface/70 text-theme-text'
                         : 'text-theme-textSec hover:bg-theme-surface/60 hover:text-theme-text'
                     }`}
                     title={t('nav.a11yMenu')}
                   >
-                  <Eye size={13} aria-hidden="true" />
-                  <span className="hidden xl:inline font-mono text-2xs">{t('nav.a11yMenu')}</span>
-                  <ChevronDown
-                    size={11}
-                    aria-hidden="true"
-                    className={`hidden xl:block transition-transform ${a11yOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
+                    <Eye size={14} aria-hidden="true" />
+                    <span className="hidden font-mono text-[11px] tracking-[0.06em] lg:inline">
+                      {t('nav.a11yMenu')}
+                    </span>
+                    <ChevronDown
+                      size={12}
+                      aria-hidden="true"
+                      className={`hidden transition-transform lg:block ${a11yOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
 
-                {a11yOpen && (
-                  <div
-                    id="a11y-popover"
-                    role="group"
-                    aria-label={t('nav.a11yMenu')}
-                    className="absolute left-0 top-11 z-[70] w-64 content-card p-2"
-                  >
+                  {a11yOpen && (
+                    <div
+                      id="a11y-popover"
+                      role="group"
+                      aria-label={t('nav.a11yMenu')}
+                      className="absolute right-0 top-12 z-[70] w-64 content-card p-2"
+                    >
                     <p className="px-2 pb-2 pt-1 font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
                       {t('nav.a11yMenu')}
                     </p>
@@ -699,7 +708,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="btn-primary tap-target text-xs px-2.5 sm:px-3 xl:px-4 hidden md:inline-flex"
                 >
                   <FileText size={13} aria-hidden="true" />
-                  <span className="whitespace-nowrap">{tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}</span>
+                  <span className="whitespace-nowrap">
+                    {tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
+                  </span>
                 </button>
               )}
 
@@ -711,10 +722,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     closeMenus();
                     onOpenESud();
                   }}
-                  className="btn-secondary tap-target text-xs px-3 sm:px-4 hidden md:inline-flex"
+                  title={language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
+                  aria-label={language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
+                  className="btn-secondary tap-target hidden text-xs md:inline-flex md:px-3 lg:px-4"
                 >
                   <Lock size={12} aria-hidden="true" />
-                  <span>{language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}</span>
+                  <span>
+                    {language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
+                  </span>
                 </button>
               )}
 
@@ -735,13 +750,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category bar — always visible, one equal-width tab per category. */}
+          {/* Category rail — four balanced tabs, no vertical dividers. One
+              shared pill slides between them (the dropdown-navigation pattern
+              from 21st.dev, rebuilt on our own tokens), so the rail reads as a
+              single control instead of four bordered boxes. */}
           <nav
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
             onMouseLeave={scheduleNavClose}
-            className="hidden w-full grid-cols-4 overflow-hidden rounded-b-3xl border-t border-theme-border/60 md:grid"
+            className="hidden w-full grid-cols-4 rounded-b-3xl bg-theme-bg/40 px-2 py-1.5 md:grid"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;
@@ -758,35 +776,48 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-expanded={open}
                   aria-haspopup="true"
                   aria-controls={`public-nav-panel-${category.id}`}
-                  className={`relative flex min-h-[44px] items-center justify-center gap-1.5 border-r border-theme-border/40 px-2 text-xs font-semibold transition-colors last:border-r-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-theme-gold ${
+                  className={`tap-target group flex min-h-[44px] w-full items-center justify-center px-1.5 text-xs font-semibold transition-colors focus-visible:outline-none ${
                     open
-                      ? 'bg-theme-gold/10 text-theme-goldText'
-                      : 'text-theme-textSec hover:bg-theme-surface/50 hover:text-theme-text'
+                      ? 'text-theme-goldText'
+                      : 'text-theme-textSec hover:text-theme-text'
                   }`}
                 >
-                  <Icon
-                    size={14}
-                    aria-hidden="true"
-                    className={`shrink-0 ${open ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
-                  />
-                  <span className="truncate">{category.label}</span>
-                  <ChevronDown
-                    size={12}
-                    aria-hidden="true"
-                    className={`shrink-0 transition-transform duration-150 ${
-                      open ? 'rotate-180 text-theme-goldText' : 'text-theme-textMuted'
-                    }`}
-                  />
-                  {open && (
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-theme-gold" />
-                  )}
+                  <span className="relative isolate flex items-center gap-2 rounded-full px-3 py-2 group-focus-visible:ring-1 group-focus-visible:ring-theme-gold lg:px-4">
+                    {open && (
+                      <motion.span
+                        layoutId="navCategoryPill"
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 rounded-full bg-theme-gold/10"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 380, damping: 32 }
+                        }
+                      />
+                    )}
+                    <Icon
+                      size={15}
+                      aria-hidden="true"
+                      className={`shrink-0 ${open ? 'text-theme-goldText' : 'text-theme-textMuted'}`}
+                    />
+                    <span className="whitespace-nowrap">{category.label}</span>
+                    <ChevronDown
+                      size={12}
+                      aria-hidden="true"
+                      className={`shrink-0 transition-transform duration-200 ${
+                        open ? 'rotate-180 text-theme-goldText' : 'text-theme-textMuted'
+                      }`}
+                    />
+                  </span>
                 </button>
               );
             })}
           </nav>
         </div>
 
-        {/* Category links: full-width panel directly under the tab bar. */}
+        {/* Category links: a dropdown panel under the rail. On wide screens the
+            category intro and portal actions get their own column, so the panel
+            is filled edge to edge instead of leaving one side empty. */}
         {activeNavCategory && (
           <div
             id={`public-nav-panel-${activeNavCategory.id}`}
@@ -794,45 +825,103 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={activeNavCategory.label}
             onMouseEnter={cancelNavClose}
             onMouseLeave={scheduleNavClose}
-            className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-theme-border/60 animate-in fade-in duration-150"
+            className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain animate-in fade-in duration-150"
           >
-            <div className="site-container px-4 md:px-6 py-5">
-              <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-                {activeNavCategory.groups.map((group) => (
-                  <div key={group.id} className="min-w-0">
-                    <div className="mb-2 border-b border-theme-border/60 pb-1 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
-                      {group.label}
-                    </div>
-                    <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
-                      {group.links.map((link) => {
-                        const LinkIcon = link.icon;
-                        return (
-                          <li key={link.id}>
-                            <button
-                              type="button"
-                              onClick={link.action}
-                              aria-current={link.active ? 'true' : undefined}
-                              className={`flex min-h-[44px] w-full items-center gap-2 rounded-lg border px-2.5 py-1 text-left text-xs transition-colors ${
-                                link.active
-                                  ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
-                                  : 'border-transparent text-theme-textSec hover:border-theme-border hover:bg-theme-surface/60 hover:text-theme-text'
-                              }`}
-                            >
-                              <LinkIcon size={13} aria-hidden="true" className="shrink-0 text-theme-textMuted" />
-                              <span className="truncate">{link.label}</span>
-                            </button>
-                          </li>
-                        );
+            <div className="site-container px-4 pb-5 pt-4 md:px-6">
+              <div className="grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-6">
+                <aside className="hidden flex-col rounded-2xl border border-theme-border/60 bg-theme-bg/30 p-4 lg:flex">
+                  <div className="flex items-start gap-3">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                      {React.createElement(activeNavCategory.icon, {
+                        size: 20,
+                        'aria-hidden': true,
                       })}
-                    </ul>
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-display text-base font-semibold leading-tight text-theme-text">
+                        {activeNavCategory.label}
+                      </div>
+                      <p className="mt-1 text-[11px] leading-snug text-theme-textMuted">
+                        {activeNavCategory.hint}
+                      </p>
+                    </div>
                   </div>
-                ))}
+                  <div className="mt-auto grid gap-2 pt-4">
+                    <a
+                      href="/admin"
+                      className="flex min-h-[44px] items-center gap-2 rounded-xl border border-theme-border px-3 font-mono text-[11px] text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
+                    >
+                      <Settings size={13} aria-hidden="true" />
+                      <span className="truncate">
+                        {tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={openECourt}
+                      className="flex min-h-[44px] items-center gap-2 rounded-xl border border-theme-gold/30 bg-theme-gold/10 px-3 font-mono text-[11px] font-semibold text-theme-goldText transition-colors hover:border-theme-gold/50 hover:bg-theme-gold/15"
+                    >
+                      <Lock size={13} aria-hidden="true" />
+                      <span className="truncate">
+                        {tx('Электронный суд', 'Суди электронӣ', 'E-Court')}
+                      </span>
+                    </button>
+                  </div>
+                </aside>
+
+                <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
+                  {activeNavCategory.groups.map((group) => (
+                    <div key={group.id} className="min-w-0">
+                      <div className="mb-2 flex items-center gap-2">
+                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-theme-gold" />
+                        <span className="font-mono text-2xs uppercase tracking-[0.14em] text-theme-textMuted">
+                          {group.label}
+                        </span>
+                      </div>
+                      <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+                        {group.links.map((link) => {
+                          const LinkIcon = link.icon;
+                          return (
+                            <li key={link.id}>
+                              <button
+                                type="button"
+                                onClick={link.action}
+                                aria-current={link.active ? 'true' : undefined}
+                                className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors ${
+                                  link.active
+                                    ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                    : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
+                                }`}
+                              >
+                                <span
+                                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors ${
+                                    link.active
+                                      ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                      : 'border-theme-border/60 bg-theme-surface/40 text-theme-textMuted group-hover/link:border-theme-gold/40 group-hover/link:text-theme-goldText'
+                                  }`}
+                                >
+                                  <LinkIcon size={13} aria-hidden="true" />
+                                </span>
+                                <span className="truncate">{link.label}</span>
+                                <ChevronRight
+                                  size={12}
+                                  aria-hidden="true"
+                                  className="ml-auto shrink-0 text-theme-textMuted opacity-0 transition-opacity group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
+                                />
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-theme-border/60 pt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
                 <a
                   href="/admin"
-                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border px-2 text-xs font-mono text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
+                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border px-2 font-mono text-xs text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
                 >
                   <Settings size={12} aria-hidden="true" />
                   <span>{tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}</span>
@@ -840,7 +929,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={openECourt}
-                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface/60 px-2 text-xs font-mono font-semibold text-theme-text transition-colors hover:border-theme-borderHover"
+                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface/60 px-2 font-mono text-xs font-semibold text-theme-text transition-colors hover:border-theme-borderHover"
                 >
                   <Lock size={12} aria-hidden="true" />
                   <span>{tx('Электронный суд', 'Суди электронӣ', 'E-Court')}</span>
@@ -879,9 +968,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={l}
                       type="button"
                       onClick={() => setLanguage(l)}
-                      className={`tap-target relative px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-colors z-10 ${
+                      aria-pressed={isActive}
+                      className={`tap-target relative z-10 rounded-lg px-3 py-2 text-xs font-mono font-medium transition-colors ${
                         isActive
-                          ? 'text-black font-bold'
+                          ? 'text-theme-onGold font-bold'
                           : 'text-theme-textMuted hover:text-theme-text'
                       }`}
                     >
@@ -889,11 +979,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <motion.div
                           layoutId="activeMobileLanguagePill"
                           className="absolute inset-0 bg-theme-gold rounded-lg shadow-xs -z-10"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 420,
-                            damping: 32,
-                          }}
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 420, damping: 32 }
+                          }
                         />
                       )}
                       <span>{label}</span>
