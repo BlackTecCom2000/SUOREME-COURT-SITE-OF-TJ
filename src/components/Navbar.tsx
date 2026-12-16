@@ -116,6 +116,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navPanelRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const previewSubRef = useRef<HTMLDivElement>(null);
+  // How the current category was opened: hover-opened menus are pinned (not
+  // toggled shut) by the first click on their tab — hover already opened
+  // them, so that click reads as "open", not "close". A second click closes.
+  const navOpenModeRef = useRef<'hover' | 'click' | null>(null);
   const navCloseTimer = useRef<number | null>(null);
   const previewCloseTimer = useRef<number | null>(null);
   const [navPreview, setNavPreview] = useState<{
@@ -392,7 +396,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     cancelNavClose();
     // Switching category dismisses the previous category's link preview.
-    if (openNavCategory !== id) setNavPreview(null);
+    if (openNavCategory !== id) {
+      setNavPreview(null);
+      navOpenModeRef.current = 'hover';
+    }
     setOpenNavCategory(id);
   };
 
@@ -959,8 +966,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   id={`nav-tab-${category.id}`}
                   type="button"
                   onClick={() => {
-                    if (openNavCategory !== category.id) setNavPreview(null);
-                    setOpenNavCategory((current) => (current === category.id ? null : category.id));
+                    if (openNavCategory === category.id) {
+                      if (navOpenModeRef.current === 'hover') {
+                        // First click on a hover-opened tab pins it open.
+                        navOpenModeRef.current = 'click';
+                        return;
+                      }
+                      navOpenModeRef.current = null;
+                      setOpenNavCategory(null);
+                      return;
+                    }
+                    setNavPreview(null);
+                    navOpenModeRef.current = 'click';
+                    setOpenNavCategory(category.id);
                   }}
                   onMouseEnter={() => openNavOnHover(category.id)}
                   aria-expanded={open}
