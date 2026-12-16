@@ -32,8 +32,7 @@ import {
   BarChart3,
   MapPin,
   Send,
-  Briefcase,
-  MoreHorizontal
+  Briefcase
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
@@ -1130,7 +1129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           return (
                             <li
                               key={link.id}
-                              className={link.id === 'collegiums' ? 'relative flex items-stretch gap-1' : undefined}
+                              className={link.id === 'collegiums' ? 'relative flex items-stretch' : undefined}
                             >
                               <button
                                 type="button"
@@ -1207,9 +1206,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                                         ),
                                       });
                                     }}
-                                    className="flex min-h-[44px] w-11 shrink-0 items-center justify-center rounded-xl border border-transparent text-theme-textMuted transition-colors hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                                    className={`flex min-h-[44px] w-11 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
+                                      extraMenu
+                                        ? 'text-theme-goldText'
+                                        : 'text-theme-textMuted hover:text-theme-goldText'
+                                    }`}
                                   >
-                                    <MoreHorizontal size={16} aria-hidden="true" />
+                                    <ChevronDown
+                                      size={16}
+                                      aria-hidden="true"
+                                      className={`transition-transform duration-200 ${
+                                        extraMenu ? 'rotate-180' : ''
+                                      }`}
+                                    />
                                   </button>
                                   {extraMenu && (
                                     <div
