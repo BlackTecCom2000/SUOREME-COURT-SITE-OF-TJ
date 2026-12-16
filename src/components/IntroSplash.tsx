@@ -1,51 +1,27 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Pause, Play } from 'lucide-react';
 import { lockBodyScroll } from '../lib/scrollLock';
 
 /**
- * Intro splash — a short local clip shown in a window ON TOP of the portal.
+ * Intro emblem loop (SVG, no media files): the judge's gavel disassembles,
+ * its parts fly together as the scales of justice, those disassemble into
+ * Themis, and the cycle repeats — until the overlay dissolves into the
+ * already-rendered site over the final seconds. The part keyframes live in
+ * index.css (.gj-gavel-part / .gj-scales-part / .gj-themis-part, 12s cycle).
  *
- * A04 (v2.53.0): the dialog AND its <video poster> are part of the server-
- * rendered HTML, so the poster is the LCP element from the very first paint
- * instead of appearing ~1.3s later after React hydration. SSR and the client's
- * first render produce byte-identical markup; the node is never replaced.
- * Every client-only decision (reduced motion, Save-Data, 2g, autoplay policy)
- * happens in effects, after hydration, and only then is the video activated.
+ * The static first-paint copy in index.html carries the same markup (gavel
+ * assembled, animation already running from CSS) and is removed in a layout
+ * effect before React's first paint, so there is never a visible swap.
  *
- * The portal is fully rendered underneath: the intro is a glass dialog over the
- * live page, not a black full-screen takeover, and once it closes the visitor
- * is straight on the site (no reload, no scroll jump).
- *
- * Rules implemented here:
- *  - The video is a local static asset. Nothing is fetched from a third party.
- *  - It plays on every full page load (a refresh included) and exactly once
- *    per load: route changes inside the portal do not replay it, because the
- *    component lives above the router.
- *  - It closes on `ended`, on a media error and on a hard timeout, so a
- *    visitor can never be trapped behind it.
- *  - A "Skip" button is a real <button> (keyboard reachable); Escape also
- *    skips.
- *  - prefers-reduced-motion: the intro is skipped entirely (CSS hides the
- *    server-rendered dialog before any JS runs; the effect closes it without
- *    activating the video).
- *  - Autoplay is muted and inline, so the clip never plays sound unexpectedly
- *    and never goes fullscreen on phones.
- *  - Data saver / 2g connections skip it: no video request at all.
- *  - The clip keeps its own proportions: object-contain letterboxes it on any
- *    aspect ratio instead of stretching it.
+ * Rules:
+ *  - home page only, exactly once per page load; reduced-motion / admin /
+ *    leaving home closes it immediately without playing anything;
+ *  - hard deadlines (fade at 9s, close at 11s) so nobody is trapped;
+ *  - Skip button and Escape close it; body scroll is locked while up.
  */
 
-const VIDEO_SOURCES = [
-  { src: '/video/sud-intro-251.webm', type: 'video/webm' },
-  { src: '/video/sud-intro-251.mp4', type: 'video/mp4' },
-];
-const POSTER_SRC = '/video/sud-intro-251-poster.jpg';
-/** The clip is ~13s; give it slack for slow connections, then bail out. */
-const HARD_TIMEOUT_MS = 22000;
-/** Duration of the closing fade that reveals the site again. The last ~2s
-    of the clip already dissolve into the site (see onTimeUpdate), so the
-    closing phase is normally invisible — this only covers skip/timeout. */
+const INTRO_TOTAL_MS = 11000;
+/** Duration of the closing fade that reveals the site again. */
 const CLOSE_MS = 650;
 
 /* One intro per page load, even if React mounts the component twice. */
@@ -58,15 +34,10 @@ export const IntroSplash: React.FC = () => {
   /* Deterministic on the server AND on the client's first render. Client-only
      gates must never influence this value during render. */
   const [phase, setPhase] = useState<Phase>('opening');
-  const [progress, setProgress] = useState(0);
-  const [toggleIcon, setToggleIcon] = useState<'play' | 'pause' | null>(null);
-  const toggleIconTimer = useRef<number | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<number | null>(null);
-  const activatedRef = useRef(false);
 
   const close = useCallback(() => {
     const overlay = overlayRef.current;
@@ -77,66 +48,16 @@ export const IntroSplash: React.FC = () => {
     setPhase((current) => (current === 'closing' || current === 'hidden' ? current : 'closing'));
   }, []);
 
-  /* Client-only activation. The <video> node already exists from SSR; we only
-     attach the sources and start playback. No DOM replacement, no poster
-     re-fetch (the preload link and this poster use the same URL). */
-  const activate = useCallback(() => {
-    if (activatedRef.current) return;
-    activatedRef.current = true;
-    const video = videoRef.current;
-    if (!video) return;
-
-    const attachSources = (el: HTMLVideoElement | null) => {
-      if (!el || el.dataset.introAttached) return;
-      el.dataset.introAttached = '1';
-      for (const source of VIDEO_SOURCES) {
-        const element = document.createElement('source');
-        element.src = source.src;
-        element.type = source.type;
-        el.appendChild(element);
-      }
-      el.preload = 'auto';
-      el.load();
-    };
-    attachSources(video);
-    // Portrait screens letterbox the clip (object-contain) over a blurred,
-    // darkened copy of the same video so nothing is ever cropped and there
-    // are no hard bars. The backdrop copy only exists in portrait.
-    const bgVideo = window.matchMedia('(orientation: portrait)').matches
-      ? bgVideoRef.current
-      : null;
-    attachSources(bgVideo);
-    if (bgVideo) {
-      const bgAttempt = bgVideo.play();
-      if (bgAttempt && typeof bgAttempt.catch === 'function') {
-        bgAttempt.catch(() => undefined);
-      }
-    }
-
-    const attempt = video.play();
-    if (attempt && typeof attempt.catch === 'function') {
-      attempt.catch((err: unknown) => {
-        // A rejected play() is only fatal when playback really cannot
-        // happen: AbortError means the call was interrupted (a pause, a seek,
-        // a reload) and the clip is still fine, so the dialog must stay.
-        const name = (err as { name?: string })?.name;
-        if (name === 'AbortError') return;
-        if (video.error) close(); // the source failed to load
-        else if (name === 'NotAllowedError') close(); // autoplay refused
-      });
-    }
-  }, [close]);
-
   /* Static-first-paint handoff: on static hosting (Cloudflare Pages) the
-     identical dialog lives in index.html so the poster paints immediately.
-     Remove it in the layout phase, before React's first paint — the visitor
-     sees one continuous dialog, never two. On Express SSR it is already
+     identical emblem lives in index.html so it paints immediately. Remove
+     it in the layout phase, before React's first paint — the visitor sees
+     one continuous animation, never two. On Express SSR it is already
      hidden by the :has() rule in index.html. */
   useLayoutEffect(() => {
     document.getElementById('intro-static')?.remove();
   }, []);
 
-  // 1. Client gates + activation — effects run only after hydration.
+  // 1. Client gates — effects run only after hydration.
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotionChange = (event: MediaQueryListEvent) => {
@@ -146,39 +67,54 @@ export const IntroSplash: React.FC = () => {
 
     if (!introStarted) {
       // The intro belongs to the home page only. SPA route changes never
-      // remount this component, and other routes must never start the video.
+      // remount this component, and other routes must never start it.
       const isHome = window.location.pathname === '/' || window.location.pathname === '';
       const isAdmin = window.location.pathname.startsWith('/admin');
-      const connection = (navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }).connection;
-      const slow = !!connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g';
 
-      if (!isHome || isAdmin || reducedMotion.matches || slow) {
-        close(); // no video request at all
+      if (!isHome || isAdmin || reducedMotion.matches) {
+        close();
       } else {
         introStarted = true;
         setPhase('playing'); // same visual state: no DOM/class change
-        activate();
       }
     }
 
     return () => reducedMotion.removeEventListener('change', onMotionChange);
-  }, [close, activate]);
+  }, [close]);
 
-  // 1b. Leaving home while the clip is running: stop it, never replay it.
+  // 1b. Leaving home while the intro is running: stop it, never replay it.
   useEffect(() => {
     if (location.pathname !== '/' && location.pathname !== '') close();
   }, [location.pathname, close]);
 
-  // 2. While the intro is up: lock the page scroll, arm the timeout and add
-  //    keyboard support. Starts after hydration together with activation.
+  // 2. While the intro is up: lock page scroll, drive the progress bar and
+  //    the final dissolve into the site, arm keyboard support.
   useEffect(() => {
     if (phase === 'hidden' || phase === 'closing') return;
 
     const releaseScrollLock = lockBodyScroll();
+    const startedAt = performance.now();
+    let raf = 0;
 
-    timerRef.current = window.setTimeout(close, HARD_TIMEOUT_MS);
+    const tick = (now: number) => {
+      const elapsed = now - startedAt;
+      if (progressBarRef.current) {
+        const pct = Math.min(100, (elapsed / INTRO_TOTAL_MS) * 100);
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+      // Seamless ending: from the last ~2s the overlay dissolves into the
+      // already-rendered site underneath, so there is no visible moment
+      // where "the intro ended" (the CSS loop keeps running behind it).
+      const remaining = INTRO_TOTAL_MS - elapsed;
+      if (remaining < 2100 && overlayRef.current && overlayRef.current.style.opacity !== '0') {
+        overlayRef.current.style.transition = 'opacity 2000ms ease';
+        overlayRef.current.style.opacity = '0';
+      }
+      if (elapsed < INTRO_TOTAL_MS) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    timerRef.current = window.setTimeout(close, INTRO_TOTAL_MS);
 
     dialogRef.current?.focus();
 
@@ -188,6 +124,7 @@ export const IntroSplash: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKeyDown);
       if (timerRef.current) {
         window.clearTimeout(timerRef.current);
@@ -197,7 +134,7 @@ export const IntroSplash: React.FC = () => {
     };
   }, [phase, close]);
 
-  // 3. After the closing transition the dialog leaves the tree for good.
+  // 3. After the closing fade the dialog leaves the tree for good.
   useEffect(() => {
     if (phase !== 'closing') return;
     const id = window.setTimeout(() => setPhase('hidden'), CLOSE_MS);
@@ -208,12 +145,6 @@ export const IntroSplash: React.FC = () => {
 
   const isOpen = phase === 'opening' || phase === 'playing';
 
-  const flashToggleIcon = (icon: 'play' | 'pause') => {
-    setToggleIcon(icon);
-    if (toggleIconTimer.current) window.clearTimeout(toggleIconTimer.current);
-    toggleIconTimer.current = window.setTimeout(() => setToggleIcon(null), 450);
-  };
-
   return (
     <div
       ref={overlayRef}
@@ -222,8 +153,6 @@ export const IntroSplash: React.FC = () => {
       }`}
       aria-hidden={!isOpen}
     >
-      {/* Full-bleed stage: no frame or edges — the clip itself is a layer of
-          the site, and the final seconds dissolve straight into it. */}
       <div
         ref={dialogRef}
         role="dialog"
@@ -233,94 +162,165 @@ export const IntroSplash: React.FC = () => {
         data-intro-splash={isOpen ? 'playing' : 'closing'}
         className="absolute inset-0 outline-none"
       >
-        {/* Full-bleed stage: the clip covers the viewport (object-cover), so
-            there is no frame to notice. The poster is present in SSR HTML;
-            sources are attached by activate() only. Clicking toggles pause. */}
+        {/* Endless emblem loop: gavel -> scales -> Themis -> gavel.
+            A soft radial glow sits behind the figure so it reads as part of
+            the page background rather than a framed picture. */}
         <div
-          className={`absolute inset-0 transition-transform duration-[1400ms] ease-out motion-reduce:transition-none ${
-            isOpen ? 'scale-100' : 'scale-[1.04]'
-          }`}
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(201,162,39,0.16) 0%, rgba(201,162,39,0.05) 55%, transparent 100%)',
+          }}
+          aria-hidden="true"
+        />
+        <svg
+          viewBox="0 0 600 600"
+          className="absolute left-1/2 top-1/2 h-[86vmin] w-[86vmin] max-h-[640px] max-w-[640px] -translate-x-1/2 -translate-y-1/2 overflow-visible"
+          role="img"
+          aria-label="Молоток судьи превращается в весы правосудия и Фемиду"
         >
-          <video
-            ref={bgVideoRef}
-            aria-hidden="true"
-            tabIndex={-1}
-            muted
-            loop
-            playsInline
-            preload="none"
-            disablePictureInPicture
-            className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-90 saturate-150 brightness-[0.55] blur-xl portrait:block"
-          />
-          <video
-            ref={videoRef}
-            className="absolute inset-0 h-full w-full cursor-pointer object-cover portrait:object-contain"
-            poster={POSTER_SRC}
-            muted
-            playsInline
-            preload="none"
-            disablePictureInPicture
-            controlsList="nodownload noplaybackrate"
-            onEnded={close}
-            onError={close}
-            onTimeUpdate={(event) => {
-              const el = event.currentTarget;
-              if (el.duration) {
-                const next = Math.round((el.currentTime / el.duration) * 100);
-                setProgress((prev) => (prev === next ? prev : next));
-                // Seamless ending: over the final ~2s the whole overlay
-                // dissolves into the already-rendered site underneath, so
-                // there is no visible "intro ended" moment.
-                const remaining = el.duration - el.currentTime;
-                if (remaining < 2.2 && overlayRef.current) {
-                  overlayRef.current.style.opacity = String(
-                    Math.max(0, Math.min(1, remaining / 2)),
-                  );
-                }
-              }
-            }}
-            onClick={(event) => {
-              const el = event.currentTarget;
-              if (el.paused) {
-                void el.play().catch(() => undefined);
-                flashToggleIcon('play');
-              } else {
-                el.pause();
-                flashToggleIcon('pause');
-              }
-            }}
-            onCanPlay={(event) => {
-              // Some browsers defer playback until data is ready; nudge it.
-              const el = event.currentTarget;
-              if (el.paused && !el.ended) {
-                const attempt = el.play();
-                if (attempt && typeof attempt.catch === 'function') attempt.catch(() => undefined);
-              }
-            }}
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
-            aria-hidden="true"
-          />
-          {toggleIcon && (
-            <div
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-              aria-hidden="true"
-            >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-theme-gold/40 bg-black/55 text-theme-goldText">
-                {toggleIcon === 'play' ? <Play size={26} /> : <Pause size={26} />}
-              </span>
-            </div>
-          )}
-          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10" aria-hidden="true">
-            <div
-              className="h-full bg-gradient-to-r from-theme-gold/70 via-theme-gold to-theme-gold/70 transition-[width] duration-200 ease-linear"
-              style={{ width: `${progress}%` }}
+          <defs>
+            <linearGradient id="gj-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F0D488" />
+              <stop offset="55%" stopColor="#C9A227" />
+              <stop offset="100%" stopColor="#8A6D1F" />
+            </linearGradient>
+            <linearGradient id="gj-cream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F7EBCE" />
+              <stop offset="100%" stopColor="#D9BE7A" />
+            </linearGradient>
+          </defs>
+
+          {/* ---- Gavel ---- */}
+          <g>
+            <g transform="rotate(-32 360 210)">
+              <rect
+                className="gj-gavel-part"
+                style={{ ['--sx' as string]: '90px', ['--sy' as string]: '-120px', ['--sr' as string]: '38deg' }}
+                x="272" y="178" width="176" height="64" rx="22" fill="url(#gj-gold)"
+              />
+            </g>
+            <g transform="rotate(-32 360 210)">
+              <rect
+                className="gj-gavel-part"
+                style={{ ['--sx' as string]: '-70px', ['--sy' as string]: '110px', ['--sr' as string]: '-46deg' }}
+                x="346" y="210" width="26" height="210" rx="13" fill="#7A5C1E"
+              />
+            </g>
+            <ellipse
+              className="gj-gavel-part"
+              style={{ ['--sx' as string]: '-40px', ['--sy' as string]: '130px', ['--sr' as string]: '-18deg' }}
+              cx="300" cy="452" rx="112" ry="21" fill="url(#gj-cream)"
             />
-          </div>
+            <rect
+              className="gj-gavel-part"
+              style={{ ['--sx' as string]: '30px', ['--sy' as string]: '150px', ['--sr' as string]: '14deg' }}
+              x="214" y="462" width="172" height="24" rx="9" fill="url(#gj-gold)"
+            />
+          </g>
+
+          {/* ---- Scales of justice ---- */}
+          <g>
+            <circle
+              className="gj-scales-part"
+              style={{ ['--sx' as string]: '0px', ['--sy' as string]: '-140px', ['--sr' as string]: '30deg' }}
+              cx="300" cy="126" r="14" fill="url(#gj-gold)"
+            />
+            <rect
+              className="gj-scales-part"
+              style={{ ['--sx' as string]: '-30px', ['--sy' as string]: '60px', ['--sr' as string]: '-12deg' }}
+              x="291" y="138" width="18" height="312" rx="8" fill="url(#gj-gold)"
+            />
+            <rect
+              className="gj-scales-part"
+              style={{ ['--sx' as string]: '0px', ['--sy' as string]: '-90px', ['--sr' as string]: '8deg' }}
+              x="138" y="166" width="324" height="13" rx="6.5" fill="url(#gj-gold)"
+            />
+            <g
+              className="gj-scales-part"
+              style={{ ['--sx' as string]: '-130px', ['--sy' as string]: '-30px', ['--sr' as string]: '-34deg' }}
+            >
+              <path d="M152 179 L104 302 M152 179 L200 302" stroke="#C9A227" strokeWidth="4" strokeLinecap="round" fill="none" />
+              <path d="M82 302 A70 34 0 0 0 222 302 Z" fill="url(#gj-cream)" />
+            </g>
+            <g
+              className="gj-scales-part"
+              style={{ ['--sx' as string]: '130px', ['--sy' as string]: '-30px', ['--sr' as string]: '34deg' }}
+            >
+              <path d="M448 179 L400 302 M448 179 L496 302" stroke="#C9A227" strokeWidth="4" strokeLinecap="round" fill="none" />
+              <path d="M378 302 A70 34 0 0 0 518 302 Z" fill="url(#gj-cream)" />
+            </g>
+            <g
+              className="gj-scales-part"
+              style={{ ['--sx' as string]: '0px', ['--sy' as string]: '140px', ['--sr' as string]: '-8deg' }}
+            >
+              <path d="M242 450 L358 450 L376 482 L224 482 Z" fill="url(#gj-gold)" />
+              <rect x="206" y="482" width="188" height="17" rx="7" fill="url(#gj-gold)" />
+            </g>
+          </g>
+
+          {/* ---- Themis ---- */}
+          <g>
+            <g
+              className="gj-themis-part"
+              style={{ ['--sx' as string]: '0px', ['--sy' as string]: '-150px', ['--sr' as string]: '16deg' }}
+            >
+              <circle cx="300" cy="172" r="28" fill="url(#gj-cream)" />
+              <path d="M272 162 A28 28 0 0 1 328 162 L322 148 A22 22 0 0 0 278 148 Z" fill="url(#gj-gold)" />
+            </g>
+            <path
+              className="gj-themis-part"
+              style={{ ['--sx' as string]: '-60px', ['--sy' as string]: '80px', ['--sr' as string]: '-20deg' }}
+              d="M272 208 C258 300 242 382 230 452 L370 452 C358 382 342 300 328 208 Z"
+              fill="url(#gj-cream)"
+            />
+            <path
+              className="gj-themis-part"
+              style={{ ['--sx' as string]: '60px', ['--sy' as string]: '70px', ['--sr' as string]: '22deg' }}
+              d="M284 250 L356 340"
+              stroke="url(#gj-gold)"
+              strokeWidth="13"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <g
+              className="gj-themis-part"
+              style={{ ['--sx' as string]: '150px', ['--sy' as string]: '-90px', ['--sr' as string]: '42deg' }}
+            >
+              <path d="M322 238 L392 208" stroke="url(#gj-cream)" strokeWidth="15" strokeLinecap="round" fill="none" />
+              <rect x="338" y="186" width="118" height="9" rx="4.5" fill="url(#gj-gold)" />
+              <path d="M352 195 L334 238 M352 195 L370 238" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" fill="none" />
+              <path d="M322 238 A26 13 0 0 0 382 238 Z" fill="url(#gj-gold)" />
+              <path d="M442 195 L424 238 M442 195 L460 238" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" fill="none" />
+              <path d="M412 238 A26 13 0 0 0 472 238 Z" fill="url(#gj-gold)" />
+            </g>
+            <g
+              className="gj-themis-part"
+              style={{ ['--sx' as string]: '-150px', ['--sy' as string]: '-40px', ['--sr' as string]: '-38deg' }}
+            >
+              <path d="M278 240 L212 308" stroke="url(#gj-cream)" strokeWidth="15" strokeLinecap="round" fill="none" />
+              <rect x="176" y="336" width="12" height="104" rx="6" fill="#D8DEE6" transform="rotate(18 182 388)" />
+              <rect x="158" y="322" width="52" height="11" rx="5.5" fill="url(#gj-gold)" transform="rotate(18 184 327)" />
+            </g>
+            <g
+              className="gj-themis-part"
+              style={{ ['--sx' as string]: '0px', ['--sy' as string]: '150px', ['--sr' as string]: '10deg' }}
+            >
+              <rect x="238" y="452" width="124" height="19" rx="7" fill="url(#gj-gold)" />
+              <rect x="216" y="471" width="168" height="17" rx="7" fill="url(#gj-gold)" />
+            </g>
+          </g>
+        </svg>
+
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10" aria-hidden="true">
+          <div
+            ref={progressBarRef}
+            className="h-full bg-gradient-to-r from-theme-gold/70 via-theme-gold to-theme-gold/70"
+            style={{ width: '0%' }}
+          />
         </div>
 
-        {/* Footer overlay: identity + skip, floating over the clip */}
+        {/* Footer overlay: identity + skip, floating over the emblem */}
         <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 px-5 pb-7 sm:px-10 sm:pb-9">
           <div className="flex min-w-0 items-center gap-3 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/35 backdrop-blur-sm">

@@ -2514,6 +2514,66 @@ html[data-a11y="true"] .content-card::before {
 }
 
 /* ===================================================================
+   Intro emblem loop (12s): the gavel disassembles into the scales of
+   justice, which disassemble into Themis, then back to the gavel.
+   Each part flies in/out using its own scattered offset custom props
+   (--sx/--sy/--sr set inline); holds are the flat segments. Transform
+   and opacity only, so the loop stays on the compositor. */
+.gj-gavel-part,
+.gj-scales-part,
+.gj-themis-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 12s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-iteration-count: infinite;
+}
+.gj-gavel-part { animation-name: gj-gavel; }
+.gj-scales-part { animation-name: gj-scales; }
+.gj-themis-part { animation-name: gj-themis; }
+@keyframes gj-gavel {
+  0%, 8% { transform: none; opacity: 1; }
+  16%, 84% {
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.55);
+    opacity: 0;
+  }
+  92%, 100% { transform: none; opacity: 1; }
+}
+@keyframes gj-scales {
+  0%, 18% {
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.55);
+    opacity: 0;
+  }
+  26%, 40% { transform: none; opacity: 1; }
+  48%, 100% {
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.55);
+    opacity: 0;
+  }
+}
+@keyframes gj-themis {
+  0%, 48% {
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.55);
+    opacity: 0;
+  }
+  56%, 76% { transform: none; opacity: 1; }
+  84%, 100% {
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) rotate(var(--sr, 0deg)) scale(0.55);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gj-gavel-part,
+  .gj-scales-part,
+  .gj-themis-part {
+    animation: none;
+  }
+  .gj-scales-part,
+  .gj-themis-part {
+    opacity: 0;
+  }
+}
+
+/* ===================================================================
    v2.127.0 MAIN NAVIGATION CATEGORY BUTTONS & LOGO TEXT
    The rail itself stays transparent; only the category pills and the logo
    text block carry the site's opaque surface token, so their fill matches
