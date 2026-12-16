@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.117.1 - Single-line navigation header identity
+- Released: 2026-12-16 14:08
+- Previous: v2.117.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.117.0 - Floating public navigation panel
 - Released: 2026-12-16 11:32
 - Previous: v2.116.0

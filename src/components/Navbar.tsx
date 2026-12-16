@@ -520,14 +520,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="w-full h-full object-contain rounded-full drop-shadow-sm"
                   />
                 </div>
-                <div className="w-[68px] min-[380px]:w-[92px] md:w-[150px] lg:w-[230px] flex min-w-0 flex-col justify-center overflow-hidden">
-                  {/* The court name is an identity, not a paragraph. Truncating it
-                      to "(ВЕРХОВНЫЙ СУД)" with an ellipsis looked like a bug, so it
-                      wraps to a second line instead. */}
-                  <div className="font-display text-xs md:text-sm font-semibold text-theme-text leading-tight group-hover:text-theme-textSec transition-colors line-clamp-2">
+                {/* Identity stays on one line: the court name never wraps, and
+                    the republic line sits beside it on wide screens instead of
+                    stacking into a second row. */}
+                <div className="flex min-w-0 items-center gap-1.5 overflow-hidden md:gap-2">
+                  <div className="min-w-0 truncate font-display text-xs font-semibold leading-none text-theme-text transition-colors group-hover:text-theme-textSec md:text-sm">
                     {t('nav.title')}
                   </div>
-                  <div className="u-meta leading-none mt-1 line-clamp-1 hidden lg:block">
+                  <div className="u-meta hidden shrink-0 whitespace-nowrap border-l border-theme-border/60 pl-2 leading-none xl:block">
                     {t('nav.subtitle')}
                   </div>
                 </div>
@@ -535,8 +535,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="h-6 w-px bg-theme-border mx-0.5 hidden sm:block" />
 
-              {/* Multilingual Selector with Smooth Sliding Morph Indicator */}
-              <div className="relative flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
+              {/* Multilingual Selector with Smooth Sliding Morph Indicator.
+                  Below 380px it moves into the mobile menu so the court name
+                  can stay on a single line. */}
+              <div className="relative hidden min-[380px]:flex items-center rounded-xl border border-theme-border bg-theme-bg/60 p-0.5 shadow-inner">
                 <span className="hidden sm:inline pl-1.5 pr-1 text-theme-textMuted select-none pointer-events-none">
                   <Globe2 size={11} />
                 </span>
