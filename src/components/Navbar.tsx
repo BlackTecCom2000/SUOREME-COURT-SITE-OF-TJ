@@ -752,12 +752,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
       {/* Floating public navigation: one merged, lightly translucent shell
-          wraps the identity row and the category rail, so the rail reads as
-          part of the top navigation. Row one is a three-column grid —
-          identity on the left, language/accessibility capsule in the centre,
-          citizen actions on the right; row two is a compact centred category
-          rail inside the same shell. The open category renders as a
-          content-sized popover with its own surface. */}
+          with a single row — identity on the left, the category rail centred
+          between the identity text and the citizen actions, and the
+          language/accessibility capsule at the far right edge. The open
+          category renders as a content-sized popover with its own surface. */}
       <div className="site-container px-3 pt-2 md:px-4 md:pt-3">
         <div
           ref={navShellRef}
@@ -769,7 +767,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           }}
         >
         <div className="public-header-shell px-3 py-2 md:px-5 md:py-2.5">
-          <div className="flex min-h-[56px] items-center justify-between gap-2 md:grid md:h-14 md:min-h-0 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-2 lg:gap-3">
+          <div className="flex min-h-[56px] items-center justify-between gap-2 md:h-14 md:min-h-0 md:gap-2 lg:gap-3">
             {/* Left: identity — emblem, court name, republic */}
             <div className="flex min-w-0 items-center justify-self-start">
               <a
@@ -818,12 +816,58 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             </div>
 
+            {/* Category rail — sits in the top row between the identity text
+                and the citizen actions (order-2; the language capsule is
+                ordered last, at the far right edge). */}
+            <nav
+              id="public-nav-menu"
+              aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
+              onMouseEnter={cancelNavClose}
+              className="order-2 mx-auto hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-2.5 lg:flex lg:gap-3"
+            >
+              {navCategories.map((category) => {
+                const Icon = category.icon;
+                const open = openNavCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    id={`nav-tab-${category.id}`}
+                    type="button"
+                    onClick={() => {
+                      if (openNavCategory === category.id) {
+                        if (navOpenModeRef.current === 'hover') {
+                          // First click on a hover-opened tab pins it open.
+                          navOpenModeRef.current = 'click';
+                          return;
+                        }
+                        navOpenModeRef.current = null;
+                        setOpenNavCategory(null);
+                        return;
+                      }
+                      setNavPreview(null);
+                      navOpenModeRef.current = 'click';
+                      setOpenNavCategory(category.id);
+                    }}
+                    onMouseEnter={() => openNavOnHover(category.id)}
+                    aria-expanded={open}
+                    aria-haspopup="true"
+                    aria-controls={`public-nav-panel-${category.id}`}
+                    className="nav-category-button tap-target"
+                  >
+                    <Icon size={18} aria-hidden="true" className="nav-category-icon" />
+                    <span className="whitespace-nowrap">{category.label}</span>
+                    <ChevronDown size={14} aria-hidden="true" className="nav-category-chevron" />
+                  </button>
+                );
+              })}
+            </nav>
+
             {/* Center: language and accessibility share one quiet bordered
                 capsule, so the header reads as identity | settings | actions.
                 Controls are 36px tall inside a 44px capsule. Below 380px the
                 capsule moves into the mobile menu so the court name stays on
                 one line. */}
-            <div className="relative hidden h-11 shrink-0 items-center justify-self-center rounded-xl border border-theme-border bg-theme-bg/60 p-1 shadow-inner min-[380px]:flex">
+            <div className="relative order-4 hidden h-11 shrink-0 items-center rounded-xl border border-theme-border bg-theme-bg/60 p-1 shadow-inner min-[380px]:flex">
                 <span className="pointer-events-none hidden select-none pl-2 pr-1 text-theme-textMuted xl:inline">
                   <Globe2 size={12} />
                 </span>
@@ -884,13 +928,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     title={t('nav.a11yMenu')}
                   >
                     <Eye size={14} aria-hidden="true" />
-                    <span className="hidden font-mono text-[11px] tracking-[0.06em] lg:inline">
+                    <span className="hidden font-mono text-[11px] tracking-[0.06em] xl:inline">
                       {t('nav.a11yMenu')}
                     </span>
                     <ChevronDown
                       size={12}
                       aria-hidden="true"
-                      className={`hidden transition-transform lg:block ${a11yOpen ? 'rotate-180' : ''}`}
+                      className={`hidden transition-transform xl:block ${a11yOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
 
@@ -954,7 +998,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
             {/* Right: citizen actions and the mobile menu trigger */}
-            <div className="relative flex shrink-0 items-center justify-self-end gap-1.5 xl:gap-2">
+            <div className="relative order-3 flex shrink-0 items-center gap-1.5 xl:gap-2">
               {onOpenSearch && (
                 <button
                   type="button"
@@ -981,10 +1025,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   title={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
                   aria-label={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
-                  className="btn-primary tap-target hidden shrink-0 items-center justify-center text-xs md:inline-flex md:w-11 md:px-0 lg:w-auto lg:px-3 xl:px-4"
+                  className="btn-primary tap-target hidden shrink-0 items-center justify-center text-xs md:inline-flex md:w-11 md:px-0 xl:w-auto xl:px-4"
                 >
                   <FileText size={13} aria-hidden="true" />
-                  <span className="hidden whitespace-nowrap lg:inline">
+                  <span className="hidden whitespace-nowrap xl:inline">
                     {tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
                   </span>
                 </button>
@@ -1011,7 +1055,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Mobile Hamburger Button — stays above the overlay (z-40) so it is
                   always the visible close control when the menu is open. */}
-              <div className="pointer-events-auto relative z-[60] md:hidden">
+              <div className="pointer-events-auto relative z-[60] lg:hidden">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -1026,51 +1070,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category rail — four surface-filled pills centred inside the
-              merged header shell, under a hairline divider, so the rail and
-              the row above it read as one navigation bar. */}
-          <nav
-            id="public-nav-menu"
-            aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
-            onMouseEnter={cancelNavClose}
-            className="mx-auto mt-2 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 border-t border-theme-border/40 pt-2.5 md:flex lg:gap-4"
-          >
-            {navCategories.map((category) => {
-              const Icon = category.icon;
-              const open = openNavCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  id={`nav-tab-${category.id}`}
-                  type="button"
-                  onClick={() => {
-                    if (openNavCategory === category.id) {
-                      if (navOpenModeRef.current === 'hover') {
-                        // First click on a hover-opened tab pins it open.
-                        navOpenModeRef.current = 'click';
-                        return;
-                      }
-                      navOpenModeRef.current = null;
-                      setOpenNavCategory(null);
-                      return;
-                    }
-                    setNavPreview(null);
-                    navOpenModeRef.current = 'click';
-                    setOpenNavCategory(category.id);
-                  }}
-                  onMouseEnter={() => openNavOnHover(category.id)}
-                  aria-expanded={open}
-                  aria-haspopup="true"
-                  aria-controls={`public-nav-panel-${category.id}`}
-                  className="nav-category-button tap-target"
-                >
-                  <Icon size={18} aria-hidden="true" className="nav-category-icon" />
-                  <span className="whitespace-nowrap">{category.label}</span>
-                  <ChevronDown size={14} aria-hidden="true" className="nav-category-chevron" />
-                </button>
-              );
-            })}
-          </nav>
         </div>
 
         {/* Category links: a content-sized fixed popover anchored under its
