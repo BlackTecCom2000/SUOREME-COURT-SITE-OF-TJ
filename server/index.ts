@@ -485,14 +485,49 @@ const seedContentData = () => {
   }
 
   const leaderCount = db.prepare('SELECT count(*) as c FROM leadership').get() as any;
+  const LEADERSHIP_SEED = [
+    {
+      nameTj: 'Мирзозода Рустам Пираҳмад', nameRu: 'Мирзозода Рустам Пирахмад', nameEn: 'Mirzozoda Rustam Pirahmad',
+      titleTj: 'Раиси Суди Олӣ', titleRu: 'Председатель Верховного суда', titleEn: 'Chief Justice of the Supreme Court',
+      bioTj: 'Роҳбарии умумии фаъолияти Суди Олӣ, раёсати Пленум ва Раёсати Суди Олии Ҷумҳурии Тоҷикистон, назорати иҷрои қонунҳо ва ташкили фаъолияти ҳокимияти судӣ.',
+      bioRu: 'Общее руководство деятельностью Верховного суда, председательствование на заседаниях Пленума и Президиума Верховного суда Республики Таджикистан.',
+      bioEn: 'Overall leadership of the Supreme Court, presiding over Plenum and Presidium sessions, and judicial administration of the Republic of Tajikistan.',
+    },
+    {
+      nameTj: 'Лутфуллозода Шавкат', nameRu: 'Лутфуллозода Шавкат', nameEn: 'Lutfullozoda Shavkat',
+      titleTj: 'Муовини якуми Раис', titleRu: 'Первый заместитель Председателя', titleEn: 'First Deputy Chief Justice',
+      bioTj: 'Ҳамоҳангсозии фаъолияти коллегияҳои судӣ, назорати ташкили мурофиаҳои судӣ ва иҷрои қарорҳои дастурии Пленуми Суди Олӣ.',
+      bioRu: 'Координация работы судебных коллегий и надзор за надлежащим отправлением правосудия.',
+      bioEn: 'Coordination of specialized collegiums, supervisory audits, and procedural compliance.',
+    },
+    {
+      nameTj: 'Тағозода Абдуқаҳҳор Саидмурод', nameRu: 'Тагозода Абдукаххор Саидмурод', nameEn: 'Tagozoda Abdukahhor Saidmurod',
+      titleTj: 'Муовини Раис', titleRu: 'Заместитель Председателя', titleEn: 'Deputy Chief Justice',
+      bioTj: 'Роҳбарӣ ва назорат аз болои баррасии парвандаҳои маданӣ ва оилавӣ дар зинаҳои аввал, кассатсионӣ ва назоратӣ.',
+      bioRu: 'Руководство и надзор за рассмотрением гражданских и семейных дел в первой, кассационной и надзорной инстанциях.',
+      bioEn: 'Leadership and oversight of civil and family cases across first-instance, cassation, and supervisory reviews.',
+    },
+    {
+      nameTj: 'Раҷабзода Ҳотам Назар', nameRu: 'Раджабзода Хотам Назар', nameEn: 'Rajabzoda Hotam Nazar',
+      titleTj: 'Муовини Раис-Раиси коллегияи ҳарбӣ', titleRu: 'Заместитель Председателя - Председатель военной коллегии', titleEn: 'Deputy Chief Justice - Chairman of the Military Collegium',
+      bioTj: 'Роҳбарии коллегияи ҳарбӣ, назорати фаъолияти судҳои ҳарбии гарнизонҳо ва ташкили қабули шаҳрвандон.',
+      bioRu: 'Руководство военной коллегией, надзор за деятельностью военных судов гарнизонов и организация приёма граждан.',
+      bioEn: 'Leadership of the military collegium, oversight of garrison military courts, and coordination of citizen reception schedule.',
+    },
+  ];
   if (leaderCount.c === 0) {
     console.log('Seeding initial leadership...');
-    const insertLeader = db.prepare('INSERT INTO leadership (name_tj, name_ru, name_en, title_tj, title_ru, title_en, image_url, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-    insertLeader.run('Мирзозода Рустам Пираҳмад', 'Мирзозода Рустам Пирахмад', 'Mirzozoda Rustam Pirahmad', 'Раиси Суди Олӣ', 'Председатель Верховного суда', 'Chief Justice of the Supreme Court', '/assets/symbols/themis-sculpture.jpg', 1);
-    insertLeader.run('Лутфуллозода Шавкат', 'Лутфуллозода Шавкат', 'Lutfullozoda Shavkat', 'Муовини якуми Раис', 'Первый заместитель Председателя', 'First Deputy Chief Justice', '/assets/symbols/themis-sculpture.jpg', 2);
-    insertLeader.run('Тағозода Абдуқаҳҳор Саидмурод', 'Тагозода Абдукаххор Саидмурод', 'Tagozoda Abdukahhor Saidmurod', 'Муовини Раис', 'Заместитель Председателя', 'Deputy Chief Justice', '/assets/symbols/themis-sculpture.jpg', 3);
-    insertLeader.run('Раҷабзода Ҳотам Назар', 'Раджабзода Хотам Назар', 'Rajabzoda Hotam Nazar', 'Муовини Раис-Раиси коллегияи ҳарбӣ', 'Заместитель Председателя - Председатель военной коллегии', 'Deputy Chief Justice - Chairman of the Military Collegium', '/assets/symbols/themis-sculpture.jpg', 4);
+    const insertLeader = db.prepare('INSERT INTO leadership (name_tj, name_ru, name_en, title_tj, title_ru, title_en, bio_tj, bio_ru, bio_en, image_url, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    LEADERSHIP_SEED.forEach((l, i) =>
+      insertLeader.run(l.nameTj, l.nameRu, l.nameEn, l.titleTj, l.titleRu, l.titleEn, l.bioTj, l.bioRu, l.bioEn, '/assets/symbols/themis-sculpture.jpg', i + 1)
+    );
   }
+  // Older databases were seeded without biographies: fill only the rows whose
+  // bio columns are still empty, so any content edited in the CMS is kept.
+  const fillLeaderBio = db.prepare(
+    "UPDATE leadership SET bio_tj = COALESCE(NULLIF(bio_tj, ''), ?), bio_ru = COALESCE(NULLIF(bio_ru, ''), ?), bio_en = COALESCE(NULLIF(bio_en, ''), ?) WHERE name_en = ? AND (bio_tj IS NULL OR bio_tj = '' OR bio_ru IS NULL OR bio_ru = '' OR bio_en IS NULL OR bio_en = '')"
+  );
+  LEADERSHIP_SEED.forEach((l) => fillLeaderBio.run(l.bioTj, l.bioRu, l.bioEn, l.nameEn));
 
   const seedTyped = (type: string, rows: Array<[string, string, string, string, string?]>) => {
     const c = db.prepare('SELECT count(*) as c FROM content WHERE type=?').get(type) as any;
@@ -516,6 +551,27 @@ const seedContentData = () => {
     ['nashriya-2026-2', 'Нашрияи Суди Олӣ, №2 (2026)', 'Нашрияи Суди Олӣ, №2 (2026)', 'Supreme Court Journal, No. 2 (2026)', null],
     ['nashriya-2026-1', 'Нашрияи Суди Олӣ, №1 (2026)', 'Нашрияи Суди Олӣ, №1 (2026)', 'Supreme Court Journal, No. 1 (2026)', null],
   ]);
+  // The seeded journal issues were created with empty bodies, so their detail
+  // pages showed only a heading. Fill the blank bodies (only when still empty)
+  // with the issue annotation; edited issues are never overwritten.
+  const JOURNAL_BODIES = [
+    {
+      slug: 'nashriya-2026-2',
+      ru: 'Очередной выпуск официального периодического издания Верховного суда Республики Таджикистан.\n\nВ номере публикуются постановления Пленума, обзоры судебной практики, разъяснения по применению законодательства и материалы о деятельности судов.',
+      tj: 'Нашрияи навбатии расмии Суди Олии Ҷумҳурии Тоҷикистон.\n\nДар шумора қарорҳои Пленум, шарҳи амалияи судӣ, тавзеҳот оид ба татбиқи қонунгузорӣ ва маводи фаъолияти судҳо нашр мешаванд.',
+      en: 'The next issue of the official periodical of the Supreme Court of the Republic of Tajikistan.\n\nIt features Plenum resolutions, reviews of judicial practice, clarifications on legislation, and court news.',
+    },
+    {
+      slug: 'nashriya-2026-1',
+      ru: 'Первый выпуск официального периодического издания Верховного суда Республики Таджикистан в 2026 году.\n\nВ номере публикуются постановления Пленума, обзоры судебной практики, разъяснения по применению законодательства и материалы о деятельности судов.',
+      tj: 'Шумораи якуми нашрияи расмии Суди Олии Ҷумҳурии Тоҷикистон дар соли 2026.\n\nДар шумора қарорҳои Пленум, шарҳи амалияи судӣ, тавзеҳот оид ба татбиқи қонунгузорӣ ва маводи фаъолияти судҳо нашр мешаванд.',
+      en: 'The first 2026 issue of the official periodical of the Supreme Court of the Republic of Tajikistan.\n\nIt features Plenum resolutions, reviews of judicial practice, clarifications on legislation, and court news.',
+    },
+  ];
+  const fillJournalBody = db.prepare(
+    "UPDATE content SET body_ru = COALESCE(NULLIF(body_ru, ''), ?), body_tj = COALESCE(NULLIF(body_tj, ''), ?), body_en = COALESCE(NULLIF(body_en, ''), ?) WHERE type = 'journal' AND slug = ? AND (body_ru IS NULL OR body_ru = '' OR body_tj IS NULL OR body_tj = '' OR body_en IS NULL OR body_en = '')"
+  );
+  JOURNAL_BODIES.forEach((j) => fillJournalBody.run(j.ru, j.tj, j.en, j.slug));
 
   // Dushanbe city court portal content (real items from dushanbe.sud.tj)
   const seedRegional = () => {

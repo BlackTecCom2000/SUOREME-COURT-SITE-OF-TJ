@@ -23,6 +23,29 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.120.3 - Court section content and leadership bios
+- Released: 2026-12-16 16:24
+- Previous: v2.120.2
+- Leadership: `/api/leadership` rows with empty `bio_*` columns no longer wipe
+  the curated biographies and initials — `LeadershipPage` merges every API row
+  with the matching default profile field by field. The API seed now stores
+  biographies for all four leaders and backfills blank `bio_*` columns in
+  existing databases without touching CMS edits.
+- Journal: seeded issues without a body now receive a three-language issue
+  annotation in the database (blank-only backfill); the journal detail page and
+  modal cards show the same annotation as a fallback until real content is
+  entered, so issues never render as an empty heading.
+- Plenum tab: directive list localised for RU/TJ/EN and added a composition and
+  chairing note derived from the existing court data.
+- Collegiums tab: each of the five collegiums shows its chairman from the
+  existing citizen reception table.
+- Presidium tab: added powers and working procedure blocks, localised member
+  names and roles, and consistent initials.
+- Statistics tab: added the appeals counter returned by `/api/stats`.
+- QA: `tsc 0`, `build:client`, `check-colors` 85/366/460, smoke 200 on `/`
+  `/admin` `/api/health` `/api/design-settings` `/api/news` `/api/search`
+  `/api/site-sections` `/api/marquee-config` `/api/useful-sites`
+  `/sitemap.xml` `/robots.txt`.
 ## v2.120.2 - Court menu follow-up links
 - Released: 2026-12-16 16:02
 - Previous: v2.120.1

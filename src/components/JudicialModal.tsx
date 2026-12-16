@@ -25,7 +25,8 @@ import {
   Briefcase,
   BarChart3,
   Library,
-  Star
+  Star,
+  Gavel
 } from 'lucide-react';
 import {
   REGIONAL_COURTS,
@@ -598,16 +599,33 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     <span>{language === 'tj' ? 'Қарорҳои дастурии охирин' : language === 'en' ? 'Recent Directives' : 'Постановления'}</span>
                   </div>
                   <div className="space-y-2 text-xs">
-                    <div className="p-2 surface surface-chip flex items-center justify-between">
-                      <span className="font-mono text-theme-text">№ 1-2026 // Оид ба мурофиаи рақамӣ</span>
-                      <span className="font-mono text-2xs text-theme-goldText">02.2026</span>
-                    </div>
-                    <div className="p-2 surface surface-chip flex items-center justify-between">
-                      <span className="font-mono text-theme-text">№ 4-2025 // Оид ба баҳсҳои молумулкӣ</span>
-                      <span className="font-mono text-2xs text-theme-goldText">12.2025</span>
-                    </div>
+                    {[
+                      { num: '№ 1-2026', date: '02.2026', tj: 'Оид ба мурофиаи рақамӣ', ru: 'О цифровом судопроизводстве', en: 'On digital court proceedings' },
+                      { num: '№ 4-2025', date: '12.2025', tj: 'Оид ба баҳсҳои молумулкӣ', ru: 'О спорах о собственности', en: 'On property disputes' },
+                    ].map((d) => (
+                      <div key={d.num} className="p-2 surface surface-chip flex items-center justify-between gap-2">
+                        <span className="font-mono text-theme-text">
+                          {d.num} // {language === 'tj' ? d.tj : language === 'en' ? d.en : d.ru}
+                        </span>
+                        <span className="font-mono text-2xs text-theme-goldText shrink-0">{d.date}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
+              </div>
+
+              <div className="p-4 rounded-2xl surface-nest border">
+                <div className="flex items-center gap-2 mb-2 text-theme-goldText font-bold text-sm">
+                  <Users size={16} />
+                  <span>{language === 'tj' ? 'Ҳайати Пленум' : language === 'en' ? 'Plenum Composition' : 'Состав Пленума'}</span>
+                </div>
+                <p className="text-xs text-theme-textSec leading-relaxed">
+                  {language === 'tj'
+                    ? 'Пленум дар ҳайати ҳамаи судяҳои Суди Олӣ амал мекунад. Маҷлисҳои Пленумро Раиси Суди Олӣ, дар набудани ӯ — муовини якуми Раис мебарад.'
+                    : language === 'en'
+                    ? 'The Plenum consists of all judges of the Supreme Court. Its sessions are chaired by the Chief Justice, or by the First Deputy Chief Justice in his absence.'
+                    : 'В состав Пленума входят все судьи Верховного суда. Заседания Пленума проводит Председатель Верховного суда, а в его отсутствие — первый заместитель Председателя.'}
+                </p>
               </div>
             </div>
           )}
@@ -764,11 +782,11 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { name: t('mission.civilName'), desc: t('mission.civilDesc'), code: 'COL-CIVIL' },
-                  { name: t('mission.familyName'), desc: t('mission.familyDesc'), code: 'COL-FAMILY' },
-                  { name: t('mission.criminalName'), desc: t('mission.criminalDesc'), code: 'COL-CRIMINAL' },
-                  { name: t('mission.adminName'), desc: t('mission.adminDesc'), code: 'COL-ADMIN' },
-                  { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY' },
+                  { name: t('mission.civilName'), desc: t('mission.civilDesc'), code: 'COL-CIVIL', chair: 'Ҳаким Р.А.' },
+                  { name: t('mission.familyName'), desc: t('mission.familyDesc'), code: 'COL-FAMILY', chair: 'Ҳаким Р.А.' },
+                  { name: t('mission.criminalName'), desc: t('mission.criminalDesc'), code: 'COL-CRIMINAL', chair: 'Ҳафиззода Т.Ҷ.' },
+                  { name: t('mission.adminName'), desc: t('mission.adminDesc'), code: 'COL-ADMIN', chair: 'Ҳафиззода Т.Ҷ.' },
+                  { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY', chair: 'Раҷабзода Ҳ.Н.' },
                 ].map((col, idx) => (
                   <div key={idx} className="p-4 rounded-2xl surface-nest border hover:border-theme-gold/40 transition-colors">
                     <div className="flex items-center justify-between mb-2">
@@ -777,6 +795,10 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     </div>
                     <h4 className="font-serif font-bold text-sm text-theme-text mb-1">{col.name}</h4>
                     <p className="text-xs text-theme-textSec leading-relaxed">{col.desc}</p>
+                    <p className="mt-3 pt-2 border-t border-theme-border/50 font-mono text-2xs text-theme-textMuted">
+                      {language === 'tj' ? 'Раиси коллегия' : language === 'en' ? 'Chairman of the collegium' : 'Председатель коллегии'}:{' '}
+                      <span className="text-theme-goldText">{col.chair}</span>
+                    </p>
                   </div>
                 ))}
               </div>
@@ -795,40 +817,119 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 </h3>
               </div>
 
-              {/* Exact Presidium Members from Image */}
-              <div className="space-y-4">
-                {/* Presidium Chairman */}
-                <div className="p-4 rounded-2xl bg-theme-surface border border-theme-gold/40 flex items-center gap-4">
-                  <div className="w-16 h-20 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-theme-border shrink-0 flex items-center justify-center font-serif font-bold text-theme-gold text-xl">
-                    МР
+              {/* Powers and working procedure — promised by the section intro. */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-2xl surface-nest border">
+                  <div className="flex items-center gap-2 mb-2 text-theme-goldText font-bold text-sm">
+                    <Shield size={16} />
+                    <span>{language === 'tj' ? 'Ваколатҳои Раёсат' : language === 'en' ? 'Presidium Powers' : 'Полномочия Президиума'}</span>
                   </div>
-                  <div>
-                    <h4 className="font-serif font-bold text-sm sm:text-base text-theme-text">Мирзозода Рустам Пираҳмад</h4>
-                    <p className="font-mono text-xs text-theme-goldText font-medium">Раиси Раёсат</p>
-                  </div>
+                  <ul className="space-y-2 text-xs text-theme-textSec">
+                    {(language === 'tj'
+                      ? [
+                          'Баррасии парвандаҳои судӣ бо тартиби назоратӣ ва санҷиши қарорҳои эътибор пайдокардаи судҳои поёнӣ.',
+                          'Ҷамъбасти амалияи судӣ ва омода намудани мавод барои Пленум.',
+                          'Баррасии масъалаҳои ташкилии фаъолияти коллегияҳои судӣ ва дастгоҳ.',
+                          'Амалӣ намудани ваколатҳои дигари пешбининамудаи Қонуни конститутсионии «Дар бораи судҳои Ҷумҳурии Тоҷикистон».',
+                        ]
+                      : language === 'en'
+                      ? [
+                          'Supervisory review of court cases and verification of final decisions of lower courts.',
+                          'Generalisation of judicial practice and preparation of materials for the Plenum.',
+                          'Consideration of organisational matters of the judicial collegiums and apparatus.',
+                          'Exercise of other powers provided by the Constitutional Law “On Courts of the Republic of Tajikistan”.',
+                        ]
+                      : [
+                          'Рассмотрение судебных дел в порядке надзора и проверка вступивших в силу решений нижестоящих судов.',
+                          'Обобщение судебной практики и подготовка материалов для Пленума.',
+                          'Рассмотрение организационных вопросов деятельности судебных коллегий и аппарата.',
+                          'Реализация иных полномочий, предусмотренных Конституционным законом «О судах Республики Таджикистан».',
+                        ]
+                    ).map((item) => (
+                      <li key={item} className="flex items-start gap-1.5">• <span>{item}</span></li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Presidium Members Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    { name: 'Лутфуллозода Шавкат', role: 'Аъзои Раёсат', initials: 'ЛШ' },
-                    { name: 'Тағозода Абдуқаҳҳор Саидмурод', role: 'Аъзои Раёсат', initials: 'ТА' },
-                    { name: 'Раҷабзода Ҳотам Назар', role: 'Аъзои Раёсат', initials: 'РҲ' },
-                    { name: 'Солеҳзода Зарина Тағойназар', role: 'Аъзои Раёсат', initials: 'СЗ' },
-                    { name: 'Ҳафиззода Тимур Ҷамшед', role: 'Аъзои Раёсат', initials: 'ҲТ' },
-                    { name: 'Шарифзода Иноятулло Шарифҷон', role: 'Аъзои Раёсат', initials: 'ШИ' },
-                  ].map((m, idx) => (
-                    <div key={idx} className="p-3 rounded-2xl surface-nest border flex items-center gap-3">
-                      <div className="w-12 h-16 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-theme-border shrink-0 flex items-center justify-center font-serif font-bold text-theme-gold text-base">
-                        {m.initials}
-                      </div>
-                      <div>
-                        <h5 className="font-serif font-bold text-xs text-theme-text">{m.name}</h5>
-                        <p className="font-mono text-2xs text-theme-goldText">{m.role}</p>
-                      </div>
-                    </div>
-                  ))}
+                <div className="p-4 rounded-2xl surface-nest border">
+                  <div className="flex items-center gap-2 mb-2 text-theme-digital font-bold text-sm">
+                    <Gavel size={16} />
+                    <span>{language === 'tj' ? 'Тартиби кор' : language === 'en' ? 'Working Procedure' : 'Порядок работы'}</span>
+                  </div>
+                  <ul className="space-y-2 text-xs text-theme-textSec">
+                    {(language === 'tj'
+                      ? [
+                          'Маҷлисҳои Раёсат ҳангоми зарурат даъват карда мешаванд ва дар ҳолати иштироки аксарияти аъзо ваколатдор мебошанд.',
+                          'Қарорҳо бо овоздиҳии кушод ва аксарияти овозҳои аъзоёни ҳозир қабул ва бо қарорҳо расмӣ карда мешаванд.',
+                          'Раиси Раёсат маҷлисҳоро даъват мекунад ва рафти баррасии масъалаҳоро роҳбарӣ менамояд.',
+                        ]
+                      : language === 'en'
+                      ? [
+                          'Presidium sessions are convened as needed and are valid when a majority of members are present.',
+                          'Decisions are adopted by an open vote of the majority of members present and are issued as resolutions.',
+                          'The Chairman of the Presidium convenes the sessions and directs the consideration of matters.',
+                        ]
+                      : [
+                          'Заседания Президиума созываются по мере необходимости и считаются правомочными при наличии большинства членов.',
+                          'Решения принимаются открытым голосованием большинством голосов присутствующих членов и оформляются постановлениями.',
+                          'Заседания Президиума созывает и ведёт Председатель Президиума.',
+                        ]
+                    ).map((item) => (
+                      <li key={item} className="flex items-start gap-1.5">• <span>{item}</span></li>
+                    ))}
+                  </ul>
                 </div>
+              </div>
+
+              {/* Exact Presidium Members from Image */}
+              <div className="space-y-4">
+                {(() => {
+                  const members: Array<{ tj: string; ru?: string; en?: string; initials: string; chief: boolean }> = [
+                    { tj: 'Мирзозода Рустам Пираҳмад', ru: 'Мирзозода Рустам Пирахмад', en: 'Mirzozoda Rustam Pirahmad', initials: 'МР', chief: true },
+                    { tj: 'Лутфуллозода Шавкат', ru: 'Лутфуллозода Шавкат', en: 'Lutfullozoda Shavkat', initials: 'ЛШ', chief: false },
+                    { tj: 'Тағозода Абдуқаҳҳор Саидмурод', ru: 'Тагозода Абдукаххор Саидмурод', en: 'Tagozoda Abdukahhor Saidmurod', initials: 'ТА', chief: false },
+                    { tj: 'Раҷабзода Ҳотам Назар', ru: 'Раджабзода Хотам Назар', en: 'Rajabzoda Hotam Nazar', initials: 'РҲ', chief: false },
+                    { tj: 'Солеҳзода Зарина Тағойназар', initials: 'СЗ', chief: false },
+                    { tj: 'Ҳафиззода Тимур Ҷамшед', initials: 'ҲТ', chief: false },
+                    { tj: 'Шарифзода Иноятулло Шарифҷон', initials: 'ШИ', chief: false },
+                  ];
+                  const nameOf = (m: typeof members[number]) =>
+                    language === 'tj' ? m.tj : language === 'en' ? (m.en || m.tj) : (m.ru || m.tj);
+                  const chairman = members[0];
+                  return (
+                    <>
+                      {/* Presidium Chairman */}
+                      <div className="p-4 rounded-2xl bg-theme-surface border border-theme-gold/40 flex items-center gap-4">
+                        <div className="w-16 h-20 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-theme-border shrink-0 flex items-center justify-center font-serif font-bold text-theme-gold text-xl">
+                          {chairman.initials}
+                        </div>
+                        <div>
+                          <h4 className="font-serif font-bold text-sm sm:text-base text-theme-text">{nameOf(chairman)}</h4>
+                          <p className="font-mono text-xs text-theme-goldText font-medium">
+                            {language === 'tj' ? 'Раиси Раёсат' : language === 'en' ? 'Chairman of the Presidium' : 'Председатель Президиума'}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Presidium Members Grid */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {members.slice(1).map((m) => (
+                          <div key={m.tj} className="p-3 rounded-2xl surface-nest border flex items-center gap-3">
+                            <div className="w-12 h-16 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-theme-border shrink-0 flex items-center justify-center font-serif font-bold text-theme-gold text-base">
+                              {m.initials}
+                            </div>
+                            <div>
+                              <h5 className="font-serif font-bold text-xs text-theme-text">{nameOf(m)}</h5>
+                              <p className="font-mono text-2xs text-theme-goldText">
+                                {language === 'tj' ? 'Аъзои Раёсат' : language === 'en' ? 'Member of the Presidium' : 'Член Президиума'}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             </div>
           )}
@@ -1495,6 +1596,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                     { value: stats.news, ru: 'Новостей', tj: 'Хабарҳо', en: 'News' },
                     { value: stats.announcements, ru: 'Объявлений', tj: 'Эълонҳо', en: 'Notices' },
                     { value: stats.vacancies, ru: 'Вакансий', tj: 'Ҷойҳои корӣ', en: 'Vacancies' },
+                    { value: stats.appeals ?? 0, ru: 'Обращений', tj: 'Муроҷиатҳо', en: 'Appeals' },
                   ].map((s) => (
                     <div
                       key={s.en}
@@ -1547,6 +1649,17 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       <h4 className="text-sm font-medium text-theme-text mb-2 leading-snug">
                         {pickTitle(item)}
                       </h4>
+                      <p className="text-xs text-theme-textSec leading-relaxed">
+                        {(() => {
+                          const ex = pickExcerpt(item);
+                          if (ex && ex !== pickTitle(item)) return ex;
+                          return language === 'en'
+                            ? 'Official periodical of the Supreme Court of the Republic of Tajikistan.'
+                            : language === 'tj'
+                            ? 'Нашрияи расмии Суди Олии Ҷумҳурии Тоҷикистон.'
+                            : 'Официальное периодическое издание Верховного суда Республики Таджикистан.';
+                        })()}
+                      </p>
                     </div>
                     <div className="mt-3 pt-2 border-t border-theme-border flex items-center justify-end">
                       <a

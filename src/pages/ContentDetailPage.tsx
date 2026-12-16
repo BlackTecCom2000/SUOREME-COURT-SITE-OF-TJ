@@ -62,6 +62,27 @@ export const ContentDetailPage: React.FC = () => {
   const excerpt = item
     ? language === 'en' ? (item.excerpt_en || item.excerpt_ru) : language === 'tj' ? (item.excerpt_tj || item.excerpt_ru) : item.excerpt_ru
     : '';
+  const bodyText = String(body || '').trim();
+  // Journal issues seeded before bodies were added would otherwise show an
+  // empty article under the title. The fallback only appears while the body is
+  // blank, so real CMS content always wins.
+  const journalFallback =
+    type === 'journal' && item && !bodyText
+      ? language === 'en'
+        ? [
+            'Official periodical of the Supreme Court of the Republic of Tajikistan.',
+            'This issue is published as part of the Supreme Court’s official periodical and covers Plenum resolutions, reviews of judicial practice, clarifications on legislation, and court news.',
+          ]
+        : language === 'tj'
+          ? [
+              'Нашрияи расмии Суди Олии Ҷумҳурии Тоҷикистон.',
+              'Ин шумора дар доираи нашрияи расмии Суди Олӣ нашр шуда, қарорҳои Пленум, шарҳи амалияи судӣ, тавзеҳот оид ба татбиқи қонунгузорӣ ва маводи фаъолияти судҳоро дар бар мегирад.',
+            ]
+          : [
+              'Официальное периодическое издание Верховного суда Республики Таджикистан.',
+              'Выпуск издан в рамках официального периодического издания Верховного суда: постановления Пленума, обзоры судебной практики, разъяснения по применению законодательства и материалы о деятельности судов.',
+            ]
+      : [];
   // P1 (audit 11.4): a publication that was edited after release shows the
   // real revision date, and the same date goes to article:modified_time.
   const publishedDate = item?.published_at ? new Date(item.published_at) : null;
@@ -124,7 +145,7 @@ export const ContentDetailPage: React.FC = () => {
             {item.cover_image && (
               <img src={`/uploads/${item.cover_image}`} alt="" className="w-full max-h-[420px] object-cover rounded-xl border border-theme-border mb-5" loading="eager" />
             )}
-            {String(body || '').split(/\n+/).map((p: string, i: number) => (
+            {(bodyText ? bodyText.split(/\n+/) : journalFallback).map((p: string, i: number) => (
               <p key={i} className="text-sm sm:text-base leading-relaxed text-theme-textSec mb-4 text-justify">{p}</p>
             ))}
 

@@ -66,6 +66,51 @@ export const DEFAULT_LEADERS = [
   },
 ];
 
+const initialsFromName = (name?: string) => {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return 'РО';
+  return (parts[0][0] + (parts[1]?.[0] || parts[0][1] || '')).toUpperCase();
+};
+
+const pickText = (value: unknown, fallback: string) =>
+  typeof value === 'string' && value.trim() ? value : fallback;
+
+/**
+ * The database seed originally created the four leaders without biographies.
+ * A partial API row must never erase the curated profile (bio, initials) —
+ * fill every blank field from the matching default entry instead.
+ */
+export const mergeLeader = (row: any, index: number) => {
+  const base =
+    DEFAULT_LEADERS.find(
+      (d) =>
+        (row?.name_en && d.name_en === row.name_en) ||
+        (row?.name_ru && d.name_ru === row.name_ru) ||
+        (row?.name_tj && d.name_tj === row.name_tj)
+    ) ||
+    DEFAULT_LEADERS.find((d) => d.id === row?.id) ||
+    DEFAULT_LEADERS[index] ||
+    DEFAULT_LEADERS[0];
+  const nameRu = pickText(row?.name_ru, base?.name_ru || pickText(row?.name_tj, ''));
+  const nameTj = pickText(row?.name_tj, base?.name_tj || nameRu);
+  const nameEn = pickText(row?.name_en, base?.name_en || nameRu);
+  return {
+    ...base,
+    ...row,
+    name_ru: nameRu,
+    name_tj: nameTj,
+    name_en: nameEn,
+    title_ru: pickText(row?.title_ru, base?.title_ru || ''),
+    title_tj: pickText(row?.title_tj, base?.title_tj || ''),
+    title_en: pickText(row?.title_en, base?.title_en || ''),
+    bio_ru: pickText(row?.bio_ru, base?.bio_ru || ''),
+    bio_tj: pickText(row?.bio_tj, base?.bio_tj || ''),
+    bio_en: pickText(row?.bio_en, base?.bio_en || ''),
+    image_url: pickText(row?.image_url, base?.image_url || ''),
+    initials: pickText(row?.initials, base?.initials || initialsFromName(nameRu)),
+  };
+};
+
 export const LeadershipPage: React.FC = () => {
   const { language } = useLanguage();
   const { tier, isReducedMotion } = useDeviceCapability();
@@ -78,7 +123,7 @@ export const LeadershipPage: React.FC = () => {
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data) && data.length > 0) {
-          setLeaders(data);
+          setLeaders(data.map(mergeLeader));
         }
       })
       .catch(() => {
