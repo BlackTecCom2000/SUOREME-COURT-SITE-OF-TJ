@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.127.6 - Separate courts sub-panel and sticky hover menu
+- Released: 2026-12-17 02:02
+- Previous: v2.127.5
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.127.5 - Court preview expands regions to courts list
 - Released: 2026-12-17 01:26
 - Previous: v2.127.4
