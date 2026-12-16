@@ -56,12 +56,32 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
   const [mapOpen, setMapOpen] = useState(false);
   const [marquee, setMarquee] = useState({ speed: 36, direction: 'left' as 'left'|'right', autoplay: true, pause_on_hover: true, pause_on_focus: true, logo_size: 84, gap: 12 });
   const [usefulSites, setUsefulSites] = useState<typeof USEFUL_LINKS>(USEFUL_LINKS);
+  // Developer credit is a compact button; its details live in a small popover.
+  const [devOpen, setDevOpen] = useState(false);
+  const devRef = useRef<HTMLDivElement>(null);
+  const devRole = language === 'en' ? 'Platform developer' : language === 'tj' ? 'Таҳиягари платформа' : 'Разработчик платформы';
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!devOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (devRef.current && !devRef.current.contains(e.target as Node)) setDevOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDevOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [devOpen]);
   const fetchFooterData = () => {
     fetch('/api/useful-sites').then(r=> r.ok? r.json(): USEFUL_LINKS).then((d:any)=> { if(Array.isArray(d) && d.length) setUsefulSites(d.map((x:any)=> ({url:x.url, labelRu:x.label_ru||x.labelRu, labelTj:x.label_tj||x.labelTj, labelEn:x.label_en||x.labelEn}))); }).catch(()=>{});
     fetch('/api/marquee-config').then(r=> r.ok? r.json(): null).then((c:any)=> { if(c) setMarquee({speed:c.speed||36, direction:c.direction||'left', autoplay:!!c.autoplay, pause_on_hover:!!c.pause_on_hover, pause_on_focus:!!c.pause_on_focus, logo_size:c.logo_size||84, gap:c.gap||12}); }).catch(()=>{});
@@ -209,7 +229,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                 <div id="footer-map-body" className={mapOpen ? '' : 'hidden md:block'}>
                   {/* v2.25.1: denser map well — was too transparent with a weak frame.
                       Solid glass surface + visible border so the map reads as a card. */}
-                  <div className="relative h-[88px] rounded-lg overflow-hidden border border-theme-borderHover bg-theme-surface shadow-inner flex items-center justify-center p-1">
+                  <div className="relative h-[160px] rounded-lg overflow-hidden border border-theme-borderHover bg-theme-surface shadow-inner flex items-center justify-center p-1">
                     {/* Real Tajikistan: GADM ADM1 polygons, simplified locally.
                         Dushanbe + RRP are separate shapes selecting one cluster. */}
                     <TajikistanMap
@@ -226,12 +246,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                   <div className="mt-0.5 text-right font-mono text-2xs text-theme-textSec">
                     {language === 'en' ? 'Boundaries: GADM' : language === 'tj' ? 'Сарҳадҳо: GADM' : 'Границы: GADM'}
                   </div>
-                  {/* Accessible alternative list for keyboard/screen reader */}
-                  <nav aria-label="Regions" className="mt-1 flex flex-wrap gap-1">
-                    {REGIONAL_CLUSTERS.map((rc) => (
-                      <button key={`foot-map-${rc.id}`} type="button" onClick={() => setSelectedRegion(rc.id)} className={`tap-target press-tactile px-2 py-0.5 rounded-full text-2xs font-mono border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold text-theme-onGold font-semibold border-theme-gold' : 'border-theme-border text-theme-textSec hover:text-theme-text hover:border-theme-gold/40 hover:bg-theme-bg/60'}`}>{rc.shortNameRu}</button>
-                    ))}
-                  </nav>
                 </div>
               </section>
 
@@ -340,29 +354,44 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                 <span className="text-theme-textMuted">{t('contacts.copyright')}</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
-                {/* Developer credit — name, role and contact links */}
-                <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-2 py-0.5 rounded-full surface border border-theme-gold/30 text-2xs font-mono text-theme-goldText font-semibold">
-                  <span className="inline-flex items-center gap-1">
+                {/* Developer credit — compact button opening a details popover */}
+                <div ref={devRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setDevOpen((value) => !value)}
+                    aria-expanded={devOpen}
+                    aria-controls="footer-developer-popover"
+                    aria-label={`BlackTecCom2000 — ${devRole}`}
+                    className="tap-target inline-flex items-center gap-1 px-2 py-0.5 rounded-full surface border border-theme-gold/30 text-2xs font-mono text-theme-goldText font-semibold hover:border-theme-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold"
+                  >
                     <Code2 size={12} aria-hidden="true" /> BlackTecCom2000
-                  </span>
-                  <span className="text-theme-textMuted font-normal">
-                    {language === 'en' ? 'Platform developer' : language === 'tj' ? 'Таҳиягари платформа' : 'Разработчик платформы'}
-                  </span>
-                  <a
-                    href="mailto:dev@sud.tj"
-                    className="tap-target inline-flex items-center gap-1 text-theme-textSec hover:text-theme-gold transition-colors"
-                  >
-                    <Mail size={12} aria-hidden="true" /> dev@sud.tj
-                  </a>
-                  <a
-                    href="https://github.com/BlackTecCom2000"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tap-target inline-flex items-center gap-1 text-theme-textSec hover:text-theme-gold transition-colors"
-                  >
-                    <Globe size={12} aria-hidden="true" /> GitHub
-                  </a>
-                </span>
+                  </button>
+                  {devOpen && (
+                    <div
+                      id="footer-developer-popover"
+                      className="absolute bottom-full left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 mb-2 w-max max-w-[calc(100vw-2rem)] rounded-xl surface surface-card border border-theme-gold/30 p-2 text-left shadow-lg z-50"
+                    >
+                      <div className="flex items-center gap-1.5 text-2xs font-mono font-semibold text-theme-goldText">
+                        <Code2 size={12} aria-hidden="true" /> BlackTecCom2000
+                      </div>
+                      <div className="text-2xs font-mono text-theme-textMuted mb-1">{devRole}</div>
+                      <a
+                        href="mailto:dev@sud.tj"
+                        className="tap-target flex items-center gap-1.5 py-0.5 text-2xs font-mono text-theme-textSec hover:text-theme-gold transition-colors"
+                      >
+                        <Mail size={12} aria-hidden="true" /> dev@sud.tj
+                      </a>
+                      <a
+                        href="https://github.com/BlackTecCom2000"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tap-target flex items-center gap-1.5 py-0.5 text-2xs font-mono text-theme-textSec hover:text-theme-gold transition-colors"
+                      >
+                        <Globe size={12} aria-hidden="true" /> GitHub
+                      </a>
+                    </div>
+                  )}
+                </div>
                 <span className="text-theme-textMuted hidden sm:inline" title={`Build ${APP_VERSION}`}>{APP_VERSION_LABEL}</span>
               </div>
             </div>
