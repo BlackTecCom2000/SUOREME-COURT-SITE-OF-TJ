@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { lockBodyScroll } from '../lib/scrollLock';
 import {
   X,
@@ -77,6 +77,7 @@ interface JudicialModalProps {
   activeTab: ModalTab;
   courtContext?: CourtNodeData | null;
   displayMode?: 'modal' | 'page';
+  initialOpenedCollegium?: string | null;
   onClose: () => void;
   onSelectTab: (tab: ModalTab) => void;
 }
@@ -86,22 +87,13 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   activeTab,
   courtContext,
   displayMode = 'modal',
+  initialOpenedCollegium,
   onClose,
   onSelectTab,
 }) => {
   const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState(courtContext?.shortNameRu || '');
   const [selectedCollegium, setSelectedCollegium] = useState<string>('all');
-  // Collegiums tab navigation: null = overview with collegium names only;
-  // a code = inside that collegium, showing its people.
-  const [openedCollegium, setOpenedCollegium] = useState<string | null>(null);
-  const [expandedPerson, setExpandedPerson] = useState<string | null>(null);
-  useEffect(() => {
-    setOpenedCollegium(null);
-  }, [activeTab]);
-  useEffect(() => {
-    setExpandedPerson(null);
-  }, [openedCollegium]);
   const COLLEGIUMS = [
     { name: t('mission.civilName'), desc: t('mission.civilDesc'), code: 'COL-CIVIL', chair: 'Ҳаким Р.А.' },
     { name: t('mission.familyName'), desc: t('mission.familyDesc'), code: 'COL-FAMILY', chair: 'Ҳаким Р.А.' },
@@ -109,6 +101,25 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
     { name: t('mission.adminName'), desc: t('mission.adminDesc'), code: 'COL-ADMIN', chair: 'Ҳафиззода Т.Ҷ.' },
     { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY', chair: 'Раҷабзода Ҳ.Н.' },
   ];
+  // Collegiums tab navigation: null = overview with collegium names only;
+  // a code = inside that collegium, showing its people. A deep link lands
+  // directly inside via initialOpenedCollegium (?collegium=COL-CIVIL).
+  const [openedCollegium, setOpenedCollegium] = useState<string | null>(() =>
+    initialOpenedCollegium && COLLEGIUMS.some((c) => c.code === initialOpenedCollegium)
+      ? initialOpenedCollegium
+      : null,
+  );
+  const [expandedPerson, setExpandedPerson] = useState<string | null>(null);
+  const prevTabRef = useRef(activeTab);
+  useEffect(() => {
+    if (prevTabRef.current !== activeTab) {
+      prevTabRef.current = activeTab;
+      setOpenedCollegium(null);
+    }
+  }, [activeTab]);
+  useEffect(() => {
+    setExpandedPerson(null);
+  }, [openedCollegium]);
   const initialsForPerson = (name: string) =>
     name
       .trim()

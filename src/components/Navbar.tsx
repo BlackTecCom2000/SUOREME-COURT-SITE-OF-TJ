@@ -32,7 +32,8 @@ import {
   BarChart3,
   MapPin,
   Send,
-  Briefcase
+  Briefcase,
+  MoreHorizontal
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
@@ -117,6 +118,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navPanelRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const previewSubRef = useRef<HTMLDivElement>(null);
+  // Fixed-position dropdown for the extra (···) button on the collegiums row.
+  const [extraMenu, setExtraMenu] = useState<{ top: number; left: number } | null>(null);
   // How the current category was opened: hover-opened menus are pinned (not
   // toggled shut) by the first click on their tab — hover already opened
   // them, so that click reads as "open", not "close". A second click closes.
@@ -159,6 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileMenuOpen(false);
     setOpenNavCategory(null);
     setNavPreview(null);
+    setExtraMenu(null);
     setA11yOpen(false);
   }, [location.pathname]);
 
@@ -174,6 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   useEffect(() => {
     if (!openNavCategory) {
       setNavPreview(null);
+      setExtraMenu(null);
       if (previewCloseTimer.current) {
         window.clearTimeout(previewCloseTimer.current);
         previewCloseTimer.current = null;
@@ -647,6 +652,39 @@ export const Navbar: React.FC<NavbarProps> = ({
     ? navCategories.find((category) => category.id === openNavCategory) ?? null
     : null;
 
+  // Extra (···) menu on the collegiums row: jump straight into one collegium.
+  const collegiumMenuItems = [
+    { code: 'COL-CIVIL', name: t('mission.civilName') },
+    { code: 'COL-FAMILY', name: t('mission.familyName') },
+    { code: 'COL-CRIMINAL', name: t('mission.criminalName') },
+    { code: 'COL-ADMIN', name: t('mission.adminName') },
+    { code: 'COL-MILITARY', name: t('mission.militaryName') },
+  ];
+
+  // The extra menu is fixed-positioned from its button: any scroll or resize
+  // detaches it from the anchor, and a click outside closes just the menu
+  // (the category panel itself stays sticky-open until its own triggers).
+  useEffect(() => {
+    if (!extraMenu) return;
+    const close = () => setExtraMenu(null);
+    const onPointerDown = (event: MouseEvent) => {
+      if (!(event.target as Element).closest?.('[data-collegium-extra]')) close();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+    };
+  }, [extraMenu]);
+
   // The dropdown is width/height fit-content and floats under its own trigger,
   // clamped inside the viewport. It sits just below the header shell so it is
   // never clipped or covered; measure after every language change or resize,
@@ -1090,7 +1128,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                           const LinkIcon = link.icon;
                           const previewActive = !!link.preview && navPreview?.id === link.id;
                           return (
-                            <li key={link.id}>
+                            <li
+                              key={link.id}
+                              className={link.id === 'collegiums' ? 'relative flex items-stretch gap-1' : undefined}
+                            >
                               <button
                                 type="button"
                                 onClick={link.action}
@@ -1113,7 +1154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 aria-expanded={link.preview ? (previewActive ? 'true' : 'false') : undefined}
                                 aria-controls={link.preview ? `nav-preview-${link.id}` : undefined}
                                 aria-current={link.active ? 'true' : undefined}
-                                className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
+                                className={`group/link flex min-h-[44px] ${link.id === 'collegiums' ? 'flex-1 min-w-0' : 'w-full'} items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
                                   link.active || previewActive
                                     ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
                                     : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
@@ -1139,6 +1180,63 @@ export const Navbar: React.FC<NavbarProps> = ({
                                   />
                                 )}
                               </button>
+                              {link.id === 'collegiums' && (
+                                <>
+                                  <button
+                                    type="button"
+                                    data-collegium-extra=""
+                                    aria-label={tx(
+                                      'Дополнительное меню: Судебные коллегии',
+                                      'Менюи иловагӣ: Коллегияҳои судӣ',
+                                      'Additional menu: Judicial collegiums',
+                                    )}
+                                    aria-haspopup="menu"
+                                    aria-expanded={!!extraMenu}
+                                    onClick={(event) => {
+                                      if (extraMenu) {
+                                        setExtraMenu(null);
+                                        return;
+                                      }
+                                      const rect = event.currentTarget.getBoundingClientRect();
+                                      const width = 260;
+                                      setExtraMenu({
+                                        top: rect.bottom + 6,
+                                        left: Math.max(
+                                          8,
+                                          Math.min(rect.right - width, window.innerWidth - width - 8),
+                                        ),
+                                      });
+                                    }}
+                                    className="flex min-h-[44px] w-11 shrink-0 items-center justify-center rounded-xl border border-transparent text-theme-textMuted transition-colors hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                                  >
+                                    <MoreHorizontal size={16} aria-hidden="true" />
+                                  </button>
+                                  {extraMenu && (
+                                    <div
+                                      data-collegium-extra=""
+                                      role="menu"
+                                      aria-label={link.label}
+                                      style={{ position: 'fixed', top: extraMenu.top, left: extraMenu.left }}
+                                      className="surface surface-card fixed z-[90] w-[260px] rounded-xl p-1.5 shadow-2xl"
+                                    >
+                                      {collegiumMenuItems.map((item) => (
+                                        <button
+                                          key={item.code}
+                                          type="button"
+                                          role="menuitem"
+                                          onClick={() => {
+                                            setExtraMenu(null);
+                                            go(`/court-info/collegiums?collegium=${item.code}`);
+                                          }}
+                                          className="flex min-h-[44px] w-full items-center rounded-lg px-2.5 py-1.5 text-left text-xs text-theme-textSec transition-colors hover:bg-theme-bg/60 hover:text-theme-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                                        >
+                                          {item.name}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  )}
+                                </>
+                              )}
                             </li>
                           );
                         })}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { JudicialModal, type ModalTab } from '../components/JudicialModal';
@@ -43,6 +43,7 @@ const SECTIONS: Record<string, { ru: string; tj: string; en: string; introRu: st
 
 export const JudicialSectionPage: React.FC = () => {
   const { tab = '' } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { language } = useLanguage();
   const section = SECTIONS[tab];
@@ -66,6 +67,7 @@ export const JudicialSectionPage: React.FC = () => {
       <JudicialModal
         isOpen
         displayMode="page"
+        initialOpenedCollegium={searchParams.get('collegium')}
         activeTab={tab as ModalTab}
         onClose={() => navigate('/')}
         onSelectTab={(next) => navigate(`/court-info/${next}`)}
