@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { lockBodyScroll } from '../../lib/scrollLock';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Search, Scale, BookOpen, Landmark, Gavel, ExternalLink, FileText, X, Maximize2, Minimize2 } from 'lucide-react';
@@ -242,11 +243,10 @@ const OpenBookReader: React.FC<{ book: ShelfBook; onClose: () => void }> = ({ bo
       if (e.key === 'Escape') setExpanded(false);
     };
     window.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScrollLock = lockBodyScroll();
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
+      releaseScrollLock();
     };
   }, [expanded]);
 

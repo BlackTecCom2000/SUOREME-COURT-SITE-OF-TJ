@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { lockBodyScroll } from '../../lib/scrollLock';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
@@ -200,14 +201,20 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const mobile = window.matchMedia('(max-width: 639px)');
+    let release: (() => void) | null = null;
     const sync = () => {
-      document.body.style.overflow = mobile.matches ? 'hidden' : '';
+      if (mobile.matches && !release) {
+        release = lockBodyScroll();
+      } else if (!mobile.matches && release) {
+        release();
+        release = null;
+      }
     };
     sync();
     mobile.addEventListener('change', sync);
     return () => {
       mobile.removeEventListener('change', sync);
-      document.body.style.overflow = '';
+      release?.();
     };
   }, [isOpen]);
 

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { lockBodyScroll } from '../lib/scrollLock';
 
 /**
  * Intro splash — a short local clip shown in a window ON TOP of the portal.
@@ -144,8 +145,7 @@ export const IntroSplash: React.FC = () => {
   useEffect(() => {
     if (phase === 'hidden' || phase === 'closing') return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScrollLock = lockBodyScroll();
 
     timerRef.current = window.setTimeout(close, HARD_TIMEOUT_MS);
 
@@ -162,7 +162,7 @@ export const IntroSplash: React.FC = () => {
         window.clearTimeout(timerRef.current);
         timerRef.current = null;
       }
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
     };
   }, [phase, close]);
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { lockBodyScroll } from '../lib/scrollLock';
 import {
   X,
   FileText,
@@ -182,16 +183,11 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock body scroll when modal is open
+  // Lock body scroll when modal is open (counted lock: overlapping overlays
+  // release in any order without leaving the page stuck unscrollable).
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    if (!isOpen) return;
+    return lockBodyScroll();
   }, [isOpen]);
 
   useEffect(() => {

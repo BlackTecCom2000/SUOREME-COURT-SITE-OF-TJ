@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { lockBodyScroll } from '../../lib/scrollLock';
 import { motion } from 'motion/react';
 import { 
   X, 
@@ -48,11 +49,10 @@ export const NewFilingModal: React.FC<NewFilingModalProps> = ({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScrollLock = lockBodyScroll();
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, onClose]);

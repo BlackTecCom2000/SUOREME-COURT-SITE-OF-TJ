@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { lockBodyScroll } from '../../lib/scrollLock';
 import {
   ArrowLeft,
   ArrowRight,
@@ -123,14 +124,13 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
   // The page behind a modal must not scroll, and Escape must close it.
   useEffect(() => {
     if (!isOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScrollLock = lockBodyScroll();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, onClose]);

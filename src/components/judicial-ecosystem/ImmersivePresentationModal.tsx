@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { lockBodyScroll } from '../../lib/scrollLock';
 import { Minimize2, Search } from 'lucide-react';
 import { CourtNodeData, ALL_COURTS } from '../../data/sudTjData';
 import { JudicialTreeView } from './JudicialTreeView';
@@ -31,14 +32,8 @@ export const ImmersivePresentationModal: React.FC<ImmersivePresentationModalProp
   }, [isOpen, onClose]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    if (!isOpen) return;
+    return lockBodyScroll();
   }, [isOpen]);
 
   if (!isOpen) return null;

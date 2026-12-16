@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lockBodyScroll } from '../lib/scrollLock';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   Eye, 
@@ -142,14 +143,13 @@ export const Navbar: React.FC<NavbarProps> = ({
      covered the only close control and the page kept scrolling underneath. */
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScrollLock = lockBodyScroll();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);
