@@ -26,7 +26,11 @@ import {
   Settings,
   Scale,
   Users,
-  Handshake
+  Handshake,
+  Newspaper,
+  BarChart3,
+  MapPin,
+  Send
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useA11y } from '../context/A11yContext';
@@ -354,6 +358,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             { id: 'history', label: tx('История суда', 'Таърихи суд', 'Court history'), icon: BookOpen, action: () => go('/court-info/history') },
             { id: 'training', label: tx('Учебный центр судей', 'Маркази таълимии судяҳо', 'Judicial training centre'), icon: Compass, action: () => go('/court-info/training') },
             { id: 'heroes', label: tx('Герои Таджикистана', 'Қаҳрамонони Тоҷикистон', 'Heroes of Tajikistan'), icon: Sparkles, action: () => go('/heroes') },
+            { id: 'journal', label: tx('Журнал Верховного суда', 'Нашрияи Суди Олӣ', 'Supreme Court journal'), icon: Newspaper, action: () => openServiceTab('journal') },
+            { id: 'stats', label: tx('Судебная статистика', 'Омори судӣ', 'Judicial statistics'), icon: BarChart3, action: () => openServiceTab('stats') },
           ],
         },
         {
@@ -361,7 +367,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           label: tx('Сеть и приём', 'Шабака ва қабул', 'Network and reception'),
           links: [
             { id: 'courts', label: tx('Сеть судов', 'Шабакаи судҳо', 'Court network'), icon: Building, action: () => visitTarget('#courts'), active: activeSection === '#courts' },
+            { id: 'network-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: MapPin, action: () => openServiceTab('courts') },
             { id: 'reception', label: tx('График приёма граждан', 'Ҷадвали қабули шаҳрвандон', 'Citizen reception'), icon: Calendar, action: () => go('/court-info/reception') },
+            { id: 'network-reception', label: tx('Электронная приёмная', 'Қабулгоҳи электронӣ', 'Electronic reception'), icon: Send, action: () => openServiceTab('appeals') },
             { id: 'contacts', label: tx('Контакты', 'Тамос', 'Contacts'), icon: Building, action: () => visitTarget('#contacts'), active: activeSection === '#contacts' },
           ],
         },
@@ -399,7 +407,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           links: [
             { id: 'esud', label: tx('Электронный суд', 'Суди электронӣ', 'E-Court'), icon: Lock, action: openECourt },
             { id: 'ai', label: tx('AI-помощник', 'Ёвари ҳуқуқӣ', 'AI assistant'), icon: Sparkles, action: openAiAssistant },
-            { id: 'court-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: Building, action: () => openServiceTab('courts') },
+            { id: 'court-map', label: tx('Карта судов', 'Харитаи судҳо', 'Court map'), icon: MapPin, action: () => openServiceTab('courts') },
+            { id: 'accessibility', label: tx('Доступность сайта', 'Дастрасии сомона', 'Website accessibility'), icon: Eye, action: () => go('/accessibility') },
           ],
         },
       ],

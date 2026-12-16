@@ -23,6 +23,17 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.120.2 - Court menu follow-up links
+- Released: 2026-12-16 16:02
+- Previous: v2.120.1
+- Added logical follow-up links to the Court menu so all three groups align:
+  journal and judicial statistics under History and learning; court map and
+  electronic reception under Network and reception; website accessibility under
+  Services / Access. All groups now end on the same row.
+- QA: `tsc 0`, `build:client`, `check-colors` 85/366/460, smoke 200 on `/`
+  `/admin` `/api/health` `/api/design-settings` `/api/news` `/api/search`
+  `/api/site-sections` `/api/marquee-config` `/api/useful-sites`
+  `/sitemap.xml` `/robots.txt`.
 ## v2.120.1 - Balanced portal menu columns
 - Released: 2026-12-16 15:19
 - Previous: v2.120.0
