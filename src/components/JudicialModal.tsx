@@ -23,6 +23,7 @@ import {
   Award,
   ArrowLeft,
   ArrowUpRight,
+  ChevronDown,
   Megaphone,
   Briefcase,
   BarChart3,
@@ -94,9 +95,13 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   // Collegiums tab navigation: null = overview with collegium names only;
   // a code = inside that collegium, showing its people.
   const [openedCollegium, setOpenedCollegium] = useState<string | null>(null);
+  const [expandedPerson, setExpandedPerson] = useState<string | null>(null);
   useEffect(() => {
     setOpenedCollegium(null);
   }, [activeTab]);
+  useEffect(() => {
+    setExpandedPerson(null);
+  }, [openedCollegium]);
   const COLLEGIUMS = [
     { name: t('mission.civilName'), desc: t('mission.civilDesc'), code: 'COL-CIVIL', chair: 'Ҳаким Р.А.' },
     { name: t('mission.familyName'), desc: t('mission.familyDesc'), code: 'COL-FAMILY', chair: 'Ҳаким Р.А.' },
@@ -116,7 +121,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   // the official roster). The chair of the civil collegium is the same person
   // as the family collegium chair; the military chair is the Deputy Chairman
   // of the Supreme Court who heads that collegium.
-  type CollegiumPerson = { name: string; role: 'chair' | 'deputy' | 'judge'; note?: string };
+  type CollegiumPerson = { name: string; role: 'chair' | 'deputy' | 'judge'; note?: string; bio?: string };
   const COLLEGIUM_PEOPLE: Record<string, CollegiumPerson[]> = {
     'COL-CIVIL': [
       { name: 'Ҳаким Рухшона Аскар', role: 'chair' },
@@ -882,6 +887,36 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   const chair = people.find((p) => p.role === 'chair');
                   const rest = people.filter((p) => p.role !== 'chair');
                   if (!col) return null;
+                  const personDetails = (person: CollegiumPerson) => (
+                    <div className="mt-4 border-t border-theme-border/50 pt-3 text-left">
+                      <p className="mb-2 font-mono text-2xs uppercase tracking-widest text-theme-goldText">
+                        {language === 'tj' ? 'Тарҷумаи ҳол' : language === 'en' ? 'Biography' : 'Биография'}
+                      </p>
+                      {person.bio ? (
+                        <p className="text-sm leading-relaxed text-theme-textSec">{person.bio}</p>
+                      ) : (
+                        <>
+                          <dl className="space-y-1.5 text-sm">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <dt className="text-theme-textMuted">
+                                {language === 'tj' ? 'Нақш' : language === 'en' ? 'Role' : 'Роль'}
+                              </dt>
+                              <dd className="text-right font-medium text-theme-text">
+                                {collegiumRoleLabel(person.role)}
+                              </dd>
+                            </div>
+                            <div className="flex items-baseline justify-between gap-3">
+                              <dt className="text-theme-textMuted">
+                                {language === 'tj' ? 'Коллегия' : language === 'en' ? 'Collegium' : 'Коллегия'}
+                              </dt>
+                              <dd className="text-right font-medium text-theme-text">{col.name}</dd>
+                            </div>
+                          </dl>
+                          <p className="mt-2 text-sm leading-relaxed text-theme-textSec">{col.desc}</p>
+                        </>
+                      )}
+                    </div>
+                  );
                   return (
                     <div className="space-y-5">
                       <button
@@ -906,43 +941,78 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                       </div>
 
                       {chair && (
-                        <div className="flex items-center gap-4 rounded-2xl border border-theme-gold/40 bg-theme-surface p-4">
-                          <div className="flex h-20 w-16 shrink-0 items-center justify-center rounded-xl border border-theme-border bg-gradient-to-br from-slate-800 to-slate-900 font-serif text-xl font-bold text-theme-gold">
-                            {initialsForPerson(chair.name)}
-                          </div>
-                          <div className="min-w-0">
-                            <h5 className="font-serif text-base font-bold leading-snug text-theme-text sm:text-lg">
-                              {chair.name}
-                            </h5>
-                            <p className="font-mono text-xs font-medium text-theme-goldText">
-                              {collegiumRoleLabel(chair.role)}
-                            </p>
-                          </div>
+                        <div className="rounded-2xl border border-theme-gold/40 bg-theme-surface p-5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedPerson((current) =>
+                                current === chair.name ? null : chair.name,
+                              )
+                            }
+                            aria-expanded={expandedPerson === chair.name}
+                            className="flex w-full items-center gap-5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                          >
+                            <div className="flex h-32 w-24 shrink-0 items-center justify-center rounded-xl border border-theme-border bg-gradient-to-br from-slate-800 to-slate-900 font-serif text-3xl font-bold text-theme-gold">
+                              {initialsForPerson(chair.name)}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <h5 className="font-serif text-xl font-bold leading-snug text-theme-text sm:text-2xl">
+                                {chair.name}
+                              </h5>
+                              <p className="mt-1 font-mono text-sm font-medium text-theme-goldText">
+                                {collegiumRoleLabel(chair.role)}
+                              </p>
+                            </div>
+                            <ChevronDown
+                              size={20}
+                              aria-hidden="true"
+                              className={`shrink-0 text-theme-goldText transition-transform duration-300 ${
+                                expandedPerson === chair.name ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+                          {expandedPerson === chair.name && personDetails(chair)}
                         </div>
                       )}
 
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         {rest.map((person) => (
-                          <div
-                            key={person.name}
-                            className="surface-nest flex items-center gap-3 rounded-2xl border p-3"
-                          >
-                            <div className="flex h-16 w-12 shrink-0 items-center justify-center rounded-xl border border-theme-border bg-gradient-to-br from-slate-800 to-slate-900 font-serif text-base font-bold text-theme-gold">
-                              {initialsForPerson(person.name)}
-                            </div>
-                            <div className="min-w-0">
-                              <h5 className="font-serif text-sm font-bold leading-snug text-theme-text">
-                                {person.name}
-                              </h5>
-                              <p className="font-mono text-2xs text-theme-goldText">
-                                {collegiumRoleLabel(person.role)}
-                              </p>
-                              {person.note && (
-                                <p className="mt-0.5 text-[11px] leading-snug text-theme-textMuted">
-                                  {person.note}
+                          <div key={person.name} className="surface-nest rounded-2xl border p-4">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedPerson((current) =>
+                                  current === person.name ? null : person.name,
+                                )
+                              }
+                              aria-expanded={expandedPerson === person.name}
+                              className="flex w-full items-center gap-4 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                            >
+                              <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-xl border border-theme-border bg-gradient-to-br from-slate-800 to-slate-900 font-serif text-2xl font-bold text-theme-gold sm:h-28 sm:w-24 sm:text-3xl">
+                                {initialsForPerson(person.name)}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <h5 className="font-serif text-base font-bold leading-snug text-theme-text sm:text-lg">
+                                  {person.name}
+                                </h5>
+                                <p className="mt-0.5 font-mono text-xs text-theme-goldText">
+                                  {collegiumRoleLabel(person.role)}
                                 </p>
-                              )}
-                            </div>
+                                {person.note && (
+                                  <p className="mt-0.5 text-[11px] leading-snug text-theme-textMuted">
+                                    {person.note}
+                                  </p>
+                                )}
+                              </div>
+                              <ChevronDown
+                                size={18}
+                                aria-hidden="true"
+                                className={`shrink-0 text-theme-goldText transition-transform duration-300 ${
+                                  expandedPerson === person.name ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </button>
+                            {expandedPerson === person.name && personDetails(person)}
                           </div>
                         ))}
                       </div>
