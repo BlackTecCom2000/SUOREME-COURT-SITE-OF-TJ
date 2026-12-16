@@ -46,7 +46,7 @@ export const Section07Contacts: React.FC = () => {
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
           <div className="grid-12 items-stretch mb-8">
-            <div className="lg:col-span-8 min-[1440px]:col-span-9 title-pod p-5 sm:p-6 md:p-8 text-center">
+            <div className="lg:col-span-8 min-[1440px]:col-span-9 title-pod flex flex-col justify-center p-5 sm:p-6 md:p-8 text-center">
               <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
