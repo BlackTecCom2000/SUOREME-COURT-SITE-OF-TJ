@@ -70,9 +70,9 @@ export const Section07Contacts: React.FC = () => {
 
             </div>
 
-            {/* Presidential card — separate glass card, equal height with the header pod.
-                The 5:6 portrait needs 4/12 until 1440: at 3/12 (288px) the
-                head was cropped by the short landscape window. */}
+            {/* Presidential card — separate glass card beside the header pod.
+                The portrait is always shown whole: the frame follows the
+                image's own 1712:2048 ratio instead of cropping it. */}
             <div className="lg:col-span-4 min-[1440px]:col-span-3 flex">
               <div className="flex w-full flex-col overflow-hidden rounded-2xl surface">
                 <a
@@ -80,12 +80,11 @@ export const Section07Contacts: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${leaderLabel}: ${presidentLabel}`}
-                  className="group relative block aspect-[5/6] w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[11rem] lg:flex-1"
+                  className="group relative block aspect-[1712/2048] w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                 >
-                  {/* The official portrait is 5:6. Cropped into a short landscape
-                      strip it lost the subject at the chest, so a phone gets the
-                      portrait almost whole; the wide window keeps the head
-                      centred instead of slicing it. */}
+                  {/* object-contain at the image's natural ratio: the whole
+                      official portrait is always visible, never cropped —
+                      the frame grows/shrinks with the column width. */}
                   <img
                     src="/images/heroes/rahmon-official.jpg"
                     alt={presidentAlt}
@@ -93,7 +92,7 @@ export const Section07Contacts: React.FC = () => {
                     height={2048}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_16%] transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:object-[50%_12%]"
+                    className="absolute inset-0 h-full w-full object-contain object-center"
                   />
                   <span className="absolute left-2 top-2 inline-flex items-center gap-2 rounded-md bg-black/80 px-2 py-1 font-mono text-2xs font-semibold uppercase tracking-[0.14em] text-white/85 ring-1 ring-white/20">
                     <span className="h-1 w-1 rounded-full bg-white/70" aria-hidden="true" />
