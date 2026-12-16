@@ -253,7 +253,7 @@ const OpenBookReader: React.FC<{ book: ShelfBook; onClose: () => void }> = ({ bo
   const reader = (
     <div className={'leglib-reader-card rounded-2xl border border-theme-gold/40 bg-theme-surface/60 overflow-hidden' + (expanded ? ' is-fullscreen' : '')}>
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-theme-border">
-        <span className="font-mono text-2xs text-theme-goldText uppercase tracking-wider truncate">
+        <span className="flex-1 min-w-0 text-center font-mono text-2xs text-theme-goldText uppercase tracking-wider break-words">
           {title}
         </span>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -455,7 +455,7 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
     <div ref={rootRef}>
       {showSearch && (
         <>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-2 text-center">
           <div className="relative w-full sm:max-w-md">
             <Search
               size={15}
@@ -470,7 +470,7 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
               className="w-full bg-theme-bg border border-theme-border rounded-xl pl-10 pr-4 py-2.5 text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold font-mono transition-colors"
             />
           </div>
-          <span className="font-mono text-2xs text-theme-goldText uppercase tracking-wider">
+          <span className="font-mono text-2xs text-theme-goldText uppercase tracking-wider text-center">
             {pluralDocs(filtered.length, language)}
           </span>
         </div>
@@ -546,7 +546,7 @@ export const LawBookshelf: React.FC<LawBookshelfProps> = ({ books, showSearch = 
                           return EI ? <EI size={18} /> : null;
                         })()}
                       </span>
-                      <span className="font-sans text-xs font-semibold leading-snug text-center text-theme-text line-clamp-4">
+                      <span className="font-sans text-xs font-semibold leading-snug text-center text-theme-text break-words">
                         {coverTitle(b, language)}
                       </span>
                       <span className="flex items-center gap-1.5 font-mono text-2xs uppercase tracking-wider text-theme-goldText">

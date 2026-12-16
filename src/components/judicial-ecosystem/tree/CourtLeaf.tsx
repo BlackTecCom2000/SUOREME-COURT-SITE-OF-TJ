@@ -89,7 +89,7 @@ export const CourtLeaf: React.FC<CourtLeafProps> = ({
         <span
           className={`
             font-serif text-2xs sm:text-xs font-bold text-center tracking-wide text-theme-text
-            leading-tight px-1 line-clamp-2
+            leading-tight px-1 break-words
             ${isMilitary ? 'pl-3' : ''}
           `}
           title={fullTitle}

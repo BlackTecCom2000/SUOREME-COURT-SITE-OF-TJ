@@ -3,7 +3,6 @@ import { useOutletContext } from 'react-router-dom';
 import { Section01Hero } from '../components/sections/Section01Hero';
 import { QuickActionsGrid } from '../components/digital-court/QuickActionsGrid';
 import { CaseSearchEngine, CaseRecord } from '../components/digital-court/CaseSearchEngine';
-import { CaseDashboard } from '../components/digital-court/CaseDashboard';
 import { Section02Mission } from '../components/sections/Section02Mission';
 import { Section04JudicialSystem } from '../components/sections/Section04JudicialSystem';
 import { Section05CourtServices } from '../components/sections/Section05CourtServices';
@@ -151,15 +150,25 @@ export const HomePage: React.FC = () => {
             <QuickActionsGrid onAction={handleQuickAction} />
           </div>
         ) : null;
-      case 'case_search':
-        return isVisible('case_search') ? <CaseSearchEngine onSelectCase={handleSelectCase} /> : null;
-      case 'my_cases':
-        return isVisible('my_cases') ? (
-          <CaseDashboard
+      case 'case_search': {
+        // Search and "My cases" render as one unified panel. Each CMS key
+        // still toggles its half independently; `my_cases` stays listed in
+        // DEFAULT_SECTIONS only so its stored visibility key is not treated
+        // as an extra custom section.
+        const showSearch = isVisible('case_search');
+        const showMyCases = isVisible('my_cases');
+        if (!showSearch && !showMyCases) return null;
+        return (
+          <CaseSearchEngine
             onSelectCase={handleSelectCase}
             onNewFiling={() => setNewFilingOpen(true)}
+            showSearch={showSearch}
+            showMyCases={showMyCases}
           />
-        ) : null;
+        );
+      }
+      case 'my_cases':
+        return null;
       case 'mission':
         return isVisible('mission') ? (
           <Section02Mission

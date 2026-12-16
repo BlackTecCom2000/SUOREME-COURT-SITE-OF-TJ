@@ -146,14 +146,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
             {/* 4-column compact footer — desktop 4 col, tablet 2 col, mobile stacked */}
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1.5 mb-1.5">
               {/* 1 — СУДИ ОЛИИ — GlassNavigationColumn */}
-              <nav aria-label={language === 'en' ? 'Supreme Court' : 'СУДИ ОЛИИ'} className="surface surface-card p-2 flex flex-col">
-                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold">СУДИ ОЛИИ</div>
-                <ul className="flex-1 flex flex-col justify-between gap-0" role="list">
+              <nav aria-label={language === 'en' ? 'Supreme Court' : 'СУДИ ОЛИИ'} className="surface surface-card p-2 flex flex-col text-center">
+                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold text-center">СУДИ ОЛИИ</div>
+                <ul className="flex-1 flex flex-col justify-between gap-0 text-center" role="list">
                   {courtNav.map((l) => (
                     <li key={l.to}>
-                      <a href={l.to} onClick={(e) => { e.preventDefault(); navigate(l.to); }} className="tap-target flex items-center justify-between py-0.5 px-1.5 rounded-lg text-xs text-theme-textSec hover:text-theme-text hover:bg-theme-bg/60 border border-transparent hover:border-theme-border transition-colors">
-                        <span>{l.label}</span>
-                        <ChevronRight size={12} className="opacity-40" />
+                      <a href={l.to} onClick={(e) => { e.preventDefault(); navigate(l.to); }} className="tap-target flex items-center justify-center gap-1 py-0.5 px-1.5 rounded-lg text-xs text-theme-textSec hover:text-theme-text hover:bg-theme-bg/60 border border-transparent hover:border-theme-border transition-colors text-center">
+                        <span className="break-words">{l.label}</span>
+                        <ChevronRight size={12} className="opacity-40 shrink-0" />
                       </a>
                     </li>
                   ))}
@@ -162,9 +162,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                     { label: language === 'en' ? 'Acts' : language === 'tj' ? 'Санадаҳо' : 'Акты', tab: 'acts' as ModalTab },
                   ].map((l) => (
                     <li key={l.tab}>
-                      <button type="button" onClick={() => onOpenSectionModal?.(l.tab)} className="tap-target w-full flex items-center justify-between py-0.5 px-1.5 rounded-lg text-xs text-theme-textSec hover:text-theme-goldText hover:bg-theme-bg/60 border border-transparent hover:border-theme-border transition-colors text-left">
-                        <span>{l.label}</span>
-                        <ChevronRight size={12} className="opacity-40" />
+                      <button type="button" onClick={() => onOpenSectionModal?.(l.tab)} className="tap-target w-full flex items-center justify-center gap-1 py-0.5 px-1.5 rounded-lg text-xs text-theme-textSec hover:text-theme-goldText hover:bg-theme-bg/60 border border-transparent hover:border-theme-border transition-colors text-center">
+                        <span className="break-words">{l.label}</span>
+                        <ChevronRight size={12} className="opacity-40 shrink-0" />
                       </button>
                     </li>
                   ))}
@@ -172,30 +172,30 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               </nav>
 
               {/* 2 — СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ — Courts directory GlassList, single source */}
-              <section aria-label="СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ" className="surface surface-card p-2 flex flex-col">
-                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold">СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ</div>
-                <div className="flex-1 max-h-[100px] overflow-y-auto pr-1 space-y-0 custom-scrollbar">
+              <section aria-label="СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ" className="surface surface-card p-2 flex flex-col text-center">
+                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold text-center">СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ</div>
+                <div className="flex-1 max-h-[100px] overflow-y-auto pr-1 space-y-0 custom-scrollbar text-center">
                   {REGIONAL_CLUSTERS.map((rc) => (
-                    <div key={rc.id}>
+                    <div key={rc.id} className="text-center">
                       <button
                         type="button"
                         onClick={() => setSelectedRegion(selectedRegion === rc.id ? null : rc.id)}
-                        className={`tap-target w-full text-left px-1.5 py-0.5 rounded-lg text-2xs font-mono flex items-center justify-between border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold/15 border-theme-gold/40 text-theme-text font-semibold' : 'border-transparent text-theme-textSec hover:text-theme-text hover:bg-theme-bg/60 hover:border-theme-border'}`}
+                        className={`tap-target w-full text-center px-1.5 py-0.5 rounded-lg text-2xs font-mono flex items-center justify-center gap-1 border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold/15 border-theme-gold/40 text-theme-text font-semibold' : 'border-transparent text-theme-textSec hover:text-theme-text hover:bg-theme-bg/60 hover:border-theme-border'}`}
                         aria-expanded={selectedRegion === rc.id}
                       >
-                        <span>{rc.nameRu} <span className="text-theme-textMuted">({rc.courts.length})</span></span>
-                        <ChevronRight size={12} className={`transition-transform ${selectedRegion === rc.id ? 'rotate-90' : ''}`} />
+                        <span className="break-words">{rc.nameRu} <span className="text-theme-textMuted">({rc.courts.length})</span></span>
+                        <ChevronRight size={12} className={`shrink-0 transition-transform ${selectedRegion === rc.id ? 'rotate-90' : ''}`} />
                       </button>
                       {selectedRegion === rc.id && (
-                        <ul className="mt-0.5 ml-2 space-y-0 border-l border-theme-border pl-2">
+                        <ul className="mt-0.5 space-y-0.5 text-center">
                           {rc.courts.slice(0, 8).map((c) => (
                             <li key={c.id}>
-                              <a href={`http://${c.domain ?? ''}`} target="_blank" rel="noreferrer" className="tap-target block py-0.5 text-2xs text-theme-textSec hover:text-theme-goldText transition-colors truncate">
+                              <a href={`http://${c.domain ?? ''}`} target="_blank" rel="noreferrer" className="tap-target block py-0.5 text-2xs text-theme-textSec hover:text-theme-goldText transition-colors break-words text-center">
                                 {c.nameRu}
                               </a>
                             </li>
                           ))}
-                          {rc.courts.length > 8 && <li className="text-2xs text-theme-textMuted">+{rc.courts.length - 8} {language === 'en' ? 'more' : 'еще'}</li>}
+                          {rc.courts.length > 8 && <li className="text-2xs text-theme-textMuted text-center">+{rc.courts.length - 8} {language === 'en' ? 'more' : 'еще'}</li>}
                         </ul>
                       )}
                     </div>
@@ -205,9 +205,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
 
               {/* 3 — Interactive Tajikistan map — Liquid Glass map interface.
                   v2.22.0: stronger silhouette + visible markers (was pale). */}
-              <section aria-label="Карта" className="surface surface-card p-2 flex flex-col">
-                <div className="mb-0.5 flex items-center justify-between gap-2">
-                  <div className="text-2xs uppercase tracking-widest text-theme-goldText font-mono flex items-center gap-2 font-bold">
+              <section aria-label="Карта" className="surface surface-card p-2 flex flex-col text-center">
+                <div className="mb-0.5 flex flex-wrap items-center justify-center gap-2 text-center">
+                  <div className="text-2xs uppercase tracking-widest text-theme-goldText font-mono flex items-center justify-center gap-2 font-bold text-center">
                     <Map size={12} /> {language === 'en' ? 'Judicial Map' : language === 'tj' ? 'Харита' : 'Карта'}
                   </div>
                   <button
@@ -238,45 +238,45 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                       clusters={REGIONAL_CLUSTERS.map((rc) => ({ id: rc.id, label: rc.shortNameRu, count: rc.courts.length }))}
                       language={language}
                     />
-                    <div className="absolute bottom-1 left-1.5 right-1.5 flex items-center justify-between text-2xs font-mono text-theme-textMuted">
+                    <div className="absolute bottom-1 left-1.5 right-1.5 flex flex-wrap items-center justify-center gap-2 text-2xs font-mono text-theme-textMuted text-center">
                       <span>{language === 'en' ? 'Select region' : language === 'tj' ? 'Минтақаро интихоб кунед' : 'Выберите регион'}</span>
                       <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-theme-gold animate-pulse" /> LIVE</span>
                     </div>
                   </div>
-                  <div className="mt-0.5 text-right font-mono text-2xs text-theme-textSec">
+                  <div className="mt-0.5 text-center font-mono text-2xs text-theme-textSec">
                     {language === 'en' ? 'Boundaries: GADM' : language === 'tj' ? 'Сарҳадҳо: GADM' : 'Границы: GADM'}
                   </div>
                 </div>
               </section>
 
               {/* 4 — ТАМОС — GlassContactPanel, real contacts */}
-              <section aria-label="ТАМОС" className="surface surface-card p-2 flex flex-col">
-                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold">ТАМОС</div>
-                <address className="not-italic flex-1 flex flex-col justify-between gap-0.5 text-2xs">
-                  <div className="flex gap-1.5 px-2 py-1 rounded-lg surface-nest border items-center">
+              <section aria-label="ТАМОС" className="surface surface-card p-2 flex flex-col text-center">
+                <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold text-center">ТАМОС</div>
+                <address className="not-italic flex-1 flex flex-col justify-between gap-0.5 text-2xs text-center">
+                  <div className="flex flex-col items-center justify-center gap-1 px-2 py-1 rounded-lg surface-nest border text-center">
                     <MapPin size={12} className="text-theme-gold shrink-0" />
-                    <div className="text-theme-textSec leading-snug text-2xs min-w-0">
+                    <div className="text-theme-textSec leading-snug text-2xs min-w-0 text-center break-words">
                       <span className="text-2xs uppercase text-theme-textMuted mr-1.5">{t('contacts.legalAddressLabel')}</span>
                       {t('contacts.legalAddressValue')}
                     </div>
                   </div>
-                  <a href="mailto:info@sud.tj" className="flex gap-1.5 px-2 py-1 rounded-lg surface-nest border hover:border-theme-gold/40 transition-colors group items-center">
+                  <a href="mailto:info@sud.tj" className="flex flex-col items-center justify-center gap-1 px-2 py-1 rounded-lg surface-nest border hover:border-theme-gold/40 transition-colors group text-center">
                     <Mail size={12} className="text-status-success shrink-0" />
-                    <div className="min-w-0">
+                    <div className="min-w-0 text-center">
                       <span className="text-2xs uppercase text-theme-textMuted mr-1.5">E-mail</span>
-                      <span className="text-theme-text group-hover:text-theme-goldText text-2xs font-medium">info@sud.tj</span>
+                      <span className="text-theme-text group-hover:text-theme-goldText text-2xs font-medium break-all sm:break-words">info@sud.tj</span>
                     </div>
                   </a>
-                  <a href="tel:+992372331415" className="flex gap-1.5 px-2 py-1 rounded-lg surface-nest border hover:border-theme-gold/40 transition-colors group items-center">
+                  <a href="tel:+992372331415" className="flex flex-col items-center justify-center gap-1 px-2 py-1 rounded-lg surface-nest border hover:border-theme-gold/40 transition-colors group text-center">
                     <Phone size={12} className="text-status-info shrink-0" />
-                    <div className="min-w-0">
+                    <div className="min-w-0 text-center">
                       <span className="text-2xs uppercase text-theme-textMuted mr-1.5">{t('contacts.hotlineLabel')}</span>
                       <span className="text-theme-text group-hover:text-theme-goldText text-2xs font-medium">+992 (37) 233-14-15</span>
                     </div>
                   </a>
-                  <div className="flex gap-1.5 px-2 py-1 rounded-lg surface-nest border items-center">
+                  <div className="flex flex-col items-center justify-center gap-1 px-2 py-1 rounded-lg surface-nest border text-center">
                     <FileText size={12} className="text-theme-textMuted shrink-0" />
-                    <div className="min-w-0">
+                    <div className="min-w-0 text-center">
                       <span className="text-2xs uppercase text-theme-textMuted mr-1.5">Факс</span>
                       <span className="text-theme-textSec text-2xs">+992 (37) 233-14-15</span>
                     </div>
@@ -287,8 +287,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
 
             {/* Useful Links — СОМОНАҲОИ МУФИД — infinite marquee, Liquid Glass, admin configurable */}
             <section aria-label="СОМОНАҲОИ МУФИД" className="surface surface-card p-1.5 mb-1 overflow-hidden">
-              <div className="flex items-center justify-between mb-1 gap-3">
-                <h2 className="text-2xs uppercase tracking-widest text-theme-goldText font-mono font-bold">СОМОНАҲОИ МУФИД</h2>
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-1 text-center">
+                <h2 className="text-2xs uppercase tracking-widest text-theme-goldText font-mono font-bold text-center">СОМОНАҲОИ МУФИД</h2>
                 <div className="hidden sm:flex items-center gap-1.5">
                   <button type="button" aria-label="Prev" onClick={() => setTickerDir('reverse')} className="w-7 h-7 rounded-full surface border border-theme-border hover:border-theme-gold flex items-center justify-center text-theme-textMuted hover:text-theme-text transition-colors">
                     <ChevronLeft size={14} />
@@ -321,13 +321,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                           target="_blank"
                           rel="noreferrer"
                           tabIndex={copy === 1 ? -1 : undefined}
-                          className="ticker-item surface border border-theme-border hover:border-theme-gold rounded-2xl flex items-center gap-2.5 pl-2 pr-3.5 shrink-0 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold group"
+                          className="ticker-item surface border border-theme-border hover:border-theme-gold rounded-2xl flex items-center justify-center gap-2.5 pl-2 pr-3.5 shrink-0 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold group"
                           style={{ width: `${Math.max(168, Math.round(marquee.logo_size * 2.1))}px`, height: `${Math.max(48, Math.min(54, marquee.logo_size - 30))}px` } as React.CSSProperties}
                         >
                           <UsefulFavicon url={l.url} label={pickLink(l)} />
-                          <span className="flex flex-col justify-center min-w-0">
-                            <span className="text-2xs sm:text-2xs font-semibold text-theme-text group-hover:text-theme-goldText leading-tight truncate max-w-full transition-colors">{pickLink(l)}</span>
-                            <span className="text-2xs font-mono text-theme-textMuted leading-tight truncate max-w-full">{(() => { try { return new URL(l.url).hostname } catch { return l.url } })()}</span>
+                          <span className="flex flex-col justify-center min-w-0 text-center">
+                            <span className="text-2xs sm:text-2xs font-semibold text-theme-text group-hover:text-theme-goldText leading-tight break-words text-center transition-colors">{pickLink(l)}</span>
+                            <span className="text-2xs font-mono text-theme-textMuted leading-tight break-words text-center">{(() => { try { return new URL(l.url).hostname } catch { return l.url } })()}</span>
                           </span>
                         </a>
                       ))}
@@ -335,16 +335,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                   ))}
                 </div>
               </div>
-              <div className="flex justify-between items-center mt-1 text-2xs font-mono text-theme-textMuted">
+              <div className="flex flex-wrap justify-center items-center gap-2 mt-1 text-2xs font-mono text-theme-textMuted text-center">
                 <span className="sm:hidden">← swipe / touch →</span>
-                <span className="hidden sm:inline">{marquee.autoplay ? (language === 'en' ? 'Auto • hover to pause' : 'Авто • пауза при наведении') : (language === 'en' ? 'Paused' : 'Пауза')}</span>
-                <span className="hidden sm:inline">{marquee.speed}s • {marquee.direction}</span>
+                <span className="hidden sm:inline text-center">{marquee.autoplay ? (language === 'en' ? 'Auto • hover to pause' : 'Авто • пауза при наведении') : (language === 'en' ? 'Paused' : 'Пауза')}</span>
+                <span className="hidden sm:inline text-center">{marquee.speed}s • {marquee.direction}</span>
               </div>
             </section>
 
             {/* Bottom bar — GlassBottomBar */}
-            <div className="surface surface-card border border-theme-border px-3 sm:px-4 py-1.5 flex flex-col sm:flex-row items-center justify-between gap-1 text-2xs font-mono">
-              <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+            <div className="surface surface-card border border-theme-border px-3 sm:px-4 py-1.5 flex flex-col items-center justify-center gap-1 text-2xs font-mono text-center">
+              <div className="flex items-center gap-2 flex-wrap justify-center text-center">
                 <span className="text-theme-text font-bold">SUD.TJ</span>
                 <span className="opacity-60">•</span>
                 <span className="text-theme-textSec">{t('contacts.officialPortalNotice')}</span>
@@ -369,15 +369,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                   {devOpen && (
                     <div
                       id="footer-developer-popover"
-                      className="absolute bottom-full left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 mb-2 w-max max-w-[calc(100vw-2rem)] rounded-xl surface surface-card border border-theme-gold/30 p-2 text-left shadow-lg z-50"
+                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-[calc(100vw-2rem)] rounded-xl surface surface-card border border-theme-gold/30 p-2 text-center shadow-lg z-50"
                     >
-                      <div className="flex items-center gap-1.5 text-2xs font-mono font-semibold text-theme-goldText">
+                      <div className="flex items-center justify-center gap-1.5 text-2xs font-mono font-semibold text-theme-goldText text-center">
                         <Code2 size={12} aria-hidden="true" /> BlackTecCom2000
                       </div>
-                      <div className="text-2xs font-mono text-theme-textMuted mb-1">{devRole}</div>
+                      <div className="text-2xs font-mono text-theme-textMuted mb-1 text-center">{devRole}</div>
                       <a
                         href="mailto:dev@sud.tj"
-                        className="tap-target flex items-center gap-1.5 py-0.5 text-2xs font-mono text-theme-textSec hover:text-theme-gold transition-colors"
+                        className="tap-target flex items-center justify-center gap-1.5 py-0.5 text-2xs font-mono text-theme-textSec hover:text-theme-gold transition-colors text-center"
                       >
                         <Mail size={12} aria-hidden="true" /> dev@sud.tj
                       </a>
@@ -385,7 +385,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                         href="https://github.com/BlackTecCom2000"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="tap-target flex items-center gap-1.5 py-0.5 text-2xs font-mono text-theme-textSec hover:text-theme-gold transition-colors"
+                        className="tap-target flex items-center justify-center gap-1.5 py-0.5 text-2xs font-mono text-theme-textSec hover:text-theme-gold transition-colors text-center"
                       >
                         <Globe size={12} aria-hidden="true" /> GitHub
                       </a>

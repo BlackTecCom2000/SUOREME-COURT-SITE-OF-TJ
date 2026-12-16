@@ -61,13 +61,11 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
       aria-label={t('nav.mission')}
       className="relative section-rhythm px-4 md:px-6 text-theme-text overflow-hidden"
     >
-      {/* Background data rain */}
-
       <div className="site-container relative z-10">
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
-            <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8 mb-10 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 04 )</span>
               <span className="text-theme-textMuted">[ 004 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-theme-gold ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -90,13 +88,13 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
         <Reveal delay={250}>
           <div
             onClick={onOpenAbout}
-            className="mb-8 p-5 sm:p-6 surface surface-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color]"
+            className="mb-8 p-5 sm:p-6 surface surface-card sheen press-tactile relative overflow-hidden cursor-pointer hover:border-theme-gold/60 transition-[border-color] text-center"
           >
             <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-theme-gold/5 rounded-full blur-2xl pointer-events-none" />
-            <div className="font-mono text-xs text-theme-goldText uppercase tracking-wider mb-2">
+            <div className="w-full text-center font-mono text-xs text-theme-goldText uppercase tracking-wider mb-2">
               {t('mission.constArticle')}
             </div>
-            <p className="text-base sm:text-xl font-serif italic text-theme-textSec leading-relaxed">
+            <p className="w-full text-center text-base sm:text-xl font-serif italic text-theme-textSec leading-relaxed">
               {t('mission.constQuote')}
             </p>
           </div>
@@ -124,10 +122,10 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
             ].map((s) => (
               <div
                 key={s.label}
-                className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1"
+                className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-center justify-center gap-1 text-center"
               >
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
-                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider text-center">
                   {s.label}
                 </span>
               </div>
@@ -137,7 +135,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
 
         {/* 5 Judicial Collegiums Grid */}
         <Reveal delay={400}>
-          <div className="font-mono text-xs text-theme-textMuted uppercase tracking-wider mb-4">
+          <div className="w-full text-center font-mono text-xs text-theme-textMuted uppercase tracking-wider mb-4 mt-6">
             {t('mission.collegiumsTitle')}
           </div>
         </Reveal>
@@ -149,10 +147,10 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
               <Reveal key={item.id} delay={350 + idx * 60}>
                 <div
                   onClick={() => onOpenCollegium(item.id)}
-                  className="group p-4 surface surface-card sheen press-tactile hover:border-theme-borderHover transition-[border-color] cursor-pointer relative overflow-hidden flex flex-col justify-between h-full min-h-[140px]"
+                  className="group p-4 surface surface-card sheen press-tactile hover:border-theme-borderHover transition-[border-color] cursor-pointer relative overflow-hidden flex flex-col justify-between h-full min-h-[140px] text-center"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
+                  <div className="w-full">
+                    <div className="flex items-center justify-center gap-2.5 mb-3">
                       <div className="p-2 rounded-lg surface">
                         <Icon size={18} className={item.colorClass} />
                       </div>
@@ -161,15 +159,15 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
                         className="text-theme-textMuted group-hover:text-theme-gold group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-[transform,color]"
                       />
                     </div>
-                    <h3 className="font-medium text-sm sm:text-base text-theme-text mb-2">
+                    <h3 className="w-full text-center font-medium text-sm sm:text-base text-theme-text mb-2">
                       {t(item.titleKey)}
                     </h3>
-                    <p className="text-xs text-theme-textSec leading-relaxed">
+                    <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">
                       {t(item.descKey)}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-2 border-t border-theme-border flex items-center justify-between font-mono text-2xs text-theme-textMuted">
+                  <div className="w-full mt-4 pt-2 border-t border-theme-border flex flex-wrap items-center justify-center gap-2 font-mono text-2xs text-theme-textMuted">
                     <span>SUD.TJ // COLLEGIUM</span>
                     <span className="text-theme-gold">{t('nav.openPortal')}</span>
                   </div>

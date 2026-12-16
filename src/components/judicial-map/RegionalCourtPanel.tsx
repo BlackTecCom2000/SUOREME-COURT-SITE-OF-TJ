@@ -133,17 +133,17 @@ export const RegionalCourtPanel: React.FC<RegionalCourtPanelProps> = ({
         onClick={onToggleExpanded}
         aria-expanded={expanded}
         aria-controls={`judmap-courts-${cluster.id}`}
-        className="tap-target w-full flex items-center gap-3 text-left group cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-[var(--jm-gold)]"
+        className="tap-target w-full flex items-center gap-3 text-center group cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-[var(--jm-gold)]"
       >
         <span className="font-mono text-2xs font-bold tracking-widest text-[var(--jm-muted)] group-hover:text-[var(--jm-text)] transition-colors">
           {String(index + 1).padStart(2, '0')}
         </span>
         <span aria-hidden="true" className="w-6 h-px shrink-0" style={{ background: accent }} />
-        <span className="flex-1 min-w-0">
-          <span className="block text-sm sm:text-base font-bold tracking-[0.03em] uppercase text-[var(--jm-text)] truncate">
+        <span className="flex-1 min-w-0 text-center">
+          <span className="block text-sm sm:text-base font-bold tracking-[0.03em] uppercase text-[var(--jm-text)] break-words text-center">
             {title}
           </span>
-          <span className="block font-mono text-2xs text-[var(--jm-muted)] leading-tight mt-0.5 truncate">
+          <span className="block font-mono text-2xs text-[var(--jm-muted)] leading-tight mt-0.5 break-words text-center">
             {subtitle}
           </span>
         </span>
@@ -160,7 +160,7 @@ export const RegionalCourtPanel: React.FC<RegionalCourtPanelProps> = ({
         />
       </button>
 
-      <div className="flex flex-wrap gap-x-3 gap-y-1 pl-1 font-mono text-2xs text-[var(--jm-muted)]">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-2xs text-[var(--jm-muted)] text-center">
         <span>{cityCount} {language === 'tj' ? 'шаҳр' : language === 'en' ? 'city' : 'город'}</span>
         <span>{districtCount} {language === 'tj' ? 'ноҳия' : language === 'en' ? 'district' : 'район'}</span>
         <span>{militaryCourt ? 1 : 0} {language === 'tj' ? 'ҳарбӣ' : language === 'en' ? 'military' : 'воен.'}</span>

@@ -66,7 +66,7 @@ export const LegislativeLibrary: React.FC = () => {
       <div className="site-container relative z-10 space-y-8">
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-6">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8 mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-2xs font-bold uppercase tracking-wider mb-4">
               <LibraryBig size={13} />
               <span>{t('leglib.badge')}</span>
@@ -81,7 +81,7 @@ export const LegislativeLibrary: React.FC = () => {
               {t('leglib.title2')}
             </h2>
 
-            <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-2xl">
+            <p className="w-full text-sm sm:text-base leading-relaxed text-theme-textSec font-normal">
               {t('leglib.description')}
             </p>
           </div>
@@ -92,18 +92,18 @@ export const LegislativeLibrary: React.FC = () => {
         <Reveal delay={200}>
           <Link
             to="/library"
-            className="group inline-flex items-center gap-3 surface surface-card px-4 py-3 border-theme-gold/50 hover:bg-[var(--surface-fill-hover)] transition-colors"
+            className="group flex w-full flex-col sm:flex-row items-center justify-center gap-3 surface surface-card px-4 py-3 border-theme-gold/50 hover:bg-[var(--surface-fill-hover)] transition-colors text-center"
           >
-            <LibraryBig size={20} className="text-theme-gold" />
-            <span className="text-left">
-              <span className="block font-serif font-bold text-base sm:text-lg text-theme-text group-hover:text-theme-gold transition-colors">
+            <LibraryBig size={20} className="text-theme-gold shrink-0" />
+            <span className="text-center">
+              <span className="block text-center font-serif font-bold text-base sm:text-lg text-theme-text group-hover:text-theme-gold transition-colors">
                 {language === 'tj'
                   ? 'Китобхонаи электронии суд — Ҳамаи китобҳо'
                   : language === 'en'
                   ? 'Electronic Court Library — All Books'
                   : 'Электронная библиотека суда — Все книги'}
               </span>
-              <span className="block font-mono text-2xs text-theme-textSec">
+              <span className="block text-center font-mono text-2xs text-theme-textSec">
                 {language === 'tj'
                   ? `Забонҳо • Кодексҳо • Санадҳо — ${shelfBooks.length}`
                   : language === 'en'

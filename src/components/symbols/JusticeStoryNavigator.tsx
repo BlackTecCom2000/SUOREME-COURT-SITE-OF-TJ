@@ -57,7 +57,7 @@ export const JusticeStoryNavigator: React.FC<JusticeStoryNavigatorProps> = ({
             aria-selected={isActive}
             onClick={() => onSelectStage(st.id)}
             className={`
-              relative w-full p-4 rounded-xl surface surface-card text-left border transition-all duration-300
+              relative w-full p-4 rounded-xl surface surface-card text-center border transition-all duration-300
               flex items-center justify-between group
               ${
                 isActive

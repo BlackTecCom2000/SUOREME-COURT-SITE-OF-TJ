@@ -313,21 +313,21 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-theme-border bg-theme-surface">
-          <div className="flex items-center gap-3">
-            <div className="w-2.5 h-2.5 rounded-full bg-theme-gold" />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-widest block">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4 border-b border-theme-border bg-theme-surface">
+          <div className="flex flex-1 items-center justify-center gap-3 text-center">
+            <div className="w-2.5 h-2.5 rounded-full bg-theme-gold shrink-0" />
+            <div className="min-w-0 text-center">
+              <div className="flex flex-wrap items-center justify-center gap-2 text-center">
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-widest block text-center">
                   {language === 'en' ? 'SUD.TJ SYSTEM' : language === 'tj' ? 'Низоми иттилоотии sud.tj' : 'Информационная система sud.tj'}
                 </span>
                 {courtContext && (
-                  <span className="font-mono text-2xs text-amber-400 font-bold px-2 py-0.2 rounded bg-amber-500/10 border border-amber-400/30 uppercase truncate max-w-xs">
+                  <span className="font-mono text-2xs text-amber-400 font-bold px-2 py-0.2 rounded bg-amber-500/10 border border-amber-400/30 uppercase break-words text-center">
                     {courtContext.nameRu}
                   </span>
                 )}
               </div>
-              <h2 id="modal-title" className="font-mono text-sm sm:text-base font-medium tracking-tight text-theme-text">
+              <h2 id="modal-title" className="w-full text-center font-mono text-sm sm:text-base font-medium tracking-tight text-theme-text break-words">
                 {displayMode === 'page'
                   ? (language === 'en' ? standaloneTitle[activeTab]?.en : language === 'tj' ? standaloneTitle[activeTab]?.tj : standaloneTitle[activeTab]?.ru)
                   : <>{t('contacts.title1')} {t('contacts.title2')}</>}
@@ -339,7 +339,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label={t('nav.close')}
-              className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-theme-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+              className="p-1.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-theme-surface transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
             >
               <X size={18} />
             </button>
@@ -347,7 +347,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
         </div>
 
         {/* Horizontal Navigation Tab Bar */}
-        <div className="shrink-0 flex flex-wrap items-center gap-1 sm:gap-1.5 px-6 py-2.5 border-b border-theme-border/60 text-xs font-mono">
+        <div className="shrink-0 flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 px-6 py-2.5 border-b border-theme-border/60 text-xs font-mono text-center">
           {[ 
             { id: 'about', labelRu: 'О суде', labelTj: 'Маълумот', labelEn: 'About Court' },
             { id: 'leadership', labelRu: 'Руководство', labelTj: 'Роҳбарият', labelEn: 'Leadership' },

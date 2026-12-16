@@ -523,7 +523,7 @@ html.is-morphing-theme ::view-transition-new(root) {
 
 @layer components {
   .public-section-title {
-    max-width: min(100%, 820px);
+    max-width: 100%;
     /* 1.12 keeps stacked Cyrillic caps from touching: at 1.08 the д/ц
        descenders and the Й breve collided on three-line titles. */
     line-height: 1.12;
@@ -741,31 +741,10 @@ html.is-morphing-theme ::view-transition-new(root) {
     text-shadow: none !important;
   }
 
-  /* ─── Readable measure ───────────────────────────────────────────
-     Saccades: the eye jumps 7-9 characters at a time and loses its place on
-     the return sweep when a line runs past ~75 characters. The hero cards are
-     wide, so without a cap their descriptions were running to ~90 characters
-     per line. Capping the paragraph, not the card, keeps the glass surface
-     full-bleed while the text stays comfortable. */
-  .public-readable p,
-  .public-readable li,
-  .public-readable dd {
-    max-width: 62ch;
-  }
-  .public-readable h1,
-  .public-readable h2,
-  .public-readable h3 {
-    max-width: 24ch;
-  }
-  .public-readable h4,
-  .public-readable h5,
-  .public-readable h6 {
-    max-width: 32ch;
-  }
-  /* Short UI strings and centred blocks should not inherit the cap. */
-  .public-readable :is(.text-center, .u-label, .u-meta) p {
-    max-width: none;
-  }
+  /* ─── Text fills its card ────────────────────────────────────────
+     v2.127.0: the old 24ch/32ch/62ch caps left headings and paragraphs
+     squeezed into a narrow column inside wide cards. Text now uses the full
+     width of the card and sits centred in title pods and cards. */
 
   /* Article pages (news detail) want text to fill the card edge. */
   .article-full-width p,
@@ -2440,12 +2419,6 @@ html[data-a11y="true"] .content-card::before {
 .slide-3d-stage {
   height: var(--slide-stage-h, 400px);
 }
-.slide-3d-tilt {
-  transform: rotateX(calc(var(--tilt-y, 0) * 1deg)) rotateY(calc(var(--tilt-x, 0) * 1deg));
-  transform-style: preserve-3d;
-  transition: transform 220ms ease-out;
-  will-change: transform;
-}
 .slide-3d-scrim {
   background: linear-gradient(
     to top,
@@ -2531,10 +2504,6 @@ html[data-a11y="true"] .content-card::before {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide-3d-tilt {
-    transform: none;
-  }
-  .slide-3d-tilt,
   .slide-3d-title,
   .slide-3d-action,
   .slide-3d-ghost {
@@ -2543,10 +2512,11 @@ html[data-a11y="true"] .content-card::before {
 }
 
 /* ===================================================================
-   v2.126.1 MAIN NAVIGATION CATEGORY BUTTONS
-   Outline-only pills matching the reference: no fill, no glow, no shared
-   capsule. Light and dark themes supply the neutral border; the gold brand
-   accent appears only on hover and on the expanded category.
+   v2.127.0 MAIN NAVIGATION CATEGORY BUTTONS & LOGO TEXT
+   The rail itself stays transparent; only the category pills and the logo
+   text block carry the site's opaque surface token, so their fill matches
+   every card on the portal. The gold accent appears only on hover and on
+   the expanded category.
    =================================================================== */
 .nav-category-button {
   display: inline-flex;
@@ -2555,16 +2525,16 @@ html[data-a11y="true"] .content-card::before {
   gap: 10px;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid var(--nav-category-border);
+  border: 1px solid var(--border-primary);
   border-radius: var(--radius-full, 9999px);
-  background: transparent;
+  background: var(--surface-solid);
   color: var(--text-primary);
   font-size: var(--text-sm, 14px);
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 200ms ease, border-color 200ms ease;
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
 }
 /* Keep the four pills on one row at tablet widths even with the longer
    Tajik labels; restore the reference breathing room on desktop. */
@@ -2575,11 +2545,24 @@ html[data-a11y="true"] .content-card::before {
 }
 .nav-category-button:hover {
   border-color: var(--nav-category-border-hover);
+  background: var(--surface-solid-alt);
   color: var(--accent-gold-text);
 }
 .nav-category-button[aria-expanded="true"] {
   border-color: var(--nav-category-border-active);
+  background: var(--surface-solid-alt);
   color: var(--accent-gold-text);
+}
+.nav-logo-text {
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  background: var(--surface-solid);
+  padding: 7px 12px;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.group:hover .nav-logo-text {
+  border-color: var(--nav-category-border-hover);
+  background: var(--surface-solid-alt);
 }
 .nav-category-button:focus-visible {
   outline: 2px solid var(--accent-gold);
@@ -2590,7 +2573,27 @@ html[data-a11y="true"] .content-card::before {
   flex-shrink: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-category-button {
+  .nav-category-button,
+  .nav-logo-text {
     transition: none;
   }
+}
+
+/* ===================================================================
+   v2.127.0 PUBLIC TEXT ALIGNMENT
+   Section pods and their header rows read from the centre; card copy is
+   centred in components and the old measure caps are gone, so text fills
+   whatever width the card offers.
+   =================================================================== */
+.public-readable .title-pod {
+  text-align: center;
+}
+.public-readable .title-pod > .flex:not(.flex-col) {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.public-readable .title-pod :is(h1, h2, h3, h4, h5, h6, p) {
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }

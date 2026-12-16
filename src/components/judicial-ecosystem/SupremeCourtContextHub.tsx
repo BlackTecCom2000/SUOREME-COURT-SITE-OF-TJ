@@ -28,12 +28,12 @@ export const SupremeCourtContextHub: React.FC<SupremeCourtContextHubProps> = ({
   return (
     <div
       className={`
-        relative w-full surface surface-panel p-5 sm:p-7 transition-all duration-300 animate-fadeIn select-none text-left
+        relative w-full surface surface-panel p-5 sm:p-7 transition-all duration-300 animate-fadeIn select-none text-center
       `}
     >
       {/* 1. Header & Close */}
-      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-theme-border">
-        <div className="flex items-center gap-2 font-mono text-xs text-theme-textMuted">
+      <div className="flex flex-wrap items-center justify-center gap-2 pb-3.5 mb-4 border-b border-theme-border text-center">
+        <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-theme-textMuted text-center">
           <span className="text-theme-gold font-semibold">
             {language === 'tj' ? 'Мақомоти олии судӣ' : language === 'en' ? 'Supreme Judicial Body' : 'Высший судебный орган'}
           </span>
@@ -52,12 +52,12 @@ export const SupremeCourtContextHub: React.FC<SupremeCourtContextHubProps> = ({
       </div>
 
       {/* 2. Brand & Title Row */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col items-center justify-center gap-4 mb-6 text-center">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
           <div className="p-2 rounded-2xl border border-theme-gold/40 bg-theme-bg shadow-md shrink-0">
             <NationalEmblem size={44} />
           </div>
-          <div>
+          <div className="text-center">
             <span className="font-mono text-2xs font-bold text-theme-goldText uppercase tracking-widest block">
               КОНСТИТУЦИОННЫЙ ОРГАН СУДЕБНОЙ ВЛАСТИ
             </span>
@@ -84,36 +84,36 @@ export const SupremeCourtContextHub: React.FC<SupremeCourtContextHubProps> = ({
 
       {/* 3. Address & Contacts */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 font-mono text-xs">
-        <div className="p-3 rounded-xl border surface-nest flex items-start gap-2.5">
-          <MapPin size={16} className="text-theme-gold shrink-0 mt-0.5" />
-          <div>
-            <span className="text-2xs text-theme-textMuted uppercase block">Адрес здания</span>
-            <span className="text-theme-text font-sans text-xs font-medium block mt-0.5">
+        <div className="p-3 rounded-xl border surface-nest flex flex-col items-center justify-center gap-2 text-center">
+          <MapPin size={16} className="text-theme-gold shrink-0" />
+          <div className="w-full text-center">
+            <span className="text-2xs text-theme-textMuted uppercase block text-center">Адрес здания</span>
+            <span className="text-theme-text font-sans text-xs font-medium block mt-0.5 text-center">
               г. Душанбе, ул. Шевченко, 55
             </span>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl border surface-nest flex items-start gap-2.5">
-          <Phone size={16} className="text-cyan-500 shrink-0 mt-0.5" />
-          <div>
-            <span className="text-2xs text-theme-textMuted uppercase block">Горячая линия</span>
-            <span className="text-theme-text font-medium block mt-0.5">+992 (37) 221-14-14</span>
+        <div className="p-3 rounded-xl border surface-nest flex flex-col items-center justify-center gap-2 text-center">
+          <Phone size={16} className="text-cyan-500 shrink-0" />
+          <div className="w-full text-center">
+            <span className="text-2xs text-theme-textMuted uppercase block text-center">Горячая линия</span>
+            <span className="text-theme-text font-medium block mt-0.5 text-center break-words">+992 (37) 221-14-14</span>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl border surface-nest flex items-start gap-2.5">
-          <Mail size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-          <div>
-            <span className="text-2xs text-theme-textMuted uppercase block">Канцелярия</span>
-            <span className="text-theme-text font-medium block mt-0.5">info@sud.tj</span>
+        <div className="p-3 rounded-xl border surface-nest flex flex-col items-center justify-center gap-2 text-center">
+          <Mail size={16} className="text-emerald-500 shrink-0" />
+          <div className="w-full text-center">
+            <span className="text-2xs text-theme-textMuted uppercase block text-center">Канцелярия</span>
+            <span className="text-theme-text font-medium block mt-0.5 text-center break-all sm:break-words">info@sud.tj</span>
           </div>
         </div>
       </div>
 
       {/* 4. Collegiums & Fast Launchers */}
-      <div>
-        <span className="font-mono text-xs font-bold uppercase tracking-wider text-theme-textSec block mb-3">
+      <div className="w-full text-center">
+        <span className="font-mono text-xs font-bold uppercase tracking-wider text-theme-textSec block mb-3 text-center">
           Центральные сервисы Верховного суда:
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">

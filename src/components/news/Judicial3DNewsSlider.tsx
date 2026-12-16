@@ -123,8 +123,7 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   previewLanguage,
 }) => {
   const { language: ctxLanguage } = useLanguage();
-  // Reduced-motion users and low-end devices get no autoplay and no tilt:
-  // the tilt writes CSS variables on pointermove, which those devices skip.
+  // Reduced-motion users and low-end devices get no autoplay.
   const { isReducedMotion, tier } = useDeviceCapability();
   const motionOff = isReducedMotion || tier === 'low-end';
 
@@ -158,7 +157,6 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   const [dragDistance, setDragDistance] = useState(0);
   const [isNarrow, setIsNarrow] = useState(false);
   const sliderRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const didDragRef = useRef(false);
 
   // Sync config override changes
@@ -315,12 +313,6 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
     if (item.url) window.location.assign(item.url);
   };
 
-  const resetTilt = () => {
-    if (!stageRef.current) return;
-    stageRef.current.style.setProperty('--tilt-x', '0');
-    stageRef.current.style.setProperty('--tilt-y', '0');
-  };
-
   // Keyboard navigation belongs to the region; keys pressed on one of its
   // buttons or links must stay with that control (Enter used to fire twice).
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -370,15 +362,6 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   const handlePointerMove = (event: React.PointerEvent) => {
     if (isDragging && config.dragEnabled) {
       setDragDistance(event.clientX - dragStartX);
-    }
-    // Parallax tilt is written as CSS variables so a pointermove does not
-    // re-render the three cards on every frame.
-    if (config.tiltEnabled && !motionOff && stageRef.current) {
-      const rect = stageRef.current.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      stageRef.current.style.setProperty('--tilt-x', (x * 6).toFixed(2));
-      stageRef.current.style.setProperty('--tilt-y', (y * -6).toFixed(2));
     }
   };
 
@@ -498,7 +481,6 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
       onMouseLeave={() => {
         setIsHovered(false);
         handlePointerUp();
-        resetTilt();
       }}
       onFocusCapture={() => setIsFocusWithin(true)}
       onBlurCapture={(event) => {
@@ -514,17 +496,15 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
       }}
     >
       {/* Top Header Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1 sm:px-2">
+      <div className="flex flex-wrap items-center justify-center gap-3 mb-4 px-1 sm:px-2 text-center">
         {config.showBadge ? (
-          <div className="flex items-center gap-2 min-w-0 font-mono text-xs text-theme-goldText">
+          <div className="flex items-center justify-center gap-2 min-w-0 font-mono text-xs text-theme-goldText">
             <Sparkles size={14} className="shrink-0" aria-hidden="true" />
-            <span className="font-bold uppercase tracking-wider truncate">{badgeText}</span>
+            <span className="font-bold uppercase tracking-wider text-center">{badgeText}</span>
           </div>
-        ) : (
-          <div />
-        )}
+        ) : null}
 
-        <div className="flex items-center gap-1.5 sm:gap-2 ml-auto">
+        <div className="flex items-center justify-center gap-1.5 sm:gap-2">
           {/* Pagination Counter */}
           {config.showCounter && total > 0 && (
             <span
@@ -573,11 +553,8 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
         </div>
       </div>
 
-      {/* 3D Visual Carousel Stage */}
-      <div
-        ref={stageRef}
-        className="slide-3d-stage slide-3d-tilt relative w-full flex items-center justify-center"
-      >
+      {/* 3D Visual Carousel Stage (static stage — no pointer parallax) */}
+      <div className="slide-3d-stage relative w-full flex items-center justify-center">
         {isLoadingSlides && slides.length === 0 && (
           <div
             className="slide-3d-card absolute w-[92%] overflow-hidden rounded-3xl border border-theme-border/70"
@@ -690,8 +667,8 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
               </div>
 
               {/* Slide Content Layer */}
-              <div className="relative z-10 w-full h-full p-4 sm:p-6 lg:p-8 flex flex-col justify-end text-left slide-3d-ink">
-                <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-2xs sm:text-xs">
+              <div className="relative z-10 w-full h-full p-4 sm:p-6 lg:p-8 flex flex-col justify-end items-center text-center slide-3d-ink">
+                <div className="flex w-full flex-wrap items-center justify-center gap-2 mb-2 font-mono text-2xs sm:text-xs">
                   <span className="slide-3d-chip px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
                     {category}
                   </span>
@@ -702,16 +679,16 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
                   )}
                 </div>
 
-                <h2 className="slide-3d-title font-serif font-bold text-base sm:text-lg lg:text-xl text-white line-clamp-3 leading-snug mb-2">
+                <h2 className="slide-3d-title w-full text-center font-serif font-bold text-base sm:text-lg lg:text-xl text-white leading-snug mb-2">
                   {title}
                 </h2>
 
-                <p className="slide-3d-summary font-sans text-xs sm:text-sm text-white/90 line-clamp-2 leading-relaxed mb-3 sm:mb-4">
+                <p className="slide-3d-summary w-full text-center font-sans text-xs sm:text-sm text-white/90 leading-relaxed mb-3 sm:mb-4">
                   {summary}
                 </p>
 
                 {isCenter && (
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex w-full flex-wrap items-center justify-center gap-2">
                     {config.showReadMore && (
                       <button
                         type="button"

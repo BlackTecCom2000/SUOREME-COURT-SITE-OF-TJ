@@ -526,25 +526,25 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
   ];
 
   return (
-    <div className="w-full space-y-6 text-theme-text select-none">
+    <div className="w-full space-y-6 text-theme-text select-none text-center">
       
       {/* 1. Header with Search Bar and Counter */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:content-card">
-        <div>
-          <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText mb-1">
+      <div className="flex flex-col items-center justify-center gap-4 p-5 sm:content-card text-center">
+        <div className="w-full text-center">
+          <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-theme-goldText mb-1 text-center">
             <Sparkles size={14} />
             <span className="uppercase tracking-wider font-bold">
               {language === 'tj' ? 'СОХТОРИ РАСМИИ СУДИ ОЛӢ' : language === 'en' ? 'OFFICIAL STRUCTURE MATRIX' : 'ОФИЦИАЛЬНАЯ СТРУКТУРА'}
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-serif font-bold text-theme-text">
+          <h2 className="w-full text-center text-xl sm:text-2xl font-serif font-bold text-theme-text">
             {language === 'tj'
               ? 'Ҳайат ва Сохтори Суди Олии Ҷумҳурии Тоҷикистон'
               : language === 'en'
               ? 'Composition & Structure of the Supreme Court'
               : 'Состав и структура Верховного Суда Республики Таджикистан'}
           </h2>
-          <p className="text-xs sm:text-sm text-theme-textSec mt-1">
+          <p className="w-full text-center text-xs sm:text-sm text-theme-textSec mt-1">
             {language === 'tj'
               ? 'Маълумоти пурра оид ба роҳбарият, ҳайатҳои тахассусии судӣ, Раёсат, Пленум ва сохтори Дастгоҳ.'
               : language === 'en'
@@ -554,7 +554,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
         </div>
 
         {/* Search input with live filter */}
-        <div className="relative min-w-[280px] sm:min-w-[340px]">
+        <div className="relative w-full max-w-md min-w-0">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-theme-gold" />
           <input
             type="text"
@@ -567,13 +567,13 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                 ? 'Search unit, leader, or jurisdiction...'
                 : 'Поиск подразделения, руководителя, коллегии...'
             }
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-theme-bg/80 border border-theme-border text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold transition-all shadow-inner"
+            className="w-full text-left pl-10 pr-4 py-2.5 rounded-2xl bg-theme-bg/80 border border-theme-border text-xs text-theme-text placeholder-theme-textMuted focus:outline-none focus:border-theme-gold transition-all shadow-inner"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-2xs font-mono text-theme-textMuted hover:text-theme-goldText"
+              className="absolute right-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-2xs font-mono text-theme-textMuted hover:text-theme-goldText"
             >
               ✕
             </button>
@@ -582,7 +582,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
       </div>
 
       {/* 2. Interactive Filter Chips */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+      <div className="flex flex-wrap items-center justify-center gap-2 pb-1">
         {categories.map((cat) => (
           <button
             key={cat.id}
@@ -604,7 +604,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
         
         {/* LEFT: Cards Grid */}
         <div className="lg:col-span-8 space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-theme-textMuted px-1">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-theme-textMuted px-1 text-center">
             <span>
               {language === 'tj' ? `ЁФТ ШУД: ${filteredEntities.length} ВОҲИД` : language === 'en' ? `FOUND: ${filteredEntities.length} UNITS` : `НАЙДЕНО: ${filteredEntities.length} ПОДРАЗДЕЛЕНИЙ`}
             </span>
@@ -631,7 +631,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                       setSelectedEntityId(entity.id);
                     }
                   }}
-                  className={`p-4 surface surface-card transition-all duration-200 cursor-pointer flex flex-col justify-between text-left group relative overflow-hidden ${
+                  className={`p-4 surface surface-card transition-all duration-200 cursor-pointer flex flex-col items-center justify-between text-center group relative overflow-hidden ${
                     isSelected
                       ? 'border-theme-gold bg-theme-gold/15 shadow-md shadow-theme-gold/15 scale-[1.01]'
                       : 'border-theme-border bg-[var(--surface-fill)] hover:border-theme-gold/50'
@@ -642,8 +642,8 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-theme-gold" />
                   )}
 
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="w-full text-center">
+                    <div className="flex items-center justify-center gap-2 mb-2">
                       <div className={`p-2 rounded-xl border ${
                         isSelected 
                           ? 'border-theme-gold bg-theme-gold/20 text-theme-gold' 
@@ -656,23 +656,23 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                       </span>
                     </div>
 
-                    <h4 className={`font-serif font-bold text-xs sm:text-sm leading-snug line-clamp-2 mb-1 ${
+                    <h4 className={`w-full text-center font-serif font-bold text-xs sm:text-sm leading-snug break-words mb-1 ${
                       isSelected ? 'text-theme-text font-black' : 'text-theme-text group-hover:text-theme-goldText'
                     }`}>
                       {getTitle(entity)}
                     </h4>
 
-                    <p className="text-2xs text-theme-textSec line-clamp-2 leading-relaxed">
+                    <p className="w-full text-center text-2xs text-theme-textSec leading-relaxed break-words">
                       {getSubtitle(entity)}
                     </p>
                   </div>
 
                   {/* Metadata pill row */}
-                  <div className="pt-3 mt-2 border-t border-theme-border/50 flex items-center justify-between font-mono text-2xs">
-                    <span className="text-theme-textMuted truncate max-w-[150px]">
+                  <div className="w-full pt-3 mt-2 border-t border-theme-border/50 flex flex-wrap items-center justify-center gap-2 font-mono text-2xs text-center">
+                    <span className="text-theme-textMuted break-words text-center">
                       {getLeader(entity) || (language === 'tj' ? 'Дастгоҳ' : 'Аппарат')}
                     </span>
-                    <span className="text-theme-gold flex items-center gap-1 font-bold">
+                    <span className="text-theme-gold flex items-center justify-center gap-1 font-bold">
                       <span>{isSelected ? 'ФАЪОЛ' : 'ТАФСИЛОТ'}</span>
                       <ChevronRight size={12} className={isSelected ? 'translate-x-0.5' : 'group-hover:translate-x-1 transition-transform'} />
                     </span>
@@ -698,16 +698,16 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="p-6 surface surface-panel border-theme-gold/40 space-y-5"
+              className="p-6 surface surface-panel border-theme-gold/40 space-y-5 text-center"
             >
               {/* Header of Detail Card */}
-              <div className="border-b border-theme-border pb-4">
-                <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="border-b border-theme-border pb-4 text-center">
+                <div className="flex flex-wrap items-center justify-center gap-2 mb-2 text-center">
                   <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest font-bold">
                     {selectedEntity.code} // {selectedEntity.category.toUpperCase()}
                   </span>
                   {selectedEntity.badges && selectedEntity.badges.length > 0 && (
-                    <div className="flex items-center gap-1">
+                    <div className="flex flex-wrap items-center justify-center gap-1">
                       {selectedEntity.badges.map((b, i) => (
                         <span key={i} className="px-2 py-0.5 rounded-full bg-theme-gold/15 border border-theme-gold/30 text-2xs font-mono text-theme-goldText">
                           {b}
@@ -717,22 +717,22 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
                   )}
                 </div>
 
-                <h3 className="font-serif font-bold text-lg sm:text-xl text-theme-text leading-tight">
+                <h3 className="w-full text-center font-serif font-bold text-lg sm:text-xl text-theme-text leading-tight break-words">
                   {getTitle(selectedEntity)}
                 </h3>
-                <p className="text-xs text-theme-goldText font-medium mt-1 font-mono">
+                <p className="w-full text-center text-xs text-theme-goldText font-medium mt-1 font-mono">
                   {getSubtitle(selectedEntity)}
                 </p>
               </div>
 
               {/* Leader info banner if available */}
               {getLeader(selectedEntity) && (
-                <div className="p-3.5 surface surface-chip flex items-center justify-between">
-                  <div>
-                    <span className="text-2xs font-mono text-theme-textMuted uppercase block">
+                <div className="p-3.5 surface surface-chip flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
+                  <div className="text-center">
+                    <span className="text-2xs font-mono text-theme-textMuted uppercase block text-center">
                       {language === 'tj' ? 'Роҳбар / Раис:' : language === 'en' ? 'Presiding Officer / Head:' : 'Руководитель / Председатель:'}
                     </span>
-                    <span className="font-serif font-bold text-sm text-theme-text mt-0.5 block">
+                    <span className="font-serif font-bold text-sm text-theme-text mt-0.5 block text-center">
                       {getLeader(selectedEntity)}
                     </span>
                   </div>
@@ -749,26 +749,26 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
               )}
 
               {/* Full Description */}
-              <div>
-                <span className="text-2xs font-mono text-theme-textMuted uppercase tracking-wider block mb-1.5 font-semibold">
+              <div className="w-full text-center">
+                <span className="text-2xs font-mono text-theme-textMuted uppercase tracking-wider block mb-1.5 font-semibold text-center">
                   {language === 'tj' ? 'ТАВСИФИ ФАЪОЛИЯТ ВА ВАКОЛАТҲО' : 'ОПИСАНИЕ И ПОЛНОМОЧИЯ'}
                 </span>
-                <p className="text-xs sm:text-sm text-theme-text leading-relaxed bg-theme-bg/40 p-4 rounded-2xl border border-theme-border/60">
+                <p className="w-full text-center text-xs sm:text-sm text-theme-text leading-relaxed bg-theme-bg/40 p-4 rounded-2xl border border-theme-border/60">
                   {getDesc(selectedEntity)}
                 </p>
               </div>
 
               {/* Key Duties / Functions list */}
               {selectedEntity.duties && selectedEntity.duties.length > 0 && (
-                <div>
-                  <span className="text-2xs font-mono text-theme-textMuted uppercase tracking-wider block mb-2 font-semibold">
+                <div className="w-full text-center">
+                  <span className="text-2xs font-mono text-theme-textMuted uppercase tracking-wider block mb-2 font-semibold text-center">
                     {language === 'tj' ? 'ВАЗИФАҲОИ АСОСӢ:' : 'ОСНОВНЫЕ ЗАДАЧИ:'}
                   </span>
                   <div className="space-y-1.5">
                     {selectedEntity.duties.map((duty, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-theme-textSec">
+                      <div key={idx} className="flex flex-wrap items-start justify-center gap-2 text-xs text-theme-textSec text-center">
                         <span className="text-theme-gold font-bold shrink-0">•</span>
-                        <span>{duty}</span>
+                        <span className="break-words">{duty}</span>
                       </div>
                     ))}
                   </div>
@@ -776,7 +776,7 @@ export const SupremeCourtStructureHub: React.FC<SupremeCourtStructureHubProps> =
               )}
 
               {/* Action Buttons */}
-              <div className="pt-2 border-t border-theme-border/60 flex items-center gap-2 font-mono text-xs">
+              <div className="pt-2 border-t border-theme-border/60 flex flex-wrap items-center justify-center gap-2 font-mono text-xs">
                 {selectedEntity.category === 'collegiums' && onOpenCollegiumsModal && (
                   <button
                     type="button"

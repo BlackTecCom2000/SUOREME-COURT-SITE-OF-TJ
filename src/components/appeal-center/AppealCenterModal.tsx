@@ -294,22 +294,22 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
         onKeyDown={onDialogKeyDown}
         className="my-auto flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden surface surface-premium"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-theme-border px-4 py-3 sm:px-6 sm:py-4">
-          <div className="flex min-w-0 items-start gap-3">
+        <div className="flex items-center justify-between gap-3 border-b border-theme-border px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
             {view === 'cooperation' && (
               <button
                 type="button"
                 onClick={goBack}
-                className="tap-target mt-0.5 flex shrink-0 items-center gap-1 rounded-lg border border-theme-border px-2 py-1.5 font-mono text-2xs text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
+                className="tap-target mt-0.5 flex shrink-0 items-center justify-center gap-1 rounded-lg border border-theme-border px-2 py-1.5 font-mono text-2xs text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
                 aria-label={t('appealCenter.back')}
               >
                 <ArrowLeft size={13} aria-hidden="true" />
                 <span className="hidden sm:inline">{t('appealCenter.back')}</span>
               </button>
             )}
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1 text-center">
               <div
-                className={`font-mono text-2xs uppercase tracking-widest text-theme-goldText ${
+                className={`font-mono text-2xs uppercase tracking-widest text-theme-goldText text-center ${
                   view === 'cooperation' ? 'hidden sm:block' : ''
                 }`}
               >
@@ -317,13 +317,13 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
               </div>
               <h2
                 id="appeal-center-title"
-                className="mt-1 font-display text-xl leading-tight text-theme-text sm:text-2xl"
+                className="mt-1 w-full text-center font-display text-xl leading-tight text-theme-text sm:text-2xl"
               >
                 {header.title}
               </h2>
               {header.description && (
                 <p
-                  className={`mt-1.5 max-w-2xl text-xs leading-relaxed text-theme-textSec ${
+                  className={`mx-auto mt-1.5 w-full text-center text-xs leading-relaxed text-theme-textSec ${
                     view === 'cooperation' ? 'hidden sm:block' : ''
                   }`}
                 >
@@ -345,7 +345,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
 
         <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           {view === 'hub' && (
-            <div className="space-y-4">
+            <div className="space-y-4 text-center">
               <div className="grid gap-3 md:grid-cols-3">
                 <button
                   type="button"
@@ -353,18 +353,18 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     onClose();
                     onOpenAppeals();
                   }}
-                  className="group flex h-full flex-col rounded-2xl surface surface-card p-4 text-left transition-colors hover:border-theme-gold/60"
+                  className="group flex h-full flex-col items-center rounded-2xl surface surface-card p-4 text-center transition-colors hover:border-theme-gold/60"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-theme-gold/40 bg-theme-gold/15 text-theme-goldText">
                     <Send size={16} aria-hidden="true" />
                   </span>
-                  <span className="mt-3 text-sm font-semibold text-theme-text">
+                  <span className="mt-3 w-full text-center text-sm font-semibold text-theme-text">
                     {t('appealCenter.optionAppealTitle')}
                   </span>
-                  <span className="mt-1 text-xs leading-relaxed text-theme-textSec">
+                  <span className="mt-1 w-full text-center text-xs leading-relaxed text-theme-textSec">
                     {t('appealCenter.optionAppealDesc')}
                   </span>
-                  <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-goldText">
+                  <span className="mt-auto flex items-center justify-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-goldText text-center">
                     {t('appealCenter.optionAppealAction')}
                     <ArrowRight
                       size={12}
@@ -380,18 +380,18 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     onClose();
                     onOpenFiling();
                   }}
-                  className="group flex h-full flex-col rounded-2xl surface surface-card p-4 text-left transition-colors hover:border-theme-gold/60"
+                  className="group flex h-full flex-col items-center rounded-2xl surface surface-card p-4 text-center transition-colors hover:border-theme-gold/60"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-theme-gold/40 bg-theme-gold/15 text-theme-goldText">
                     <Scale size={16} aria-hidden="true" />
                   </span>
-                  <span className="mt-3 text-sm font-semibold text-theme-text">
+                  <span className="mt-3 w-full text-center text-sm font-semibold text-theme-text">
                     {t('appealCenter.optionFilingTitle')}
                   </span>
-                  <span className="mt-1 text-xs leading-relaxed text-theme-textSec">
+                  <span className="mt-1 w-full text-center text-xs leading-relaxed text-theme-textSec">
                     {t('appealCenter.optionFilingDesc')}
                   </span>
-                  <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-goldText">
+                  <span className="mt-auto flex items-center justify-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-goldText text-center">
                     {t('appealCenter.optionFilingAction')}
                     <ArrowRight
                       size={12}
@@ -407,18 +407,18 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     setView('cooperation');
                     setStep(1);
                   }}
-                  className="group flex h-full flex-col rounded-2xl surface surface-card p-4 text-left transition-colors hover:border-theme-digital/60"
+                  className="group flex h-full flex-col items-center rounded-2xl surface surface-card p-4 text-center transition-colors hover:border-theme-digital/60"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-theme-digital/40 bg-theme-digital/15 text-theme-digital">
                     <Handshake size={16} aria-hidden="true" />
                   </span>
-                  <span className="mt-3 text-sm font-semibold text-theme-text">
+                  <span className="mt-3 w-full text-center text-sm font-semibold text-theme-text">
                     {t('appealCenter.optionCoopTitle')}
                   </span>
-                  <span className="mt-1 text-xs leading-relaxed text-theme-textSec">
+                  <span className="mt-1 w-full text-center text-xs leading-relaxed text-theme-textSec">
                     {t('appealCenter.optionCoopDesc')}
                   </span>
-                  <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-digital">
+                  <span className="mt-auto flex items-center justify-center gap-1.5 pt-4 font-mono text-2xs uppercase tracking-wider text-theme-digital text-center">
                     {t('appealCenter.optionCoopAction')}
                     <ArrowRight
                       size={12}
@@ -429,32 +429,32 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                 </button>
               </div>
 
-              <p className="font-mono text-2xs leading-relaxed text-theme-textMuted">
+              <p className="w-full text-center font-mono text-2xs leading-relaxed text-theme-textMuted">
                 {t('appealCenter.hubNote')}
               </p>
 
-              <div className="surface surface-nest rounded-xl border border-theme-border p-4">
-                <div className="flex items-center gap-2 font-mono text-2xs uppercase tracking-widest text-theme-goldText">
+              <div className="surface surface-nest rounded-xl border border-theme-border p-4 text-center">
+                <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-2xs uppercase tracking-widest text-theme-goldText text-center">
                   <Phone size={12} aria-hidden="true" />
                   {t('appealCenter.courtContacts')}
                 </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   <a
                     href={SUPPORT_DESK.phoneHref}
-                    className="flex min-h-[44px] items-center gap-2 rounded-lg border border-theme-border px-3 text-xs text-theme-text transition-colors hover:border-theme-borderHover"
+                    className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-theme-border px-3 text-xs text-theme-text transition-colors hover:border-theme-borderHover text-center"
                   >
                     <Phone size={13} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
                     <span className="font-mono">{SUPPORT_DESK.phone}</span>
                   </a>
                   <a
                     href={SUPPORT_DESK.emailHref}
-                    className="flex min-h-[44px] items-center gap-2 rounded-lg border border-theme-border px-3 text-xs text-theme-text transition-colors hover:border-theme-borderHover"
+                    className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-theme-border px-3 text-xs text-theme-text transition-colors hover:border-theme-borderHover text-center break-all sm:break-words"
                   >
                     <Mail size={13} className="shrink-0 text-theme-textMuted" aria-hidden="true" />
                     <span className="font-mono">{SUPPORT_DESK.email}</span>
                   </a>
                 </div>
-                <p className="mt-2 font-mono text-2xs text-theme-textMuted">
+                <p className="mt-2 w-full text-center font-mono text-2xs text-theme-textMuted">
                   {t('appealCenter.courtSchedule')}
                 </p>
               </div>
@@ -462,8 +462,8 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
           )}
 
           {view === 'cooperation' && (
-            <div className="space-y-4">
-              <ol className="grid grid-cols-2 gap-2" aria-label={t('appealCenter.coopSteps')}>
+            <div className="space-y-4 text-center">
+              <ol className="grid grid-cols-2 gap-2 text-center" aria-label={t('appealCenter.coopSteps')}>
                 {(
                   [
                     { id: 1 as const, label: t('appealCenter.coopStep1') },
@@ -476,7 +476,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     <li
                       key={item.id}
                       aria-current={active ? 'step' : undefined}
-                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${
+                      className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-center ${
                         active
                           ? 'border-theme-gold/60 bg-theme-gold/15'
                           : 'border-theme-border bg-theme-surface/40'
@@ -511,10 +511,10 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     className="space-y-2 outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/60"
                   >
                     <div>
-                      <h3 className="text-sm font-semibold text-theme-text">
+                      <h3 className="w-full text-center text-sm font-semibold text-theme-text">
                         {t('appealCenter.spheresLabel')}
                       </h3>
-                      <p className="mt-0.5 text-xs leading-relaxed text-theme-textSec">
+                      <p className="mt-0.5 w-full text-center text-xs leading-relaxed text-theme-textSec">
                         {t('appealCenter.spheresHint')}
                       </p>
                     </div>
@@ -527,14 +527,14 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                             type="button"
                             onClick={() => toggleSphere(sphere.id)}
                             aria-pressed={active}
-                            className={`flex h-full items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
+                            className={`flex h-full flex-col items-center gap-2 rounded-xl border p-3 text-center transition-colors ${
                               active
                                 ? 'border-theme-gold/60 bg-theme-gold/10'
                                 : 'border-theme-border bg-theme-surface/40 hover:border-theme-borderHover'
                             }`}
                           >
                             <span
-                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                                 active
                                   ? 'border-theme-gold bg-theme-gold/20 text-theme-goldText'
                                   : 'border-theme-border text-transparent'
@@ -542,11 +542,11 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                             >
                               <Check size={12} aria-hidden="true" />
                             </span>
-                            <span className="min-w-0">
-                              <span className="block text-xs font-semibold leading-snug text-theme-text">
+                            <span className="min-w-0 w-full text-center">
+                              <span className="block w-full text-center text-xs font-semibold leading-snug text-theme-text">
                                 {pick(sphere.titleRu, sphere.titleTj, sphere.titleEn)}
                               </span>
-                              <span className="mt-1 block text-2xs leading-relaxed text-theme-textSec">
+                              <span className="mt-1 block w-full text-center text-2xs leading-relaxed text-theme-textSec">
                                 {pick(sphere.noteRu, sphere.noteTj, sphere.noteEn)}
                               </span>
                             </span>
@@ -556,14 +556,14 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-theme-text">
+                  <div className="space-y-2 text-center">
+                    <h3 className="w-full text-center text-sm font-semibold text-theme-text">
                       {t('appealCenter.formatsLabel')}
                     </h3>
-                    <p className="text-xs leading-relaxed text-theme-textSec">
+                    <p className="w-full text-center text-xs leading-relaxed text-theme-textSec">
                       {t('appealCenter.formatsHint')}
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap justify-center gap-2">
                       {COOPERATION_FORMATS.map((format) => {
                         const active = isFormatSelected(format.id);
                         return (
@@ -730,7 +730,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     />
                   </label>
 
-                  <p className="font-mono text-2xs leading-relaxed text-theme-textMuted">
+                  <p className="w-full text-center font-mono text-2xs leading-relaxed text-theme-textMuted">
                     {t('appealCenter.coopNotice')}
                   </p>
                 </form>
@@ -773,7 +773,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                 {error}
               </p>
             )}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-center">
               {step === 1 ? (
                 <>
                   <button
@@ -785,7 +785,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                     <ArrowRight size={13} aria-hidden="true" />
                   </button>
                   {selectedSphereTitles.length > 0 && (
-                    <span className="min-w-0 truncate font-mono text-2xs text-theme-textMuted">
+                    <span className="min-w-0 font-mono text-2xs text-theme-textMuted break-words text-center">
                       {selectedSphereTitles.join(' · ')}
                     </span>
                   )}

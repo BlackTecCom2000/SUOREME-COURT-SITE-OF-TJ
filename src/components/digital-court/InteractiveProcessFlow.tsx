@@ -127,7 +127,7 @@ export const InteractiveProcessFlow: React.FC = () => {
 
   return (
     <div 
-      className="relative flex h-full flex-col surface surface-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover"
+      className="relative flex h-full flex-col surface surface-card p-5 sm:p-6 md:p-7 overflow-hidden select-none transition-[border-color] duration-300 hover:border-theme-borderHover text-center"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setHasFocusInside(true)}
@@ -144,15 +144,15 @@ export const InteractiveProcessFlow: React.FC = () => {
       )}
 
       {/* Top Header info */}
-      <div className="flex items-center justify-between border-b border-theme-border/40 pb-4 mb-5">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 border-b border-theme-border/40 pb-4 mb-5 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           <div className={`w-2 h-2 rounded-full bg-emerald-400 ${motionOff ? '' : 'animate-ping'}`} />
-          <span className="font-mono text-xs tracking-wider uppercase text-theme-text font-semibold flex items-center gap-1.5">
+          <span className="font-mono text-xs tracking-wider uppercase text-theme-text font-semibold flex flex-wrap items-center justify-center gap-1.5">
             <ShieldCheck size={14} className="text-theme-goldText" />
             {language === 'tj' ? 'РАВАНДИ РАҚАМИИ СУДӢ' : language === 'en' ? 'DIGITAL JUSTICE PIPELINE' : 'ЦИФРОВОЙ СУДЕБНЫЙ ПРОЦЕСС'}
           </span>
         </div>
-        <div className="flex items-center gap-2 font-mono text-2xs text-theme-textMuted">
+        <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-2xs text-theme-textMuted">
           {/* WCAG 2.2.2: the pipeline advances on its own and only paused on
               hover, which keyboard and touch users could not do. */}
           <button
@@ -227,7 +227,7 @@ export const InteractiveProcessFlow: React.FC = () => {
               <span className="font-mono text-2xs font-bold tracking-wider">
                 {step.stepNum}
               </span>
-              <span className={`text-2xs truncate max-w-full hidden md:block mt-0.5 ${isActive ? 'text-black font-semibold' : 'text-theme-textMuted'}`}>
+              <span className={`text-2xs hidden md:block mt-0.5 text-center break-words leading-tight ${isActive ? 'text-black font-semibold' : 'text-theme-textMuted'}`}>
                 {step.titleKey.split(' ')[0]}
               </span>
 
@@ -251,46 +251,46 @@ export const InteractiveProcessFlow: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.25 }}
-          className="rounded-xl border surface-nest p-4 sm:p-5 relative overflow-hidden"
+          className="rounded-xl border surface-nest p-4 sm:p-5 relative overflow-hidden text-center"
         >
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col items-center justify-center gap-3 mb-3 text-center">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
               <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-goldText">
                 {React.createElement(steps[activeStep].icon, { size: 22 })}
               </div>
-              <div>
+              <div className="text-center">
                 {/* h2, not h4: this panel lives inside the hero section, so it
                     follows the page h1 directly and anything deeper skipped
                     levels in the document outline. */}
-                <h2 className="text-base sm:text-lg font-semibold text-theme-text flex items-center gap-2">
+                <h2 className="w-full text-center text-base sm:text-lg font-semibold text-theme-text flex flex-wrap items-center justify-center gap-2">
                   <span>{steps[activeStep].titleKey}</span>
                   <Sparkles size={14} className="text-theme-goldText" />
                 </h2>
-                <p className="text-xs text-theme-goldText font-mono">
+                <p className="w-full text-center text-xs text-theme-goldText font-mono">
                   {steps[activeStep].subKey}
                 </p>
               </div>
             </div>
-            
+
             <div className="shrink-0">
-              <span className="inline-flex items-center gap-1 font-mono text-2xs px-2.5 py-1 rounded-full border border-theme-border bg-theme-surface text-theme-textMuted">
+              <span className="inline-flex items-center justify-center gap-1 font-mono text-2xs px-2.5 py-1 rounded-full border border-theme-border bg-theme-surface text-theme-textMuted text-center">
                 <Lock size={10} className="text-theme-goldText" />
                 <span>{steps[activeStep].techDetail}</span>
               </span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-theme-textSec leading-relaxed mb-4">
+          <p className="w-full text-center text-xs sm:text-sm text-theme-textSec leading-relaxed mb-4">
             {steps[activeStep].detailKey}
           </p>
 
           {/* Micro-flow visual footer */}
-          <div className="pt-3 border-t border-theme-border/40 flex items-center justify-between text-2xs font-mono text-theme-textMuted">
-            <span className="flex items-center gap-1.5 text-theme-text">
+          <div className="w-full pt-3 border-t border-theme-border/40 flex flex-col sm:flex-row items-center justify-center gap-2 text-2xs font-mono text-theme-textMuted text-center">
+            <span className="flex items-center justify-center gap-1.5 text-theme-text">
               <QrCode size={13} className="text-theme-goldText" />
               <span>SUD.TJ // DIGITAL REPOSITORY</span>
             </span>
-            <div className="flex items-center gap-1 text-theme-goldText">
+            <div className="flex items-center justify-center gap-1 text-theme-goldText">
               <span>{language === 'tj' ? 'Қадами навбатӣ' : language === 'en' ? 'Next step' : 'Следующий этап'}</span>
               <ArrowRight size={12} />
             </div>

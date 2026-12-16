@@ -471,7 +471,7 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
           >
             {/* Header: the live status line is the "presence" of the assistant. */}
             <header className="flex shrink-0 items-start justify-between gap-3 bg-theme-bg/40 px-4 pb-3.5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-5 sm:pt-4">
-              <div className="flex min-w-0 items-center gap-3">
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-3 text-center">
                 <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-theme-gold/40 bg-theme-gold text-theme-onGold">
                   <Sparkles size={20} strokeWidth={1.9} aria-hidden="true" />
                   <span
@@ -479,16 +479,16 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                     className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-theme-bg bg-status-success"
                   />
                 </span>
-                <div className="min-w-0">
-                  <div className="flex min-w-0 items-center gap-2">
+                <div className="min-w-0 text-center">
+                  <div className="flex min-w-0 items-center justify-center gap-2 text-center">
                     <h2
                       id={titleId}
-                      className="truncate font-display text-base font-semibold leading-tight text-theme-text"
+                      className="w-full text-center font-display text-base font-semibold leading-tight text-theme-text break-words"
                     >
                       {t('AI-консультант', 'Машваратчии AI', 'AI legal adviser')}
                     </h2>
                   </div>
-                  <p className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-2xs text-theme-textMuted">
+                  <p className="mt-0.5 flex flex-wrap items-center justify-center gap-1.5 font-mono text-2xs text-theme-textMuted text-center">
                     <span
                       aria-hidden="true"
                       className={`h-1.5 w-1.5 shrink-0 rounded-full ${
@@ -531,14 +531,14 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
               className="flex-1 overflow-y-auto overscroll-contain bg-theme-bg/20"
             >
               {messages.length === 0 ? (
-                <div className="px-4 py-5 sm:px-5">
-                  <p className="font-mono text-2xs uppercase tracking-[0.18em] text-theme-textMuted">
+                <div className="px-4 py-5 sm:px-5 text-center">
+                  <p className="w-full text-center font-mono text-2xs uppercase tracking-[0.18em] text-theme-textMuted">
                     {t('Юридический AI', 'Ёвари ҳуқуқии AI', 'Legal AI')}
                   </p>
-                  <h3 className="mt-2 font-display text-2xl leading-tight text-theme-text">
+                  <h3 className="mt-2 w-full text-center font-display text-2xl leading-tight text-theme-text">
                     {t('Чем помочь?', 'Чӣ гуна кӯмак расонам?', 'How can I help?')}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-theme-textSec">
+                  <p className="mt-2 w-full text-center text-xs leading-relaxed text-theme-textSec">
                     {t(
                       'Задайте вопрос о пошлинах, сроках, документах или электронном правосудии. Отвечу по законодательству Республики Таджикистан.',
                       'Дар бораи боҷ, мӯҳлатҳо, ҳуҷҷатҳо ё адлияи электронӣ савол диҳед. Мутобиқи қонунгузории Ҷумҳурии Тоҷикистон ҷавоб медиҳам.',
@@ -555,16 +555,16 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                           type="button"
                           onClick={() => void sendMessage(quickPrompt.prompt)}
                           disabled={isStreaming}
-                          className="tap-target group flex min-h-[88px] flex-col items-start justify-between gap-2 rounded-xl border border-theme-border bg-theme-surface/50 p-3 text-left transition-colors hover:border-theme-gold/50 hover:bg-theme-gold/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold disabled:opacity-50"
+                          className="tap-target group flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-xl border border-theme-border bg-theme-surface/50 p-3 text-center transition-colors hover:border-theme-gold/50 hover:bg-theme-gold/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold disabled:opacity-50"
                         >
                           <span className="grid h-8 w-8 place-items-center rounded-lg border border-theme-gold/25 bg-theme-gold/10 text-theme-goldText transition-colors group-hover:border-theme-gold/50 group-hover:bg-theme-gold/15">
                             <Icon size={15} aria-hidden="true" />
                           </span>
-                          <span className="min-w-0">
-                            <span className="block text-xs font-semibold leading-snug text-theme-text">
+                          <span className="min-w-0 w-full text-center">
+                            <span className="block w-full text-center text-xs font-semibold leading-snug text-theme-text">
                               {quickPrompt.title}
                             </span>
-                            <span className="mt-0.5 block font-mono text-2xs leading-snug text-theme-textMuted">
+                            <span className="mt-0.5 block w-full font-mono text-2xs leading-snug text-theme-textMuted text-center">
                               {quickPrompt.hint}
                             </span>
                           </span>
@@ -847,15 +847,15 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                   </div>
                 </div>
 
-                <p className="mt-1.5 flex items-center justify-between gap-2 px-1 font-mono text-2xs leading-tight text-theme-textMuted">
-                  <span className="truncate">
+                <p className="mt-1.5 flex flex-wrap items-center justify-center gap-2 px-1 font-mono text-2xs leading-tight text-theme-textMuted text-center">
+                  <span className="break-words text-center">
                     {t(
                       'AI может ошибаться · проверяйте нормы',
                       'AI метавонад хато кунад · меъёрҳоро тафтиш кунед',
                       'AI can make mistakes · verify the law',
                     )}
                   </span>
-                  <span className="hidden shrink-0 sm:inline">
+                  <span className="hidden shrink-0 sm:inline text-center">
                     {t('Enter — отправить', 'Enter — ирсол', 'Enter to send')}
                   </span>
                 </p>

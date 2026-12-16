@@ -685,24 +685,6 @@ export const Slider3DManager: React.FC = () => {
                 />
               </label>
 
-              {/* 3D Tilt on hover */}
-              <label className="flex items-center justify-between gap-3 p-4 rounded-xl bg-theme-surface hover:bg-theme-bg/60 dark:bg-theme-surface border border-theme-border cursor-pointer select-none shadow-sm dark:shadow-none transition-colors">
-                <div>
-                  <span className="block text-sm text-theme-text font-medium">
-                    3D-наклон за курсором (Tilt Parallax)
-                  </span>
-                  <span className="block font-sans text-xs text-theme-text mt-1">
-                    Живой интерактивный эффект наклона центральной карточки вслед за курсором
-                  </span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={config.tiltEnabled}
-                  onChange={(e) => setConfig({ ...config, tiltEnabled: e.target.checked })}
-                  className="rounded border-theme-border bg-theme-bg text-theme-gold accent-theme-gold w-5 h-5 cursor-pointer shrink-0"
-                />
-              </label>
-
               {/* Drag & swipe */}
               <label className="flex items-center justify-between gap-3 p-4 rounded-xl bg-theme-surface hover:bg-theme-bg/60 dark:bg-theme-surface border border-theme-border cursor-pointer select-none shadow-sm dark:shadow-none transition-colors">
                 <div>

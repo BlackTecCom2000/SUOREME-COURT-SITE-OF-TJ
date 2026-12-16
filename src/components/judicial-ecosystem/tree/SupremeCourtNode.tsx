@@ -49,11 +49,11 @@ export const SupremeCourtNode: React.FC<SupremeCourtNodeProps> = ({
       </div>
 
       {/* Typography Hierarchy */}
-      <div className="flex-1 min-w-0 text-left">
-        <div className="font-mono text-2xs text-[#dfbe7e] font-bold tracking-widest uppercase mb-0.5 opacity-90">
+      <div className="flex-1 min-w-0 text-center">
+        <div className="font-mono text-2xs text-[#dfbe7e] font-bold tracking-widest uppercase mb-0.5 opacity-90 text-center">
           {t('network.supremeCourtNodeRole')}
         </div>
-        <h3 className="font-serif font-bold text-sm sm:text-base text-theme-text leading-tight tracking-wide line-clamp-2">
+        <h3 className="w-full text-center font-serif font-bold text-sm sm:text-base text-theme-text leading-tight tracking-wide break-words">
           {getCourtName(SUPREME_COURT_NODE, language)}
         </h3>
       </div>

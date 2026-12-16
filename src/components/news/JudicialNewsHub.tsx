@@ -23,7 +23,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
       {/* 🌟 1. ВЕРХНИЙ БЛОК: 3D-СЛАЙДЕР ГЛАВНЫХ НОВОСТЕЙ + СВЕЖИЕ СОБЫТИЯ (ХАБАРҲОИ ОХИРИН) */}
       <div className="w-full">
         {/* Header Ribbon */}
-        <div className="flex items-center justify-between border-b border-[var(--surface-border)] mb-6 pb-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 border-b border-[var(--surface-border)] mb-6 pb-2 text-center">
           <div className="inline-flex items-center gap-2 lg-material lg-chip text-[var(--accent-gold)] font-semibold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-t-lg shadow-md">
             <Newspaper size={16} />
             <span>{language === 'tj' ? 'ХАБАРҲОИ ОХИРИН' : language === 'en' ? 'LATEST NEWS' : 'ПОСЛЕДНИЕ НОВОСТИ'}</span>
@@ -50,14 +50,14 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
       {/* 🌟 2. СРЕДНИЙ БЛОК: ХАБАРҲОИ МИНТАҚАВӢ (РЕГИОНАЛЬНЫЕ НОВОСТИ) С ФИЛЬТРОМ ОБЛАСТЕЙ */}
       <div className="w-full">
         {/* Regional Header Ribbon with Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--surface-border)] mb-6 pb-2 gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-center sm:justify-between border-b border-[var(--surface-border)] mb-6 pb-2 gap-3 text-center">
           <div className="inline-flex items-center gap-2 lg-material lg-chip text-[var(--accent-gold)] font-semibold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-t-lg shadow-md">
             <MapPin size={16} />
             <span>{language === 'tj' ? 'ХАБАРҲОИ МИНТАҚАВӢ' : language === 'en' ? 'REGIONAL COURT NEWS' : 'РЕГИОНАЛЬНЫЕ НОВОСТИ'}</span>
           </div>
 
           {/* Region Switcher Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto font-serif text-xs font-semibold uppercase tracking-wider">
+          <div className="flex flex-wrap items-center justify-center gap-1 font-serif text-xs font-semibold uppercase tracking-wider">
             {[
               { id: 'dushanbe', labelTj: 'ДУШАНБЕ', labelRu: 'ДУШАНБЕ' },
               { id: 'ntj', labelTj: 'НТҶ', labelRu: 'РРП' },
@@ -87,15 +87,15 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
             <Reveal key={item.id} delay={100 + idx * 30}>
               <div
                 onClick={() => onOpenNewsModal?.('news')}
-                className="group p-4 surface surface-card sheen press-tactile hover:border-[var(--lg-rim-top)] transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
+                className="group p-4 surface surface-card sheen press-tactile hover:border-[var(--lg-rim-top)] transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full text-center"
               >
-                <div>
-                  <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-goldText transition-colors leading-snug mb-3 line-clamp-3">
+                <div className="w-full text-center">
+                  <h4 className="w-full text-center font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-goldText transition-colors leading-snug mb-3">
                     {language === 'en' ? (item.titleEn || item.titleRu) : language === 'tj' ? item.titleTj : item.titleRu}
                   </h4>
                 </div>
 
-                <div className="flex items-center justify-between text-2xs font-mono text-theme-textMuted border-t border-theme-border/40 pt-2.5 mt-2">
+                <div className="w-full flex flex-wrap items-center justify-center gap-2 text-2xs font-mono text-theme-textMuted border-t border-theme-border/40 pt-2.5 mt-2 text-center">
                   <span className="flex items-center gap-1 text-theme-gold font-semibold" title={language === 'tj' ? 'Манбаи хабар' : language === 'en' ? 'News source' : 'Источник новости'}>
                     <Globe size={12} /> {item.courtDomain}
                   </span>
@@ -112,7 +112,7 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
       {/* 🌟 3. НИЖНИЙ БЛОК: ЭЪЛОНҲО (ОФИЦИАЛЬНЫЕ ОБЪЯВЛЕНИЯ И ОЗМУНҲО) */}
       <div className="w-full">
         {/* Announcements Ribbon */}
-        <div className="flex items-center justify-between border-b border-[var(--surface-border)] mb-6 pb-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 border-b border-[var(--surface-border)] mb-6 pb-2 text-center">
           <div className="inline-flex items-center gap-2 lg-material lg-chip text-[var(--accent-gold)] font-semibold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-t-lg shadow-md">
             <Bell size={16} />
             <span>{language === 'tj' ? 'ЭЪЛОНҲО ВА ОЗМУНҲО' : language === 'en' ? 'OFFICIAL ANNOUNCEMENTS' : 'ОБЪЯВЛЕНИЯ И КОНКУРСЫ'}</span>
@@ -133,15 +133,15 @@ export const JudicialNewsHub: React.FC<JudicialNewsHubProps> = ({
             <Reveal key={ann.id} delay={120 + idx * 30}>
               <div
                 onClick={() => onOpenNewsModal?.('news')}
-                className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full"
+                className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition duration-300 cursor-pointer relative overflow-hidden flex flex-col justify-between h-full text-center"
               >
-                <div>
-                  <h4 className="font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-goldText transition-colors leading-relaxed mb-3">
+                <div className="w-full text-center">
+                  <h4 className="w-full text-center font-serif font-bold text-xs sm:text-sm text-theme-text group-hover:text-theme-goldText transition-colors leading-relaxed mb-3">
                     {language === 'en' ? (ann.titleEn || ann.titleRu) : language === 'tj' ? ann.titleTj : ann.titleRu}
                   </h4>
                 </div>
 
-                <div className="flex items-center justify-between text-2xs font-mono text-theme-textMuted border-t border-theme-border/40 pt-2.5 mt-2">
+                <div className="w-full flex flex-wrap items-center justify-center gap-2 text-2xs font-mono text-theme-textMuted border-t border-theme-border/40 pt-2.5 mt-2 text-center">
                   <span className="text-theme-gold font-semibold uppercase">
                     {ann.source || (language === 'tj' ? 'СУДИ ОЛИИ ҶТ' : language === 'en' ? 'SUPREME COURT OF RT' : 'СУДИ ОЛИИ ҶТ')}
                   </span>

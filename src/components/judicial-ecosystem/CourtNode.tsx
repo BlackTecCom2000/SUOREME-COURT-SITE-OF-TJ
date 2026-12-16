@@ -41,17 +41,17 @@ export const CourtNode: React.FC<CourtNodeProps> = ({
           ? `0 0 15px ${colorHex}25`
           : undefined,
       }}
-      className={`group relative w-full text-left p-3 surface surface-chip hover:border-theme-borderHover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold transition-all duration-200 cursor-pointer flex flex-col justify-between select-none ${
+      className={`group relative w-full text-center p-3 surface surface-chip hover:border-theme-borderHover focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold transition-all duration-200 cursor-pointer flex flex-col items-center justify-between select-none ${
         isSelected ? 'ring-1' : ''
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-hidden">
+      <div className="flex items-center justify-center gap-2 w-full">
+        <div className="flex items-center justify-center gap-1.5 min-w-0">
           <span
             style={{ backgroundColor: colorHex }}
             className="w-1.5 h-1.5 rounded-full shrink-0 shadow-xs"
           />
-          <span className="font-mono text-2xs text-theme-textMuted truncate">
+          <span className="font-mono text-2xs text-theme-textMuted break-all text-center">
             {court.domain}
           </span>
         </div>
@@ -61,10 +61,10 @@ export const CourtNode: React.FC<CourtNodeProps> = ({
         )}
       </div>
 
-      <div className="mt-1.5">
+      <div className="mt-1.5 w-full text-center">
         <h5
-          className={`font-medium text-theme-text group-hover:text-theme-goldText transition-colors leading-tight ${
-            compact ? 'text-xs line-clamp-2' : 'text-sm'
+          className={`w-full text-center font-medium text-theme-text group-hover:text-theme-goldText transition-colors leading-tight break-words ${
+            compact ? 'text-xs' : 'text-sm'
           }`}
           title={courtName}
         >
@@ -73,10 +73,10 @@ export const CourtNode: React.FC<CourtNodeProps> = ({
       </div>
 
       {!compact && (
-        <div className="mt-2 pt-1.5 border-t border-theme-border flex items-center justify-between text-2xs font-mono text-theme-textMuted">
-          <span className="flex items-center gap-1">
-            <MapPin size={10} />
-            <span className="truncate max-w-[140px]">{court.addressRu}</span>
+        <div className="mt-2 pt-1.5 border-t border-theme-border w-full flex flex-col items-center justify-center gap-1 text-2xs font-mono text-theme-textMuted text-center">
+          <span className="flex items-center justify-center gap-1 text-center">
+            <MapPin size={10} className="shrink-0" />
+            <span className="break-words text-center">{court.addressRu}</span>
           </span>
           <span className="text-theme-gold">SUD.TJ</span>
         </div>

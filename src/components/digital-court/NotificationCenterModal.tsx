@@ -109,26 +109,26 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
-        className="w-full max-w-2xl max-h-[85vh] surface surface-premium flex flex-col overflow-hidden text-theme-text"
+        className="w-full max-w-2xl max-h-[85vh] surface surface-premium flex flex-col overflow-hidden text-theme-text text-center"
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-theme-border bg-theme-surface/60 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="px-6 py-5 border-b border-theme-border bg-theme-surface/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-center">
             <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold relative">
               <BellRing size={20} />
               <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-status-danger animate-ping" />
             </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-semibold text-theme-text">
+            <div className="text-center">
+              <h3 className="w-full text-center text-base sm:text-lg font-semibold text-theme-text">
                 {language === 'tj' ? 'Маркази огоҳиномаҳои судӣ' : language === 'en' ? 'Court Notification Center' : 'Центр судебных извещений'}
               </h3>
-              <p className="text-xs text-theme-textMuted font-mono">
+              <p className="w-full text-center text-xs text-theme-textMuted font-mono">
                 {language === 'tj' ? 'Огоҳиномаҳо, повесткаҳо ва мӯҳлатҳои мурофиавӣ' : language === 'en' ? 'Digital summons, warnings & deadlines' : 'Электронные повестки, вызовы и сроки'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center gap-2">
             <button
               type="button"
               onClick={markAllAsRead}
@@ -147,7 +147,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
         </div>
 
         {/* Priority Tabs */}
-        <div className="px-6 py-2.5 bg-theme-surface/30 border-b border-theme-border flex items-center gap-2 text-xs font-mono">
+        <div className="px-6 py-2.5 bg-theme-surface/30 border-b border-theme-border flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-center">
           {['all', 'critical', 'important', 'normal'].map((p) => (
             <button
               key={p}
@@ -174,14 +174,14 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
             filtered.map((item) => (
               <div
                 key={item.id}
-                className={`p-4 rounded-2xl border transition-all ${
+                className={`p-4 rounded-2xl border transition-all text-center ${
                   item.isRead
                     ? 'border-theme-border/50 bg-theme-surface/40'
                     : 'border-theme-border bg-theme-surface/80 shadow-sm'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 mb-2 text-center">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
                     {getPriorityBadge(item.priority)}
                     {item.caseNumber && (
                       <span className="font-mono text-2xs bg-theme-bg px-2 py-0.5 rounded border border-theme-border text-theme-text">
@@ -192,11 +192,11 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                   <span className="font-mono text-2xs text-theme-textMuted">{item.timestamp}</span>
                 </div>
 
-                <h4 className="text-sm font-semibold text-theme-text mb-1">
+                <h4 className="w-full text-center text-sm font-semibold text-theme-text mb-1">
                   {language === 'tj' ? item.titleTj : language === 'en' ? item.titleEn : item.titleRu}
                 </h4>
 
-                <p className="text-xs text-theme-textSec leading-relaxed">
+                <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">
                   {language === 'tj' ? item.descTj : language === 'en' ? item.descEn : item.descRu}
                 </p>
               </div>
@@ -205,12 +205,12 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-theme-border bg-theme-surface/60 flex items-center justify-between text-xs font-mono">
-          <span className="text-theme-textMuted">NOTIFICATIONS DISPATCHED VIA SECURE SMS & EMAIL</span>
+        <div className="px-6 py-4 border-t border-theme-border bg-theme-surface/60 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs font-mono text-center">
+          <span className="text-theme-textMuted text-center">NOTIFICATIONS DISPATCHED VIA SECURE SMS & EMAIL</span>
           <button
             type="button"
             onClick={onClose}
-            className="btn-primary text-xs"
+            className="btn-primary text-xs text-center"
           >
             {language === 'tj' ? 'Пӯшидан' : language === 'en' ? 'Close' : 'Закрыть'}
           </button>

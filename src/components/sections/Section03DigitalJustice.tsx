@@ -38,9 +38,9 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
         
         {/* Section Top Header Indicator & Title with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-10">
-            <div className="flex items-center justify-between font-mono text-xs text-theme-textSec mb-4">
-              <div className="flex items-center gap-3">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8 mb-10 text-center">
+            <div className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:justify-between font-mono text-xs text-theme-textSec mb-4">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <span className="tracking-widest text-theme-gold font-semibold">( 05 )</span>
                 <span className="text-theme-textMuted">[ 005 / 008 ]</span>
                 <span className={`w-1.5 h-1.5 rounded-full bg-cyan-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -61,7 +61,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               </span>
             </h2>
 
-            <p className="text-sm sm:text-base leading-relaxed text-theme-textSec max-w-2xl">
+            <p className="w-full text-center text-sm sm:text-base leading-relaxed text-theme-textSec">
               {language === 'tj'
                 ? 'Се рамзи бунёдии адолати судӣ — беғаразӣ (Фемида), тавозуни манфиатҳо (Тарозу) ва қувваи қатъии санад (Гурзи судӣ) — дар низоми рақамии Тоҷикистон таҷассум ёфтаанд.'
                 : language === 'en'
@@ -77,11 +77,11 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           {/* LEFT: Stage Navigator */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-5">
             <Reveal delay={250}>
-              <div className="p-4 surface surface-card">
-                <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest block font-bold mb-1">
+              <div className="p-4 surface surface-card text-center">
+                <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest block font-bold mb-1 text-center">
                   [ 01 / 03 SYMBOLS ]
                 </span>
-                <p className="text-xs text-theme-textSec leading-relaxed">
+                <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">
                   {language === 'tj'
                     ? 'Барои омӯхтани ҳар як рамзи мустақили судӣ объекти заруриро интихоб кунед.'
                     : language === 'en'
@@ -123,10 +123,10 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
           {/* RIGHT: Historical & Constitutional Context Panel */}
           <div className="lg:col-span-3 flex flex-col justify-between gap-5">
             <Reveal delay={250}>
-              <div className="p-5 sm:p-6 surface surface-panel flex flex-col justify-between h-full">
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest font-bold">
+              <div className="p-5 sm:p-6 surface surface-panel flex flex-col justify-between h-full text-center">
+                <div className="w-full">
+                  <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+                    <span className="font-mono text-2xs text-theme-goldText uppercase tracking-widest font-bold text-center">
                       {activeStage === 'themis'
                         ? language === 'tj' ? 'ПРИНСИПИ БЕҒАРАЗӢ' : language === 'en' ? 'IMPARTIALITY' : 'БЕСПРИСТРАСТНОСТЬ'
                         : activeStage === 'scales'
@@ -136,7 +136,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                     <BookOpen size={14} className="text-theme-gold" />
                   </div>
 
-                  <h3 className="font-sans font-semibold text-base sm:text-lg text-theme-text leading-snug mb-3">
+                  <h3 className="w-full text-center font-sans font-semibold text-base sm:text-lg text-theme-text leading-snug mb-3">
                     {activeStage === 'themis'
                       ? language === 'tj' ? 'Баробарии ҳама дар назди қонун ва суд' : language === 'en' ? 'Equality of all before the law and court' : 'Равенство всех перед законом и судом'
                       : activeStage === 'scales'
@@ -145,7 +145,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                   </h3>
 
                   {/* Curated Historical Information */}
-                  <div className="space-y-3 text-xs text-theme-textSec leading-relaxed mb-4">
+                  <div className="space-y-3 text-center text-xs text-theme-textSec leading-relaxed mb-4">
                     {activeStage === 'themis' && (
                       <>
                         <p>
@@ -206,7 +206,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 <button
                   type="button"
                   onClick={onOpenActs}
-                  className="btn-outline w-full justify-between text-xs hover:border-theme-gold hover:text-theme-goldText"
+                  className="btn-outline w-full justify-center gap-2 text-xs hover:border-theme-gold hover:text-theme-goldText"
                 >
                   <span>{t('digitalJustice.ctaActs')}</span>
                   <ArrowUpRight size={13} />
@@ -241,12 +241,12 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 symbol: 'Gavel',
               },
             ].map((p) => (
-              <div key={p.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
-                <div className="font-mono text-2xs text-theme-goldText uppercase tracking-wider font-bold">
+              <div key={p.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-center gap-2 text-center">
+                <div className="w-full text-center font-mono text-2xs text-theme-goldText uppercase tracking-wider font-bold">
                   {p.symbol}
                 </div>
-                <h4 className="text-sm font-semibold text-theme-text">{p.title}</h4>
-                <p className="text-xs text-theme-textSec leading-relaxed">{p.desc}</p>
+                <h4 className="w-full text-center text-sm font-semibold text-theme-text">{p.title}</h4>
+                <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -271,10 +271,10 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-2xl surface surface-premium p-6 sm:p-8 text-theme-text flex flex-col max-h-[85vh] overflow-hidden"
+              className="w-full max-w-2xl surface surface-premium p-6 sm:p-8 text-theme-text flex flex-col max-h-[85vh] overflow-hidden text-center"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-theme-border">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3 pb-4 border-b border-theme-border">
+                <div className="flex items-center justify-center gap-3">
                   <BookOpen size={20} className="text-theme-gold" />
                   <h3 className="text-base sm:text-lg font-bold text-theme-text">
                     {activeStage === 'themis'
@@ -293,7 +293,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto py-5 space-y-4 text-xs sm:text-sm text-theme-textSec leading-relaxed">
+              <div className="flex-1 overflow-y-auto py-5 space-y-4 text-center text-xs sm:text-sm text-theme-textSec leading-relaxed">
                 {activeStage === 'themis' && (
                   <>
                     <div className="p-4 surface surface-card space-y-2">
@@ -352,7 +352,7 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
                 )}
               </div>
 
-              <div className="pt-4 border-t border-theme-border flex justify-end">
+              <div className="pt-4 border-t border-theme-border flex justify-center">
                 <button
                   type="button"
                   onClick={() => setStoryModalOpen(false)}

@@ -31,6 +31,8 @@ export interface Slider3DConfig {
   autoplay: boolean;
   interval: number; // in seconds
   pauseOnHover: boolean;
+  /** Deprecated: pointer parallax tilt was removed in v2.127.0. Kept so
+   *  previously stored slider configs still parse and round-trip. */
   tiltEnabled: boolean;
   dragEnabled: boolean;
   infiniteLoop: boolean;
@@ -81,7 +83,7 @@ export const DEFAULT_SLIDER_3D_CONFIG: Slider3DConfig = {
   autoplay: true,
   interval: 6,
   pauseOnHover: true,
-  tiltEnabled: true,
+  tiltEnabled: false,
   dragEnabled: true,
   infiniteLoop: true,
 

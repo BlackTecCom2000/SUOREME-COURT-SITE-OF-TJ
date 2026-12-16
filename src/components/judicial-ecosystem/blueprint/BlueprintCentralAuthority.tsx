@@ -99,7 +99,7 @@ export const BlueprintCentralAuthority: React.FC<BlueprintCentralAuthorityProps>
               className="w-10 h-10 object-contain"
             />
           </div>
-          <div className="flex flex-col text-left">
+          <div className="flex flex-col text-center">
             <h3 className="font-mono font-bold text-lg tracking-wider leading-tight text-theme-text">
               {language === 'tj' ? 'СУДИ ОЛИИ' : language === 'en' ? 'SUPREME COURT OF' : 'ВЕРХОВНЫЙ СУД'}
             </h3>

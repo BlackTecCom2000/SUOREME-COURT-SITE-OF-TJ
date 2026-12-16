@@ -198,18 +198,18 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
             A single justify-between row clipped its labels to "Городские су…"
             in a 4-up grid. A wrapping grid keeps the numbers and lets the
             labels break on their own instead of being cut. */}
-        <div className="w-full grid grid-cols-2 gap-1.5 px-2.5 py-2 rounded-xl surface border border-white/10 u-meta">
-          <span className="flex items-center gap-1 min-w-0">
+        <div className="w-full grid grid-cols-2 gap-1.5 px-2.5 py-2 rounded-xl surface border border-white/10 u-meta text-center">
+          <span className="flex flex-wrap items-center justify-center gap-1 min-w-0 text-center">
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: cluster.colorHex }} aria-hidden="true" />
             <span className="font-semibold text-theme-text">{cityCount}</span>
             <span className="leading-tight">{language === 'tj' ? 'шаҳрӣ' : language === 'en' ? 'city' : 'городских'}</span>
           </span>
-          <span className="flex items-center gap-1 min-w-0">
+          <span className="flex flex-wrap items-center justify-center gap-1 min-w-0 text-center">
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: cluster.colorHex }} aria-hidden="true" />
             <span className="font-semibold text-theme-text">{districtCount}</span>
             <span className="leading-tight">{language === 'tj' ? 'ноҳия' : language === 'en' ? 'district' : 'районных'}</span>
           </span>
-          <span className="col-span-2 flex items-center gap-1 min-w-0">
+          <span className="col-span-2 flex flex-wrap items-center justify-center gap-1 min-w-0 text-center">
             <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: cluster.colorHex }} aria-hidden="true" />
             <span className="font-semibold text-theme-text">{cluster.courts?.length ?? 0}</span>
             <span className="leading-tight">{language === 'tj' ? 'вилоятӣ' : language === 'en' ? 'regional' : 'областной'}</span>
@@ -280,7 +280,7 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
               aria-hidden="true"
             />
             <MapPin size={10} className="shrink-0 opacity-50" aria-hidden="true" />
-            <span className="font-mono font-medium tracking-wider text-2xs uppercase truncate text-theme-text">
+            <span className="font-mono font-medium tracking-wider text-2xs uppercase break-words text-theme-text text-center">
               {language === 'tj' ? militaryCourt.nameTj : militaryCourt.nameRu}
             </span>
           </div>

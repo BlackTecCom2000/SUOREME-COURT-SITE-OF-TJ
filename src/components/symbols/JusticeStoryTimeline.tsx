@@ -79,7 +79,7 @@ export const JusticeStoryTimeline: React.FC<JusticeStoryTimelineProps> = ({
                 }
               }}
               className={`
-                relative p-3 rounded-xl surface surface-card border text-left transition-all duration-300 group
+                relative p-3 rounded-xl surface surface-card border text-center transition-all duration-300 group
                 ${
                   isActive
                     ? 'border-theme-gold bg-theme-gold/15 shadow-[0_0_15px_rgba(223,190,126,0.3)] scale-102'
@@ -94,10 +94,10 @@ export const JusticeStoryTimeline: React.FC<JusticeStoryTimelineProps> = ({
                 <span className="w-1.5 h-1.5 rounded-full bg-theme-gold opacity-60 group-hover:opacity-100" />
               </div>
 
-              <h5 className="font-serif font-bold text-xs text-theme-text leading-tight mb-0.5 truncate">
+              <h5 className="font-serif font-bold text-xs text-theme-text leading-tight mb-0.5 break-words">
                 {s.label}
               </h5>
-              <span className="text-2xs text-theme-textMuted font-mono block truncate">
+              <span className="text-2xs text-theme-textMuted font-mono block break-words">
                 {s.desc}
               </span>
             </button>

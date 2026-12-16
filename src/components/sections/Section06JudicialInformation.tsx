@@ -25,8 +25,8 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
             header and the news feed has its own second chapter, so this pod
             stands alone. */}
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
-            <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 03 )</span>
               <span className="text-theme-textMuted">[ 003 / 008 ]</span>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
@@ -43,7 +43,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
               {t('acts.title2')}
             </h2>
 
-            <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-3xl hero-blur-in" style={{ animationDelay: '0.3s' }}>
+            <p className="w-full text-center text-sm sm:text-base leading-relaxed text-theme-textSec font-normal hero-blur-in" style={{ animationDelay: '0.3s' }}>
               {t('acts.description')}
             </p>
           </div>
@@ -53,7 +53,7 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
             moved to chapter 02. */}
         <Reveal delay={200}>
           <div>
-            <div className="flex items-center justify-between gap-2 mb-4 font-mono text-xs text-theme-textSec">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 mb-4 font-mono text-xs text-theme-textSec text-center">
               <span className="inline-flex items-center gap-2 lg-material lg-chip rounded-lg uppercase tracking-wider px-3 py-2 text-xs font-semibold shadow-md" style={{ color: 'var(--accent-gold)' }}>
                 <FileText size={14} />
                 <span>{t('acts.badge')}</span>
@@ -67,20 +67,20 @@ export const Section06JudicialInformation: React.FC<Section06JudicialInformation
                   <button
                     type="button"
                     onClick={onOpenActs}
-                    className="group w-full text-left p-4 surface surface-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col gap-3 h-full outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                    className="group w-full text-center p-4 surface surface-chip sheen press-tactile hover:border-theme-gold transition-[border-color,background-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden flex flex-col items-center gap-3 h-full outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                   >
-                    <div>
-                      <div className="flex items-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">
+                    <div className="w-full">
+                      <div className="flex flex-wrap items-center justify-center gap-2 text-2xs font-mono text-theme-textMuted mb-1">
                         <span className="text-theme-gold font-semibold uppercase">{act.id}</span>
                         <span>•</span>
                         <span className="text-theme-textSec">{act.date}</span>
                       </div>
-                      <h3 className="text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors line-clamp-2">
+                      <h3 className="w-full text-center text-xs sm:text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors leading-snug">
                         {language === 'en' ? (act.titleEn || act.titleRu) : language === 'tj' ? (act.titleTj || act.titleRu) : act.titleRu}
                       </h3>
                     </div>
 
-                    <div className="mt-auto flex items-center justify-between gap-2 font-mono text-2xs">
+                    <div className="mt-auto w-full flex flex-wrap items-center justify-center gap-2 font-mono text-2xs">
                       <span className="inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-400 bg-emerald-600/10 dark:bg-emerald-400/10 px-2 py-1 rounded border border-emerald-700/25 dark:border-emerald-400/25 font-medium">
                         <CheckCircle2 size={11} />
                         <span>{t('acts.inForce')}</span>

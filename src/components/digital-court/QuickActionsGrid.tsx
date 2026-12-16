@@ -114,9 +114,9 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
   return (
     <section className="relative py-9 sm:py-12 px-4 md:px-6 site-container select-none">
       <Reveal delay={50}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-          <div className="title-pod px-4 py-4 sm:px-5 sm:py-5 max-w-3xl">
-            <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider">
+        <div className="flex flex-col items-center text-center mb-6 gap-4">
+          <div className="title-pod w-full px-4 py-4 sm:px-5 sm:py-5">
+            <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-theme-gold" />
               <span>
                 {language === 'tj' ? 'ХИЗМАТРАСОНИҲОИ ФАВРӢ' : language === 'en' ? 'RAPID ACTIONS' : 'БЫСТРЫЕ ДЕЙСТВИЯ'}
@@ -126,7 +126,7 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
               {language === 'tj' ? 'Шумо чӣ кор кардан мехоҳед?' : language === 'en' ? 'What would you like to do?' : 'Что вы хотите сделать?'}
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-theme-textMuted max-w-md">
+          <p className="w-full text-xs sm:text-sm text-theme-textMuted text-center">
             {language === 'tj' 
               ? 'Дастрасии фаврӣ ба ҳамаи амалиётҳои асосии низоми электронии судии Тоҷикистон' 
               : language === 'en'
@@ -146,10 +146,10 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onAction(action.id)}
-                className={`w-full h-full text-left p-4 sm:p-5 surface surface-card sheen press-tactile relative overflow-hidden transition-[border-color,background-color,box-shadow,color] duration-300 flex flex-col justify-between min-h-[150px] group ${action.bgGlow}`}
+                className={`w-full h-full text-center p-4 sm:p-5 surface surface-card sheen press-tactile relative overflow-hidden transition-[border-color,background-color,box-shadow,color] duration-300 flex flex-col justify-between min-h-[150px] group ${action.bgGlow}`}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-3.5">
+                <div className="w-full">
+                  <div className="flex items-center justify-center gap-2.5 mb-3.5">
                     <div className="p-2.5 rounded-xl bg-theme-bg border border-theme-border/80 text-theme-text group-hover:scale-110 transition-transform">
                       <Icon size={20} className={action.color} />
                     </div>
@@ -158,16 +158,16 @@ export const QuickActionsGrid: React.FC<QuickActionsGridProps> = ({ onAction }) 
                     </span>
                   </div>
 
-                  <h3 className="text-base font-semibold text-theme-text group-hover:text-theme-gold transition-colors mb-1.5">
+                  <h3 className="w-full text-center text-base font-semibold text-theme-text group-hover:text-theme-gold transition-colors mb-1.5">
                     {getTitle(action)}
                   </h3>
 
-                  <p className="text-xs text-theme-textSec line-clamp-2 leading-relaxed">
+                  <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">
                     {getDesc(action)}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-theme-border/40 flex items-center justify-between font-mono text-2xs text-theme-textMuted group-hover:text-theme-text">
+                <div className="mt-4 pt-3 border-t border-theme-border/40 flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono text-2xs text-theme-textMuted group-hover:text-theme-text">
                   <span>SUD.TJ // ACTION</span>
                   <div className="flex items-center gap-1 text-theme-gold group-hover:translate-x-1 transition-transform">
                     <span>{language === 'tj' ? 'Иҷро кардан' : language === 'en' ? 'Execute' : 'Перейти'}</span>

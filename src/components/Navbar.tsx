@@ -682,7 +682,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="group flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-xl px-0.5 py-1 transition duration-300 hover:bg-theme-surface/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold md:gap-2"
+                className="group flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-xl px-0.5 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold md:gap-2"
               >
                 <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
                   <img
@@ -699,8 +699,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 {/* Identity stays on one line: the court name never wraps, and
                     the republic line sits beside it on wide screens instead of
-                    stacking into a second row. */}
-                <div className="flex min-w-0 items-center gap-1.5 overflow-hidden">
+                    stacking into a second row. Only this text block carries
+                    the surface fill; the emblem stays on the page field. */}
+                <div className="nav-logo-text flex min-w-0 items-center gap-1.5 overflow-hidden">
                   <div className="min-w-0 truncate font-display text-xs font-semibold leading-none text-theme-text transition-colors group-hover:text-theme-textSec md:text-sm lg:text-base">
                     {t('nav.title')}
                   </div>
@@ -923,9 +924,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category rail — four outline-only pills centered under the
-              header row. The rail has no shared capsule, fill or shadow; the
-              button border and label carry the light/dark state. */}
+          {/* Category rail — four surface-filled pills centered under the
+              header row. The rail container itself stays transparent; only
+              the buttons carry the site surface fill and border. */}
           <nav
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}

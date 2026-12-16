@@ -78,11 +78,10 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
     >
 
       <div className="site-container relative z-10 space-y-6">
-        {/* Section Header Indicator */}
         {/* Section Header with Liquid Glass UI Pod */}
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 mb-8">
-            <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8 mb-8 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 06 )</span>
               <span className="text-theme-textMuted">[ 006 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-cyan-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -99,7 +98,7 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
               {t('eservices.title2')}
             </h2>
 
-            <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-2xl">
+            <p className="w-full text-center text-sm sm:text-base leading-relaxed text-theme-textSec font-normal">
               {t('eservices.description')}
             </p>
           </div>
@@ -118,10 +117,10 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       document.getElementById('legislative-library')?.scrollIntoView({ behavior: 'smooth' });
                     } else onOpenService(item.id);
                   }}
-                  className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[160px] relative overflow-hidden"
+                  className="group p-4 surface surface-card sheen press-tactile hover:border-theme-gold transition-[border-color,box-shadow,background-color] duration-300 cursor-pointer flex flex-col justify-between h-full min-h-[160px] relative overflow-hidden text-center"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
+                  <div className="w-full">
+                    <div className="flex items-center justify-center gap-2.5 mb-3">
                       <div className="p-2 rounded-lg surface-nest border">
                         <Icon size={20} className={item.colorClass} />
                       </div>
@@ -130,16 +129,16 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors mb-2">
+                    <h3 className="w-full text-center text-sm font-medium text-theme-text group-hover:text-theme-goldText transition-colors mb-2">
                       {t(item.titleKey)}
                     </h3>
 
-                    <p className="text-xs text-theme-textSec leading-relaxed">
+                    <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">
                       {t(item.descKey)}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-2 border-t border-theme-border flex items-center justify-between font-mono text-2xs text-theme-textMuted group-hover:text-theme-text transition-colors">
+                  <div className="w-full mt-4 pt-2 border-t border-theme-border flex flex-wrap items-center justify-center gap-3 font-mono text-2xs text-theme-textMuted group-hover:text-theme-text transition-colors">
                     <span className="text-theme-gold flex items-center gap-1">
                       <ShieldCheck size={12} />
                       <span>SUD.TJ</span>
@@ -177,12 +176,12 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
                 detail: 'AI-free',
               },
             ].map((g) => (
-              <div key={g.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-start gap-2">
+              <div key={g.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-center justify-center gap-2 text-center">
                 <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-gold">
                   <g.icon size={16} />
                 </div>
-                <span className="font-mono text-xs text-theme-text">{g.label}</span>
-                <span className="font-mono text-2xs text-theme-textMuted">{g.detail}</span>
+                <span className="font-mono text-xs text-theme-text text-center">{g.label}</span>
+                <span className="font-mono text-2xs text-theme-textMuted text-center">{g.detail}</span>
               </div>
             ))}
           </div>

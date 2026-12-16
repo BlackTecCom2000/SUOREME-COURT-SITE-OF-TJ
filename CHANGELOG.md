@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.127.0 - Centered text, surface nav, no parallax, merged case workspace
+- Released: 2026-12-16 23:58
+- Previous: v2.126.2
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.126.2 - Transparent public header shell
 - Released: 2026-12-16 23:27
 - Previous: v2.126.1

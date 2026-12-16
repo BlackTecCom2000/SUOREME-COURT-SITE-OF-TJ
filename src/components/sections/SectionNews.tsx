@@ -103,7 +103,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
     >
       <div className="site-container relative z-10 space-y-6">
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8">
             <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-gold font-semibold">( 02 )</span>
               <span className="text-theme-textMuted">[ 002 / 008 ]</span>
@@ -120,7 +120,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
               <span className="italic font-light text-theme-gold">{titleAccent}</span>
             </h2>
 
-            <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-2xl">
+            <p className="w-full text-sm sm:text-base leading-relaxed text-theme-textSec font-normal">
               {description}
             </p>
           </div>
@@ -136,14 +136,14 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
 
         <Reveal delay={300}>
           <div className="surface surface-panel p-4 sm:p-5">
-            <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="mb-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
               <span className="font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
                 {latestLabel}
               </span>
               <button
                 type="button"
                 onClick={onOpenNews}
-                className="tap-target inline-flex items-center gap-1 font-mono text-2xs font-semibold text-theme-goldText transition-colors hover:text-theme-gold"
+                className="tap-target inline-flex items-center justify-center gap-1 font-mono text-2xs font-semibold text-theme-goldText transition-colors hover:text-theme-gold"
               >
                 <span>{allLabel}</span>
                 <ChevronRight size={12} aria-hidden="true" />
@@ -151,7 +151,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
             </div>
 
             {news.length === 0 ? (
-              <div className="flex items-center gap-3 py-2 text-sm text-theme-textSec">
+              <div className="flex items-center justify-center gap-3 py-2 text-sm text-theme-textSec text-center">
                 <Newspaper size={18} className="text-theme-gold shrink-0" aria-hidden="true" />
                 <span>{emptyLabel}</span>
               </div>
@@ -162,9 +162,9 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
                     <button
                       type="button"
                       onClick={() => openHeadline(item)}
-                      className="group flex h-full min-h-[44px] w-full flex-col gap-1 rounded-xl border border-transparent px-2 py-2 text-left transition-colors hover:border-theme-border hover:bg-theme-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                      className="group flex h-full min-h-[44px] w-full flex-col items-center gap-1 rounded-xl border border-transparent px-2 py-2 text-center transition-colors hover:border-theme-border hover:bg-theme-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                     >
-                      <span className="flex items-center justify-between gap-2 font-mono text-2xs text-theme-textMuted">
+                      <span className="flex items-center justify-center gap-2 font-mono text-2xs text-theme-textMuted">
                         <span>{formatDate(item.published_at)}</span>
                         <ArrowUpRight
                           size={12}
@@ -172,7 +172,7 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
                           className="shrink-0 text-theme-textMuted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         />
                       </span>
-                      <span className="block text-sm leading-snug text-theme-text transition-colors group-hover:text-theme-goldText line-clamp-2">
+                      <span className="block w-full text-center text-sm leading-snug text-theme-text transition-colors group-hover:text-theme-goldText">
                         {toReadableTitle(headlineTitle(item) || '')}
                       </span>
                     </button>

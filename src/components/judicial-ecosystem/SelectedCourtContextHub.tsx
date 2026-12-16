@@ -74,12 +74,12 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
   return (
     <div
       className={`
-        relative w-full surface surface-panel p-5 sm:p-7 transition-all duration-300 animate-fadeIn select-none text-left
+        relative w-full surface surface-panel p-5 sm:p-7 transition-all duration-300 animate-fadeIn select-none text-center
       `}
     >
       {/* 1. TOP BREADCRUMB TRAIL & CLOSE BUTTON */}
-      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-theme-border">
-        <div className="flex items-center gap-2 font-mono text-xs text-theme-textMuted flex-wrap">
+      <div className="flex flex-wrap items-center justify-center gap-2 pb-3.5 mb-4 border-b border-theme-border text-center">
+        <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-theme-textMuted text-center">
           <span className="text-theme-gold font-semibold">
             {language === 'tj' ? 'Судҳои ҶТ' : language === 'en' ? 'Courts of RT' : 'Суды Республики'}
           </span>
@@ -88,23 +88,23 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
             {regionName}
           </span>
           <ChevronRight size={13} className="text-theme-textMuted" />
-          <span className="text-theme-text font-semibold truncate max-w-xs">{courtName}</span>
+          <span className="text-theme-text font-semibold break-words text-center">{courtName}</span>
         </div>
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Закрыть карточку суда"
-          className="p-1.5 rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-theme-bg transition-colors"
+          className="p-1.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-theme-textMuted hover:text-theme-text hover:bg-theme-bg transition-colors"
         >
           <X size={18} />
         </button>
       </div>
 
       {/* 2. COURT TITLE, STATUS & METRICS ROW */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6">
-        <div>
-          <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
+      <div className="flex flex-col items-center justify-center gap-4 mb-6 text-center">
+        <div className="w-full text-center">
+          <div className="flex items-center justify-center gap-2.5 mb-1.5 flex-wrap text-center">
             <span
               className="font-mono text-2xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
               style={{
@@ -126,13 +126,13 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
             </span>
           </div>
 
-          <h3 className="font-serif font-bold text-xl sm:text-2xl text-theme-text tracking-wide leading-snug">
+          <h3 className="w-full text-center font-serif font-bold text-xl sm:text-2xl text-theme-text tracking-wide leading-snug break-words">
             {courtName}
           </h3>
         </div>
 
         {/* Official Court Website Button & QR Trigger */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setShowQr(!showQr)}
@@ -163,49 +163,49 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
 
       {/* 3. Official site link panel (real QR arrives with the verification backend) */}
       {showQr && (
-        <div className="mb-6 p-4 rounded-xl border border-theme-gold/40 bg-theme-bg/90 flex flex-col sm:flex-row items-center gap-4 animate-fadeIn">
+        <div className="mb-6 p-4 rounded-xl border border-theme-gold/40 bg-theme-bg/90 flex flex-col items-center justify-center gap-4 animate-fadeIn text-center">
           <div className="shrink-0">
             <CourtQrCode value={portalUrl} size={84} />
           </div>
-          <div>
-            <span className="font-mono text-xs font-bold text-theme-goldText uppercase tracking-wider block">
+          <div className="w-full text-center">
+            <span className="font-mono text-xs font-bold text-theme-goldText uppercase tracking-wider block text-center">
               Официальный сайт суда
             </span>
-            <p className="font-sans text-xs text-theme-textSec mt-1 leading-relaxed">
+            <p className="w-full text-center font-sans text-xs text-theme-textSec mt-1 leading-relaxed">
               Прямая ссылка на защищенный веб-портал {court.domain}. QR-проверка документов появится вместе с backend верификации.
             </p>
-            <span className="font-mono text-2xs text-theme-textMuted mt-1 block">{portalUrl}</span>
+            <span className="font-mono text-2xs text-theme-textMuted mt-1 block text-center break-all sm:break-words">{portalUrl}</span>
           </div>
         </div>
       )}
 
       {/* 4. CONTACTS & DETAILS GRID */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 font-mono text-xs">
-        <div className="p-3 rounded-xl border surface-nest flex items-start gap-2.5">
-          <MapPin size={16} className="text-theme-gold shrink-0 mt-0.5" />
-          <div className="overflow-hidden">
-            <span className="text-2xs text-theme-textMuted uppercase block">Адрес канцелярии</span>
-            <span className="text-theme-text font-sans text-xs font-medium block truncate mt-0.5">
+        <div className="p-3 rounded-xl border surface-nest flex flex-col items-center justify-center gap-2 text-center">
+          <MapPin size={16} className="text-theme-gold shrink-0" />
+          <div className="w-full text-center">
+            <span className="text-2xs text-theme-textMuted uppercase block text-center">Адрес канцелярии</span>
+            <span className="text-theme-text font-sans text-xs font-medium block mt-0.5 text-center break-words">
               {courtAddress || 'г. Душанбе, Республика Таджикистан'}
             </span>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl border surface-nest flex items-start gap-2.5">
-          <Phone size={16} className="text-cyan-500 shrink-0 mt-0.5" />
-          <div className="overflow-hidden">
-            <span className="text-2xs text-theme-textMuted uppercase block">Телефон приёмной</span>
-            <span className="text-theme-text font-medium block truncate mt-0.5">
+        <div className="p-3 rounded-xl border surface-nest flex flex-col items-center justify-center gap-2 text-center">
+          <Phone size={16} className="text-cyan-500 shrink-0" />
+          <div className="w-full text-center">
+            <span className="text-2xs text-theme-textMuted uppercase block text-center">Телефон приёмной</span>
+            <span className="text-theme-text font-medium block mt-0.5 text-center break-words">
               {court.phone || '+992 (37) 221-00-00'}
             </span>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl border surface-nest flex items-start gap-2.5">
-          <Mail size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-          <div className="overflow-hidden">
-            <span className="text-2xs text-theme-textMuted uppercase block">Электронная почта</span>
-            <span className="text-theme-text font-medium block truncate mt-0.5">
+        <div className="p-3 rounded-xl border surface-nest flex flex-col items-center justify-center gap-2 text-center">
+          <Mail size={16} className="text-emerald-500 shrink-0" />
+          <div className="w-full text-center">
+            <span className="text-2xs text-theme-textMuted uppercase block text-center">Электронная почта</span>
+            <span className="text-theme-text font-medium block mt-0.5 text-center break-all sm:break-words">
               {court.email || `info@${court.domain || 'sud.tj'}`}
             </span>
           </div>
@@ -214,14 +214,14 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
 
       {/* 5. LATEST COURT NEWS / PUBLICATION IF AVAILABLE */}
       {(court.latestNewsRu || court.latestNewsTj) && (
-        <div className="p-4 rounded-xl border border-theme-border bg-theme-bg/70 mb-6 flex items-start gap-3">
-          <Newspaper size={18} className="text-theme-gold shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <div className="flex items-center justify-between text-2xs font-mono text-theme-goldText uppercase tracking-wider mb-1">
+        <div className="p-4 rounded-xl border border-theme-border bg-theme-bg/70 mb-6 flex flex-col items-center justify-center gap-3 text-center">
+          <Newspaper size={18} className="text-theme-gold shrink-0" />
+          <div className="w-full text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-2xs font-mono text-theme-goldText uppercase tracking-wider mb-1 text-center">
               <span>Последняя публикация суда</span>
               <span className="text-theme-textMuted">Сегодня</span>
             </div>
-            <p className="font-serif font-semibold text-sm text-theme-text leading-snug">
+            <p className="w-full text-center font-serif font-semibold text-sm text-theme-text leading-snug">
               {language === 'tj' ? court.latestNewsTj : court.latestNewsRu}
             </p>
           </div>
@@ -229,10 +229,10 @@ export const SelectedCourtContextHub: React.FC<SelectedCourtContextHubProps> = (
       )}
 
       {/* 6. AVAILABLE PUBLIC DIGITAL SERVICES HUB (1-CLICK DIRECT LAUNCHERS) */}
-      <div>
-        <div className="flex items-center gap-2 mb-3">
+      <div className="w-full text-center">
+        <div className="flex items-center justify-center gap-2 mb-3 text-center">
           <CheckCircle2 size={15} className="text-theme-gold" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-theme-textSec">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-theme-textSec text-center">
             Электронные сервисы для данного суда
           </span>
         </div>

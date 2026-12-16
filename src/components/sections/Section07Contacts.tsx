@@ -52,8 +52,8 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
           <div className="grid-12 items-stretch mb-8">
-            <div className="lg:col-span-8 min-[1440px]:col-span-9 title-pod p-5 sm:p-6 md:p-8">
-              <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+            <div className="lg:col-span-8 min-[1440px]:col-span-9 title-pod p-5 sm:p-6 md:p-8 text-center">
+              <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
                 <span className={`w-1.5 h-1.5 rounded-full bg-status-success ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -70,7 +70,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                 {t('contacts.title2')}
               </h1>
 
-              <p className="text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-2xl">
+              <p className="w-full text-center text-sm sm:text-base leading-relaxed text-theme-textSec font-normal">
                 {t('contacts.description')}
               </p>
 
@@ -106,8 +106,8 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                     {leaderLabel}
                   </span>
                 </a>
-                <div className="px-3 py-3">
-                  <p className="truncate text-xs font-semibold text-theme-text sm:text-sm">
+                <div className="px-3 py-3 text-center">
+                  <p className="text-center text-xs font-semibold text-theme-text sm:text-sm leading-snug">
                     {presidentLabel}
                   </p>
                   <div className="mt-2 grid grid-cols-3 gap-2">
@@ -140,49 +140,49 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                 <div>
                   {/* Stacked on phones: the title and the city label used to
                       collide on one row at 390px. They sit side by side from sm. */}
-                  <div className="flex flex-col gap-1 mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                    <span className="font-mono text-xs text-theme-textSec uppercase tracking-wider font-semibold flex items-center gap-2">
-                      <MapPin size={16} />
+                  <div className="flex flex-col items-center justify-center gap-1 mb-4 sm:flex-row sm:items-center sm:justify-center sm:gap-4 text-center">
+                    <span className="font-mono text-xs text-theme-textSec uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+                      <MapPin size={16} className="shrink-0" />
                       <span>{t('contacts.headquarterTitle')}</span>
                     </span>
-                    <span className="font-mono text-2xs text-theme-textMuted uppercase">
+                    <span className="font-mono text-2xs text-theme-textMuted uppercase text-center">
                       {t('contacts.cityCountry')}
                     </span>
                   </div>
 
                   <div className="space-y-4 font-mono text-xs text-theme-textSec mb-6">
-                    <div className="p-4 rounded-xl surface-nest border flex items-start gap-3">
-                      <MapPin size={18} className="text-theme-textMuted shrink-0 mt-0.5" />
-                      <div>
-                        <span className="text-2xs text-theme-textMuted uppercase block">
+                    <div className="p-4 rounded-xl surface-nest border flex flex-col items-center justify-center gap-2 text-center">
+                      <MapPin size={18} className="text-theme-textMuted shrink-0" />
+                      <div className="w-full">
+                        <span className="text-2xs text-theme-textMuted uppercase block text-center">
                           {t('contacts.legalAddressLabel')}
                         </span>
-                        <span className="text-theme-text font-sans text-sm font-medium mt-0.5 block">
+                        <span className="text-theme-text font-sans text-sm font-medium mt-0.5 block text-center">
                           {t('contacts.legalAddressValue')}
                         </span>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="p-4 rounded-xl surface-nest border flex items-start gap-3">
-                        <Phone size={18} className="text-theme-textMuted shrink-0 mt-0.5" />
-                        <div>
-                          <span className="text-2xs text-theme-textMuted uppercase block">
+                      <div className="p-4 rounded-xl surface-nest border flex flex-col items-center justify-center gap-2 text-center">
+                        <Phone size={18} className="text-theme-textMuted shrink-0" />
+                        <div className="w-full">
+                          <span className="text-2xs text-theme-textMuted uppercase block text-center">
                             {t('contacts.hotlineLabel')}
                           </span>
-                          <span className="text-theme-text font-medium mt-0.5 block">
+                          <span className="text-theme-text font-medium mt-0.5 block text-center break-words">
                             +992 (37) 233-14-15
                           </span>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-xl surface-nest border flex items-start gap-3">
-                        <Mail size={18} className="text-theme-textMuted shrink-0 mt-0.5" />
-                        <div>
-                          <span className="text-2xs text-theme-textMuted uppercase block">
+                      <div className="p-4 rounded-xl surface-nest border flex flex-col items-center justify-center gap-2 text-center">
+                        <Mail size={18} className="text-theme-textMuted shrink-0" />
+                        <div className="w-full">
+                          <span className="text-2xs text-theme-textMuted uppercase block text-center">
                             {t('contacts.emailLabel')}
                           </span>
-                          <span className="text-theme-text font-medium mt-0.5 block">
+                          <span className="text-theme-text font-medium mt-0.5 block text-center break-all sm:break-words">
                             info@sud.tj
                           </span>
                         </div>
@@ -208,27 +208,27 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
             <Reveal delay={250}>
               <div className="p-5 content-card flex flex-col justify-between h-full">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-xs text-theme-textSec uppercase tracking-wider font-semibold mb-4">
-                    <Calendar size={16} />
+                  <div className="flex items-center justify-center gap-2 font-mono text-xs text-theme-textSec uppercase tracking-wider font-semibold mb-4 text-center">
+                    <Calendar size={16} className="shrink-0" />
                     <span>{language === 'en' ? 'Citizens Personal Reception' : language === 'tj' ? 'Ҷадвали қабули шаҳрвандон' : 'График приёма граждан'}</span>
                   </div>
 
                   <div className="space-y-3 font-mono text-xs text-theme-textSec mb-6">
-                    <div className="p-4 rounded-xl surface-nest border">
-                      <div className="text-2xs text-theme-textSec uppercase mb-1">
+                    <div className="p-4 rounded-xl surface-nest border text-center">
+                      <div className="text-2xs text-theme-textSec uppercase mb-1 text-center">
                         {language === 'en' ? 'Chief Justice' : language === 'tj' ? 'Раиси Суди Олии ҶТ' : 'Председатель Верховного суда'}
                       </div>
-                      <div className="text-theme-text font-medium flex items-center justify-between">
+                      <div className="text-theme-text font-medium flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
                         <span>{language === 'en' ? 'Tuesdays' : language === 'tj' ? 'Сешанбе' : 'Вторник'}</span>
                         <span className="text-theme-text">09:00 – 12:00</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl surface-nest border">
-                      <div className="text-2xs text-theme-textSec uppercase mb-1">
+                    <div className="p-4 rounded-xl surface-nest border text-center">
+                      <div className="text-2xs text-theme-textSec uppercase mb-1 text-center">
                         {language === 'en' ? 'Deputy Chairpersons' : language === 'tj' ? 'Муовинони Раиси Суди Олӣ' : 'Заместители Председателя'}
                       </div>
-                      <div className="text-theme-text font-medium flex items-center justify-between">
+                      <div className="text-theme-text font-medium flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
                         <span>{language === 'en' ? 'Thursdays' : language === 'tj' ? 'Панҷшанбе' : 'Четверг'}</span>
                         <span className="text-theme-text">14:00 – 17:00</span>
                       </div>
@@ -236,7 +236,7 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-theme-border flex items-center gap-2 text-xs text-theme-textMuted">
+                <div className="pt-3 border-t border-theme-border flex items-center justify-center gap-2 text-xs text-theme-textMuted text-center">
                   <ShieldCheck size={14} className="text-theme-textMuted shrink-0" />
                   <span>{language === 'en' ? 'Prior appointment via registry required' : language === 'tj' ? 'Бо сабти пешакӣ тавассути котибот' : 'По предварительной записи через канцелярию'}</span>
                 </div>

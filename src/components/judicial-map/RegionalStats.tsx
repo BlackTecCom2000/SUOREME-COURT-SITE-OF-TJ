@@ -23,7 +23,7 @@ export const RegionalStats: React.FC<RegionalStatsProps> = ({
   const districtLabel = language === 'tj' ? 'Суди ноҳия' : language === 'en' ? 'District courts' : 'Районные суды';
 
   const card = (active: boolean) => ({
-    className: `flex-1 rounded-md border p-2.5 flex items-center gap-2.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 cursor-pointer hover:-translate-y-[1px] min-h-[64px] ${
+    className: `flex-1 rounded-md border p-2.5 flex items-center justify-center gap-2.5 text-center transition-[transform,border-color,background-color,box-shadow] duration-200 cursor-pointer hover:-translate-y-[1px] min-h-[64px] ${
       active
         ? 'shadow-[0_0_25px_rgba(0,0,0,0.12)]'
         : 'bg-white/[0.02] hover:bg-white/[0.05]'
@@ -42,11 +42,11 @@ export const RegionalStats: React.FC<RegionalStatsProps> = ({
         >
           <Building2 size={15} strokeWidth={1.75} />
         </span>
-        <span className="min-w-0">
-          <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--jm-text)] leading-none">
+        <span className="min-w-0 text-center">
+          <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--jm-text)] leading-none text-center">
             <SlidingNumber value={cities} />
           </span>
-          <span className="block font-mono text-2xs sm:text-2xs text-[var(--jm-muted)] leading-tight mt-1 truncate">
+          <span className="block font-mono text-2xs sm:text-2xs text-[var(--jm-muted)] leading-tight mt-1 break-words text-center">
             {cityLabel}
           </span>
         </span>
@@ -58,11 +58,11 @@ export const RegionalStats: React.FC<RegionalStatsProps> = ({
         >
           <Scale size={15} strokeWidth={1.75} />
         </span>
-        <span className="min-w-0">
-          <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--jm-text)] leading-none">
+        <span className="min-w-0 text-center">
+          <span className="block font-mono text-lg sm:text-xl font-bold text-[var(--jm-text)] leading-none text-center">
             <SlidingNumber value={districts} />
           </span>
-          <span className="block font-mono text-2xs sm:text-2xs text-[var(--jm-muted)] leading-tight mt-1 truncate">
+          <span className="block font-mono text-2xs sm:text-2xs text-[var(--jm-muted)] leading-tight mt-1 break-words text-center">
             {districtLabel}
           </span>
         </span>

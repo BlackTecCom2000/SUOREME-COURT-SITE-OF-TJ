@@ -64,8 +64,8 @@ export const Section08Heroes: React.FC = () => {
     >
       <div className="site-container relative z-10 space-y-6">
         <Reveal delay={100}>
-          <div className="title-pod p-5 sm:p-6 md:p-8 max-w-4xl mb-8">
-            <div className="flex items-center gap-3 font-mono text-xs text-theme-textSec mb-4">
+          <div className="title-pod w-full p-5 sm:p-6 md:p-8 mb-8 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-4">
               <span className="tracking-widest text-theme-goldText font-semibold">( 08 )</span>
               <span className="text-theme-textMuted">[ 008 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-theme-gold ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -227,9 +227,9 @@ export const Section08Heroes: React.FC = () => {
                 accent: 'text-emerald-600 dark:text-emerald-400',
               },
             ].map((s) => (
-              <div key={s.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
+              <div key={s.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-center justify-center gap-1 text-center">
                 <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
-                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
+                <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider text-center">{s.label}</span>
               </div>
             ))}
           </div>

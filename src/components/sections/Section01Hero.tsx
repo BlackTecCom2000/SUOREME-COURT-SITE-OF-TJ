@@ -30,8 +30,8 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({ onScrollNext }) =>
       {/* Top Meta Indicator */}
       <div className="px-4 md:px-6 site-container mb-6">
         <Reveal delay={100}>
-          <div className="flex items-center justify-between font-mono text-theme-textSec text-xs">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:justify-between font-mono text-theme-textSec text-xs">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <span className="tracking-widest text-theme-gold font-semibold">( 07 )</span>
               <span className="text-theme-textMuted">[ 007 / 008 ]</span>
               <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -84,12 +84,12 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({ onScrollNext }) =>
               desc: language === 'tj' ? 'Парвандаҳоро дар ҳама вақт баррасӣ кунед' : language === 'en' ? 'Track cases anytime, anywhere' : 'Отслеживайте дела в любое время',
             },
           ].map((card) => (
-            <div key={card.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
+            <div key={card.title} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col items-center gap-2 text-center">
               <div className="p-2 rounded-lg bg-theme-gold/10 text-theme-goldText">
                 <card.icon size={18} />
               </div>
-              <h3 className="text-sm font-semibold text-theme-text">{card.title}</h3>
-              <p className="text-xs text-theme-textSec leading-relaxed">{card.desc}</p>
+              <h3 className="w-full text-center text-sm font-semibold text-theme-text">{card.title}</h3>
+              <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">{card.desc}</p>
             </div>
           ))}
         </div>
@@ -97,8 +97,8 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({ onScrollNext }) =>
 
       {/* Bottom Scroll Down trigger — glass pill, same edges as the grid */}
       <div className="px-4 md:px-6 site-container mt-6">
-        <div className="w-full flex justify-between items-center text-xs font-mono text-theme-textMuted surface surface-card rounded-full px-5 sm:px-6 py-3">
-          <span>SUD.TJ // DIGITAL JUSTICE 2026</span>
+        <div className="w-full flex flex-col sm:flex-row justify-center sm:justify-between items-center gap-2 text-xs font-mono text-theme-textMuted surface surface-card rounded-3xl sm:rounded-full px-5 sm:px-6 py-3 text-center">
+          <span className="text-center">SUD.TJ // DIGITAL JUSTICE 2026</span>
           <button
             type="button"
             onClick={onScrollNext}

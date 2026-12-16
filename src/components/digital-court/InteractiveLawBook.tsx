@@ -53,8 +53,8 @@ export const InteractiveLawBook: React.FC<{ books?: ShowcaseBook[] }> = ({ books
 
   return (
     <Reveal delay={100}>
-      <div className="relative overflow-hidden surface surface-panel leglib-showcase-shell p-5 sm:p-6">
-        <div className="flex items-center gap-2 mb-1">
+      <div className="relative overflow-hidden surface surface-panel leglib-showcase-shell p-5 sm:p-6 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-1 text-center">
           <BookOpen size={14} className="text-theme-gold" />
           <span className="font-mono text-2xs uppercase tracking-[0.2em] text-theme-goldText">
             {t('leglib.featuredBadge')}
