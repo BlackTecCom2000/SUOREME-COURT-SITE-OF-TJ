@@ -177,15 +177,22 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [openNavCategory]);
 
   // A fixed-position preview must follow its row: scrolling or resizing closes
-  // it rather than leaving it floating over unrelated content.
+  // it rather than leaving it floating over unrelated content. Scrolling inside
+  // the preview itself is exempt: its list is a scroll container, and the old
+  // capture-phase listener closed the preview on the first wheel tick over
+  // that list, making the panel impossible to scroll.
   useEffect(() => {
     if (!navPreview) return;
-    const close = () => setNavPreview(null);
-    window.addEventListener('resize', close);
-    window.addEventListener('scroll', close, true);
+    const closeOnResize = () => setNavPreview(null);
+    const closeOnScroll = (event: Event) => {
+      if (previewRef.current?.contains(event.target as Node)) return;
+      setNavPreview(null);
+    };
+    window.addEventListener('resize', closeOnResize);
+    window.addEventListener('scroll', closeOnScroll, true);
     return () => {
-      window.removeEventListener('resize', close);
-      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', closeOnResize);
+      window.removeEventListener('scroll', closeOnScroll, true);
     };
   }, [navPreview]);
 
