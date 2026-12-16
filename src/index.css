@@ -2543,7 +2543,7 @@ html[data-a11y="true"] .content-card::before {
 }
 
 /* ===================================================================
-   v2.126.0 MAIN NAVIGATION CATEGORY BUTTONS
+   v2.126.1 MAIN NAVIGATION CATEGORY BUTTONS
    Outline-only pills matching the reference: no fill, no glow, no shared
    capsule. Light and dark themes supply the neutral border; the gold brand
    accent appears only on hover and on the expanded category.
@@ -2554,7 +2554,7 @@ html[data-a11y="true"] .content-card::before {
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 16px;
   border: 1px solid var(--nav-category-border);
   border-radius: var(--radius-full, 9999px);
   background: transparent;
@@ -2565,6 +2565,13 @@ html[data-a11y="true"] .content-card::before {
   white-space: nowrap;
   cursor: pointer;
   transition: color 200ms ease, border-color 200ms ease;
+}
+/* Keep the four pills on one row at tablet widths even with the longer
+   Tajik labels; restore the reference breathing room on desktop. */
+@media (min-width: 1024px) {
+  .nav-category-button {
+    padding: 10px 20px;
+  }
 }
 .nav-category-button:hover {
   border-color: var(--nav-category-border-hover);

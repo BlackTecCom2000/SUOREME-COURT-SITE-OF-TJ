@@ -930,7 +930,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
             onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
-            className="mx-auto mb-1 hidden w-fit max-w-full flex-wrap items-center justify-center gap-4 md:flex"
+            className="mx-auto mb-1 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 md:flex lg:gap-4"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;
