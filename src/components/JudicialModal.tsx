@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { lockBodyScroll } from '../lib/scrollLock';
+import { DEFAULT_LEADERS, mergeLeader } from '../pages/LeadershipPage';
 import {
   X,
   FileText,
@@ -90,6 +91,35 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState(courtContext?.shortNameRu || '');
   const [selectedCollegium, setSelectedCollegium] = useState<string>('all');
+  // Leadership profiles (photo/initials, full name, bio) reused by the
+  // collegium chair cards so they look like the Leadership page cards.
+  const [leaders, setLeaders] = useState<any[]>(DEFAULT_LEADERS);
+  useEffect(() => {
+    fetch('/api/leadership')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setLeaders(data.map(mergeLeader));
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+  const leaderForChair = (chair: string) => {
+    const surname = chair.trim().split(/\s+/)[0];
+    if (!surname) return undefined;
+    return leaders.find(
+      (l) =>
+        [l.name_tj, l.name_ru, l.name_en].some(
+          (n) => typeof n === 'string' && n.includes(surname),
+        ),
+    );
+  };
+  const initialsForChair = (chair: string) => {
+    const parts = chair.trim().split(/\s+/).filter(Boolean);
+    const first = parts[0]?.[0] || '';
+    const second = (parts[1] || '').replace(/[^A-Za-zА-Яа-яЁёҲҳҶҷҒғҚқЎў]/g, '')[0] || '';
+    return `${first}${second}`.toUpperCase() || 'СҶ';
+  };
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [appealSubmitted, setAppealSubmitted] = useState(false);
   const [appealId, setAppealId] = useState<number | null>(null);
@@ -786,20 +816,67 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                   { name: t('mission.criminalName'), desc: t('mission.criminalDesc'), code: 'COL-CRIMINAL', chair: 'Ҳафиззода Т.Ҷ.' },
                   { name: t('mission.adminName'), desc: t('mission.adminDesc'), code: 'COL-ADMIN', chair: 'Ҳафиззода Т.Ҷ.' },
                   { name: t('mission.militaryName'), desc: t('mission.militaryDesc'), code: 'COL-MILITARY', chair: 'Раҷабзода Ҳ.Н.' },
-                ].map((col, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl surface-nest border hover:border-theme-gold/40 transition-colors">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono text-2xs text-theme-goldText">{col.code}</span>
-                      <Shield size={14} className="text-theme-gold" />
+                ].map((col, idx) => {
+                  // Leadership-style person card: photo/monogram block, full
+                  // name and gold title line, like the Leadership page.
+                  const leader = leaderForChair(col.chair);
+                  const chairName = leader
+                    ? language === 'en'
+                      ? leader.name_en
+                      : language === 'tj'
+                        ? leader.name_tj
+                        : leader.name_ru
+                    : col.chair;
+                  const chairInitials = leader?.initials || initialsForChair(col.chair);
+                  const chairImage = leader?.image_url || '';
+                  return (
+                  <div
+                    key={idx}
+                    className="group relative rounded-2xl bg-gradient-to-br from-theme-gold/30 via-theme-border/20 to-transparent p-[1px]"
+                  >
+                    <div className="surface surface-card relative z-10 flex h-full gap-4 rounded-2xl p-4">
+                      <div className="surface surface-card flex h-28 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl sm:h-32 sm:w-24">
+                        {chairImage ? (
+                          <img
+                            src={chairImage}
+                            alt={chairName}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex flex-col items-center gap-1.5 px-1 text-center">
+                            <span className="font-serif text-2xl font-bold text-theme-gold sm:text-3xl">
+                              {chairInitials}
+                            </span>
+                            <span className="font-mono text-[9px] uppercase tracking-widest text-theme-textMuted">
+                              {language === 'tj' ? 'Суди Олӣ' : language === 'en' ? 'Supreme Court' : 'СУДИ ОЛӢ'}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
+                          <span className="font-mono text-2xs text-theme-goldText">{col.code}</span>
+                          <Shield size={14} className="shrink-0 text-theme-gold" />
+                        </div>
+                        <h4 className="font-serif text-sm font-bold leading-snug text-theme-text sm:text-base">
+                          {chairName}
+                        </h4>
+                        <p className="mt-1 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-theme-goldText">
+                          <span className="h-[1px] w-5 shrink-0 bg-theme-gold/50" aria-hidden="true" />
+                          <span className="truncate">
+                            {language === 'tj' ? 'Раиси коллегия' : language === 'en' ? 'Chairman of the collegium' : 'Председатель коллегии'}
+                          </span>
+                        </p>
+                        <p className="mt-2 font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                          {col.name}
+                        </p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-theme-textSec">{col.desc}</p>
+                      </div>
                     </div>
-                    <h4 className="font-serif font-bold text-sm text-theme-text mb-1">{col.name}</h4>
-                    <p className="text-xs text-theme-textSec leading-relaxed">{col.desc}</p>
-                    <p className="mt-3 pt-2 border-t border-theme-border/50 font-mono text-2xs text-theme-textMuted">
-                      {language === 'tj' ? 'Раиси коллегия' : language === 'en' ? 'Chairman of the collegium' : 'Председатель коллегии'}:{' '}
-                      <span className="text-theme-goldText">{col.chair}</span>
-                    </p>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
