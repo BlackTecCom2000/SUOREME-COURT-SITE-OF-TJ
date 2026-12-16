@@ -870,51 +870,69 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </aside>
 
                 <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {activeNavCategory.groups.map((group) => (
-                    <div key={group.id} className="min-w-0">
-                      <div className="mb-2 flex items-center gap-2">
-                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-theme-gold" />
-                        <span className="font-mono text-2xs uppercase tracking-[0.14em] text-theme-textMuted">
-                          {group.label}
-                        </span>
-                      </div>
-                      <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
-                        {group.links.map((link) => {
-                          const LinkIcon = link.icon;
-                          return (
-                            <li key={link.id}>
-                              <button
-                                type="button"
-                                onClick={link.action}
-                                aria-current={link.active ? 'true' : undefined}
-                                className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors ${
-                                  link.active
-                                    ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
-                                    : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
-                                }`}
-                              >
-                                <span
-                                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors ${
+                  {activeNavCategory.groups.map((group) => {
+                    // The portal has two groups where every other category has
+                    // three, so its first group would leave the third wide column
+                    // empty. Span it across two columns and let its links flow in
+                    // two balanced sub-columns; the pages group then fills the
+                    // remaining column and both end on the same row.
+                    const splitWide =
+                      activeNavCategory.id === 'portal' && group.id === 'portal-sections';
+                    return (
+                      <div
+                        key={group.id}
+                        className={`min-w-0 ${splitWide ? 'xl:col-span-2' : ''}`}
+                      >
+                        <div className="mb-2 flex items-center gap-2">
+                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-theme-gold" />
+                          <span className="font-mono text-2xs uppercase tracking-[0.14em] text-theme-textMuted">
+                            {group.label}
+                          </span>
+                        </div>
+                        <ul
+                          className={`m-0 flex list-none flex-col gap-0.5 p-0 ${
+                            splitWide
+                              ? 'xl:grid xl:grid-flow-col xl:grid-cols-2 xl:grid-rows-4 xl:gap-x-6'
+                              : ''
+                          }`}
+                        >
+                          {group.links.map((link) => {
+                            const LinkIcon = link.icon;
+                            return (
+                              <li key={link.id}>
+                                <button
+                                  type="button"
+                                  onClick={link.action}
+                                  aria-current={link.active ? 'true' : undefined}
+                                  className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors ${
                                     link.active
                                       ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
-                                      : 'border-theme-border/60 bg-theme-surface/40 text-theme-textMuted group-hover/link:border-theme-gold/40 group-hover/link:text-theme-goldText'
+                                      : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
                                   }`}
                                 >
-                                  <LinkIcon size={13} aria-hidden="true" />
-                                </span>
-                                <span className="truncate">{link.label}</span>
-                                <ChevronRight
-                                  size={12}
-                                  aria-hidden="true"
-                                  className="ml-auto shrink-0 text-theme-textMuted opacity-0 transition-opacity group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
-                                />
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ))}
+                                  <span
+                                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors ${
+                                      link.active
+                                        ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                        : 'border-theme-border/60 bg-theme-surface/40 text-theme-textMuted group-hover/link:border-theme-gold/40 group-hover/link:text-theme-goldText'
+                                    }`}
+                                  >
+                                    <LinkIcon size={13} aria-hidden="true" />
+                                  </span>
+                                  <span className="truncate">{link.label}</span>
+                                  <ChevronRight
+                                    size={12}
+                                    aria-hidden="true"
+                                    className="ml-auto shrink-0 text-theme-textMuted opacity-0 transition-opacity group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
+                                  />
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 

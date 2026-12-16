@@ -23,6 +23,12 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
+## v2.120.1 - Balanced portal menu columns
+- Released: 2026-12-16 15:19
+- Previous: v2.120.0
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.120.0 - Live docked AI chat assistant
 - Released: 2026-12-16 15:12
 - Previous: v2.119.0
