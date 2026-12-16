@@ -55,8 +55,8 @@ export const JusticeStoryTimeline: React.FC<JusticeStoryTimelineProps> = ({
   ];
 
   return (
-    <div className="w-full pt-6 border-t border-theme-border/60 select-none">
-      <div className="flex items-center justify-between font-mono text-2xs text-theme-goldText uppercase tracking-widest mb-4">
+    <div className="w-full pt-4 border-t border-theme-border/60 select-none">
+      <div className="flex items-center justify-between font-mono text-2xs text-theme-goldText uppercase tracking-widest mb-3">
         <span>[ {language === 'tj' ? 'МАСИРИ АДОЛАТИ СУДӢ' : language === 'en' ? 'THE PATH OF JUSTICE' : 'ПУТЬ ПРАВОСУДИЯ'} ]</span>
         <span className="text-theme-textMuted">01 ➔ 05</span>
       </div>
@@ -79,7 +79,7 @@ export const JusticeStoryTimeline: React.FC<JusticeStoryTimelineProps> = ({
                 }
               }}
               className={`
-                relative p-3 rounded-xl surface surface-card border text-center transition-all duration-300 group
+                relative min-h-[56px] px-2.5 py-2 rounded-xl surface surface-card border text-center transition-all duration-300 group
                 ${
                   isActive
                     ? 'border-theme-gold bg-theme-gold/15 shadow-[0_0_15px_rgba(223,190,126,0.3)] scale-102'

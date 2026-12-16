@@ -57,7 +57,7 @@ export const JusticeScene3D: React.FC<JusticeScene3DProps> = ({
   const paths = getSymbolAssetPaths(activeSymbol, tier);
 
   return (
-    <div ref={ref} className="w-full h-full min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] relative rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none">
+    <div ref={ref} className="w-full h-full min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] relative rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none">
       {tier === 'low-end' ? (
         <Static3DFallback symbol={activeSymbol} fallbackPath={paths.fallback} />
       ) : (

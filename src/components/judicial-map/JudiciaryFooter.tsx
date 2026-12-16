@@ -22,7 +22,7 @@ export const JudiciaryFooter: React.FC = () => {
       ? 'Judiciary of the Republic of Tajikistan'
       : 'Судебная власть Республики Таджикистан';
   return (
-    <footer className="w-full flex flex-col items-center gap-2 pt-4 pb-1 opacity-70 select-none">
+    <footer className="surface surface-card mt-4 w-full flex flex-col items-center gap-2 rounded-2xl border border-theme-border px-4 py-3 select-none text-center">
       <div className="flex items-center gap-2.5">
         <img
           src={`/emblems/emblem-${language}.png`}

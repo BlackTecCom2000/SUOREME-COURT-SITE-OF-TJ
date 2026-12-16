@@ -89,9 +89,9 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
 
         {/* Unified Section Header — search and personal cases share one pod */}
         <Reveal delay={50}>
-          <div className="flex flex-col items-center gap-4 mb-6 text-center">
-            <div className="title-pod w-full px-4 py-4 sm:px-5 sm:py-5 md:px-6 md:py-6">
-              <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider">
+          <div className="flex flex-col items-stretch gap-4 mb-6 text-left">
+            <div className="title-pod title-pod--left w-full px-4 py-4 sm:px-5 sm:py-5 md:px-6 md:py-6 text-left">
+              <div className="flex flex-wrap items-center justify-start gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider text-left">
                 <Search size={14} />
                 <span>
                   {showSearch
@@ -107,7 +107,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
                         : 'ЛИЧНЫЙ КАБИНЕТ'}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-theme-text tracking-tight">
+              <h2 className="w-full text-left text-2xl sm:text-3xl md:text-4xl font-semibold text-theme-text tracking-tight">
                 {showSearch
                   ? language === 'tj'
                     ? 'Ҷустуҷӯи парвандаи судӣ'
@@ -121,7 +121,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
                       : 'Мои дела в производстве'}
               </h2>
             </div>
-            <p className="w-full text-xs sm:text-sm text-theme-textMuted">
+            <p className="w-full text-left text-xs sm:text-sm text-theme-textMuted">
               {showSearch
                 ? language === 'tj'
                   ? 'Ҷустуҷӯ аз рӯи рақами парванда, иштирокчӣ, номи суд ё судя ва кабинети шахсӣ бо парвандаҳои фаъоли шумо дар як бахш'
@@ -208,7 +208,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 pt-3 pb-4">
                     {/* Category */}
                     <div>
-                      <label className="block text-center font-mono text-2xs uppercase text-theme-textMuted mb-1.5">
+                      <label className="block text-left font-mono text-2xs uppercase text-theme-textMuted mb-1.5">
                         {language === 'tj' ? 'Категорияи парванда' : language === 'en' ? 'Category' : 'Категория дела'}
                       </label>
                       <select
@@ -227,7 +227,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
 
                     {/* Status */}
                     <div>
-                      <label className="block text-center font-mono text-2xs uppercase text-theme-textMuted mb-1.5">
+                      <label className="block text-left font-mono text-2xs uppercase text-theme-textMuted mb-1.5">
                         {language === 'tj' ? 'Ҳолати мурофиа' : language === 'en' ? 'Status' : 'Статус производства'}
                       </label>
                       <select
@@ -261,8 +261,8 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
 
             {/* Results List */}
             <div className="mt-6 space-y-3.5">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 font-mono text-xs text-theme-textMuted px-1 mb-2 text-center">
-                <span className="w-full sm:w-auto sm:flex-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 font-mono text-xs text-theme-textMuted px-1 mb-2 text-left">
+                <span className="w-full text-left sm:w-auto sm:flex-1">
                   {language === 'tj' ? `Ёфт шуд: ${filteredCases.length}` : language === 'en' ? `Results found: ${filteredCases.length}` : `Найдено записей: ${filteredCases.length}`}
                 </span>
                 <span
@@ -280,7 +280,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
               </div>
 
               {filteredCases.length === 0 ? (
-                <div className="p-8 text-center rounded-2xl border border-dashed border-theme-border bg-theme-bg/40 text-theme-textMuted text-xs font-mono">
+                <div className="p-8 text-left rounded-2xl border border-dashed border-theme-border bg-theme-bg/40 text-theme-textMuted text-xs font-mono">
                   {language === 'tj'
                     ? 'Парванда бо ин нишондодҳо ёфт нашуд. Лутфан дархостро дақиқ намоед.'
                     : language === 'en'
@@ -293,9 +293,9 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
                     key={caseItem.id}
                     whileHover={{ scale: 1.006 }}
                     onClick={() => onSelectCase(caseItem)}
-                    className="p-4 sm:p-5 rounded-2xl border surface-nest hover:bg-theme-surfaceHover hover:border-theme-borderHover transition-all duration-200 cursor-pointer shadow-sm flex flex-col items-center justify-center gap-3 group text-center"
+                    className="p-4 sm:p-5 rounded-2xl border surface-nest hover:bg-theme-surfaceHover hover:border-theme-borderHover transition-all duration-200 cursor-pointer shadow-sm flex flex-col items-stretch justify-start gap-3 group text-left"
                   >
-                    <div className="flex flex-wrap items-center justify-center gap-2">
+                    <div className="flex flex-wrap items-center justify-start gap-2">
                       <span className="font-mono text-xs font-bold text-theme-text bg-theme-surface px-2.5 py-0.5 rounded-lg border border-theme-border">
                         {caseItem.caseNumber}
                       </span>
@@ -309,24 +309,24 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
 
                     {/* h3, not h4: each result sits directly under the section's
                         h2, so h4 skipped a level and broke the document outline. */}
-                    <h3 className="w-full text-center text-sm sm:text-base font-semibold text-theme-text group-hover:text-theme-goldText transition-colors leading-snug">
+                    <h3 className="w-full text-left text-sm sm:text-base font-semibold text-theme-text group-hover:text-theme-goldText transition-colors leading-snug">
                       {language === 'tj' ? caseItem.partiesTj : language === 'en' ? caseItem.partiesEn : caseItem.partiesRu}
                     </h3>
 
-                    <div className="flex w-full flex-col sm:flex-row flex-wrap items-center justify-center gap-y-1 gap-x-4 text-xs text-theme-textSec">
-                      <span className="flex items-center justify-center gap-1 text-center">
+                    <div className="flex w-full flex-col sm:flex-row flex-wrap items-start sm:items-center justify-start gap-y-1 gap-x-4 text-xs text-theme-textSec text-left">
+                      <span className="flex items-center justify-start gap-1 text-left">
                         <Building size={12} className="text-theme-goldText shrink-0" />
                         <span className="break-words">{language === 'tj' ? caseItem.courtTj : language === 'en' ? caseItem.courtEn : caseItem.courtRu}</span>
                       </span>
-                      <span className="flex items-center justify-center gap-1 text-center">
+                      <span className="flex items-center justify-start gap-1 text-left">
                         <UserCheck size={12} className="text-theme-gold shrink-0" />
                         <span>{language === 'tj' ? caseItem.judgeTj : language === 'en' ? caseItem.judgeEn : caseItem.judgeRu}</span>
                       </span>
                     </div>
 
-                    <div className="w-full flex flex-col items-center justify-center gap-1.5 border-t border-theme-border/40 pt-3">
+                    <div className="w-full flex flex-col items-start justify-start gap-1.5 border-t border-theme-border/40 pt-3 text-left">
                       {caseItem.nextHearingDate && caseItem.nextHearingDate !== '—' && (
-                        <div className="text-center">
+                        <div className="text-left">
                           <div className="font-mono text-2xs text-theme-textMuted uppercase">
                             {language === 'tj' ? 'Маҷлиси навбатӣ' : language === 'en' ? 'Next Session' : 'Следующее заседание'}
                           </div>

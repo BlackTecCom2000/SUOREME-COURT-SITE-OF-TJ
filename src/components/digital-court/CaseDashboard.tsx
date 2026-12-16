@@ -36,15 +36,15 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({
       }
     >
       <Reveal delay={50}>
-        <div className="flex flex-col items-center gap-4 mb-6 text-center">
-          <div className="w-full rounded-2xl border border-theme-border bg-theme-bg/40 px-4 py-4 sm:px-5 sm:py-5">
-            <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider">
+        <div className="flex flex-col items-start gap-4 mb-6 text-left">
+          <div className="w-full rounded-2xl border border-theme-border bg-theme-bg/40 px-4 py-4 sm:px-5 sm:py-5 text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 font-mono text-xs text-theme-goldText mb-2 uppercase tracking-wider text-left">
               <FolderKanban size={14} />
               <span>
                 {language === 'tj' ? 'ДЕЛАҲОИ ШАХСӢ' : language === 'en' ? 'CITIZEN WORKSPACE' : 'ЛИЧНЫЙ КАБИНЕТ'}
               </span>
             </div>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-theme-text tracking-tight">
+            <h3 className="w-full text-left text-2xl sm:text-3xl md:text-4xl font-semibold text-theme-text tracking-tight">
               {language === 'tj' ? 'Парвандаҳои ман' : language === 'en' ? 'My Cases Dashboard' : 'Мои дела в производстве'}{' '}
               <span
                 title={
@@ -76,11 +76,11 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {myActiveCases.map((caseItem, idx) => (
           <Reveal key={caseItem.id} delay={100 + idx * 70}>
-            <div className="surface surface-card p-5 sm:p-6 flex flex-col justify-between h-full hover:border-theme-borderHover transition-all duration-300 text-center">
+            <div className="surface surface-card p-5 sm:p-6 flex flex-col justify-between h-full hover:border-theme-borderHover transition-all duration-300 text-left">
 
               {/* Header */}
               <div>
-                <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+                <div className="flex flex-wrap items-center justify-start gap-2 mb-2">
                   <span className="font-mono text-sm font-bold text-theme-text bg-theme-bg px-3 py-1 rounded-xl border border-theme-border">
                     {caseItem.caseNumber}
                   </span>
@@ -88,21 +88,21 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({
                     {language === 'tj' ? caseItem.categoryTj : language === 'en' ? caseItem.categoryEn : caseItem.categoryRu}
                   </span>
                 </div>
-                <div className="font-mono text-xs text-theme-textMuted mb-4">
+                <div className="font-mono text-xs text-theme-textMuted mb-4 text-left">
                   {caseItem.registrationDate}
                 </div>
 
-                <h4 className="w-full text-base sm:text-lg font-semibold text-theme-text mb-2">
+                <h4 className="w-full text-left text-base sm:text-lg font-semibold text-theme-text mb-2">
                   {language === 'tj' ? caseItem.partiesTj : language === 'en' ? caseItem.partiesEn : caseItem.partiesRu}
                 </h4>
 
-                <p className="w-full text-xs text-theme-textSec leading-relaxed mb-6">
+                <p className="w-full text-left text-xs text-theme-textSec leading-relaxed mb-6">
                   {language === 'tj' ? caseItem.summaryTj : language === 'en' ? caseItem.summaryEn : caseItem.summaryRu}
                 </p>
 
                 {/* Micro Timeline in Card */}
                 <div className="rounded-2xl surface-nest border p-4 mb-6">
-                  <div className="text-2xs font-mono uppercase text-theme-textMuted mb-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-center">
+                  <div className="text-2xs font-mono uppercase text-theme-textMuted mb-3 flex flex-col sm:flex-row items-start sm:items-center justify-start gap-1 sm:gap-3 text-left">
                     <span>{language === 'tj' ? 'ТАЪРИХИ РАВАНД' : language === 'en' ? 'CASE PROGRESS' : 'ХОД ДЕЛА'}</span>
                     <span className="text-theme-gold">
                       {language === 'tj' ? 'ҚАДАМИ 3 АЗ 4 • ДЕМО' : language === 'en' ? 'STEP 3 OF 4 • DEMO' : 'ШАГ 3 ИЗ 4 • ДЕМО'}
@@ -110,19 +110,19 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-center">
+                    <div className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-xs text-left">
                       <CheckCircle2 size={15} className="text-status-success shrink-0" />
                       <span className="text-theme-textSec">{language === 'tj' ? 'Ариза пешниҳод шуд' : language === 'en' ? 'Claim Filed' : 'Подано в электронном виде'}</span>
                       <span className="font-mono text-2xs text-theme-textMuted">{caseItem.registrationDate}</span>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-center">
+                    <div className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-xs text-left">
                       <CheckCircle2 size={15} className="text-status-success shrink-0" />
                       <span className="text-theme-textSec">{language === 'tj' ? 'Бақайдгирӣ ва судя' : language === 'en' ? 'Registered & Assigned' : 'Зарегистрировано, назначен судья'}</span>
                       <span className="font-mono text-2xs text-theme-textMuted">{caseItem.registrationDate}</span>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-center">
+                    <div className="flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-xs text-left">
                       <CircleDot size={15} className="text-theme-gold animate-pulse motion-reduce:animate-none shrink-0" />
                       <span className="text-theme-gold font-medium">{language === 'tj' ? 'Маҷлиси судӣ таъин гардид' : language === 'en' ? 'Hearing Scheduled' : 'Назначено судебное заседание'}</span>
                       <span className="font-mono text-2xs text-theme-goldText font-bold">{caseItem.nextHearingDate}</span>
@@ -132,12 +132,12 @@ export const CaseDashboard: React.FC<CaseDashboardProps> = ({
               </div>
 
               {/* Bottom Next Action & Details */}
-              <div className="pt-4 border-t border-theme-border/40 flex flex-col items-center justify-center gap-3 text-center">
-                <div>
+              <div className="pt-4 border-t border-theme-border/40 flex flex-col items-start justify-start gap-3 text-left">
+                <div className="text-left">
                   <span className="font-mono text-2xs text-theme-textMuted uppercase block">
                     {language === 'tj' ? 'Амали навбатӣ' : language === 'en' ? 'Next Procedural Action' : 'Следующее действие'}
                   </span>
-                  <span className="text-xs font-semibold text-theme-text inline-flex items-center justify-center gap-1.5 mt-0.5">
+                  <span className="text-xs font-semibold text-theme-text inline-flex items-center justify-start gap-1.5 mt-0.5">
                     <Calendar size={13} className="text-theme-gold" />
                     <span>{caseItem.nextHearingDate || '—'}</span>
                   </span>

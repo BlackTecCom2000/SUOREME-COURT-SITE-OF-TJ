@@ -43,7 +43,7 @@ export const JusticeStoryNavigator: React.FC<JusticeStoryNavigatorProps> = ({
     <div
       role="tablist"
       aria-label={language === 'tj' ? 'Марҳилаҳои адолат' : language === 'en' ? 'Stages of Justice' : 'Стадии правосудия'}
-      className="flex flex-col gap-2.5 w-full select-none"
+      className="flex flex-col gap-2 w-full select-none"
     >
       {stages.map((st) => {
         const Icon = st.icon;
@@ -57,7 +57,7 @@ export const JusticeStoryNavigator: React.FC<JusticeStoryNavigatorProps> = ({
             aria-selected={isActive}
             onClick={() => onSelectStage(st.id)}
             className={`
-              relative w-full p-4 rounded-xl surface surface-card text-center border transition-all duration-300
+              relative w-full min-h-[48px] px-3 py-2.5 rounded-xl surface surface-card text-center border transition-all duration-300
               flex items-center justify-between group
               ${
                 isActive
@@ -71,10 +71,10 @@ export const JusticeStoryNavigator: React.FC<JusticeStoryNavigatorProps> = ({
               <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-theme-gold shadow-[0_0_8px_var(--accent-gold)]" />
             )}
 
-            <div className="flex items-center gap-3.5 pl-1.5">
+            <div className="flex items-center gap-2.5 pl-1.5">
               <div
                 className={`
-                  p-2 rounded-lg border transition-colors
+                  p-1.5 rounded-lg border transition-colors
                   ${
                     isActive
                       ? 'border-theme-gold/80 bg-theme-gold/20 text-theme-gold'

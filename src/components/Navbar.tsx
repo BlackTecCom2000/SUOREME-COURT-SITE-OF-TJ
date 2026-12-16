@@ -650,12 +650,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      {/* Floating public navigation: no header shell background, border or
-          shadow, so the identity, utility pills and category rail sit directly
-          on the page background. Row one is a three-column grid — identity on
-          the left, language/accessibility capsule in the centre, citizen
-          actions on the right; row two is a compact centred category rail. The
-          open category renders as a content-sized popover with its own surface. */}
+      {/* Floating public navigation: one merged, lightly translucent shell
+          wraps the identity row and the category rail, so the rail reads as
+          part of the top navigation. Row one is a three-column grid —
+          identity on the left, language/accessibility capsule in the centre,
+          citizen actions on the right; row two is a compact centred category
+          rail inside the same shell. The open category renders as a
+          content-sized popover with its own surface. */}
       <div className="site-container px-3 pt-2 md:px-4 md:pt-3">
         <div
           ref={navShellRef}
@@ -666,7 +667,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }
           }}
         >
-        <div className="px-3 md:px-5">
+        <div className="public-header-shell px-3 py-2 md:px-5 md:py-2.5">
           <div className="flex min-h-[56px] items-center justify-between gap-2 md:grid md:h-14 md:min-h-0 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-2 lg:gap-3">
             {/* Left: identity — emblem, court name, republic */}
             <div className="flex min-w-0 items-center justify-self-start">
@@ -924,15 +925,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category rail — four surface-filled pills centered under the
-              header row. The rail container itself stays transparent; only
-              the buttons carry the site surface fill and border. */}
+          {/* Category rail — four surface-filled pills centred inside the
+              merged header shell, under a hairline divider, so the rail and
+              the row above it read as one navigation bar. */}
           <nav
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
             onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
-            className="mx-auto mb-1 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 md:flex lg:gap-4"
+            className="mx-auto mt-2 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 border-t border-theme-border/40 pt-2.5 md:flex lg:gap-4"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;

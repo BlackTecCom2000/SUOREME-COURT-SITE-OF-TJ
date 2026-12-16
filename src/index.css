@@ -2580,6 +2580,21 @@ html[data-a11y="true"] .content-card::before {
 }
 
 /* ===================================================================
+   v2.127.2 PUBLIC HEADER SHELL
+   One merged, lightly translucent shell wraps the header row and the
+   category rail: the rail reads as part of the top navigation instead of
+   floating pills under a transparent bar. The fill is the site surface
+   token at reduced alpha (no backdrop-filter), so it matches the cards
+   in both schemes while the page field stays faintly visible.
+   =================================================================== */
+.public-header-shell {
+  background: color-mix(in srgb, var(--surface-solid) 55%, transparent);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--surface-radius-card, 18px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.14);
+}
+
+/* ===================================================================
    v2.127.0 PUBLIC TEXT ALIGNMENT
    Section pods and their header rows read from the centre; card copy is
    centred in components and the old measure caps are gone, so text fills
@@ -2595,5 +2610,17 @@ html[data-a11y="true"] .content-card::before {
 .public-readable .title-pod :is(h1, h2, h3, h4, h5, h6, p) {
   max-width: 100%;
   margin-left: auto;
+  margin-right: auto;
+}
+/* v2.127.2: opted-out pods (merged case card) read across the full card
+   width from the left edge instead of the centre. */
+.public-readable .title-pod.title-pod--left {
+  text-align: left;
+}
+.public-readable .title-pod.title-pod--left > .flex:not(.flex-col) {
+  justify-content: flex-start;
+}
+.public-readable .title-pod.title-pod--left :is(h1, h2, h3, h4, h5, h6, p) {
+  margin-left: 0;
   margin-right: auto;
 }
