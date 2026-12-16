@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   Eye, 
@@ -92,6 +92,9 @@ interface NavbarProps {
   onOpenAppealCenter?: (view?: 'hub' | 'cooperation') => void;
 }
 
+// Measure the dropdown before paint on the client, stay quiet during SSR.
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export const Navbar: React.FC<NavbarProps> = ({
   isHighContrast,
   onToggleContrast,
@@ -110,6 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [a11yOpen, setA11yOpen] = useState(false);
   const a11yRef = useRef<HTMLDivElement>(null);
   const navShellRef = useRef<HTMLDivElement>(null);
+  const navPanelRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const navCloseTimer = useRef<number | null>(null);
   const previewCloseTimer = useRef<number | null>(null);
@@ -609,12 +613,48 @@ export const Navbar: React.FC<NavbarProps> = ({
     ? navCategories.find((category) => category.id === openNavCategory) ?? null
     : null;
 
+  // The dropdown is width/height fit-content and floats under its own trigger,
+  // clamped inside the viewport. It sits just below the header shell so it is
+  // never clipped or covered; measure after every language change or resize,
+  // and let ResizeObserver catch late font swaps or content growth.
+  useIsomorphicLayoutEffect(() => {
+    const panel = navPanelRef.current;
+    if (!openNavCategory || !panel) return;
+    const place = () => {
+      const trigger = document.getElementById(`nav-tab-${openNavCategory}`);
+      if (!trigger) return;
+      const tr = trigger.getBoundingClientRect();
+      const pr = panel.getBoundingClientRect();
+      const shell = navShellRef.current?.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const margin = 12;
+      const panelW = Math.min(pr.width, vw - margin * 2);
+      const centered = tr.left + tr.width / 2 - panelW / 2;
+      const left = Math.max(margin, Math.min(centered, vw - panelW - margin));
+      const top = Math.max(tr.bottom, shell?.bottom ?? tr.bottom) + 8;
+      panel.style.left = `${Math.round(left)}px`;
+      panel.style.top = `${Math.round(top)}px`;
+      panel.style.maxHeight = `${Math.max(160, Math.round(vh - top - margin))}px`;
+    };
+    place();
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(place) : null;
+    observer?.observe(panel);
+    window.addEventListener('resize', place);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', place);
+    };
+  }, [openNavCategory, language]);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
-      {/* Floating public navigation panel: a rounded surface inset from every
-          viewport edge, with the category bar attached underneath. Row one
-          carries identity and actions; row two opens the links of a category
-          in a full-width panel inside the same floating surface. */}
+      {/* Floating public navigation shell: a rounded surface inset from every
+          viewport edge. Row one is a three-column grid — identity on the left,
+          language/accessibility capsule in the centre, citizen actions on the
+          right; row two is a compact centred category rail. The open category
+          renders as a content-sized popover anchored below its trigger. */}
       <div className="site-container px-3 pt-2 md:px-4 md:pt-3">
         <div
           ref={navShellRef}
@@ -625,10 +665,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             }
           }}
         >
-        <div className="site-container px-4 md:px-6">
-          <div className="flex min-h-[56px] items-center justify-between gap-2 md:h-14 md:min-h-0">
-            {/* Brand + quick controls */}
-            <div className="flex min-w-0 items-center gap-1 md:gap-2 lg:gap-3">
+        <div className="px-3 md:px-5">
+          <div className="flex min-h-[56px] items-center justify-between gap-2 md:grid md:h-14 md:min-h-0 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-2 lg:gap-3">
+            {/* Left: identity — emblem, court name, republic */}
+            <div className="flex min-w-0 items-center justify-self-start">
               <a
                 href="/"
                 aria-label={t('nav.title')}
@@ -641,7 +681,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex min-h-[44px] min-w-0 items-center gap-1 px-0.5 py-1 rounded-xl hover:bg-theme-surface/50 transition duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold group md:gap-2.5"
+                className="group flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-xl px-0.5 py-1 transition duration-300 hover:bg-theme-surface/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold md:gap-2"
               >
                 <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
                   <img
@@ -659,7 +699,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {/* Identity stays on one line: the court name never wraps, and
                     the republic line sits beside it on wide screens instead of
                     stacking into a second row. */}
-                <div className="flex min-w-0 items-center gap-1.5 overflow-hidden md:gap-2">
+                <div className="flex min-w-0 items-center gap-1.5 overflow-hidden">
                   <div className="min-w-0 truncate font-display text-xs font-semibold leading-none text-theme-text transition-colors group-hover:text-theme-textSec md:text-sm lg:text-base">
                     {t('nav.title')}
                   </div>
@@ -672,18 +712,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </div>
                 </div>
               </a>
+            </div>
 
-              <div className="mx-0.5 hidden h-8 w-px bg-theme-border/60 sm:block" />
-
-              {/* Utility capsule: language and accessibility share one quiet
-                  bordered group, so the row reads as identity | settings |
-                  actions instead of four competing boxes. Controls are 36px
-                  tall inside a 44px capsule, so the labels get room to breathe
-                  instead of being squeezed into a 32px strip. Below 380px the
-                  capsule moves into the mobile menu so the court name stays on
-                  one line. */}
-              <div className="relative hidden h-11 items-center rounded-xl border border-theme-border bg-theme-bg/60 p-1 shadow-inner min-[380px]:flex">
-                <span className="pointer-events-none hidden select-none pl-2 pr-1 text-theme-textMuted lg:inline">
+            {/* Center: language and accessibility share one quiet bordered
+                capsule, so the header reads as identity | settings | actions.
+                Controls are 36px tall inside a 44px capsule. Below 380px the
+                capsule moves into the mobile menu so the court name stays on
+                one line. */}
+            <div className="relative hidden h-11 shrink-0 items-center justify-self-center rounded-xl border border-theme-border bg-theme-bg/60 p-1 shadow-inner min-[380px]:flex">
+                <span className="pointer-events-none hidden select-none pl-2 pr-1 text-theme-textMuted xl:inline">
                   <Globe2 size={12} />
                 </span>
                 {(['ru', 'tj', 'en'] as Language[]).map((l) => {
@@ -811,10 +848,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 )}
                 </div>
               </div>
-            </div>
 
             {/* Right: citizen actions and the mobile menu trigger */}
-            <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:gap-2 relative">
+            <div className="relative flex shrink-0 items-center justify-self-end gap-1.5 xl:gap-2">
               {onOpenSearch && (
                 <button
                   type="button"
@@ -824,7 +860,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   title={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
                   aria-label={language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}
-                  className="btn-ghost tap-target hidden md:flex px-2.5 sm:px-3 text-xs font-mono"
+                  className="btn-ghost tap-target hidden shrink-0 items-center justify-center px-2.5 text-xs font-mono sm:px-3 md:flex"
                 >
                   <Search size={14} />
                   <span className="hidden xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
@@ -840,10 +876,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                     else onOpenSectionModal?.('appeals');
                   }}
                   title={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
-                  className="btn-primary tap-target text-xs px-2.5 sm:px-3 xl:px-4 hidden md:inline-flex"
+                  aria-label={tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
+                  className="btn-primary tap-target hidden shrink-0 items-center justify-center text-xs md:inline-flex md:w-11 md:px-0 lg:w-auto lg:px-3 xl:px-4"
                 >
                   <FileText size={13} aria-hidden="true" />
-                  <span className="whitespace-nowrap">
+                  <span className="hidden whitespace-nowrap lg:inline">
                     {tx('Обращение в суд', 'Муроҷиат ба суд', 'Appeal to Court')}
                   </span>
                 </button>
@@ -859,7 +896,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   title={language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
                   aria-label={language === 'tj' ? 'Воридшавӣ' : language === 'en' ? 'Sign In' : 'Войти'}
-                  className="btn-secondary tap-target hidden text-xs md:inline-flex md:px-3 lg:px-4"
+                  className="btn-secondary tap-target hidden shrink-0 text-xs md:inline-flex md:px-3 xl:px-4"
                 >
                   <Lock size={12} aria-hidden="true" />
                   <span>
@@ -877,7 +914,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label={mobileMenuOpen ? t('nav.close') : 'Menu'}
                   aria-expanded={mobileMenuOpen}
                   aria-controls="mobile-nav"
-                  className="tap-target press-tactile p-2 surface surface-chip text-theme-text transition-colors"
+                  className="tap-target press-tactile flex h-11 w-11 items-center justify-center surface surface-chip text-theme-text transition-colors"
                 >
                   {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
                 </button>
@@ -885,16 +922,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category rail — four balanced tabs, no vertical dividers. One
-              shared pill slides between them (the dropdown-navigation pattern
-              from 21st.dev, rebuilt on our own tokens), so the rail reads as a
-              single control instead of four bordered boxes. */}
+          {/* Category rail — a compact centered capsule. One shared pill
+              slides between the four tabs, so the rail reads as a single
+              control with tight, balanced spacing instead of four wide cells. */}
           <nav
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
-            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 140)}
-            className="hidden w-full grid-cols-4 rounded-b-3xl bg-theme-bg/40 px-2 py-1.5 md:grid"
+            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
+            className="mx-auto mb-1.5 hidden w-fit items-center gap-0.5 rounded-full border border-theme-border/60 bg-theme-bg/40 p-0.5 md:flex"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;
@@ -911,25 +947,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-expanded={open}
                   aria-haspopup="true"
                   aria-controls={`public-nav-panel-${category.id}`}
-                  className={`tap-target group flex min-h-[44px] w-full items-center justify-center px-1.5 text-xs font-semibold transition-colors focus-visible:outline-none ${
+                  className={`tap-target group relative isolate flex min-h-[44px] items-center justify-center rounded-full px-2.5 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold lg:px-3.5 ${
                     open
                       ? 'text-theme-goldText'
-                      : 'text-theme-textSec hover:text-theme-text'
+                      : 'text-theme-textSec hover:bg-theme-surface/50 hover:text-theme-text'
                   }`}
                 >
-                  <span className="relative isolate flex items-center gap-2 rounded-full px-3 py-2 group-focus-visible:ring-1 group-focus-visible:ring-theme-gold lg:px-4">
-                    {open && (
-                      <motion.span
-                        layoutId="navCategoryPill"
-                        aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full bg-theme-gold/10"
-                        transition={
-                          reduceMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 380, damping: 32 }
-                        }
-                      />
-                    )}
+                  {open && (
+                    <motion.span
+                      layoutId="navCategoryPill"
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-full bg-theme-gold/10"
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 380, damping: 32 }
+                      }
+                    />
+                  )}
+                  <span className="relative flex items-center gap-2">
                     <Icon
                       size={15}
                       aria-hidden="true"
@@ -950,166 +986,147 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
         </div>
 
-        {/* Category links: a dropdown panel under the rail. On wide screens the
-            category intro and portal actions get their own column, so the panel
-            is filled edge to edge instead of leaving one side empty. */}
+        {/* Category links: a content-sized fixed popover anchored under its
+            trigger. Width and height stay fit-content (never full-width), the
+            links flow in a compact multi-column grid, and all actions remain
+            available in the header strip. */}
         {activeNavCategory && (
           <div
             id={`public-nav-panel-${activeNavCategory.id}`}
+            ref={navPanelRef}
             role="region"
             aria-label={activeNavCategory.label}
             onMouseEnter={cancelNavClose}
-            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 140)}
-            className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain animate-in fade-in duration-150"
+            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
+            className="surface-navigation fixed z-[70] w-fit max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain animate-in fade-in duration-150 !shadow-2xl motion-reduce:animate-none"
           >
-            <div className="site-container px-4 pb-5 pt-4 md:px-6">
-              <div className="grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-6">
-                <aside className="hidden flex-col rounded-2xl border border-theme-border/60 bg-theme-bg/30 p-4 lg:flex">
-                  <div className="flex items-start gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
-                      {React.createElement(activeNavCategory.icon, {
-                        size: 20,
-                        'aria-hidden': true,
-                      })}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-display text-base font-semibold leading-tight text-theme-text">
-                        {activeNavCategory.label}
-                      </div>
-                      <p className="mt-1 text-[11px] leading-snug text-theme-textMuted">
-                        {activeNavCategory.hint}
-                      </p>
+            <div className="p-3">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                    {React.createElement(activeNavCategory.icon, {
+                      size: 16,
+                      'aria-hidden': true,
+                    })}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-display text-sm font-semibold leading-tight text-theme-text">
+                      {activeNavCategory.label}
                     </div>
+                    <p className="mt-0.5 text-[11px] leading-snug text-theme-textMuted">
+                      {activeNavCategory.hint}
+                    </p>
                   </div>
-                  <div className="mt-auto grid gap-2 pt-4">
-                    <a
-                      href="/admin"
-                      className="flex min-h-[44px] items-center gap-2 rounded-xl border border-theme-border px-3 font-mono text-[11px] text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
-                    >
-                      <Settings size={13} aria-hidden="true" />
-                      <span className="truncate">
-                        {tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}
-                      </span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={openECourt}
-                      className="flex min-h-[44px] items-center gap-2 rounded-xl border border-theme-gold/30 bg-theme-gold/10 px-3 font-mono text-[11px] font-semibold text-theme-goldText transition-colors hover:border-theme-gold/50 hover:bg-theme-gold/15"
-                    >
-                      <Lock size={13} aria-hidden="true" />
-                      <span className="truncate">
-                        {tx('Электронный суд', 'Суди электронӣ', 'E-Court')}
-                      </span>
-                    </button>
-                  </div>
-                </aside>
-
-                <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
-                  {activeNavCategory.groups.map((group) => {
-                    // The portal has two groups where every other category has
-                    // three, so its first group would leave the third wide column
-                    // empty. Span it across two columns and let its links flow in
-                    // two balanced sub-columns; the pages group then fills the
-                    // remaining column and both end on the same row.
-                    const splitWide =
-                      activeNavCategory.id === 'portal' && group.id === 'portal-sections';
-                    return (
-                      <div
-                        key={group.id}
-                        className={`min-w-0 ${splitWide ? 'xl:col-span-2' : ''}`}
-                      >
-                        <div className="mb-2 flex items-center gap-2">
-                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-theme-gold" />
-                          <span className="font-mono text-2xs uppercase tracking-[0.14em] text-theme-textMuted">
-                            {group.label}
-                          </span>
-                        </div>
-                        <ul
-                          className={`m-0 flex list-none flex-col gap-0.5 p-0 ${
-                            splitWide
-                              ? 'xl:grid xl:grid-flow-col xl:grid-cols-2 xl:grid-rows-4 xl:gap-x-6'
-                              : ''
-                          }`}
-                        >
-                          {group.links.map((link) => {
-                            const LinkIcon = link.icon;
-                            const previewActive = !!link.preview && navPreview?.id === link.id;
-                            return (
-                              <li key={link.id}>
-                                <button
-                                  type="button"
-                                  onClick={link.action}
-                                  onMouseEnter={
-                                    link.preview
-                                      ? (event) => openNavPreviewFor(link, event.currentTarget)
-                                      : undefined
-                                  }
-                                  onMouseLeave={link.preview ? () => schedulePreviewClose(150) : undefined}
-                                  onFocus={
-                                    link.preview
-                                      ? (event) => {
-                                          if (event.currentTarget.matches(':focus-visible')) {
-                                            openNavPreviewFor(link, event.currentTarget);
-                                          }
-                                        }
-                                      : undefined
-                                  }
-                                  aria-haspopup={link.preview ? 'true' : undefined}
-                                  aria-expanded={link.preview ? (previewActive ? 'true' : 'false') : undefined}
-                                  aria-controls={link.preview ? `nav-preview-${link.id}` : undefined}
-                                  aria-current={link.active ? 'true' : undefined}
-                                  className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors ${
-                                    link.active || previewActive
-                                      ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
-                                      : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
-                                  }`}
-                                >
-                                  <span
-                                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors ${
-                                      link.active || previewActive
-                                        ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
-                                        : 'border-theme-border/60 bg-theme-surface/40 text-theme-textMuted group-hover/link:border-theme-gold/40 group-hover/link:text-theme-goldText'
-                                    }`}
-                                  >
-                                    <LinkIcon size={13} aria-hidden="true" />
-                                  </span>
-                                  <span className="truncate">{link.label}</span>
-                                  {link.preview && (
-                                    <ChevronRight
-                                      size={12}
-                                      aria-hidden="true"
-                                      className={`ml-auto shrink-0 transition-colors ${
-                                        previewActive ? 'text-theme-goldText' : 'text-theme-textMuted'
-                                      }`}
-                                    />
-                                  )}
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    );
-                  })}
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <a
+                    href="/admin"
+                    className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-border px-2.5 font-mono text-[11px] text-theme-textSec transition-colors duration-200 hover:border-theme-borderHover hover:bg-theme-surface/50 hover:text-theme-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                  >
+                    <Settings size={13} aria-hidden="true" />
+                    <span className="whitespace-nowrap">
+                      {tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={openECourt}
+                    className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-theme-gold/30 bg-theme-gold/10 px-2.5 font-mono text-[11px] font-semibold text-theme-goldText transition-colors duration-200 hover:border-theme-gold/50 hover:bg-theme-gold/15 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                  >
+                    <Lock size={13} aria-hidden="true" />
+                    <span className="whitespace-nowrap">
+                      {tx('Электронный суд', 'Суди электронӣ', 'E-Court')}
+                    </span>
+                  </button>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
-                <a
-                  href="/admin"
-                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border px-2 font-mono text-xs text-theme-textSec transition-colors hover:border-theme-borderHover hover:text-theme-text"
-                >
-                  <Settings size={12} aria-hidden="true" />
-                  <span>{tx('Админ-панель', 'Панели идоракунӣ', 'Admin panel')}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={openECourt}
-                  className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-theme-border bg-theme-surface/60 px-2 font-mono text-xs font-semibold text-theme-text transition-colors hover:border-theme-borderHover"
-                >
-                  <Lock size={12} aria-hidden="true" />
-                  <span>{tx('Электронный суд', 'Суди электронӣ', 'E-Court')}</span>
-                </button>
+              <div className="grid grid-cols-[repeat(2,max-content)] gap-x-5 gap-y-3 lg:grid-cols-[repeat(3,max-content)] lg:gap-x-6">
+                {activeNavCategory.groups.map((group, groupIndex) => {
+                  const isPortal = activeNavCategory.id === 'portal';
+                  const isPortalSections = isPortal && group.id === 'portal-sections';
+                  const isPortalPages = isPortal && group.id === 'portal-pages';
+                  const isTrailingTriple =
+                    !isPortal && groupIndex === activeNavCategory.groups.length - 1;
+                  const groupClass = isPortalSections
+                    ? 'col-span-2 min-w-0'
+                    : isPortalPages || isTrailingTriple
+                      ? 'col-span-2 min-w-0 lg:col-span-1'
+                      : 'min-w-0';
+                  const listClass = isPortalSections
+                    ? 'grid grid-cols-[repeat(2,max-content)] gap-x-4 gap-y-0.5'
+                    : isPortalPages || isTrailingTriple
+                      ? 'grid grid-cols-[repeat(2,max-content)] gap-x-4 gap-y-0.5 lg:flex lg:flex-col lg:gap-0.5'
+                      : 'flex flex-col gap-0.5';
+                  return (
+                    <div key={group.id} className={groupClass}>
+                      <div className="mb-1.5 flex items-center gap-2 px-2">
+                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-theme-gold" />
+                        <span className="font-mono text-2xs uppercase tracking-[0.14em] text-theme-textMuted">
+                          {group.label}
+                        </span>
+                      </div>
+                      <ul className={`m-0 list-none p-0 ${listClass}`}>
+                        {group.links.map((link) => {
+                          const LinkIcon = link.icon;
+                          const previewActive = !!link.preview && navPreview?.id === link.id;
+                          return (
+                            <li key={link.id}>
+                              <button
+                                type="button"
+                                onClick={link.action}
+                                onMouseEnter={
+                                  link.preview
+                                    ? (event) => openNavPreviewFor(link, event.currentTarget)
+                                    : undefined
+                                }
+                                onMouseLeave={link.preview ? () => schedulePreviewClose(150) : undefined}
+                                onFocus={
+                                  link.preview
+                                    ? (event) => {
+                                        if (event.currentTarget.matches(':focus-visible')) {
+                                          openNavPreviewFor(link, event.currentTarget);
+                                        }
+                                      }
+                                    : undefined
+                                }
+                                aria-haspopup={link.preview ? 'true' : undefined}
+                                aria-expanded={link.preview ? (previewActive ? 'true' : 'false') : undefined}
+                                aria-controls={link.preview ? `nav-preview-${link.id}` : undefined}
+                                aria-current={link.active ? 'true' : undefined}
+                                className={`group/link flex min-h-[44px] w-full items-center gap-2.5 rounded-xl border px-2 py-1 text-left text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
+                                  link.active || previewActive
+                                    ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                    : 'border-transparent text-theme-textSec hover:border-theme-border/70 hover:bg-theme-bg/40 hover:text-theme-text'
+                                }`}
+                              >
+                                <span
+                                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border transition-colors duration-200 ${
+                                    link.active || previewActive
+                                      ? 'border-theme-gold/30 bg-theme-gold/10 text-theme-goldText'
+                                      : 'border-theme-border/60 bg-theme-surface/40 text-theme-textMuted group-hover/link:border-theme-gold/40 group-hover/link:text-theme-goldText'
+                                  }`}
+                                >
+                                  <LinkIcon size={13} aria-hidden="true" />
+                                </span>
+                                <span className="truncate">{link.label}</span>
+                                {link.preview && (
+                                  <ChevronRight
+                                    size={12}
+                                    aria-hidden="true"
+                                    className={`ml-auto shrink-0 transition-colors ${
+                                      previewActive ? 'text-theme-goldText' : 'text-theme-textMuted'
+                                    }`}
+                                  />
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -1155,9 +1172,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           }
           className="fixed inset-0 z-40 md:hidden flex flex-col justify-between pointer-events-auto animate-in fade-in duration-200 overflow-y-auto overscroll-contain bg-[var(--bg-primary)] px-5 pt-24 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         >
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {/* Mobile Language Switcher */}
-            <div className="flex items-center justify-between p-3 surface surface-card">
+            <div className="flex items-center justify-between p-2.5 surface surface-card">
               <div className="flex items-center gap-2 text-xs font-mono text-theme-textMuted">
                 <Globe2 size={14} className="text-theme-textMuted" />
                 <span>{language === 'tj' ? 'Забони сомона' : language === 'en' ? 'Language' : 'Язык портала'}</span>
@@ -1200,7 +1217,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 be `hidden sm:flex` in the top bar, so phones had no way to
                 reach either. Both live here as full-width 44px targets with
                 readable labels. */}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               <button
                 type="button"
                 onClick={() => revealToggle()}
@@ -1248,7 +1265,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Mobile quick actions: the two citizen entry points. The AI
                 assistant stays available as a secondary row below. */}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               {onOpenSearch && (
                 <button
                   type="button"
@@ -1348,7 +1365,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          <div className="pt-4 border-t border-theme-border flex flex-col gap-2.5 mt-4">
+          <div className="mt-3 flex flex-col gap-2 border-t border-theme-border pt-3">
             <button
               type="button"
               onClick={() => {
