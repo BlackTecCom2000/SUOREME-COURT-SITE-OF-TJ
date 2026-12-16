@@ -73,7 +73,7 @@ export const Section07Contacts: React.FC = () => {
             {/* Presidential card — separate glass card beside the header pod.
                 The portrait is always shown whole: the frame follows the
                 image's own 1712:2048 ratio instead of cropping it. */}
-            <div className="lg:col-span-3 min-[1440px]:col-span-2 flex">
+            <div className="mx-auto flex w-full max-w-[320px] lg:col-span-3 lg:mx-0 lg:max-w-none min-[1440px]:col-span-2">
               <div className="flex w-full flex-col overflow-hidden rounded-2xl surface">
                 <a
                   href={PRESIDENT_MESSAGE.url}
