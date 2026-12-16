@@ -135,7 +135,7 @@ export const Section02Mission: React.FC<Section02MissionProps> = ({
 
         {/* 5 Judicial Collegiums Grid */}
         <Reveal delay={400}>
-          <div className="w-full text-center font-mono text-xs text-theme-textMuted uppercase tracking-wider mb-4 mt-6">
+          <div className="surface surface-card w-full text-center font-mono text-xs text-theme-textMuted uppercase tracking-wider mb-4 mt-6 rounded-xl px-4 py-3">
             {t('mission.collegiumsTitle')}
           </div>
         </Reveal>
