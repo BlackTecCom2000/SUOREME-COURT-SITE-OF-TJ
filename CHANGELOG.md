@@ -22,7 +22,13 @@ GitHub's 100 MB push limit. The scripts now read UTF-8 explicitly.
 
 
 
-
+
+## v2.127.20 - Extra collegiums button styled like other nav rows
+- Released: 2026-12-17 03:37
+- Previous: v2.127.19
+- QA: `tsc 0`, `build:client`, smoke 200 on `/` `/admin` `/api/health`
+  `/api/design-settings` `/api/news` `/api/search` `/api/site-sections`
+  `/api/marquee-config` `/api/useful-sites` `/sitemap.xml` `/robots.txt`.
 ## v2.127.19 - Sync opened collegium on deep-link query change
 - Released: 2026-12-17 03:30
 - Previous: v2.127.18
