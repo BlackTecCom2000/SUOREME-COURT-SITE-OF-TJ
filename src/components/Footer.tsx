@@ -174,13 +174,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
               {/* 2 — СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ — Courts directory GlassList, single source */}
               <section aria-label="СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ" className="surface surface-card p-2 flex flex-col text-center">
                 <div className="text-2xs uppercase tracking-widest text-theme-goldText mb-0.5 font-mono font-bold text-center">СОМОНАҲОИ СУДҲОИ ҶУМҲУРӢ</div>
-                <div className="flex-1 max-h-[100px] overflow-y-auto pr-1 space-y-0 custom-scrollbar text-center">
+                <div className="flex min-h-0 max-h-[240px] flex-1 flex-col overflow-y-auto pr-1 custom-scrollbar text-center">
                   {REGIONAL_CLUSTERS.map((rc) => (
-                    <div key={rc.id} className="text-center">
+                    <div key={rc.id} className="my-auto text-center">
                       <button
                         type="button"
                         onClick={() => setSelectedRegion(selectedRegion === rc.id ? null : rc.id)}
-                        className={`tap-target w-full text-center px-1.5 py-0.5 rounded-lg text-2xs font-mono flex items-center justify-center gap-1 border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold/15 border-theme-gold/40 text-theme-text font-semibold' : 'border-transparent text-theme-textSec hover:text-theme-text hover:bg-theme-bg/60 hover:border-theme-border'}`}
+                        className={`tap-target w-full min-h-[44px] text-center px-1.5 py-0.5 rounded-lg text-2xs font-mono flex items-center justify-center gap-1 border transition-colors ${selectedRegion === rc.id ? 'bg-theme-gold/15 border-theme-gold/40 text-theme-text font-semibold' : 'border-transparent text-theme-textSec hover:text-theme-text hover:bg-theme-bg/60 hover:border-theme-border'}`}
                         aria-expanded={selectedRegion === rc.id}
                       >
                         <span className="break-words">{rc.nameRu} <span className="text-theme-textMuted">({rc.courts.length})</span></span>
@@ -242,9 +242,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                       <span>{language === 'en' ? 'Select region' : language === 'tj' ? 'Минтақаро интихоб кунед' : 'Выберите регион'}</span>
                       <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-theme-gold animate-pulse" /> LIVE</span>
                     </div>
-                  </div>
-                  <div className="mt-0.5 text-center font-mono text-2xs text-theme-textSec">
-                    {language === 'en' ? 'Boundaries: GADM' : language === 'tj' ? 'Сарҳадҳо: GADM' : 'Границы: GADM'}
                   </div>
                 </div>
               </section>
@@ -334,11 +331,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSectionModal }) => {
                     </div>
                   ))}
                 </div>
-              </div>
-              <div className="flex flex-wrap justify-center items-center gap-2 mt-1 text-2xs font-mono text-theme-textMuted text-center">
-                <span className="sm:hidden">← swipe / touch →</span>
-                <span className="hidden sm:inline text-center">{marquee.autoplay ? (language === 'en' ? 'Auto • hover to pause' : 'Авто • пауза при наведении') : (language === 'en' ? 'Paused' : 'Пауза')}</span>
-                <span className="hidden sm:inline text-center">{marquee.speed}s • {marquee.direction}</span>
               </div>
             </section>
 

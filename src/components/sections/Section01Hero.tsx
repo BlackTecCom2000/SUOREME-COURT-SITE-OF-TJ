@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, ShieldCheck, Clock } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Clock } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
@@ -9,7 +9,7 @@ interface Section01HeroProps {
   onScrollNext: () => void;
 }
 
-export const Section01Hero: React.FC<Section01HeroProps> = ({ onScrollNext }) => {
+export const Section01Hero: React.FC<Section01HeroProps> = () => {
   const { language, t } = useLanguage();
   const { tier, isReducedMotion } = useDeviceCapability();
   const motionOff = tier === 'low-end' || isReducedMotion;
@@ -95,20 +95,6 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({ onScrollNext }) =>
         </div>
       </Reveal>
 
-      {/* Bottom Scroll Down trigger — glass pill, same edges as the grid */}
-      <div className="px-4 md:px-6 site-container mt-6">
-        <div className="w-full flex flex-col sm:flex-row justify-center sm:justify-between items-center gap-2 text-xs font-mono text-theme-textMuted surface surface-card rounded-3xl sm:rounded-full px-5 sm:px-6 py-3 text-center">
-          <span className="text-center">SUD.TJ // DIGITAL JUSTICE 2026</span>
-          <button
-            type="button"
-            onClick={onScrollNext}
-            className="tap-target flex items-center gap-2 text-theme-textSec hover:text-theme-goldText transition-colors"
-          >
-            <span>{language === 'tj' ? 'Ба пеш' : language === 'en' ? 'Explore' : 'Исследовать'}</span>
-            <ArrowDown size={13} className={`text-theme-gold ${motionOff ? '' : 'animate-bounce'}`} />
-          </button>
-        </div>
-      </div>
       </div>
     </section>
   );
