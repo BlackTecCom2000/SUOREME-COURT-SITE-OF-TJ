@@ -117,6 +117,16 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
       setOpenedCollegium(null);
     }
   }, [activeTab]);
+  // Deep link while already on the page (extra-menu navigation changes only
+  // the query string, so the mount-time initializer does not rerun).
+  useEffect(() => {
+    if (
+      initialOpenedCollegium &&
+      COLLEGIUMS.some((c) => c.code === initialOpenedCollegium)
+    ) {
+      setOpenedCollegium(initialOpenedCollegium);
+    }
+  }, [initialOpenedCollegium]);
   useEffect(() => {
     setExpandedPerson(null);
   }, [openedCollegium]);
