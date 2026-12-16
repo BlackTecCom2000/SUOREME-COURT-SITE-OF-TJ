@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
   BookOpen,
   Briefcase,
   Calendar,
-  ChevronDown,
   ChevronRight,
   FileText,
   Gavel,
@@ -218,6 +217,9 @@ export interface NavLinkPreviewProps {
   linkLabel: string;
   style: React.CSSProperties;
   previewRef: React.RefObject<HTMLDivElement>;
+  // Ref for the separate second-level panel (e.g. courts of a region), so the
+  // navbar's scroll-to-close guard can exempt scrolling inside it too.
+  subPreviewRef?: React.RefObject<HTMLDivElement>;
   onEnter: () => void;
   onLeave: () => void;
   onGo: (path: string) => void;
@@ -232,6 +234,7 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
   linkLabel,
   style,
   previewRef,
+  subPreviewRef,
   onEnter,
   onLeave,
   onGo,
@@ -244,12 +247,27 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
   const [raw, setRaw] = useState<any>(() => (endpoint ? resolved.get(endpoint) : undefined));
   const [loading, setLoading] = useState<boolean>(() => !!endpoint && !resolved.has(endpoint));
   const [failed, setFailed] = useState(false);
-  const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
+  // Second-level panel (e.g. courts of the hovered region), shown separately
+  // beside this preview rather than inline under the row.
+  const [subPanel, setSubPanel] = useState<{ rowId: string; top: number; left: number } | null>(null);
+  const subCloseTimer = useRef<number | null>(null);
+
+  const cancelSubClose = () => {
+    if (subCloseTimer.current) {
+      window.clearTimeout(subCloseTimer.current);
+      subCloseTimer.current = null;
+    }
+  };
+  const scheduleSubClose = () => {
+    cancelSubClose();
+    subCloseTimer.current = window.setTimeout(() => setSubPanel(null), 180);
+  };
 
   // The component instance survives a switch to another preview link, so a
-  // previously expanded second-level list must not leak into the next preview.
+  // previously opened second-level panel must not leak into the next preview.
   useEffect(() => {
-    setExpandedRowId(null);
+    setSubPanel(null);
+    return cancelSubClose;
   }, [id, kind]);
 
   useEffect(() => {
@@ -466,15 +484,45 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
   const footerLabel = tr(FOOTER_LABEL[kind], language);
   const countLabel = kind === 'stats' ? metrics.length : rows.length;
 
+  const SUB_PANEL_WIDTH = 300;
+  const openSubPanel = (row: PreviewRow, target: HTMLElement) => {
+    cancelSubClose();
+    const panel = previewRef.current;
+    if (!panel || !row.children) return;
+    const panelRect = panel.getBoundingClientRect();
+    const rowRect = target.getBoundingClientRect();
+    // Touching edge (no gap) so mouse travel row -> sub-panel never crosses
+    // dead space; flip to the left when the right side would leave the viewport.
+    const fitsRight = panelRect.right + SUB_PANEL_WIDTH <= window.innerWidth - 8;
+    const left = fitsRight
+      ? panelRect.right
+      : Math.max(8, panelRect.left - SUB_PANEL_WIDTH);
+    const top = Math.min(Math.max(8, rowRect.top), Math.max(8, window.innerHeight - 360));
+    setSubPanel({ rowId: row.id, top, left });
+  };
+  const subPanelRow = subPanel
+    ? visibleRows.find((row) => row.id === subPanel.rowId && row.children)
+    : undefined;
+
   return (
+    <>
     <div
       ref={previewRef}
       id={id}
       role="region"
       aria-label={`${linkLabel} — ${kicker}`}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      onFocusCapture={onEnter}
+      onMouseEnter={() => {
+        cancelSubClose();
+        onEnter();
+      }}
+      onMouseLeave={() => {
+        scheduleSubClose();
+        onLeave();
+      }}
+      onFocusCapture={() => {
+        cancelSubClose();
+        onEnter();
+      }}
       style={style}
       className="content-card !p-0 fixed z-[80] overflow-y-auto overscroll-contain rounded-2xl shadow-2xl"
     >
@@ -526,24 +574,20 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
         )
       ) : visibleRows.length > 0 ? (
         <ul className="m-0 max-h-[min(19rem,42dvh)] list-none overflow-y-auto overscroll-contain px-1.5 pb-1.5">
-          {visibleRows.map((row) => {
-            const expanded = !!row.children && expandedRowId === row.id;
-            const RowChevron = expanded ? ChevronDown : ChevronRight;
-            return (
+          {visibleRows.map((row) => (
             <li
               key={row.id}
-              onMouseEnter={row.children ? () => setExpandedRowId(row.id) : undefined}
-              onMouseLeave={
-                row.children
-                  ? () => setExpandedRowId((current) => (current === row.id ? null : current))
-                  : undefined
+              onMouseEnter={
+                row.children ? (event) => openSubPanel(row, event.currentTarget) : undefined
               }
-              onFocusCapture={row.children ? () => setExpandedRowId(row.id) : undefined}
+              onMouseLeave={row.children ? scheduleSubClose : undefined}
+              onFocusCapture={
+                row.children ? (event) => openSubPanel(row, event.currentTarget) : undefined
+              }
             >
               <button
                 type="button"
                 onClick={row.onSelect}
-                aria-expanded={row.children ? expanded : undefined}
                 className="group/preview flex min-h-[44px] w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-theme-bg/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
               >
                 <span className="min-w-0 flex-1">
@@ -561,44 +605,14 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
                     </span>
                   )}
                 </span>
-                <RowChevron
+                <ChevronRight
                   size={13}
                   aria-hidden="true"
                   className="mt-1 shrink-0 text-theme-textMuted opacity-50 transition-opacity group-hover/preview:opacity-100"
                 />
               </button>
-              {expanded && row.children && (
-                <ul className="m-0 list-none p-0">
-                  {row.children.map((child) => (
-                  <li key={child.id}>
-                  <button
-                    type="button"
-                    onClick={child.onSelect}
-                    className="group/preview-court ml-3 flex min-h-[44px] w-[calc(100%-0.75rem)] items-start gap-2 rounded-lg border-l-2 border-theme-gold/30 py-1.5 pl-2.5 pr-2 text-left transition-colors hover:bg-theme-bg/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="line-clamp-2 text-xs leading-snug text-theme-text group-hover/preview-court:text-theme-goldText">
-                        {child.title}
-                      </span>
-                      {child.meta && (
-                        <span className="mt-0.5 block font-mono text-2xs leading-snug text-theme-textMuted">
-                          {child.meta}
-                        </span>
-                      )}
-                    </span>
-                    <ChevronRight
-                      size={13}
-                      aria-hidden="true"
-                      className="mt-1 shrink-0 text-theme-textMuted opacity-50 transition-opacity group-hover/preview-court:opacity-100"
-                    />
-                  </button>
-                  </li>
-                  ))}
-                </ul>
-              )}
             </li>
-            );
-          })}
+          ))}
         </ul>
       ) : (
         <div className="px-3.5 pb-3 pt-1 font-mono text-2xs text-theme-textMuted">
@@ -619,6 +633,77 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
         </button>
       </div>
     </div>
+
+    {subPanel && subPanelRow?.children && (
+      <div
+        ref={subPreviewRef}
+        id={`${id}-sub`}
+        role="region"
+        aria-label={subPanelRow.title}
+        onMouseEnter={() => {
+          cancelSubClose();
+          onEnter();
+        }}
+        onMouseLeave={() => {
+          setSubPanel(null);
+          onLeave();
+        }}
+        onFocusCapture={() => {
+          cancelSubClose();
+          onEnter();
+        }}
+        style={{ position: 'fixed', top: subPanel.top, left: subPanel.left }}
+        className="content-card !p-0 fixed z-[81] w-[300px] max-w-[calc(100vw-16px)] rounded-2xl shadow-2xl"
+      >
+        <div className="flex items-start gap-2.5 px-3.5 pb-2 pt-3">
+          <span
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText"
+            aria-hidden="true"
+          >
+            <Icon size={15} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-xs font-semibold leading-snug text-theme-text">
+              {subPanelRow.title}
+            </div>
+            <div className="mt-0.5 truncate font-mono text-2xs uppercase tracking-[0.12em] text-theme-textMuted">
+              {kicker}
+            </div>
+          </div>
+          <span className="shrink-0 rounded-full border border-theme-border px-1.5 py-0.5 font-mono text-2xs text-theme-textMuted">
+            {subPanelRow.children.length}
+          </span>
+        </div>
+        <ul className="m-0 max-h-[min(24rem,62dvh)] list-none overflow-y-auto overscroll-contain px-1.5 pb-1.5">
+          {subPanelRow.children.map((child) => (
+            <li key={child.id}>
+              <button
+                type="button"
+                onClick={child.onSelect}
+                className="group/preview-court flex min-h-[44px] w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-theme-bg/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 text-xs leading-snug text-theme-text group-hover/preview-court:text-theme-goldText">
+                    {child.title}
+                  </span>
+                  {child.meta && (
+                    <span className="mt-0.5 block font-mono text-2xs leading-snug text-theme-textMuted">
+                      {child.meta}
+                    </span>
+                  )}
+                </span>
+                <ChevronRight
+                  size={13}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0 text-theme-textMuted opacity-50 transition-opacity group-hover/preview-court:opacity-100"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    </>
   );
 };
 

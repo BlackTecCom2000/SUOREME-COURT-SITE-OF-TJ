@@ -115,6 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navShellRef = useRef<HTMLDivElement>(null);
   const navPanelRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
+  const previewSubRef = useRef<HTMLDivElement>(null);
   const navCloseTimer = useRef<number | null>(null);
   const previewCloseTimer = useRef<number | null>(null);
   const [navPreview, setNavPreview] = useState<{
@@ -185,7 +186,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (!navPreview) return;
     const closeOnResize = () => setNavPreview(null);
     const closeOnScroll = (event: Event) => {
-      if (previewRef.current?.contains(event.target as Node)) return;
+      if (
+        previewRef.current?.contains(event.target as Node) ||
+        previewSubRef.current?.contains(event.target as Node)
+      )
+        return;
       setNavPreview(null);
     };
     window.addEventListener('resize', closeOnResize);
@@ -241,6 +246,24 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [openNavCategory]);
 
+  // The hover-opened menu is sticky: it stays open while the pointer is
+  // elsewhere, until the user clicks (tab toggle, a link, or outside — all
+  // handled elsewhere) or scrolls the page outside the menu window. Scrolls
+  // inside the shell (category panel, link preview, courts sub-panel) do not
+  // close it.
+  useEffect(() => {
+    if (!openNavCategory) return;
+    const onScroll = (event: Event) => {
+      if (navShellRef.current?.contains(event.target as Node)) return;
+      setOpenNavCategory(null);
+      setNavPreview(null);
+    };
+    window.addEventListener('scroll', onScroll, true);
+    return () => {
+      window.removeEventListener('scroll', onScroll, true);
+    };
+  }, [openNavCategory]);
+
   // Scroll-spy: highlight the anchor section currently in view (home only).
   const [activeSection, setActiveSection] = useState<string | null>(null);
   useEffect(() => {
@@ -291,27 +314,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  const scheduleNavClose = (delay = 140) => {
-    cancelNavClose();
-    navCloseTimer.current = window.setTimeout(() => {
-      setOpenNavCategory(null);
-      setNavPreview(null);
-    }, delay);
-  };
-
   const cancelPreviewClose = () => {
     if (previewCloseTimer.current) {
       window.clearTimeout(previewCloseTimer.current);
       previewCloseTimer.current = null;
     }
-  };
-
-  const schedulePreviewClose = (delay = 140) => {
-    cancelPreviewClose();
-    previewCloseTimer.current = window.setTimeout(() => {
-      previewCloseTimer.current = null;
-      setNavPreview(null);
-    }, delay);
   };
 
   /** Open the list preview beside the hovered/focused row, clamped to the viewport. */
@@ -384,6 +391,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (typeof window === 'undefined') return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     cancelNavClose();
+    // Switching category dismisses the previous category's link preview.
+    if (openNavCategory !== id) setNavPreview(null);
     setOpenNavCategory(id);
   };
 
@@ -939,7 +948,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
-            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
             className="mx-auto mt-2 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 border-t border-theme-border/40 pt-2.5 md:flex lg:gap-4"
           >
             {navCategories.map((category) => {
@@ -950,9 +958,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={category.id}
                   id={`nav-tab-${category.id}`}
                   type="button"
-                  onClick={() =>
-                    setOpenNavCategory((current) => (current === category.id ? null : category.id))
-                  }
+                  onClick={() => {
+                    if (openNavCategory !== category.id) setNavPreview(null);
+                    setOpenNavCategory((current) => (current === category.id ? null : category.id));
+                  }}
                   onMouseEnter={() => openNavOnHover(category.id)}
                   aria-expanded={open}
                   aria-haspopup="true"
@@ -979,7 +988,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             role="region"
             aria-label={activeNavCategory.label}
             onMouseEnter={cancelNavClose}
-            onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
             className="surface-navigation fixed z-[70] w-fit max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain animate-in fade-in duration-150 !shadow-2xl motion-reduce:animate-none"
           >
             <div className="p-3">
@@ -1062,7 +1070,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     ? (event) => openNavPreviewFor(link, event.currentTarget)
                                     : undefined
                                 }
-                                onMouseLeave={link.preview ? () => schedulePreviewClose(150) : undefined}
                                 onFocus={
                                   link.preview
                                     ? (event) => {
@@ -1119,6 +1126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             kind={navPreview.kind}
             linkLabel={navPreview.label}
             previewRef={previewRef}
+            subPreviewRef={previewSubRef}
             style={{
               position: 'fixed',
               top: navPreview.top,
@@ -1131,8 +1139,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               cancelNavClose();
             }}
             onLeave={() => {
-              schedulePreviewClose(140);
-              scheduleNavClose(240);
+              // Sticky menu: leaving the preview with the pointer does not
+              // close it (or the category panel). Closing happens on click
+              // actions, outside click, Escape, or page scroll outside the
+              // menu window (see the scroll effect above).
+              cancelPreviewClose();
+              cancelNavClose();
             }}
             onGo={(path) => go(path)}
             onOpenTab={(tab) => openServiceTab(tab)}
