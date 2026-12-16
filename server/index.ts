@@ -9,7 +9,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import dns from 'node:dns';
 try { dns.setDefaultResultOrder('ipv4first'); } catch { /* not available on Workers */ }
-import { saveStoredFile, readStoredFile, storedFileExists, serveStoredFiles, isWorkerRuntime } from './fileStore';
+import { saveStoredFile, readStoredFile, storedFileExists, deleteStoredFile, serveStoredFiles, isWorkerRuntime } from './fileStore';
 import { aiRouter } from './routes/ai';
 import { fetchCapped } from './utils/fetch';
 import { translateText, magicGenerate, magicImprove, magicTransform, detectLang } from './editorTools';
@@ -23,7 +23,7 @@ import { cache } from './utils/cache';
 import { containsClause, containsValues } from './utils/sqlContains';
 import { sanitizeRich, sanitizeRichOrNull } from './utils/sanitizeHtml';
 import { getJwtSecret } from './config/secret';
-import { RAW_REGIONAL_CLUSTERS } from '../src/data/sudTjData';
+import { RAW_REGIONAL_CLUSTERS, SAMPLE_DOCUMENTS } from '../src/data/sudTjData';
 import { SHARED_LEGISLATION } from '../src/sites/shared';
 import { mapNewsToSlideData } from '../src/lib/slider3dNews';
 import { DEFAULT_SLIDER_3D_CONFIG } from '../src/types/slider3d';
@@ -87,6 +87,27 @@ CREATE INDEX IF NOT EXISTS idx_leadership_status ON leadership(status, sort_orde
 
 import { setupAiSchema } from './db/ai_schema';
 setupAiSchema(db);
+
+// Seed the bundled document examples once so the public Document Center has
+// content on a fresh database. Administrators own the list afterwards through
+// /api/admin/sample-docs; deleting every row must not bring the seed back.
+try {
+  const seeded = db.prepare("SELECT value FROM settings WHERE key='sample_docs_seeded'").get() as any;
+  if (!seeded) {
+    const count = Number((db.prepare('SELECT count(*) as c FROM sample_docs').get() as any)?.c || 0);
+    if (count === 0) {
+      const insertDoc = db.prepare('INSERT OR IGNORE INTO sample_docs (id, title_ru, title_tj, title_en, category_ru, category_tj, category_en, format, file_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+      for (const d of SAMPLE_DOCUMENTS) {
+        const numericId = parseInt(String(d.id).replace(/\D/g, ''), 10);
+        if (!Number.isFinite(numericId) || numericId <= 0) continue;
+        insertDoc.run(numericId, d.titleRu, d.titleTj, d.titleEn || null, d.categoryRu, d.categoryTj, d.categoryEn || null, d.format, d.size);
+      }
+    }
+    db.prepare("INSERT OR REPLACE INTO settings(key, value) VALUES('sample_docs_seeded', '1')").run();
+  }
+} catch (e) {
+  console.warn('[sample_docs] seed skipped:', (e as Error).message);
+}
 
 // Lightweight migrations for portal sections (idempotent)
 try {
@@ -1872,8 +1893,176 @@ app.get('/api/hearings', cache(60), (req, res) => {
   );
 });
 
-// Sample Docs
-app.get('/api/sample_docs', cache(60), (_req, res) => res.json(db.prepare('SELECT * FROM sample_docs').all()));
+// Sample Docs — the public Document Center is a read-only showcase of examples
+// uploaded by administrators. Responses carry all three languages and the
+// download URL of the stored file (if one is attached).
+const SAMPLE_DOC_ADMIN_SELECT = `SELECT d.*, m.filename AS media_filename, m.original_name AS media_original_name
+  FROM sample_docs d LEFT JOIN media m ON d.file_id = m.id`;
+const mapSampleDoc = (r: any) => ({
+  id: r.id,
+  title_ru: r.title_ru || '',
+  title_tj: r.title_tj || '',
+  title_en: r.title_en || '',
+  category_ru: r.category_ru || '',
+  category_tj: r.category_tj || '',
+  category_en: r.category_en || '',
+  format: r.format || '',
+  file_size: r.file_size || '',
+  file_id: r.file_id ?? null,
+  file_url: r.media_filename ? `/uploads/${String(r.media_filename).replace(/\\/g, '/')}` : null,
+  file_name: r.media_original_name || null,
+});
+app.get('/api/sample_docs', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const rows = db.prepare(`${SAMPLE_DOC_ADMIN_SELECT} ORDER BY d.id`).all() as any[];
+  res.json(rows.map(mapSampleDoc));
+});
+
+// Admin: example documents CRUD + optional file upload (PDF/DOCX/DOC/ODT/RTF/TXT, max 10 MB)
+const SAMPLE_DOC_EXT_META: Record<string, { mimes: string[]; label: string }> = {
+  '.pdf': { mimes: ['application/pdf'], label: 'PDF' },
+  '.docx': { mimes: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document'], label: 'DOCX' },
+  '.doc': { mimes: ['application/msword', 'application/x-ole-storage'], label: 'DOC' },
+  '.odt': { mimes: ['application/vnd.oasis.opendocument.text'], label: 'ODT' },
+  '.rtf': { mimes: ['application/rtf', 'text/rtf'], label: 'RTF' },
+  '.txt': { mimes: ['text/plain'], label: 'TXT' },
+};
+const formatSampleDocBytes = (n: number) =>
+  n >= 1024 * 1024 ? `${(n / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+const sampleDocHttpError = (message: string, status: number) => Object.assign(new Error(message), { status });
+const storeSampleDocFile = async (f: any, userId: number): Promise<{ mediaId: number; format: string; fileSize: string }> => {
+  if (!f || !Buffer.isBuffer(f.buffer)) throw sampleDocHttpError('No file uploaded', 400);
+  const buf = f.buffer as Buffer;
+  const origName = String(f.originalname || 'file');
+  const ext = path.extname(origName).toLowerCase();
+  const meta = SAMPLE_DOC_EXT_META[ext];
+  if (!meta) throw sampleDocHttpError('Unsupported file type', 415);
+  const sniff = await fileTypeFromBuffer(buf);
+  const detected = sniff ? String(sniff.mime) : '';
+  if (detected) {
+    if (!meta.mimes.includes(detected)) throw sampleDocHttpError('Unsupported file type', 415);
+  } else if (ext === '.pdf' || ext === '.docx' || ext === '.odt') {
+    throw sampleDocHttpError('Unsupported file type', 415);
+  }
+  const mime = detected || meta.mimes[0] || 'application/octet-stream';
+  const stem = (path.basename(origName, ext).replace(/[^a-zA-Z0-9._-]+/g, '_').slice(-100) || 'document');
+  const filename = `${Date.now()}-${stem}${ext}`;
+  saveStoredFile(`uploads/${filename}`, buf, mime);
+  const result = db.prepare('INSERT INTO media (filename, original_name, mime_type, size, uploaded_by) VALUES (?, ?, ?, ?, ?)')
+    .run(filename, origName, mime, buf.length, userId);
+  return { mediaId: Number(result.lastInsertRowid), format: meta.label, fileSize: formatSampleDocBytes(buf.length) };
+};
+const removeSampleDocFile = (fileId: number | null | undefined) => {
+  if (!fileId) return;
+  const media = db.prepare('SELECT filename FROM media WHERE id=?').get(fileId) as any;
+  if (media?.filename) deleteStoredFile(`uploads/${String(media.filename).replace(/\\/g, '/')}`);
+  db.prepare('DELETE FROM media WHERE id=?').run(fileId);
+};
+const sampleDocFieldsSchema = z.object({
+  title_ru: z.string().trim().min(2).max(300),
+  title_tj: z.string().trim().max(300).optional(),
+  title_en: z.string().trim().max(300).optional(),
+  category_ru: z.string().trim().max(160).optional(),
+  category_tj: z.string().trim().max(160).optional(),
+  category_en: z.string().trim().max(160).optional(),
+  format: z.string().trim().max(40).optional(),
+  file_size: z.string().trim().max(40).optional(),
+});
+const sampleDocPatchSchema = sampleDocFieldsSchema.partial();
+const sampleDocId = (value: string): number | null => {
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 ? id : null;
+};
+app.get('/api/admin/sample-docs', auth, requirePerm('content.edit'), (req: Auth, res) => {
+  if (denyScoped(req, res)) return;
+  const rows = db.prepare(`${SAMPLE_DOC_ADMIN_SELECT} ORDER BY d.id`).all() as any[];
+  res.json({ items: rows.map(mapSampleDoc) });
+});
+app.post('/api/admin/sample-docs', auth, requirePerm('content.edit'), upload.single('file'), async (req: Auth, res) => {
+  if (denyScoped(req, res)) return;
+  const p = sampleDocFieldsSchema.safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid', details: p.error.flatten() });
+  const d = p.data;
+  try {
+    let mediaId: number | null = null;
+    let format = d.format || '';
+    let fileSize = d.file_size || '';
+    const f = (req as any).file;
+    if (f) {
+      const stored = await storeSampleDocFile(f, req.user!.id);
+      mediaId = stored.mediaId;
+      if (!format) format = stored.format;
+      if (!fileSize) fileSize = stored.fileSize;
+    }
+    const result = db.prepare('INSERT INTO sample_docs (title_ru, title_tj, title_en, category_ru, category_tj, category_en, format, file_size, file_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(d.title_ru, d.title_tj || null, d.title_en || null, d.category_ru || null, d.category_tj || null, d.category_en || null, format || null, fileSize || null, mediaId);
+    audit(req.user!.id, 'create', 'sample_doc', Number(result.lastInsertRowid));
+    const row = db.prepare(`${SAMPLE_DOC_ADMIN_SELECT} WHERE d.id=?`).get(result.lastInsertRowid) as any;
+    res.status(201).json(mapSampleDoc(row));
+  } catch (e: any) {
+    const status = typeof e?.status === 'number' ? e.status : 400;
+    res.status(status).json({ error: status === 415 ? 'Unsupported file type' : (e?.message || 'Upload failed') });
+  }
+});
+const updateSampleDoc = async (req: Auth, res: express.Response) => {
+  if (denyScoped(req, res)) return;
+  const id = sampleDocId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid id' });
+  const cur = db.prepare('SELECT * FROM sample_docs WHERE id=?').get(id) as any;
+  if (!cur) return res.status(404).json({ error: 'Not found' });
+  const p = sampleDocPatchSchema.safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid', details: p.error.flatten() });
+  const d = p.data;
+  try {
+    let fileId: number | null = cur.file_id ?? null;
+    let format = d.format !== undefined ? d.format : (cur.format || '');
+    let fileSize = d.file_size !== undefined ? d.file_size : (cur.file_size || '');
+    let replacedFile = false;
+    const f = (req as any).file;
+    if (f) {
+      const stored = await storeSampleDocFile(f, req.user!.id);
+      fileId = stored.mediaId;
+      replacedFile = true;
+      if (d.format === undefined || !format) format = stored.format;
+      if (d.file_size === undefined || !fileSize) fileSize = stored.fileSize;
+    }
+    const pick = (key: 'title_ru' | 'title_tj' | 'title_en' | 'category_ru' | 'category_tj' | 'category_en' | 'format' | 'file_size', fallback: any) =>
+      d[key] !== undefined ? ((d[key] as string) || null) : (fallback ?? null);
+    db.prepare('UPDATE sample_docs SET title_ru=?, title_tj=?, title_en=?, category_ru=?, category_tj=?, category_en=?, format=?, file_size=?, file_id=? WHERE id=?')
+      .run(
+        pick('title_ru', cur.title_ru) || cur.title_ru,
+        pick('title_tj', cur.title_tj), pick('title_en', cur.title_en),
+        pick('category_ru', cur.category_ru), pick('category_tj', cur.category_tj), pick('category_en', cur.category_en),
+        format || null, fileSize || null, fileId, id
+      );
+    if (replacedFile) removeSampleDocFile(cur.file_id);
+    audit(req.user!.id, 'update', 'sample_doc', id);
+    const row = db.prepare(`${SAMPLE_DOC_ADMIN_SELECT} WHERE d.id=?`).get(id) as any;
+    res.json(mapSampleDoc(row));
+  } catch (e: any) {
+    const status = typeof e?.status === 'number' ? e.status : 400;
+    res.status(status).json({ error: status === 415 ? 'Unsupported file type' : (e?.message || 'Update failed') });
+  }
+};
+app.patch('/api/admin/sample-docs/:id', auth, requirePerm('content.edit'), upload.single('file'), updateSampleDoc);
+app.put('/api/admin/sample-docs/:id', auth, requirePerm('content.edit'), upload.single('file'), updateSampleDoc);
+app.delete('/api/admin/sample-docs/:id', auth, requirePerm('content.edit'), (req: Auth, res) => {
+  if (denyScoped(req, res)) return;
+  const id = sampleDocId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid id' });
+  const cur = db.prepare('SELECT * FROM sample_docs WHERE id=?').get(id) as any;
+  if (!cur) return res.status(404).json({ error: 'Not found' });
+  db.prepare('DELETE FROM sample_docs WHERE id=?').run(id);
+  removeSampleDocFile(cur.file_id);
+  audit(req.user!.id, 'delete', 'sample_doc', id);
+  res.json({ ok: true });
+});
+app.use('/api/admin/sample-docs', (err: any, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (err && typeof err.code === 'string' && err.code.startsWith('LIMIT_')) {
+    return res.status(413).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'File too large (max 10 MB)' : 'Upload rejected' });
+  }
+  next(err);
+});
 
 // Versioning and Rollback (Admin)
 app.get('/api/admin/content/:id/versions', auth, (req:Auth, res) => {

@@ -137,7 +137,7 @@ export const LeadershipPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen pt-24 pb-16 px-6 sm:px-12 lg:px-24 bg-theme-bg text-theme-text overflow-hidden relative">
+    <div className="min-h-screen pt-8 sm:pt-10 lg:pt-12 pb-16 px-6 sm:px-12 lg:px-24 bg-theme-bg text-theme-text overflow-hidden relative">
       {/* Background glow effects — disabled on low-end */}
       {!motionOff && (
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-theme-gold/10 blur-[120px] rounded-full opacity-50 pointer-events-none" />

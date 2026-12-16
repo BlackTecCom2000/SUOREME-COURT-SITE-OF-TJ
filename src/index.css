@@ -203,7 +203,7 @@
   }
   @media (min-width: 768px) {
     html {
-      scroll-padding-top: 7rem;
+      scroll-padding-top: 8rem;
     }
   }
 
@@ -2178,16 +2178,17 @@ html[data-a11y="true"] .content-card::before {
   }
 }
 
-/* The public navigation floats above the page with a small top inset. Reserve
-   exactly that inset here so the first section keeps its own rhythm and is not
-   covered by the panel. Standalone court sites render their own navigation and
-   never receive this class. */
+/* The public navigation floats above the page with a fixed height: 64px on
+   phones (8px inset + 56px bar) and 124px from md (12px inset + 56px bar +
+   56px category rail). Reserve the full height here so page content never
+   starts underneath the panel. Standalone court sites render their own
+   navigation and never receive this class. */
 .public-nav-offset {
-  padding-top: 8px;
+  padding-top: 64px;
 }
 @media (min-width: 768px) {
   .public-nav-offset {
-    padding-top: 12px;
+    padding-top: 124px;
   }
 }
 

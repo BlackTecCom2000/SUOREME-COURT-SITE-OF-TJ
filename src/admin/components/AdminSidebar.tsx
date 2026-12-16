@@ -19,6 +19,7 @@ import {
   Link2,
   PanelsTopLeft,
   Sparkles,
+  FileText,
 } from 'lucide-react';
 import { APP_VERSION_LABEL } from '../../version';
 import { useAdminAuth } from '../context/AdminAuthContext';
@@ -100,6 +101,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           icon: Sparkles,
           label: 'Герои и архив биографий',
           path: '/admin/heroes',
+          anyOf: ['content.edit'],
+        },
+        {
+          icon: FileText,
+          label: 'Образцы документов',
+          path: '/admin/sample-docs',
           anyOf: ['content.edit'],
         },
       ],

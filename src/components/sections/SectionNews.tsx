@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Reveal } from '../Reveal';
-import { Newspaper, ArrowUpRight, ExternalLink, ChevronRight } from 'lucide-react';
+import { Newspaper, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useGlobalSync } from '../../hooks/useGlobalSync';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
@@ -181,13 +181,6 @@ export const SectionNews: React.FC<SectionNewsProps> = ({ onOpenNews }) => {
               </ul>
             )}
           </div>
-        </Reveal>
-
-        <Reveal delay={350}>
-          <button type="button" onClick={onOpenNews} className="btn-outline w-full justify-center">
-            <span>{t('contacts.ctaPress')}</span>
-            <ExternalLink size={13} />
-          </button>
         </Reveal>
       </div>
     </section>

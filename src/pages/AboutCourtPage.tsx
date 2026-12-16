@@ -29,7 +29,7 @@ export const AboutCourtPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen pt-24 pb-16 px-6 sm:px-12 lg:px-24">
+    <div className="min-h-screen pt-8 sm:pt-10 lg:pt-12 pb-16 px-6 sm:px-12 lg:px-24">
       <div className="max-w-5xl mx-auto space-y-12">
         <Breadcrumbs
           items={[{ label: language === 'en' ? 'About' : language === 'tj' ? 'Маълумот' : 'О суде' }]}

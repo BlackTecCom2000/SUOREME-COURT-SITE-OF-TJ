@@ -7,10 +7,6 @@ import {
   ArrowUpRight,
   Calendar,
   ShieldCheck,
-  Clock,
-  FileText,
-  Search,
-  Gavel,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
@@ -18,16 +14,10 @@ import { PRESIDENT_MESSAGE } from '../../data/portalLinks';
 
 interface Section07ContactsProps {
   onOpenContacts: () => void;
-  onOpenAppeal: () => void;
-  onFindCase: () => void;
-  onOpenActs: () => void;
 }
 
 export const Section07Contacts: React.FC<Section07ContactsProps> = ({
   onOpenContacts,
-  onOpenAppeal,
-  onFindCase,
-  onOpenActs,
 }) => {
   const { language, t } = useLanguage();
   const { tier, isReducedMotion } = useDeviceCapability();
@@ -84,35 +74,6 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
                 {t('contacts.description')}
               </p>
 
-              {/* The first screen is the citizen's entry point: the three
-                  actions below remove the hunt through menus for the cases
-                  people actually come for. Appeal is the only gold CTA. */}
-              <div className="mt-5 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={onOpenAppeal}
-                  className="btn-primary min-h-[44px] text-sm"
-                >
-                  <FileText size={15} aria-hidden="true" />
-                  <span>{t('contacts.ctaAppeal')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onFindCase}
-                  className="btn-secondary min-h-[44px] text-sm"
-                >
-                  <Search size={15} aria-hidden="true" />
-                  <span>{t('contacts.ctaFindCase')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenActs}
-                  className="btn-secondary min-h-[44px] text-sm"
-                >
-                  <Gavel size={15} aria-hidden="true" />
-                  <span>{t('contacts.ctaActs')}</span>
-                </button>
-              </div>
             </div>
 
             {/* Presidential card — separate glass card, equal height with the header pod.
@@ -284,46 +245,6 @@ export const Section07Contacts: React.FC<Section07ContactsProps> = ({
           </div>
 
         </div>
-
-        {/* Quick-contact chips — fast paths to the court */}
-        <Reveal delay={450}>
-          <div className="mt-6 flex flex-wrap gap-2 max-w-full">
-            {[
-              {
-                icon: MapPin,
-                label: language === 'tj' ? 'Манзили рӋсмӣ' : language === 'en' ? 'Official address' : 'Официальный адрес',
-                value: t('contacts.cityCountry'),
-              },
-              {
-                icon: Phone,
-                label: language === 'tj' ? 'Гуруҳӣ' : language === 'en' ? 'Hotline' : 'Горячая линия',
-                value: '+992 (37) 233-14-15',
-              },
-              {
-                icon: Mail,
-                label: language === 'tj' ? 'Почта' : language === 'en' ? 'E-mail' : 'Электронная почта',
-                value: 'info@sud.tj',
-              },
-              {
-                icon: Clock,
-                label: language === 'tj' ? 'Иловати офис' : language === 'en' ? 'Office hours' : 'Часы работы офиса',
-                value: '09:00 – 18:00',
-              },
-            ].map((c) => (
-              <a
-                key={c.label}
-                href={c.icon === Mail ? 'mailto:info@sud.tj' : c.icon === Phone ? 'tel:+992372331415' : '#'}
-                target={c.icon === Mail || c.icon === Phone ? '_self' : '_blank'}
-                rel={c.icon === Mail || c.icon === Phone ? undefined : 'noopener noreferrer'}
-                className="surface surface-card px-4 py-3 rounded-xl border border-theme-border flex items-center gap-2 font-mono text-2xs text-theme-text hover:border-theme-borderHover transition-colors cursor-pointer shrink-0"
-              >
-                <c.icon size={14} className="shrink-0 text-theme-textMuted" />
-                <span className="font-medium">{c.label}</span>
-                <span className="text-theme-textMuted">{c.value}</span>
-              </a>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

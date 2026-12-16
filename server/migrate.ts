@@ -79,18 +79,24 @@ db.transaction(() => {
   }
   console.log(`Migrated ${HEARINGS_SCHEDULE.length} hearings.`);
 
-  // 4. Sample Docs
-  const insertDoc = db.prepare('INSERT OR IGNORE INTO sample_docs (id, title_ru, title_tj, title_en, category_ru, category_tj, category_en, format, file_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-  for (const d of SAMPLE_DOCUMENTS) {
-    const numericId = parseInt(d.id.replace(/\D/g, ''), 10) || Math.floor(Math.random() * 1000000);
-    insertDoc.run(
-      numericId,
-      d.titleRu, d.titleTj, d.titleEn || null,
-      d.categoryRu, d.categoryTj, d.categoryEn || null,
-      d.format, d.size
-    );
+  // 4. Sample Docs (only on a fresh database; administrators own the list afterwards)
+  const seededDocs = db.prepare("SELECT value FROM settings WHERE key='sample_docs_seeded'").get() as any;
+  const docCount = db.prepare('SELECT count(*) as c FROM sample_docs').get() as { c: number };
+  if (!seededDocs && docCount.c === 0) {
+    const insertDoc = db.prepare('INSERT OR IGNORE INTO sample_docs (id, title_ru, title_tj, title_en, category_ru, category_tj, category_en, format, file_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    for (const d of SAMPLE_DOCUMENTS) {
+      const numericId = parseInt(String(d.id).replace(/\D/g, ''), 10);
+      if (!Number.isFinite(numericId) || numericId <= 0) continue;
+      insertDoc.run(
+        numericId,
+        d.titleRu, d.titleTj, d.titleEn || null,
+        d.categoryRu, d.categoryTj, d.categoryEn || null,
+        d.format, d.size
+      );
+    }
+    console.log(`Migrated ${SAMPLE_DOCUMENTS.length} sample docs.`);
   }
-  console.log(`Migrated ${SAMPLE_DOCUMENTS.length} sample docs.`);
+  db.prepare("INSERT OR REPLACE INTO settings(key, value) VALUES('sample_docs_seeded', '1')").run();
 
   // 5. Structure (Homepage Sections) - Serialize institutions and tree root
   const insertSection = db.prepare('INSERT OR REPLACE INTO homepage_sections (name, data, active) VALUES (?, ?, ?)');

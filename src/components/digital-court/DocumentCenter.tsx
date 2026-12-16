@@ -1,234 +1,257 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { 
-  X, 
-  UploadCloud, 
-  FileText, 
-  FileCheck2, 
-  ShieldCheck, 
-  Download
-} from 'lucide-react';
+import { X, FileText, Download, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { SAMPLE_DOCUMENTS } from '../../data/sudTjData';
 
-export interface DigitalDocument {
+export interface SampleDocumentView {
   id: string;
-  name: string;
-  category: string;
+  titleRu: string;
+  titleTj?: string;
+  titleEn?: string;
+  categoryRu: string;
+  categoryTj?: string;
+  categoryEn?: string;
+  format: string;
   size: string;
-  uploadDate: string;
-  status: 'draft' | 'submitted' | 'signed' | 'accepted' | 'rejected' | 'archived';
-  statusRu: string;
-  statusTj: string;
-  statusEn: string;
-  signatory?: string;
-  hash: string;
+  fileUrl?: string | null;
 }
+
+const FALLBACK_DOCUMENTS: SampleDocumentView[] = SAMPLE_DOCUMENTS.map((doc) => ({
+  id: doc.id,
+  titleRu: doc.titleRu,
+  titleTj: doc.titleTj,
+  titleEn: doc.titleEn,
+  categoryRu: doc.categoryRu,
+  categoryTj: doc.categoryTj,
+  categoryEn: doc.categoryEn,
+  format: doc.format,
+  size: doc.size,
+  fileUrl: null,
+}));
 
 interface DocumentCenterProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+/**
+ * Read-only showcase of document examples. Administrators add, edit and
+ * attach files through /admin/sample-docs; the public modal only renders what
+ * the API returns (or the bundled examples when the API is unreachable).
+ */
 export const DocumentCenter: React.FC<DocumentCenterProps> = ({ isOpen, onClose }) => {
   const { language } = useLanguage();
-  const [docs, setDocs] = useState<DigitalDocument[]>([
-    {
-      id: 'doc-1',
-      name: 'Исковое_заявление_01-1234.pdf',
-      category: 'Исковые заявления',
-      size: '1.4 MB',
-      uploadDate: '12.02.2026',
-      status: 'signed',
-      statusRu: 'Подписан ЭЦП',
-      statusTj: 'Бо ЭЦП имзо шуд',
-      statusEn: 'E-Signed',
-      signatory: 'Раҳимов Д. (Адвокат)',
-      hash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
-    },
-    {
-      id: 'doc-2',
-      name: 'Ходатайство_об_истребовании_доказательств.docx',
-      category: 'Ходатайства',
-      size: '420 KB',
-      uploadDate: '20.02.2026',
-      status: 'accepted',
-      statusRu: 'Принят судом',
-      statusTj: 'Аз ҷониби суд қабул шуд',
-      statusEn: 'Accepted by Court',
-      signatory: 'ООО «Сомон Строй»',
-      hash: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4'
-    },
-    {
-      id: 'doc-3',
-      name: 'Проект_мирового_соглашения.pdf',
-      category: 'Соглашения',
-      size: '880 KB',
-      uploadDate: '01.03.2026',
-      status: 'draft',
-      statusRu: 'Черновик',
-      statusTj: 'Лоиҳа',
-      statusEn: 'Draft',
-      hash: 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'
-    }
-  ]);
-  const [signingDocId, setSigningDocId] = useState<string | null>(null);
+  const [docs, setDocs] = useState<SampleDocumentView[]>(FALLBACK_DOCUMENTS);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    setIsLoading(true);
+    fetch('/api/sample_docs')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('request failed'))))
+      .then((data: any[]) => {
+        if (cancelled || !Array.isArray(data)) return;
+        setDocs(
+          data.map((row) => ({
+            id: String(row.id ?? ''),
+            titleRu: row.title_ru || row.titleRu || '',
+            titleTj: row.title_tj || row.titleTj || '',
+            titleEn: row.title_en || row.titleEn || '',
+            categoryRu: row.category_ru || row.categoryRu || '',
+            categoryTj: row.category_tj || row.categoryTj || '',
+            categoryEn: row.category_en || row.categoryEn || '',
+            format: row.format || '',
+            size: row.file_size || row.size || '',
+            fileUrl: row.file_url || null,
+          }))
+        );
+      })
+      .catch(() => {
+        /* keep bundled examples */
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  const handleSimulateSign = (id: string) => {
-    setSigningDocId(id);
-    setTimeout(() => {
-      setDocs(prev => prev.map(d => {
-        if (d.id === id) {
-          return {
-            ...d,
-            status: 'signed',
-            statusRu: 'Подписан ЭЦП',
-            statusTj: 'Бо ЭЦП имзо шуд',
-            statusEn: 'E-Signed',
-            signatory: 'Сертификат заявителя (PKI TJ)'
-          };
+  const texts =
+    language === 'tj'
+      ? {
+          title: 'Маркази ҳуҷҷатҳои электронӣ',
+          badge: 'Намунаҳо',
+          subtitle: 'Намунаҳои аризаҳо ва ҳуҷҷатҳои мурофиавӣ. Рӯйхат аз ҷониби маъмури портал пур карда мешавад.',
+          notice: 'Дар ин бахш танҳо намунаҳои ҳуҷҷатҳо нишон дода мешаванд. Илова ва тағйир аз ҷониби маъмур анҷом дода мешавад.',
+          listTitle: 'Намунаҳои ҳуҷҷатҳо',
+          download: 'Боргирӣ',
+          close: 'Пӯшидан',
+          done: 'Тайёр',
+          loading: 'Боркунӣ...',
+          empty: 'Ҳанӯз намунаҳои ҳуҷҷатҳо илова нашудаанд.',
+          footer: 'SUD.TJ // НАМУНАҲОИ ҲУҶҶАТҲО',
         }
-        return d;
-      }));
-      setSigningDocId(null);
-    }, 1200);
-  };
+      : language === 'en'
+        ? {
+            title: 'Digital Document Center',
+            badge: 'Examples',
+            subtitle: 'Sample claims and procedural documents. Maintained by the portal administrator.',
+            notice: 'Only document examples are shown here. New samples and files are added by the administrator.',
+            listTitle: 'Document examples',
+            download: 'Download',
+            close: 'Close',
+            done: 'Done',
+            loading: 'Loading...',
+            empty: 'No document examples have been added yet.',
+            footer: 'SUD.TJ // DOCUMENT SAMPLES',
+          }
+        : {
+            title: 'Центр электронных документов',
+            badge: 'Примеры',
+            subtitle: 'Образцы заявлений и процессуальных документов. Пополняется администратором портала.',
+            notice: 'Здесь показаны только примеры документов. Добавление и обновление образцов выполняет администратор.',
+            listTitle: 'Образцы документов',
+            download: 'Скачать',
+            close: 'Закрыть',
+            done: 'Готово',
+            loading: 'Загрузка...',
+            empty: 'Образцы документов пока не добавлены.',
+            footer: 'SUD.TJ // ОБРАЗЦЫ ДОКУМЕНТОВ',
+          };
 
-  const getStatusBadge = (status: DigitalDocument['status'], d: DigitalDocument) => {
-    const label = language === 'tj' ? d.statusTj : language === 'en' ? d.statusEn : d.statusRu;
-    switch (status) {
-      case 'signed': return <span className="bg-status-success/15 text-status-success border border-status-success/30 px-2.5 py-0.5 rounded-full text-2xs font-mono font-medium">{label}</span>;
-      case 'accepted': return <span className="bg-status-info/15 text-status-info border border-status-info/30 px-2.5 py-0.5 rounded-full text-2xs font-mono font-medium">{label}</span>;
-      case 'draft': return <span className="bg-status-warning/15 text-status-warning border border-status-warning/30 px-2.5 py-0.5 rounded-full text-2xs font-mono font-medium">{label}</span>;
-      case 'rejected': return <span className="bg-status-danger/15 text-status-danger border border-status-danger/30 px-2.5 py-0.5 rounded-full text-2xs font-mono font-medium">{label}</span>;
-      default: return <span className="bg-theme-bg text-theme-textMuted border border-theme-border px-2.5 py-0.5 rounded-full text-2xs font-mono font-medium">{label}</span>;
-    }
-  };
+  const titleFor = (doc: SampleDocumentView) =>
+    language === 'tj'
+      ? doc.titleTj || doc.titleRu
+      : language === 'en'
+        ? doc.titleEn || doc.titleRu
+        : doc.titleRu;
+
+  const categoryFor = (doc: SampleDocumentView) =>
+    language === 'tj'
+      ? doc.categoryTj || doc.categoryRu
+      : language === 'en'
+        ? doc.categoryEn || doc.categoryRu
+        : doc.categoryRu;
 
   return (
-    <div 
+    <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 backdrop-blur-md bg-black/75 transition-opacity duration-300 pointer-events-auto"
+      aria-labelledby="document-center-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-theme-bg/85 transition-opacity duration-300 pointer-events-auto"
+      onClick={onClose}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
         className="w-full max-w-4xl max-h-[85vh] surface surface-premium flex flex-col overflow-hidden text-theme-text"
+        onClick={(event) => event.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-theme-border bg-theme-surface/60 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold">
-                <FileText size={20} />
-              </div>
-              <div>
-                <h3 className="text-base sm:text-lg font-semibold text-theme-text">
-                  {language === 'tj' ? 'Маркази ҳуҷҷатҳои электронӣ' : language === 'en' ? 'Digital Document Center' : 'Центр электронных документов'}{' '}
-                  <span
-                    title={
-                      language === 'tj'
-                        ? 'Намоиш: рӯйхат ба ҳисоби корбар вобаста нест'
-                        : language === 'en'
-                          ? 'Showcase: list is not tied to a user account'
-                          : 'Витрина: список не привязан к учётной записи'
-                    }
-                    className="align-middle ml-1 px-2 py-0.5 rounded-full border border-theme-gold/40 text-theme-goldText font-mono text-2xs uppercase tracking-widest"
-                  >
-                    Demo
-                  </span>
-                </h3>
-              <p className="text-xs text-theme-textMuted font-mono">
-                {language === 'tj' ? 'Боргузорӣ, имзои ЭЦП ва ирсоли бевосита ба суд' : language === 'en' ? 'Upload, E-Sign & Direct Court Submission' : 'Загрузка, подписание ЭЦП и прямая отправка в суд'}
-              </p>
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-theme-border bg-theme-surface/60 flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2.5 rounded-xl bg-theme-gold/15 border border-theme-gold/30 text-theme-gold shrink-0">
+              <FileText size={20} aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h2 id="document-center-title" className="text-base sm:text-lg font-semibold text-theme-text">
+                {texts.title}{' '}
+                <span className="align-middle ml-1 px-2 py-0.5 rounded-full border border-theme-gold/40 text-theme-goldText font-mono text-2xs uppercase tracking-widest">
+                  {texts.badge}
+                </span>
+              </h2>
+              <p className="text-xs text-theme-textMuted font-mono mt-0.5">{texts.subtitle}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-theme-bg border border-theme-border text-theme-textMuted hover:text-theme-text"
+            aria-label={texts.close}
+            className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-theme-bg border border-theme-border text-theme-textMuted hover:text-theme-text transition-colors"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Body content */}
-        <div className="flex-1 p-6 overflow-y-auto space-y-6">
-          {/* Drag & Drop Upload Zone */}
-          <div className="p-6 rounded-2xl border-2 border-dashed border-theme-border/80 hover:border-theme-gold bg-theme-surface/40 hover:bg-theme-surface/70 transition-all text-center cursor-pointer group">
-            <UploadCloud size={36} className="text-theme-textMuted group-hover:text-theme-gold mx-auto mb-2 transition-colors" />
-            <h4 className="text-sm font-semibold text-theme-text mb-1">
-              {language === 'tj' ? 'Ҳуҷҷатҳоро ба ин ҷо кашед ё бор кунед' : language === 'en' ? 'Drop files here or click to browse' : 'Перетащите файлы сюда или нажмите для выбора'}
-            </h4>
-            <p className="text-xs text-theme-textMuted font-mono">
-              PDF/A, DOCX, TIFF • Max 50MB • Cryptographic Hash Validation
-            </p>
+        {/* Body */}
+        <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
+          <div className="p-3 rounded-xl surface-nest border text-xs text-theme-textSec flex items-start gap-2">
+            <ShieldCheck size={15} className="text-theme-gold shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{texts.notice}</span>
           </div>
 
-          {/* Document list */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between font-mono text-xs text-theme-textMuted">
-              <span>{language === 'tj' ? 'Ҳуҷҷатҳои корбар' : language === 'en' ? 'User Documents' : 'Документы в производстве'}</span>
-              <span className="text-theme-gold">E-SIGN READY</span>
-            </div>
+          <div className="flex items-center justify-between gap-2 font-mono text-xs text-theme-textMuted">
+            <span>{texts.listTitle}</span>
+            <span className="text-theme-gold">{isLoading ? texts.loading : `${docs.length}`}</span>
+          </div>
 
-            {docs.map((doc) => (
-              <div
-                key={doc.id}
-                className="p-4 surface surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-theme-bg border border-theme-border text-theme-gold">
-                    <FileCheck2 size={18} />
-                  </div>
-                  <div>
-                    <h5 className="text-xs sm:text-sm font-medium text-theme-text">{doc.name}</h5>
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-2xs text-theme-textMuted mt-0.5">
-                      <span>{doc.size}</span>
-                      <span>•</span>
-                      <span>{doc.uploadDate}</span>
-                      <span>•</span>
-                      {getStatusBadge(doc.status, doc)}
+          {!isLoading && docs.length === 0 ? (
+            <div className="p-6 rounded-xl surface-nest border text-center text-xs text-theme-textSec">
+              {texts.empty}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {docs.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="p-4 surface surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
+                    <div className="p-2 rounded-xl bg-theme-bg border border-theme-border text-theme-gold shrink-0">
+                      <FileText size={18} aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-xs sm:text-sm font-medium text-theme-text">{titleFor(doc)}</h3>
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-2xs text-theme-textMuted mt-1">
+                        {categoryFor(doc) && (
+                          <span className="px-2 py-0.5 rounded-full border border-theme-border bg-theme-bg/50 text-theme-textSec">
+                            {categoryFor(doc)}
+                          </span>
+                        )}
+                        {doc.format && <span>{doc.format}</span>}
+                        {doc.format && doc.size && <span aria-hidden="true">•</span>}
+                        {doc.size && <span>{doc.size}</span>}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  {doc.status === 'draft' && (
-                    <button
-                      type="button"
-                      onClick={() => handleSimulateSign(doc.id)}
-                      disabled={signingDocId === doc.id}
-                      className="btn-primary text-xs px-3 py-1.5 h-auto"
+                  {doc.fileUrl && (
+                    <a
+                      href={doc.fileUrl}
+                      download
+                      className="btn-primary min-h-[44px] text-xs px-4 shrink-0"
                     >
-                      <ShieldCheck size={13} />
-                      <span>{signingDocId === doc.id ? 'Signing...' : language === 'tj' ? 'Имзои ЭЦП' : language === 'en' ? 'Sign PKI' : 'Подписать ЭЦП'}</span>
-                    </button>
+                      <Download size={14} aria-hidden="true" />
+                      <span>{texts.download}</span>
+                    </a>
                   )}
-                  <button
-                    type="button"
-                    className="p-2 rounded-xl border border-theme-border bg-theme-bg text-theme-textMuted hover:text-theme-text"
-                  >
-                    <Download size={14} />
-                  </button>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-theme-border bg-theme-surface/60 flex items-center justify-between text-xs font-mono">
-          <span className="text-theme-textMuted">PKI AUTHORITY: REPUBLIC OF TAJIKISTAN</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn-primary text-xs"
-          >
-            {language === 'tj' ? 'Тайёр' : language === 'en' ? 'Done' : 'Готово'}
+        <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-theme-border bg-theme-surface/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs font-mono">
+          <span className="text-theme-textMuted">{texts.footer}</span>
+          <button type="button" onClick={onClose} className="btn-primary min-h-[44px] text-xs">
+            {texts.done}
           </button>
         </div>
       </motion.div>

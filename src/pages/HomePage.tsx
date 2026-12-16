@@ -143,12 +143,7 @@ export const HomePage: React.FC = () => {
     switch (key) {
       case 'hero':
         return isVisible('hero') ? (
-          <Section01Hero
-            onOpenESud={() => handleOpenSectionModal('esud')}
-            onOpenSection={handleOpenSectionModal}
-            onOpenFiling={() => setNewFilingOpen(true)}
-            onScrollNext={() => handleScrollToSection('contacts')}
-          />
+          <Section01Hero onScrollNext={() => handleScrollToSection('contacts')} />
         ) : null;
       case 'quick_actions':
         return isVisible('quick_actions') ? (
@@ -194,7 +189,6 @@ export const HomePage: React.FC = () => {
               if (serviceKey === 'docs') setDocumentCenterOpen(true);
               else handleOpenSectionModal(serviceKey as ModalTab);
             }}
-            onOpenAppeals={() => setNewFilingOpen(true)}
             onOpenDocs={() => setDocumentCenterOpen(true)}
           />
         ) : null;
@@ -217,12 +211,7 @@ export const HomePage: React.FC = () => {
         ) : null;
       case 'contacts':
         return isVisible('contacts') ? (
-          <Section07Contacts
-            onOpenContacts={() => handleOpenSectionModal('contacts')}
-            onOpenAppeal={() => handleOpenSectionModal('appeals')}
-            onFindCase={() => handleScrollToSection('case-search')}
-            onOpenActs={() => handleOpenSectionModal('acts')}
-          />
+          <Section07Contacts onOpenContacts={() => handleOpenSectionModal('contacts')} />
         ) : null;
       case 'heroes':
         return isVisible('heroes') ? <Section08Heroes /> : null;

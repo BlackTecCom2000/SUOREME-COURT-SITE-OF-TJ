@@ -9,7 +9,9 @@
 // cacheable for a day (uploads get a new name on every write).
 const API_ORIGIN = 'https://sud-tj-api-v2.djaborov2000.workers.dev';
 const UPSTREAM_TIMEOUT_MS = 15000;
-const MEDIA_EXT = /\.(png|jpe?g|webp|gif|pdf|mp4|webm|mp3)$/i;
+// Documents (pdf/doc/docx/odt/rtf/txt) are included because the Document Center
+// attaches example files stored in the same uploads/ area.
+const MEDIA_EXT = /\.(png|jpe?g|webp|gif|pdf|docx?|odt|rtf|txt|mp4|webm|mp3)$/i;
 const SAFE_PATH = /^\/uploads\/[A-Za-z0-9][A-Za-z0-9._/-]*$/;
 
 const STRIPPED_HEADERS = new Set([

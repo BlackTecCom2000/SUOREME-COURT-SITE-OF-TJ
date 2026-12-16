@@ -1,23 +1,15 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, ShieldCheck, Sparkles, FileText, Clock, Building2, CalendarDays } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ShieldCheck, Clock } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { InteractiveProcessFlow } from '../digital-court/InteractiveProcessFlow';
 
 interface Section01HeroProps {
-  onOpenESud: () => void;
-  onOpenSection: (tab: 'courts' | 'acts' | 'hearings') => void;
-  onOpenFiling?: () => void;
   onScrollNext: () => void;
 }
 
-export const Section01Hero: React.FC<Section01HeroProps> = ({
-  onOpenESud,
-  onOpenSection,
-  onOpenFiling,
-  onScrollNext,
-}) => {
+export const Section01Hero: React.FC<Section01HeroProps> = ({ onScrollNext }) => {
   const { language, t } = useLanguage();
   const { tier, isReducedMotion } = useDeviceCapability();
   const motionOff = tier === 'low-end' || isReducedMotion;
@@ -27,7 +19,7 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
     <section
       id="hero"
       aria-label={t('nav.home')}
-      className="relative min-h-[78vh] lg:min-h-[84vh] flex flex-col justify-between pt-16 lg:pt-20 pb-8 lg:pb-12 text-theme-text overflow-hidden select-none"
+      className="relative min-h-[78vh] lg:min-h-[84vh] flex flex-col justify-between pt-8 lg:pt-10 pb-8 lg:pb-12 text-theme-text overflow-hidden select-none"
     >
       <div
         className="relative flex flex-1 flex-col justify-between"
@@ -59,150 +51,14 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
         </Reveal>
       </div>
 
-      {/* Main Split Grid: Left Authority & CTA + Right Live Process Visualizer */}
+      {/* Main visual: Live Interactive Court Process Visualizer */}
       <div className="px-4 md:px-6 site-container my-auto">
         <div className="grid-12 lg:items-stretch">
-          
-          {/* LEFT: Institutional Authority & Direct Primary CTA */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            
-            <div className="title-pod p-5 sm:p-6 md:p-7 mb-5">
-              <Reveal delay={120}>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText font-mono text-xs mb-4">
-                  <Sparkles size={13} />
-                  <span>
-                    {language === 'tj' ? 'НИЗОМИ «СУДИ ЭЛЕКТРОНӢ»' : language === 'en' ? 'E-JUSTICE ECOSYSTEM' : 'СИСТЕМА «ЭЛЕКТРОННЫЙ СУД»'}
-                  </span>
-                </div>
-              </Reveal>
-
-              {/* The first screen carries the page h1 (contacts); this narrative
-                  chapter is a section heading, so it is an h2. Size is
-                  unaffected: the unlayered .md:text-6xl utility outranks the
-                  element-level heading rule. */}
-              <h2 className="public-section-title type-halo text-3xl font-medium leading-[1.12] tracking-tight text-theme-text sm:text-5xl md:text-6xl hero-blur-in" style={{ animationDelay: '0.15s' }}>
-                <Reveal delay={0} priority={true}>
-                  <div>
-                    {t('hero.line1')}{' '}
-                    <span className="italic font-light text-theme-textSec">
-                      {t('hero.line1Italic')}
-                    </span>
-                  </div>
-                </Reveal>
-                <Reveal delay={150} priority={true}>
-                  <div className="text-theme-text">
-                    {t('hero.line2')}
-                  </div>
-                </Reveal>
-              </h2>
-
-              <Reveal delay={300}>
-                <p className="mt-5 text-sm sm:text-base leading-relaxed text-theme-textSec font-normal max-w-lg">
-                  {language === 'tj'
-                    ? 'Муҳити ягонаи рақамӣ барои пешниҳод, баррасӣ ва пайгирии парвандаҳои судӣ дар тамоми Ҷумҳурии Тоҷикистон.'
-                    : language === 'en'
-                    ? 'Unified national digital justice platform for electronic filing, automated judicial routing, and online trial management.'
-                    : 'Единая цифровая среда для подачи, рассмотрения и процессуального сопровождения судебных дел в Республике Таджикистан.'}
-                </p>
-              </Reveal>
-            </div>
-
-            {/* CTAs — label states the action, the line beneath states the
-                result and the measurable anchor, so the visitor knows what
-                happens next before clicking rather than after.
-                v2.48.0: the block now sits on a glass pod like every other
-                surface on the page. */}
-            <Reveal delay={380}>
-              <div className="mt-6 surface surface-card rounded-2xl p-4 flex flex-col items-start gap-3 max-w-full">
-                <div className="flex flex-wrap items-center gap-between-1">
-                  <button
-                    type="button"
-                    onClick={onOpenFiling || onOpenESud}
-                    aria-describedby="hero-cta-outcome"
-                    className="btn-primary shadow-lg shadow-theme-gold/20"
-                  >
-                    <FileText size={15} aria-hidden="true" />
-                    <span>
-                      {language === 'tj' ? 'Пешниҳоди ҳуҷҷат' : language === 'en' ? 'File Document' : 'Подать документ'}
-                    </span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onOpenESud}
-                    aria-describedby="hero-cta-outcome"
-                    className="btn-secondary"
-                  >
-                    <ShieldCheck size={15} className="text-theme-gold" aria-hidden="true" />
-                    <span>
-                      {language === 'tj' ? 'Воридшавӣ бо ЭЦП' : language === 'en' ? 'Sign In (PKI)' : 'Войти через ЭЦП'}
-                    </span>
-                  </button>
-                </div>
-
-                <p id="hero-cta-outcome" className="u-meta max-w-[46ch] leading-relaxed">
-                  {language === 'tj'
-                    ? 'Ҳуҷҷати шумо ба тартиби электронӣ қабул мешавад — аз рӯи қабул то ҷавоби расмӣ дар давоми 3 рӯз.'
-                    : language === 'en'
-                      ? 'Your filing is registered in the e-filing queue. A registered case number is issued immediately; a ruling follows within 3 business days.'
-                      : 'Документ попадает в электронную очередь. Номер дела выдаётся сразу, ответ — в течение 3 рабочих дней.'}
-                </p>
-              </div>
-            </Reveal>
-
-            {/* Quick destinations remain useful when the live API is unavailable. */}
-            <Reveal delay={450}>
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {[
-                  {
-                    tab: 'courts' as const,
-                    icon: Building2,
-                    label: language === 'tj' ? 'Судҳо' : language === 'en' ? 'Courts' : 'Суды',
-                    detail: language === 'tj' ? 'Сохтори судӣ' : language === 'en' ? 'Court system' : 'Судебная система',
-                  },
-                  {
-                    tab: 'acts' as const,
-                    icon: FileText,
-                    label: language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Court acts' : 'Судебные акты',
-                    detail: language === 'tj' ? 'Феҳристи санадҳо' : language === 'en' ? 'Acts register' : 'Реестр актов',
-                  },
-                  {
-                    tab: 'hearings' as const,
-                    icon: CalendarDays,
-                    label: language === 'tj' ? 'Маҷлисҳо' : language === 'en' ? 'Hearings' : 'Заседания',
-                    detail: language === 'tj' ? 'Ҷадвали маҷлисҳо' : language === 'en' ? 'Hearing schedule' : 'Расписание заседаний',
-                  },
-                ].map((item) => (
-                  <button
-                    key={item.tab}
-                    type="button"
-                    onClick={() => onOpenSection(item.tab)}
-                    className="hero-shortcut group flex min-h-[64px] items-center gap-3 rounded-xl border border-theme-border bg-[var(--surface-solid-alt)] px-3 py-3 text-left outline-none transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-theme-gold/50 focus-visible:ring-2 focus-visible:ring-theme-gold/70"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-theme-gold/10 text-theme-gold">
-                      <item.icon size={17} aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold leading-tight text-theme-text">{item.label}</span>
-                      <span className="mt-1 block text-2xs leading-tight text-theme-textMuted">{item.detail}</span>
-                    </span>
-                    <ArrowUpRight size={14} className="shrink-0 text-theme-textMuted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-theme-gold" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-
-          {/* RIGHT: Live Interactive Court Process Visualizer.
-              The column stretches to the left column's height so the two big
-              cards end on the same line instead of a tall card beside a short one. */}
-          <div className="lg:col-span-6 flex flex-col">
+          <div className="lg:col-span-12 flex flex-col">
             <Reveal delay={200} className="flex h-full w-full flex-col">
               <InteractiveProcessFlow />
             </Reveal>
           </div>
-
         </div>
       </div>
 
@@ -257,4 +113,3 @@ export const Section01Hero: React.FC<Section01HeroProps> = ({
     </section>
   );
 };
-

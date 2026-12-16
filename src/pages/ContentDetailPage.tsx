@@ -97,7 +97,7 @@ export const ContentDetailPage: React.FC = () => {
   usePageMeta(title || 'SUD.TJ', excerpt || undefined, modified ? { modified } : undefined);
 
   return (
-    <div className="site-container px-4 md:px-6 pt-24 sm:pt-28 lg:pt-24 pb-10 lg:pb-16 text-theme-text">
+    <div className="site-container px-4 md:px-6 pt-8 sm:pt-10 lg:pt-12 pb-10 lg:pb-16 text-theme-text">
       <Breadcrumbs
         items={[
           {

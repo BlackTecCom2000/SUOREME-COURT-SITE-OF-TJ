@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Reveal } from '../Reveal';
 import {
   Send,
@@ -16,31 +16,16 @@ import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 
 interface Section05CourtServicesProps {
   onOpenService: (serviceKey: string) => void;
-  onOpenAppeals: () => void;
   onOpenDocs: () => void;
 }
 
 export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
   onOpenService,
-  onOpenAppeals,
   onOpenDocs,
 }) => {
   const { language, t } = useLanguage();
   const { tier, isReducedMotion } = useDeviceCapability();
   const motionOff = tier === 'low-end' || isReducedMotion;
-  const [calcClaimSum, setCalcClaimSum] = useState<string>('');
-  const [calculatedDuty, setCalculatedDuty] = useState<number | null>(null);
-
-  const calculateStateDuty = (val: string) => {
-    setCalcClaimSum(val);
-    const num = parseFloat(val);
-    if (!isNaN(num) && num > 0) {
-      const duty = Math.max(80, Math.round(num * 0.02));
-      setCalculatedDuty(duty);
-    } else {
-      setCalculatedDuty(null);
-    }
-  };
 
   const services = [
     {
@@ -202,113 +187,6 @@ export const Section05CourtServices: React.FC<Section05CourtServicesProps> = ({
             ))}
           </div>
         </Reveal>
-
-        {/* Integrated Lower Block: Live State Duty Calculator & Internet Reception */}
-        <div className="grid-12">
-          
-          {/* Left: State Duty Live Calculator */}
-          <div className="lg:col-span-4">
-            <Reveal delay={300}>
-              <div className="content-card flex flex-col justify-between h-full">
-                <div>
-                  <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText uppercase tracking-wider mb-4">
-                    <Calculator size={16} />
-                    <span>{t('eservices.service3Title')}</span>
-                  </div>
-
-                  <p className="text-xs text-theme-textSec leading-relaxed mb-4">
-                    {language === 'en'
-                      ? 'Calculate exact court filing fee instantly based on the official Republic of Tajikistan judicial fee tariff (2%).'
-                      : language === 'tj'
-                      ? 'Ҳисоби фаврии боҷи давлатӣ барои муроҷиат ба суд мувофиқи тарифи расмӣ (2%).'
-                      : 'Расчёт размера государственной пошлины при подаче искового заявления в суд (2%).'}
-                  </p>
-
-                  <div className="space-y-3 mb-4">
-                    <input
-                      type="number"
-                      value={calcClaimSum}
-                      onChange={(e) => calculateStateDuty(e.target.value)}
-                      placeholder={language === 'en' ? 'Claim amount in TJS...' : language === 'tj' ? 'Маблағи даъво бо сомонӣ (TJS)...' : 'Сумма иска в сомони (TJS)...'}
-                      className="surface-input w-full px-4 py-3 text-xs font-mono placeholder-theme-textMuted focus:outline-none focus:border-theme-gold"
-                    />
-
-                    {calculatedDuty !== null && (
-                      <div className="font-mono text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-4 py-3 rounded-xl flex items-center justify-between">
-                        <span>{language === 'en' ? 'State Duty Amount:' : language === 'tj' ? 'Маблағи боҷ:' : 'Размер пошлины:'}</span>
-                        <span className="font-bold text-sm">{calculatedDuty} TJS</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-theme-border flex items-center justify-between text-2xs text-theme-textMuted font-mono">
-                  <span>{t('appeals.badge')}</span>
-                  <span className="text-theme-gold">SUD.TJ // TARIFF</span>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Right: Internet Reception Appeal Submission Box */}
-          <div className="lg:col-span-8">
-            <Reveal delay={350}>
-              <div className="content-card flex flex-col justify-between h-full">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2 font-mono text-xs text-theme-goldText uppercase tracking-wider">
-                      <Send size={16} />
-                      <span>{t('appeals.receptionTitle')}</span>
-                    </div>
-                    <span className="font-mono text-2xs text-emerald-400 border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 rounded-full uppercase">
-                      {t('appeals.receptionGuarantee')}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-theme-textSec leading-relaxed mb-6 font-normal">
-                    {t('appeals.description')}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                    <div className="p-3 rounded-xl border surface-nest text-xs">
-                      <div className="font-mono text-2xs text-theme-textSec uppercase mb-1">
-                        {t('appeals.receptionPersonal')}
-                      </div>
-                      <div className="font-mono text-xs text-theme-text">
-                        {language === 'en' ? 'Tuesdays 09:00–12:00' : language === 'tj' ? 'Сешанбе 09:00–12:00' : 'Вторник 09:00–12:00'}
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-xl border surface-nest text-xs">
-                      <div className="font-mono text-2xs text-theme-textSec uppercase mb-1">
-                        {t('appeals.receptionNotice')}
-                      </div>
-                      <div className="font-mono text-xs text-emerald-400 flex items-center gap-1">
-                        <CheckCircle2 size={12} />
-                        <span>{t('appeals.successMessage').slice(0, 30)}...</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-theme-border flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <span className="font-mono text-2xs text-theme-textMuted">
-                    {language === 'en' ? 'Electronic Secretariat of the Supreme Court' : language === 'tj' ? 'Котиботи электронии Суди Олии ҶТ' : 'Электронная канцелярия Верховного суда РТ'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onOpenAppeals}
-                    className="btn-primary w-full sm:w-auto"
-                  >
-                    <Send size={14} />
-                    <span>{t('appeals.ctaSubmitAppeal')}</span>
-                  </button>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-        </div>
       </div>
     </section>
   );
