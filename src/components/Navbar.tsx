@@ -922,15 +922,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Category rail — four independent buttons centered under the
-              header row. The rail itself has no shared capsule, fill or shadow;
-              each category carries its own quiet navy surface and gold states. */}
+          {/* Category rail — four outline-only pills centered under the
+              header row. The rail has no shared capsule, fill or shadow; the
+              button border and label carry the light/dark state. */}
           <nav
             id="public-nav-menu"
             aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
             onMouseEnter={cancelNavClose}
             onMouseLeave={() => scheduleNavClose(navPreview ? 260 : 160)}
-            className="mx-auto mb-1 hidden w-fit max-w-full flex-wrap items-center justify-center gap-2.5 md:flex"
+            className="mx-auto mb-1 hidden w-fit max-w-full flex-wrap items-center justify-center gap-4 md:flex"
           >
             {navCategories.map((category) => {
               const Icon = category.icon;
@@ -949,9 +949,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-controls={`public-nav-panel-${category.id}`}
                   className="nav-category-button tap-target"
                 >
-                  <Icon size={15} aria-hidden="true" className="nav-category-icon" />
+                  <Icon size={18} aria-hidden="true" className="nav-category-icon" />
                   <span className="whitespace-nowrap">{category.label}</span>
-                  <ChevronDown size={12} aria-hidden="true" className="nav-category-chevron" />
+                  <ChevronDown size={14} aria-hidden="true" className="nav-category-chevron" />
                 </button>
               );
             })}
