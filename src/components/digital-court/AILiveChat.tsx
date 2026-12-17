@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { lockBodyScroll } from '../../lib/scrollLock';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -61,19 +61,25 @@ const titleId = 'ai-live-chat-title';
  * grouped in inline-block spans so wrapping and spacing are unchanged.
  */
 const SandText: React.FC<{ text: string }> = ({ text }) => {
-  // Characters that arrived with the latest chunk fall in one after another
-  // (35ms apart, capped) instead of bursting in all at once; characters from
-  // earlier chunks keep delay 0 — their animation already played on mount.
+  // Each character's delay is fixed when it first appears (35ms apart within
+  // its chunk, capped) and stored — later re-renders during the stream must
+  // not recompute it, or every delay collapses back to 0 before the fall.
+  const delaysRef = useRef<number[]>([]);
   const prevLengthRef = useRef(0);
-  const totalChars = Array.from(text).length;
-  const newStart = Math.min(prevLengthRef.current, totalChars);
-  useEffect(() => {
-    prevLengthRef.current = totalChars;
-  }, [totalChars]);
+  const delays = useMemo(() => {
+    const total = Array.from(text).length;
+    const next = delaysRef.current.slice(0, total);
+    const from = Math.min(prevLengthRef.current, total);
+    for (let i = from; i < total; i += 1) {
+      next[i] = Math.min((i - from) * 35, 700);
+    }
+    delaysRef.current = next;
+    prevLengthRef.current = total;
+    return next;
+  }, [text]);
 
   let charIndex = 0;
-  const delayFor = (index: number) =>
-    index < newStart ? 0 : Math.min((index - newStart) * 35, 700);
+  const delayFor = (index: number) => delays[index] ?? 0;
 
   return (
     <>
