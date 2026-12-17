@@ -7,6 +7,7 @@ import {
   Mail,
   ArrowUpRight,
   Calendar,
+  CheckCircle2,
   ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -18,6 +19,71 @@ export const Section07Contacts: React.FC = () => {
   const { tier, isReducedMotion } = useDeviceCapability();
   const motionOff = tier === 'low-end' || isReducedMotion;
   const [receptionOpen, setReceptionOpen] = useState(false);
+  const [regFormOpen, setRegFormOpen] = useState(false);
+  const [regSending, setRegSending] = useState(false);
+  const [regError, setRegError] = useState<string | null>(null);
+  const [regResultId, setRegResultId] = useState<number | string | null>(null);
+
+  const closeReceptionModal = () => {
+    setReceptionOpen(false);
+    setRegFormOpen(false);
+    setRegResultId(null);
+    setRegError(null);
+  };
+
+  // Reception registration goes through the same appeals inbox as citizen
+  // appeals (subject/message carry the appointment details).
+  const submitRegistration = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fd = new FormData(event.currentTarget);
+    const fullName = String(fd.get('fullName') || '').trim();
+    const phone = String(fd.get('phone') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const toWhom = String(fd.get('toWhom') || '').trim();
+    const daySlot = String(fd.get('daySlot') || '').trim();
+    const topic = String(fd.get('topic') || '').trim();
+    const message = String(fd.get('message') || '').trim();
+    const consent = fd.get('consent') === 'on';
+    const pick = (ru: string, tj: string, en: string) =>
+      language === 'tj' ? tj : language === 'en' ? en : ru;
+    const fail = (text: string) => setRegError(text);
+    if (fullName.length < 2) return fail(pick('Укажите ваше имя и фамилию', 'Ному насаби худро нишон диҳед', 'Please enter your full name'));
+    if (phone.replace(/\D/g, '').length < 7) return fail(pick('Укажите корректный телефон', 'Рақами телефони дурустро нишон диҳед', 'Please enter a valid phone number'));
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(pick('Некорректный адрес электронной почты', 'Нишонаи почтаи электронӣ нодуруст', 'Invalid email address'));
+    if (!toWhom) return fail(pick('Выберите, к кому записываетесь на приём', 'Шахсеро интихоб кунед, ки ба назди ӯ сабт мешавед', 'Select who you are booking with'));
+    if (!daySlot) return fail(pick('Выберите день и время приёма', 'Рӯз ва вақти қабулро интихоб кунед', 'Select a reception day and time'));
+    if (message.length < 10) return fail(pick('Кратко опишите суть вопроса (минимум 10 символов)', 'Мавзӯи саволро кӯтоҳ тасвир намоед (на камтар аз 10 аломат)', 'Briefly describe your issue (at least 10 characters)'));
+    if (!consent) return fail(pick('Необходимо согласие на обработку персональных данных', 'Розигӣ ба коркарди маълумоти шахсӣ лозим аст', 'Consent to personal data processing is required'));
+    setRegSending(true);
+    setRegError(null);
+    try {
+      const res = await fetch('/api/appeals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          phone,
+          email: email || undefined,
+          subject: `${pick('Запись на приём', 'Сабт ба қабул', 'Reception booking')}: ${toWhom} — ${daySlot}${topic ? ` · ${topic}` : ''}`,
+          message: `${message}\n\n${pick('Кому', 'Ба кӣ', 'To')}: ${toWhom}\n${pick('День приёма', 'Рӯзи қабул', 'Reception day')}: ${daySlot}`,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(
+          res.status === 429
+            ? pick('Слишком много попыток. Попробуйте позже.', 'Кӯшишҳои зиёд. Баъдтар бисёр кунед.', 'Too many attempts. Try again later.')
+            : (data && typeof data.error === 'string' && data.error) ||
+                pick('Не удалось отправить заявку', 'Фиристодани дархост номуваффақ шуд', 'Could not submit the request'),
+        );
+      }
+      setRegResultId(data && data.id != null ? (data.id as number | string) : null);
+      setRegSending(false);
+    } catch (err) {
+      setRegSending(false);
+      setRegError(err instanceof Error ? err.message : pick('Не удалось отправить заявку', 'Фиристодани дархост номуваффақ шуд', 'Could not submit the request'));
+    }
+  };
 
   const presidentLabel =
     language === 'tj' ? 'Паёмҳои Президент' : language === 'en' ? 'Messages of the President' : 'Послания Президента';
@@ -48,7 +114,7 @@ export const Section07Contacts: React.FC = () => {
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
           <div className="grid-12 items-stretch mb-8">
-            <div className="lg:col-span-9 title-pod flex flex-col justify-center p-4 sm:p-6 md:p-7 text-center">
+            <div className="lg:col-span-9 title-pod contacts-title-pod flex flex-col justify-center p-4 sm:p-6 md:p-7 text-center">
               <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-3">
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
@@ -75,9 +141,14 @@ export const Section07Contacts: React.FC = () => {
                 <span className="font-mono text-[11px] uppercase tracking-wider text-theme-textMuted">
                   {t('contacts.legalAddressLabel')}:
                 </span>
-                <span className="font-sans text-sm font-medium text-theme-text">
+                <a
+                  href="https://yandex.com/maps/?text=734018%20Dushanbe%20Shevchenko%2055"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-sm font-medium text-theme-text underline decoration-dotted underline-offset-4 transition-colors hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                >
                   {t('contacts.legalAddressValue')}
-                </span>
+                </a>
               </div>
 
               {/* Quick actions: the useful part of this pod — call, write,
@@ -172,8 +243,8 @@ export const Section07Contacts: React.FC = () => {
             reception modal below, so the duplicate cards were removed. */}
         <Modal
           isOpen={receptionOpen}
-          onClose={() => setReceptionOpen(false)}
-          maxWidth="max-w-md"
+          onClose={closeReceptionModal}
+          maxWidth="max-w-lg"
           title={
             language === 'en'
               ? 'Citizens Personal Reception'
@@ -182,36 +253,299 @@ export const Section07Contacts: React.FC = () => {
                 : 'График приёма граждан'
           }
         >
-          <div className="space-y-3">
-            <div className="rounded-xl surface-nest border p-4 text-center">
-              <div className="mb-1 font-mono text-2xs uppercase text-theme-textSec">
-                {language === 'en' ? 'Chief Justice' : language === 'tj' ? 'Раиси Суди Олии ҶТ' : 'Председатель Верховного суда'}
+          {regResultId != null ? (
+            <div className="space-y-4 py-2 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-status-success bg-status-success/15 text-status-success">
+                <CheckCircle2 size={32} aria-hidden="true" />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-sm font-medium text-theme-text">
-                <span>{language === 'en' ? 'Tuesdays' : language === 'tj' ? 'Сешанбе' : 'Вторник'}</span>
-                <span>09:00 – 12:00</span>
+              <h3 className="font-serif text-lg font-bold text-theme-text">
+                {language === 'tj' ? 'Дархост фиристода шуд' : language === 'en' ? 'Request sent' : 'Заявка отправлена'}
+              </h3>
+              <p className="mx-auto max-w-md text-xs leading-relaxed text-theme-textSec">
+                {language === 'tj'
+                  ? 'Дархости шумо барои сабт ба қабул ба қайд гирифта шуд. Канцелярияи суд барои тасдиқи вақти мулоқот бо шумо тамос мегирад.'
+                  : language === 'en'
+                    ? 'Your reception request has been registered. The court registry will contact you to confirm the meeting time.'
+                    : 'Ваша заявка на приём зарегистрирована. Канцелярия суда свяжется с вами для подтверждения времени приёма.'}
+              </p>
+              <div className="inline-flex flex-col items-center gap-1 rounded-xl border border-theme-border bg-theme-surface/40 px-4 py-2">
+                <span className="font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
+                  {language === 'tj' ? 'Рақами дархост' : language === 'en' ? 'Request №' : 'Номер заявки'}
+                </span>
+                <span className="font-mono text-sm font-bold text-theme-goldText">№ {regResultId}</span>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRegResultId(null);
+                    setRegFormOpen(false);
+                  }}
+                  className="btn-outline min-h-[44px] text-xs"
+                >
+                  {language === 'tj' ? 'Дархости нав' : language === 'en' ? 'New request' : 'Новая заявка'}
+                </button>
+                <button type="button" onClick={closeReceptionModal} className="btn-primary min-h-[44px] text-xs">
+                  {language === 'tj' ? 'Пӯшидан' : language === 'en' ? 'Close' : 'Готово'}
+                </button>
               </div>
             </div>
-            <div className="rounded-xl surface-nest border p-4 text-center">
-              <div className="mb-1 font-mono text-2xs uppercase text-theme-textSec">
-                {language === 'en' ? 'Deputy Chairpersons' : language === 'tj' ? 'Муовинони Раиси Суди Олӣ' : 'Заместители Председателя'}
+          ) : regFormOpen ? (
+            <form onSubmit={submitRegistration} className="space-y-3" noValidate>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block sm:col-span-2">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {language === 'tj' ? 'Ному насаб' : language === 'en' ? 'Full name' : 'ФИО'} *
+                  </span>
+                  <input name="fullName" type="text" autoComplete="name" maxLength={160} required className="surface-input" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {language === 'tj' ? 'Телефон' : language === 'en' ? 'Phone' : 'Телефон'} *
+                  </span>
+                  <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+992 (__) ___-__-__" maxLength={40} required className="surface-input font-mono" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    Email
+                  </span>
+                  <input name="email" type="email" autoComplete="email" maxLength={200} className="surface-input" />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {language === 'tj' ? 'Ба кӣ муроҷиат мекунед' : language === 'en' ? 'Who are you booking with' : 'К кому записываетесь'} *
+                  </span>
+                  <select name="toWhom" required defaultValue="" className="surface-input">
+                    <option value="" disabled>
+                      {language === 'tj' ? 'Интихоб кунед' : language === 'en' ? 'Select' : 'Выберите'}
+                    </option>
+                    <option value={language === 'tj' ? 'Раиси Суди Олӣ' : language === 'en' ? 'Chief Justice' : 'Председатель Верховного суда'}>
+                      {language === 'tj' ? 'Раиси Суди Олӣ' : language === 'en' ? 'Chief Justice' : 'Председатель Верховного суда'}
+                    </option>
+                    <option value={language === 'tj' ? 'Муовини якуми Раис' : language === 'en' ? 'First Deputy Chief Justice' : 'Первый заместитель Председателя'}>
+                      {language === 'tj' ? 'Муовини якуми Раис' : language === 'en' ? 'First Deputy Chief Justice' : 'Первый заместитель Председателя'}
+                    </option>
+                    <option value={language === 'tj' ? 'Муовини Раис' : language === 'en' ? 'Deputy Chief Justice' : 'Заместитель Председателя'}>
+                      {language === 'tj' ? 'Муовини Раис' : language === 'en' ? 'Deputy Chief Justice' : 'Заместитель Председателя'}
+                    </option>
+                    <option value={language === 'tj' ? 'Раиси коллегияи ҳарбӣ' : language === 'en' ? 'Chairman of the Military Collegium' : 'Председатель военной коллегии'}>
+                      {language === 'tj' ? 'Раиси коллегияи ҳарбӣ' : language === 'en' ? 'Chairman of the Military Collegium' : 'Председатель военной коллегии'}
+                    </option>
+                    <option value={language === 'tj' ? 'Раиси коллегияи маданӣ ва оилавӣ' : language === 'en' ? 'Chairman of the Civil and Family Collegiums' : 'Председатель гражданской и семейной коллегий'}>
+                      {language === 'tj' ? 'Раиси коллегияи маданӣ ва оилавӣ' : language === 'en' ? 'Chairman of the Civil and Family Collegiums' : 'Председатель гражданской и семейной коллегий'}
+                    </option>
+                    <option value={language === 'tj' ? 'Раиси коллегияи ҷиноятӣ ва маъмурӣ' : language === 'en' ? 'Chairman of the Criminal and Administrative Collegiums' : 'Председатель уголовной и административной коллегий'}>
+                      {language === 'tj' ? 'Раиси коллегияи ҷиноятӣ ва маъмурӣ' : language === 'en' ? 'Chairman of the Criminal and Administrative Collegiums' : 'Председатель уголовной и административной коллегий'}
+                    </option>
+                    <option value={language === 'tj' ? 'Судяи Суди Олӣ' : language === 'en' ? 'A Supreme Court judge' : 'Судья Верховного суда'}>
+                      {language === 'tj' ? 'Судяи Суди Олӣ' : language === 'en' ? 'A Supreme Court judge' : 'Судья Верховного суда'}
+                    </option>
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {language === 'tj' ? 'Рӯз ва вақти қабул' : language === 'en' ? 'Reception day and time' : 'День и время приёма'} *
+                  </span>
+                  <select name="daySlot" required defaultValue="" className="surface-input">
+                    <option value="" disabled>
+                      {language === 'tj' ? 'Интихоб кунед' : language === 'en' ? 'Select' : 'Выберите'}
+                    </option>
+                    <option value={language === 'tj' ? 'Сешанбе 08:00–12:00' : language === 'en' ? 'Tuesday 08:00–12:00' : 'Вторник 08:00–12:00'}>
+                      {language === 'tj' ? 'Сешанбе, 08:00–12:00' : language === 'en' ? 'Tuesday, 08:00–12:00' : 'Вторник, 08:00–12:00'}
+                    </option>
+                    <option value={language === 'tj' ? 'Шанбе 08:00–12:00' : language === 'en' ? 'Saturday 08:00–12:00' : 'Суббота 08:00–12:00'}>
+                      {language === 'tj' ? 'Шанбе, 08:00–12:00' : language === 'en' ? 'Saturday, 08:00–12:00' : 'Суббота, 08:00–12:00'}
+                    </option>
+                    <option value={language === 'tj' ? 'Панҷшанбе 09:00–12:00' : language === 'en' ? 'Thursday 09:00–12:00' : 'Четверг 09:00–12:00'}>
+                      {language === 'tj' ? 'Панҷшанбе, 09:00–12:00' : language === 'en' ? 'Thursday, 09:00–12:00' : 'Четверг, 09:00–12:00'}
+                    </option>
+                    <option value={language === 'tj' ? 'Панҷшанбе 14:00–17:00' : language === 'en' ? 'Thursday 14:00–17:00' : 'Четверг 14:00–17:00'}>
+                      {language === 'tj' ? 'Панҷшанбе, 14:00–17:00' : language === 'en' ? 'Thursday, 14:00–17:00' : 'Четверг, 14:00–17:00'}
+                    </option>
+                    <option value={language === 'tj' ? 'Ҷумъа 09:00–12:00' : language === 'en' ? 'Friday 09:00–12:00' : 'Пятница 09:00–12:00'}>
+                      {language === 'tj' ? 'Ҷумъа, 09:00–12:00' : language === 'en' ? 'Friday, 09:00–12:00' : 'Пятница, 09:00–12:00'}
+                    </option>
+                    <option value={language === 'tj' ? 'Ҷумъа 14:00–17:00' : language === 'en' ? 'Friday 14:00–17:00' : 'Пятница 14:00–17:00'}>
+                      {language === 'tj' ? 'Ҷумъа, 14:00–17:00' : language === 'en' ? 'Friday, 14:00–17:00' : 'Пятница, 14:00–17:00'}
+                    </option>
+                    <option value={language === 'tj' ? 'Ҳар рӯзи корӣ (по графику)' : language === 'en' ? 'Any working day (by roster)' : 'Любой рабочий день (по графику)'}>
+                      {language === 'tj' ? 'Ҳар рӯзи корӣ (по графику)' : language === 'en' ? 'Any working day (by roster)' : 'Любой рабочий день (по графику)'}
+                    </option>
+                  </select>
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {language === 'tj' ? 'Мавзӯи савол' : language === 'en' ? 'Topic' : 'Тема вопроса'}
+                  </span>
+                  <input name="topic" type="text" maxLength={200} className="surface-input" />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {language === 'tj' ? 'Сутьи савол' : language === 'en' ? 'Describe your issue' : 'Суть вопроса'} *
+                  </span>
+                  <textarea name="message" rows={4} maxLength={5000} required className="surface-input resize-y" />
+                </label>
+                <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-theme-textSec sm:col-span-2">
+                  <input name="consent" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#C9A227]" />
+                  <span>
+                    {language === 'tj'
+                      ? 'Ба коркарди маълумоти шахсии худ розӣ мебошам'
+                      : language === 'en'
+                        ? 'I consent to the processing of my personal data'
+                        : 'Согласен(на) с обработкой персональных данных'} *
+                  </span>
+                </label>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-sm font-medium text-theme-text">
-                <span>{language === 'en' ? 'Thursdays' : language === 'tj' ? 'Панҷшанбе' : 'Четверг'}</span>
-                <span>14:00 – 17:00</span>
+              {regError && (
+                <p role="alert" className="rounded-lg border border-status-danger/40 bg-status-danger/10 px-3 py-2 text-xs text-status-danger">
+                  {regError}
+                </p>
+              )}
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRegFormOpen(false);
+                    setRegError(null);
+                  }}
+                  className="btn-outline min-h-[44px] text-xs"
+                >
+                  {language === 'tj' ? 'Бозгашт' : language === 'en' ? 'Back' : 'Назад'}
+                </button>
+                <button type="submit" disabled={regSending} className="btn-primary min-h-[44px] justify-center text-xs disabled:opacity-60">
+                  {regSending
+                    ? language === 'tj'
+                      ? 'Фиристода мешавад…'
+                      : language === 'en'
+                        ? 'Sending…'
+                        : 'Отправляется…'
+                    : language === 'tj'
+                      ? 'Сабт шудан ба қабул'
+                      : language === 'en'
+                        ? 'Book the reception'
+                        : 'Записаться на приём'}
+                </button>
               </div>
+            </form>
+          ) : (
+            <div className="space-y-3">
+              <ul className="divide-y divide-theme-border/50">
+                {(
+                  [
+                    {
+                      role: { ru: 'Председатель Верховного суда', tj: 'Раиси Суди Олӣ', en: 'Chief Justice' },
+                      name: { ru: 'Мирзозода Рустам Пирахмад', tj: 'Мирзозода Рустам Пираҳмад', en: 'Mirzozoda Rustam Pirahmad' },
+                      days: { ru: 'Вторник / Суббота', tj: 'Сешанбе / Шанбе', en: 'Tue / Sat' },
+                      time: '08:00 – 12:00',
+                    },
+                    {
+                      role: { ru: 'Первый заместитель Председателя', tj: 'Муовини якуми Раис', en: 'First Deputy Chief Justice' },
+                      name: { ru: 'Лутфуллозода Шавкат', tj: 'Лутфуллозода Шавкат', en: 'Lutfullozoda Shavkat' },
+                      days: { ru: 'Вторник / Суббота', tj: 'Сешанбе / Шанбе', en: 'Tue / Sat' },
+                      time: '08:00 – 12:00',
+                    },
+                    {
+                      role: { ru: 'Заместитель Председателя', tj: 'Муовини Раис', en: 'Deputy Chief Justice' },
+                      name: { ru: 'Тагозода Абдукаххор Саидмурод', tj: 'Тағозода Абдуқаҳҳор Саидмурод', en: 'Tagozoda Abdukahhor Saidmurod' },
+                      days: { ru: 'Вторник / Суббота', tj: 'Сешанбе / Шанбе', en: 'Tue / Sat' },
+                      time: '08:00 – 12:00',
+                    },
+                    {
+                      role: { ru: 'Заместитель — Председатель военной коллегии', tj: 'Муовини Раис — Раиси коллегияи ҳарбӣ', en: 'Deputy — Chairman of the Military Collegium' },
+                      name: { ru: 'Раджабзода Хотам Назар', tj: 'Раҷабзода Ҳотам Назар', en: 'Rajabzoda Hotam Nazar' },
+                      days: { ru: 'Вторник / Суббота', tj: 'Сешанбе / Шанбе', en: 'Tue / Sat' },
+                      time: '08:00 – 12:00',
+                    },
+                    {
+                      role: { ru: 'Председатели коллегий', tj: 'Раисони коллегияҳо', en: 'Collegium chairmen' },
+                      name: { ru: 'Ҳафиззода Тимур Ҷамшед, Ҳаким Рухшона Аскар', tj: 'Ҳафиззода Тимур Ҷамшед, Ҳаким Рухшона Аскар', en: 'Hafizzoda Timur Jamshed, Hakim Rukhshona Askar' },
+                      days: { ru: 'Вторник / Суббота', tj: 'Сешанбе / Шанбе', en: 'Tue / Sat' },
+                      time: '08:00 – 12:00',
+                    },
+                    {
+                      role: { ru: 'Судья Верховного суда', tj: 'Судяи Суди Олӣ', en: 'Supreme Court judge' },
+                      name: { ru: 'по списку', tj: 'тибқи рӯйхат', en: 'by roster' },
+                      days: { ru: 'Каждый рабочий день', tj: 'Ҳар рӯзи корӣ', en: 'Every working day' },
+                      time: { ru: 'по графику дежурств', tj: 'тибқи навбатдорӣ', en: 'by duty roster' },
+                    },
+                    {
+                      role: { ru: 'Председатели гражданской и семейной коллегий', tj: 'Раисони коллегияҳои маданӣ ва оилавӣ', en: 'Chairmen of the Civil and Family Collegiums' },
+                      name: { ru: 'Ҳаким Рухшона Аскар', tj: 'Ҳаким Рухшона Аскар', en: 'Hakim Rukhshona Askar' },
+                      days: { ru: 'Четверг', tj: 'Панҷшанбе', en: 'Thursday' },
+                      time: '09:00 – 12:00 · 14:00 – 17:00',
+                    },
+                    {
+                      role: { ru: 'Председатели уголовной и административной коллегий', tj: 'Раисони коллегияҳои ҷиноятӣ ва маъмурӣ', en: 'Chairmen of the Criminal and Administrative Collegiums' },
+                      name: { ru: 'Ҳафиззода Тимур Ҷамшед', tj: 'Ҳафиззода Тимур Ҷамшед', en: 'Hafizzoda Timur Jamshed' },
+                      days: { ru: 'Пятница', tj: 'Ҷумъа', en: 'Friday' },
+                      time: '09:00 – 12:00 · 14:00 – 17:00',
+                    },
+                  ] as Array<{
+                    role: { ru: string; tj: string; en: string };
+                    name: { ru: string; tj: string; en: string };
+                    days: { ru: string; tj: string; en: string };
+                    time: string | { ru: string; tj: string; en: string };
+                  }>
+                ).map((row) => (
+                  <li key={row.role.ru} className="flex items-start justify-between gap-3 py-2.5">
+                    <span className="min-w-0">
+                      <span className="block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                        {language === 'tj' ? row.role.tj : language === 'en' ? row.role.en : row.role.ru}
+                      </span>
+                      <span className="mt-0.5 block font-serif text-sm font-bold leading-snug text-theme-text">
+                        {language === 'tj' ? row.name.tj : language === 'en' ? row.name.en : row.name.ru}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <span className="block font-mono text-xs font-semibold text-theme-goldText">
+                        {language === 'tj' ? row.days.tj : language === 'en' ? row.days.en : row.days.ru}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-[11px] text-theme-textSec">
+                        {typeof row.time === 'string'
+                          ? row.time
+                          : language === 'tj'
+                            ? row.time.tj
+                            : language === 'en'
+                              ? row.time.en
+                              : row.time.ru}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-center font-mono text-2xs leading-relaxed text-theme-textMuted">
+                {language === 'tj'
+                  ? 'Сабти муроҷиаткунандагон: сешанбе ва шанбе аз 08:00 то 10:00 бо ҳуҷҷати тасдиқкунандаи шахсият.'
+                  : language === 'en'
+                    ? 'Citizen registration: Tuesdays and Saturdays from 08:00 to 10:00 with an identity document.'
+                    : 'Регистрация обращений: вторник и суббота с 08:00 до 10:00 с документом, удостоверяющим личность.'}
+              </p>
+              <div className="flex items-center justify-center gap-2 border-t border-theme-border pt-3 text-center text-xs text-theme-textMuted">
+                <ShieldCheck size={14} className="shrink-0" />
+                <span>
+                  {language === 'en'
+                    ? 'Prior appointment via registry required'
+                    : language === 'tj'
+                      ? 'Бо сабти пешакӣ тавассути котибот'
+                      : 'По предварительной записи через канцелярию'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setRegError(null);
+                  setRegFormOpen(true);
+                }}
+                className="btn-primary min-h-[44px] w-full justify-center text-xs"
+              >
+                {language === 'tj'
+                  ? 'Ба қабул сабт шудан'
+                  : language === 'en'
+                    ? 'Book a reception appointment'
+                    : 'Записаться на приём'}
+              </button>
             </div>
-            <div className="flex items-center justify-center gap-2 border-t border-theme-border pt-3 text-center text-xs text-theme-textMuted">
-              <ShieldCheck size={14} className="shrink-0" />
-              <span>
-                {language === 'en'
-                  ? 'Prior appointment via registry required'
-                  : language === 'tj'
-                    ? 'Бо сабти пешакӣ тавассути котибот'
-                    : 'По предварительной записи через канцелярию'}
-              </span>
-            </div>
-          </div>
+          )}
         </Modal>
       </div>
     </section>

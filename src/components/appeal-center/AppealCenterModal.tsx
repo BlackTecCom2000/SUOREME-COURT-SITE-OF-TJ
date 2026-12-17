@@ -38,7 +38,7 @@ interface AppealCenterModalProps {
   onOpenFiling: () => void;
 }
 
-type View = AppealCenterEntryView | 'success';
+type View = AppealCenterEntryView | 'appeal' | 'success';
 type CooperationStep = 1 | 2;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -57,7 +57,6 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
   isOpen,
   initialView = 'hub',
   onClose,
-  onOpenAppeals,
   onOpenFiling,
 }) => {
   const { language, t } = useLanguage();
@@ -80,6 +79,8 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultId, setResultId] = useState<number | string | null>(null);
+  const [appealSubject, setAppealSubject] = useState('');
+  const [appealResultId, setAppealResultId] = useState<number | string | null>(null);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -117,6 +118,8 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
     setSending(false);
     setError(null);
     setResultId(null);
+    setAppealSubject('');
+    setAppealResultId(null);
     const frame = window.requestAnimationFrame(() => closeRef.current?.focus());
     return () => window.cancelAnimationFrame(frame);
   }, [isOpen, initialView]);
@@ -261,12 +264,77 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
     }
   };
 
+  // Citizen appeal: submitted right here in the same window (no separate
+  // modal), through the same POST /api/appeals the appeals tab already uses.
+  const submitAppeal = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const cleanName = contactName.trim();
+    const cleanEmail = email.trim();
+    const cleanMessage = message.trim();
+    const digits = phone.replace(/\D/g, '');
+    if (cleanName.length < 2) {
+      setError(pick('Укажите ваше имя и фамилию', 'Ному насаби худро нишон диҳед', 'Please enter your full name'));
+      contactNameRef.current?.focus();
+      return;
+    }
+    if (digits.length < 7 || digits.length > 15) {
+      setError(pick('Укажите корректный телефон', 'Рақами телефони дурустро нишон диҳед', 'Please enter a valid phone number'));
+      phoneRef.current?.focus();
+      return;
+    }
+    if (cleanEmail && !EMAIL_RE.test(cleanEmail)) {
+      setError(pick('Некорректный адрес электронной почты', 'Нишонаи почтаи электронӣ нодуруст', 'Invalid email address'));
+      emailRef.current?.focus();
+      return;
+    }
+    if (cleanMessage.length < 10) {
+      setError(pick('Текст обращения должен быть не короче 10 символов', 'Матни муроҷиат на камтар аз 10 аломат бошад', 'The appeal text must be at least 10 characters'));
+      messageRef.current?.focus();
+      return;
+    }
+    setSending(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/appeals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: cleanName,
+          phone: phone.trim(),
+          email: cleanEmail || undefined,
+          subject: appealSubject.trim() || undefined,
+          message: cleanMessage,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(
+          res.status === 429
+            ? t('appealCenter.rateLimited')
+            : (data && typeof data.error === 'string' && data.error) || t('appealCenter.error'),
+        );
+      }
+      setAppealResultId(data && data.id != null ? (data.id as number | string) : null);
+      setSending(false);
+    } catch (err) {
+      setSending(false);
+      setError(err instanceof Error ? err.message : t('appealCenter.error'));
+    }
+  };
+
   const header = (() => {
     if (view === 'cooperation') {
       return {
         badge: t('appealCenter.coopBadge'),
         title: t('appealCenter.coopTitle'),
         description: t('appealCenter.coopDescription'),
+      };
+    }
+    if (view === 'appeal') {
+      return {
+        badge: t('appealCenter.badge'),
+        title: t('appealCenter.optionAppealTitle'),
+        description: t('appealCenter.optionAppealDesc'),
       };
     }
     if (view === 'success') {
@@ -296,7 +364,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
       >
         <div className="flex items-center justify-between gap-3 border-b border-theme-border px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex min-w-0 flex-1 items-center justify-center gap-3">
-            {view === 'cooperation' && (
+            {(view === 'cooperation' || view === 'appeal') && (
               <button
                 type="button"
                 onClick={goBack}
@@ -350,8 +418,9 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    onClose();
-                    onOpenAppeals();
+                    setError(null);
+                    setAppealResultId(null);
+                    setView('appeal');
                   }}
                   className="group flex h-full flex-col items-center rounded-2xl surface surface-card p-4 text-center transition-colors hover:border-theme-gold/60"
                 >
@@ -460,6 +529,139 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
               </div>
             </div>
           )}
+
+          {view === 'appeal' &&
+            (appealResultId != null ? (
+              <div className="space-y-4 py-2 text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-status-success bg-status-success/15 text-status-success">
+                  <CheckCircle2 size={32} aria-hidden="true" />
+                </div>
+                <h3 className="font-serif text-lg font-bold text-theme-text">
+                  {pick('Обращение отправлено', 'Муроҷиат фиристода шуд', 'Appeal sent')}
+                </h3>
+                <p className="mx-auto max-w-md text-xs leading-relaxed text-theme-textSec">
+                  {pick(
+                    'Ваше обращение зарегистрировано в электронной приёмной. Номер обращения указан ниже.',
+                    'Муроҷиати шумо дар қабулгоҳи электронӣ сабт шуд. Рақами муроҷиат дар поён нишон дода шудааст.',
+                    'Your appeal has been registered with the electronic reception. Its number is below.',
+                  )}
+                </p>
+                <div className="inline-flex flex-col items-center gap-1 rounded-xl border border-theme-border bg-theme-surface/40 px-4 py-2">
+                  <span className="font-mono text-2xs uppercase tracking-widest text-theme-textMuted">
+                    {t('appealCenter.successNumber')}
+                  </span>
+                  <span className="font-mono text-sm font-bold text-theme-goldText">№ {appealResultId}</span>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAppealResultId(null);
+                      setContactName('');
+                      setPhone('');
+                      setEmail('');
+                      setAppealSubject('');
+                      setMessage('');
+                    }}
+                    className="btn-outline min-h-[44px] text-xs"
+                  >
+                    {pick('Новое обращение', 'Муроҷиати нав', 'New appeal')}
+                  </button>
+                  <button type="button" onClick={onClose} className="btn-primary min-h-[44px] text-xs">
+                    {t('appealCenter.close')}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form id="citizen-appeal-form" onSubmit={submitAppeal} className="space-y-3" noValidate>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                      {t('appealCenter.contactName')} *
+                    </span>
+                    <input
+                      ref={contactNameRef}
+                      type="text"
+                      value={contactName}
+                      onChange={(event) => setContactName(event.target.value)}
+                      className="surface-input"
+                      autoComplete="name"
+                      maxLength={160}
+                      required
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                      {t('appealCenter.phone')} *
+                    </span>
+                    <input
+                      ref={phoneRef}
+                      type="tel"
+                      inputMode="tel"
+                      value={phone}
+                      onChange={(event) => setPhone(event.target.value)}
+                      placeholder="+992 (__) ___-__-__"
+                      className="surface-input font-mono"
+                      autoComplete="tel"
+                      maxLength={40}
+                      required
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                      {t('appealCenter.email')}
+                    </span>
+                    <input
+                      ref={emailRef}
+                      type="email"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      className="surface-input"
+                      autoComplete="email"
+                      maxLength={200}
+                    />
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                      {pick('Тема обращения', 'Мавзӯи муроҷиат', 'Appeal subject')}
+                    </span>
+                    <input
+                      type="text"
+                      value={appealSubject}
+                      onChange={(event) => setAppealSubject(event.target.value)}
+                      className="surface-input"
+                      maxLength={200}
+                    />
+                  </label>
+                </div>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-2xs uppercase tracking-wider text-theme-textMuted">
+                    {pick('Текст обращения', 'Матни муроҷиат', 'Appeal text')} *
+                  </span>
+                  <textarea
+                    ref={messageRef}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    rows={5}
+                    maxLength={5000}
+                    placeholder={pick(
+                      'Опишите вашу проблему или вопрос…',
+                      'Проблема ё саволатонро тасвир намоед…',
+                      'Describe your issue or question…',
+                    )}
+                    className="surface-input resize-y"
+                    required
+                  />
+                </label>
+                <p className="w-full text-center font-mono text-2xs leading-relaxed text-theme-textMuted">
+                  {pick(
+                    'Обращение будет зарегистрировано в электронной приёмной Верховного суда.',
+                    'Муроҷиат дар қабулгоҳи электронии Суди Олӣ сабт карда мешавад.',
+                    'The appeal will be registered with the Supreme Court electronic reception.',
+                  )}
+                </p>
+              </form>
+            ))}
 
           {view === 'cooperation' && (
             <div className="space-y-4 text-center">
@@ -762,6 +964,34 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
             </div>
           )}
         </div>
+
+        {view === 'appeal' && appealResultId == null && (
+          <div className="border-t border-theme-border bg-theme-surface/60 px-4 py-3 sm:px-6">
+            {error && (
+              <p
+                role="alert"
+                className="mb-2 rounded-lg border border-status-danger/40 bg-status-danger/10 px-3 py-2 text-xs text-status-danger"
+              >
+                {error}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-center gap-3 text-center">
+              <button
+                type="submit"
+                form="citizen-appeal-form"
+                disabled={sending}
+                className="btn-primary min-h-[44px] justify-center text-xs disabled:opacity-60"
+              >
+                <Send size={13} aria-hidden="true" />
+                <span>
+                  {sending
+                    ? t('appealCenter.sending')
+                    : pick('Отправить обращение', 'Фиристодани муроҷиат', 'Send appeal')}
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {view === 'cooperation' && (
           <div className="border-t border-theme-border bg-theme-surface/60 px-4 py-3 sm:px-6">
