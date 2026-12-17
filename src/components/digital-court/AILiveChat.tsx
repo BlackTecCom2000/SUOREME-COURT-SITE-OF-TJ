@@ -10,6 +10,7 @@ import {
   Check,
   Copy,
   FileText,
+  Gavel,
   Languages,
   Pause,
   Play,
@@ -54,6 +55,47 @@ const panelId = 'ai-live-chat-panel';
 const titleId = 'ai-live-chat-title';
 
 /**
+ * Streaming text rendered letter by letter: each newly arrived character
+ * drops in from above like falling sand and settles onto the baseline
+ * (.sand-char in index.css). Already-mounted characters never re-animate,
+ * so the effect only plays on the fresh tail of the stream. Words stay
+ * grouped in inline-block spans so wrapping and spacing are unchanged.
+ */
+const SandText: React.FC<{ text: string }> = ({ text }) => {
+  let charIndex = 0;
+  return (
+    <>
+      {text.split('\n').map((line, lineIndex) => (
+        <React.Fragment key={lineIndex}>
+          {lineIndex > 0 && <br />}
+          {line.split(/(\s+)/).map((part, partIndex) => {
+            if (!part || /^\s+$/.test(part)) {
+              charIndex += part.length;
+              return <React.Fragment key={partIndex}>{part}</React.Fragment>;
+            }
+            const start = charIndex;
+            charIndex += part.length;
+            return (
+              <span key={partIndex} className="inline-block whitespace-nowrap">
+                {Array.from(part).map((ch, charOffset) => (
+                  <span
+                    key={charOffset}
+                    className="sand-char"
+                    style={{ animationDelay: `${((start + charOffset) % 28) * 16}ms` }}
+                  >
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            );
+          })}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
+
+/**
  * The public AI legal assistant, docked to the bottom-right corner instead of
  * interrupting the page with a centred modal. It reuses the existing streaming
  * /api/ai/chat client, so the answers, citations and conversation ids are the
@@ -69,6 +111,17 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
   const reduceMotion = useReducedMotion();
 
   const [query, setQuery] = useState('');
+  // Lagging echo of the composer text rendered behind the textarea: it
+  // trails the real text by a beat, like a soft shadow following typing.
+  const [ghostQuery, setGhostQuery] = useState('');
+  useEffect(() => {
+    if (!query) {
+      setGhostQuery('');
+      return;
+    }
+    const timer = window.setTimeout(() => setGhostQuery(query), 380);
+    return () => window.clearTimeout(timer);
+  }, [query]);
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const [conversationId, setConversationId] = useState<string | undefined>();
@@ -626,7 +679,11 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                             </span>
                           ) : (
                             <div className="whitespace-pre-wrap break-words select-text">
-                              {message.text}
+                              {message.role === 'assistant' ? (
+                                <SandText text={message.text} />
+                              ) : (
+                                message.text
+                              )}
                               {message.isGenerating && (
                                 <span
                                   aria-hidden="true"
@@ -778,6 +835,23 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                 }}
               >
                 <div className="rounded-2xl border border-theme-border bg-theme-solid px-1.5 pb-1.5 pt-1 shadow-sm transition-colors focus-within:border-theme-gold/60">
+                  <div className="relative">
+                    {ghostQuery && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words px-2.5 py-2.5 text-base leading-relaxed text-theme-textMuted/30 blur-[0.6px] sm:text-sm"
+                      >
+                        {ghostQuery}
+                      </div>
+                    )}
+                    {!query && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-theme-goldText/70"
+                      >
+                        <Gavel size={20} className="gavel-blink" />
+                      </span>
+                    )}
                   <textarea
                     ref={inputRef}
                     value={query}
@@ -804,8 +878,9 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                       'Саволи ҳуқуқӣ диҳед…',
                       'Ask a legal question…',
                     )}
-                    className="block min-h-[44px] max-h-[120px] w-full resize-none bg-transparent px-2.5 py-2.5 text-base leading-relaxed text-theme-text placeholder:text-theme-textMuted focus:outline-none sm:text-sm"
+                    className="relative block min-h-[44px] max-h-[120px] w-full resize-none bg-transparent px-2.5 py-2.5 text-base leading-relaxed text-theme-text placeholder:text-theme-textMuted focus:outline-none sm:text-sm"
                   />
+                  </div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-0.5">
                       <button

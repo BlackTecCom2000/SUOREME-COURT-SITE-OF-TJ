@@ -217,37 +217,6 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
 
         </div>
 
-        {/* Three justice pillars — quick insight chips */}
-        <Reveal delay={300}>
-          <div className="cards-3 max-w-full">
-            {[
-              {
-                title: language === 'tj' ? 'БеғаразӢ' : language === 'en' ? 'Impartiality' : 'Беспристрастность',
-                desc: language === 'tj' ? 'Баробари ҳама дар назди қонун' : language === 'en' ? 'Equality before the law' : 'Равенство перед законом',
-                symbol: 'Themis',
-              },
-              {
-                title: language === 'tj' ? 'МувазоНАТ' : language === 'en' ? 'Equilibrium' : 'Равновесие',
-                desc: language === 'tj' ? 'Дақиқи баҳои далелҳо ва ҳуқуқ' : language === 'en' ? 'Exact weighing of evidence' : 'Точная оценка доказательств',
-                symbol: 'Scales',
-              },
-              {
-                title: language === 'tj' ? 'Қувваи санад' : language === 'en' ? 'Legal force' : 'Законная сила',
-                desc: language === 'tj' ? 'Қатъияти қарори баровардашуда' : language === 'en' ? 'Finality of judgment' : 'Окончательность решения',
-                symbol: 'Gavel',
-              },
-            ].map((p) => (
-              <div key={p.title} className="surface surface-card p-3 rounded-xl border border-theme-gold/20 flex flex-col items-center gap-1.5 text-center">
-                <div className="w-full text-center font-mono text-2xs text-theme-goldText uppercase tracking-wider font-bold">
-                  {p.symbol}
-                </div>
-                <h4 className="w-full text-center text-sm font-semibold text-theme-text">{p.title}</h4>
-                <p className="w-full text-center text-xs text-theme-textSec leading-relaxed">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
         {/* Bottom Interactive Story Path Timeline */}
         <Reveal delay={350}>
           <JusticeStoryTimeline
