@@ -1,5 +1,6 @@
 import { db } from '../index';
 import { aiGateway, ChatMessage } from './aiGateway';
+import { searchSiteKnowledge } from './siteKnowledge';
 
 // Math helper for cosine similarity
 function cosineSimilarity(A: number[], B: number[]) {
@@ -87,8 +88,15 @@ export class RagPipeline {
   }
 
   async generateResponse(query: string, history: ChatMessage[]) {
-    // 1. Retrieve knowledge
-    const chunks = await this.search(query, 3);
+    // 1. Retrieve knowledge: the indexed DB first, then the static site
+    // knowledge base (site texts distilled from the project data), so the
+    // assistant always answers from the site's own content when it has it.
+    const dbChunks = await this.search(query, 3);
+    const seenTitles = new Set(dbChunks.map((c) => c.source_title));
+    const staticChunks = searchSiteKnowledge(query, 3).filter(
+      (c) => !seenTitles.has(c.source_title),
+    );
+    const chunks = [...dbChunks, ...staticChunks].slice(0, 3);
     
     // 2. Build Prompt Context
     let contextStr = chunks.map((c, i) => `[Source ${i+1}: ${c.source_title}]\\n${c.content}`).join('\\n\\n');
