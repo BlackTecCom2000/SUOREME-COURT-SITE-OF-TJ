@@ -17,7 +17,6 @@ export const DiamondCatalog: React.FC<{ books: ShelfBook[]; onSelect: (b: ShelfB
           const fallbackBg = BOOK_THEMES[coverFor(b, i) % BOOK_THEMES.length];
           return (
             <li key={b.key} className={isActive ? 'is-active' : ''} onClick={() => onSelect(b)} title={title}>
-              <span className="tj-shimmer" aria-hidden="true" />
               {coverImg ? (
                 <img src={coverImg} alt={title} loading="lazy" />
               ) : (

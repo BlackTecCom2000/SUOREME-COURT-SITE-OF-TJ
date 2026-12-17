@@ -19,11 +19,6 @@
   box-sizing: border-box;
 }
 
-@keyframes tjDiamondPulse {
-  0%, 100% { filter: brightness(1) saturate(1); }
-  50% { filter: brightness(1.12) saturate(1.12); }
-}
-
 .codepen-catalog ul {
   display: grid;
   grid-template-columns: repeat(var(--columns), 1fr);
@@ -43,7 +38,6 @@
   margin-top: -50%;
   cursor: pointer;
   filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
-  transition: filter 0.3s ease;
 }
 
 .codepen-catalog li:nth-child(2n) {
@@ -60,40 +54,6 @@
   background-size: 50% 100%, 100% 100%;
   background-position: left, right;
   pointer-events: none;
-  animation: tjDiamondPulse 4s ease-in-out infinite;
-}
-
-/* wave stagger */
-.codepen-catalog li:nth-child(2n)::before,
-.codepen-catalog li:nth-child(2n)::after { animation-delay: 0.4s; }
-.codepen-catalog li:nth-child(3n)::before,
-.codepen-catalog li:nth-child(3n)::after { animation-delay: 0.8s; }
-.codepen-catalog li:nth-child(4n)::before,
-.codepen-catalog li:nth-child(4n)::after { animation-delay: 1.2s; }
-.codepen-catalog li:nth-child(5n)::before,
-.codepen-catalog li:nth-child(5n)::after { animation-delay: 1.6s; }
-
-/* glossy liquid-glass sheen sweeping each rhombus */
-.codepen-catalog li > .tj-shimmer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background:
-    linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.55) 48%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0.55) 52%, transparent 65%),
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 35%);
-  background-size: 280% 280%, 100% 100%;
-  animation: tjShimmerMove 4.6s ease-in-out infinite;
-  mix-blend-mode: screen;
-}
-
-@keyframes tjShimmerMove {
-  0% { background-position: 130% 0, 0 0; opacity: 0; }
-  20% { opacity: 1; }
-  50% { background-position: 0% 0, 0 0; opacity: 1; }
-  100% { background-position: -130% 0, 0 0; opacity: 0; }
 }
 
 /* UNIFORM rhombi — one color for all: liquid glass tricolor (red/white/green in each diamond) */
@@ -141,7 +101,6 @@
     inset 0 -12px 22px rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(8px) saturate(1.2);
   -webkit-backdrop-filter: blur(8px) saturate(1.2);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
   overflow: hidden;
 }
 
@@ -154,33 +113,13 @@
   justify-content: center;
 }
 
-/* hover: lift + tilt + glass glow (book straddles rhombus edge) */
-.codepen-catalog li:hover img,
-.codepen-catalog li:hover .book-glass {
-  transform: translateX(-46%) translateY(-62%) rotateZ(8deg) scale(1.06);
-  border-color: rgba(248, 195, 0, 0.85);
-  box-shadow:
-    14px -10px 26px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(248, 195, 0, 0.55),
-    0 0 22px rgba(248, 195, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-
-.codepen-catalog li:hover {
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(248, 195, 0, 0.25));
-}
-
-.codepen-catalog li:active img,
-.codepen-catalog li:active .book-glass {
-  transform: translateX(-50%) translateY(-56%) scale(0.98);
-}
-
+/* Books stay still: no hover lift/tilt, no press scale, no glow pulse.
+   The selected book keeps only a static gold outline. */
 .codepen-catalog li.is-active img,
 .codepen-catalog li.is-active .book-glass {
   outline: 2px solid var(--tj-gold);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px rgba(248, 195, 0, 0.45), 8px -6px 18px rgba(0,0,0,0.5), 0 0 24px rgba(248,195,0,0.3);
-  transform: translateX(-50%) translateY(-56%) scale(1.03);
 }
 
 @media (min-width: 450px) {
@@ -217,12 +156,3 @@
   .codepen-catalog li:nth-child(14n-6) { grid-column-start: 2; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .codepen-catalog li::before,
-  .codepen-catalog li::after,
-  .codepen-catalog li > .tj-shimmer,
-  .codepen-catalog img,
-  .codepen-catalog .book-glass {
-    animation: none !important;
-  }
-}
