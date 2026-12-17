@@ -3,7 +3,6 @@ import { lockBodyScroll } from '../../lib/scrollLock';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
-  ArrowUp,
   BookOpen,
   Calculator,
   CalendarClock,
@@ -62,7 +61,20 @@ const titleId = 'ai-live-chat-title';
  * grouped in inline-block spans so wrapping and spacing are unchanged.
  */
 const SandText: React.FC<{ text: string }> = ({ text }) => {
+  // Characters that arrived with the latest chunk fall in one after another
+  // (35ms apart, capped) instead of bursting in all at once; characters from
+  // earlier chunks keep delay 0 — their animation already played on mount.
+  const prevLengthRef = useRef(0);
+  const totalChars = Array.from(text).length;
+  const newStart = Math.min(prevLengthRef.current, totalChars);
+  useEffect(() => {
+    prevLengthRef.current = totalChars;
+  }, [totalChars]);
+
   let charIndex = 0;
+  const delayFor = (index: number) =>
+    index < newStart ? 0 : Math.min((index - newStart) * 35, 700);
+
   return (
     <>
       {text.split('\n').map((line, lineIndex) => (
@@ -81,7 +93,7 @@ const SandText: React.FC<{ text: string }> = ({ text }) => {
                   <span
                     key={charOffset}
                     className="sand-char"
-                    style={{ animationDelay: `${((start + charOffset) % 28) * 16}ms` }}
+                    style={{ animationDelay: `${delayFor(start + charOffset)}ms` }}
                   >
                     {ch}
                   </span>
@@ -844,14 +856,6 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                         {ghostQuery}
                       </div>
                     )}
-                    {!query && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-theme-goldText/70"
-                      >
-                        <Gavel size={20} className="gavel-blink" />
-                      </span>
-                    )}
                   <textarea
                     ref={inputRef}
                     value={query}
@@ -907,7 +911,6 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
 
                     <button
                       type="submit"
-                      disabled={!isStreaming && !query.trim()}
                       title={
                         isStreaming
                           ? t('Остановить ответ', 'Ҷавобро боздоштан', 'Stop response')
@@ -918,12 +921,16 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
                           ? t('Остановить ответ', 'Ҷавобро боздоштан', 'Stop response')
                           : t('Отправить', 'Ирсол', 'Send')
                       }
-                      className="tap-target grid h-9 w-9 place-items-center rounded-xl bg-theme-gold text-theme-onGold transition-[filter,opacity] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:ring-offset-2 focus-visible:ring-offset-theme-solid disabled:cursor-not-allowed disabled:opacity-40"
+                      className="tap-target grid h-9 w-9 place-items-center rounded-xl bg-theme-gold text-theme-onGold transition-[filter,opacity] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-gold focus-visible:ring-offset-2 focus-visible:ring-offset-theme-solid"
                     >
                       {isStreaming ? (
                         <Square size={13} aria-hidden="true" fill="currentColor" />
                       ) : (
-                        <ArrowUp size={18} strokeWidth={2.4} aria-hidden="true" />
+                        <Gavel
+                          size={18}
+                          aria-hidden="true"
+                          className={query.trim() ? undefined : 'gavel-blink'}
+                        />
                       )}
                     </button>
                   </div>

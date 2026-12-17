@@ -684,11 +684,11 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
                   )}
                 </div>
 
-                <h2 className="slide-3d-title mb-2 w-full text-center font-serif text-[15px] font-bold leading-snug text-white line-clamp-3 sm:text-lg sm:line-clamp-none lg:text-xl">
+                <h2 className="slide-3d-title mb-1.5 w-full text-center font-serif text-sm font-bold leading-snug text-white line-clamp-2 sm:text-base sm:line-clamp-3 lg:text-lg">
                   {title}
                 </h2>
 
-                <p className="slide-3d-summary mb-3 w-full text-center font-sans text-xs leading-relaxed text-white/90 line-clamp-2 sm:mb-4 sm:text-sm sm:line-clamp-3">
+                <p className="slide-3d-summary mb-2.5 w-full text-center font-sans text-[11px] leading-relaxed text-white/90 line-clamp-2 sm:mb-3 sm:text-xs">
                   {summary}
                 </p>
 

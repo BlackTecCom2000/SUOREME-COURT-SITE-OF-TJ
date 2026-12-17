@@ -2422,7 +2422,7 @@ html[data-a11y="true"] .content-card::before {
    the bottom of the bubble; the empty composer shows a blinking gavel. */
 .sand-char {
   display: inline-block;
-  animation: sand-fall 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sand-fall 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes sand-fall {
   from {
