@@ -1305,6 +1305,7 @@ html.is-morphing-theme ::view-transition-new(root) {
 [data-theme="light"] .heroes-copy-panel .text-white { color: #14223c; }
 [data-theme="light"] .heroes-copy-panel .text-white\/90 { color: rgba(20, 34, 60, 0.88); }
 [data-theme="light"] .heroes-copy-panel .text-white\/70 { color: rgba(20, 34, 60, 0.66); }
+[data-theme="light"] .heroes-copy-panel .text-theme-gold { color: #9a6b12; }
 @media (max-width: 639px) {
   [data-theme="light"] .heroes-copy-panel {
     backdrop-filter: none;
