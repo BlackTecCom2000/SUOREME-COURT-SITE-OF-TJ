@@ -125,11 +125,21 @@ class OllamaProvider implements LLMProvider {
   private baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
   private chatModel = process.env.OLLAMA_CHAT_MODEL || 'qwen2.5:3b';
   private embedModel = process.env.OLLAMA_EMBED_MODEL || 'nomic-embed-text';
+  // When the provider runs in the Cloudflare Worker, the PC model is reached
+  // through the tunnelled local proxy, which requires this bearer token.
+  private apiToken = process.env.OLLAMA_API_TOKEN || '';
+
+  private headers() {
+    return {
+      'Content-Type': 'application/json',
+      ...(this.apiToken ? { Authorization: `Bearer ${this.apiToken}` } : {}),
+    };
+  }
 
   async *generateStream(messages: ChatMessage[], options?: AiGatewayOptions) {
     const res = await fetch(`${this.baseUrl}/api/chat`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: this.headers(),
       body: JSON.stringify({
         model: options?.model || this.chatModel,
         messages,
@@ -173,7 +183,7 @@ class OllamaProvider implements LLMProvider {
   async generateEmbeddings(text: string): Promise<number[]> {
     const res = await fetch(`${this.baseUrl}/api/embeddings`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: this.headers(),
       body: JSON.stringify({
         prompt: text,
         model: this.embedModel

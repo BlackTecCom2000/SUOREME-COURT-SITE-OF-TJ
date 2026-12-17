@@ -24,6 +24,7 @@
     "CF_WORKER": "1",
     "NODE_ENV": "production",
     "CMS_ORIGIN": "https://sud-tj.pages.dev",
+    "OLLAMA_BASE_URL": "https://ai.interlude-design.org",
     "TRUST_PROXY": "1"
   },
   "triggers": {
