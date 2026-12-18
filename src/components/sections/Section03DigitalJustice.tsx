@@ -11,6 +11,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useDeviceCapability } from '../../context/DeviceCapabilityContext';
 import { JusticeStoryNavigator, JusticeStage } from '../symbols/JusticeStoryNavigator';
 import { JusticeStoryTimeline } from '../symbols/JusticeStoryTimeline';
+import { JusticeScene3D } from '../symbols/JusticeScene3D';
 
 interface Section03DigitalJusticeProps {
   onOpenActs: () => void;
@@ -96,18 +97,19 @@ export const Section03DigitalJustice: React.FC<Section03DigitalJusticeProps> = (
               />
             </Reveal>
 
+            <div className="hidden lg:block p-3 surface surface-chip text-2xs font-mono text-theme-textMuted text-center">
+              <span className="text-theme-gold font-semibold">↻ ПОВЕРНИТЕ ОБЪЕКТ</span>
+            </div>
           </div>
 
-          {/* CENTER: static emblem plate (v2.128.10 — the three.js scene
-              rendered every frame; a flat emblem keeps the layout at
-              zero per-frame cost) */}
+          {/* CENTER: Dedicated 3D Viewport (60-75% visual prominence) */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] relative surface surface-panel justice-viewport overflow-hidden group">
-            <img
-              src={`/emblems/emblem-${language}.png`}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-44 w-44 object-contain"
+            {/* Visual Canvas: Majestic Pure 3D Display (Purely Visual, No Buttons) */}
+            <JusticeScene3D
+              activeSymbol={activeStage}
+              isInsightMode={false}
+              balanceState="neutral"
+              triggerStrike={false}
             />
           </div>
 

@@ -126,7 +126,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       scheme: 'light',
       colors: {
         background: '#ffffff',
-        backgroundSecondary: '#e9eef5',
+        backgroundSecondary: '#ffffff',
         // v2.20.0: cool silver-blue veils (were neutral white). Alphas
         // untouched, so weight stays; dark text keeps full contrast.
         surface: 'rgba(231, 239, 251, 0.62)',

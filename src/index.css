@@ -6,7 +6,7 @@
   /* LIGHT THEME (Crisp High-Contrast Ivory & True Black Typography) */
   :root {
     --bg-primary: #ffffff;
-    --bg-secondary: #e9eef5;
+    --bg-secondary: #ffffff;
     --surface-card: rgba(255, 255, 255, 0.88);
     --surface-card-hover: rgba(255, 255, 255, 0.96);
     --text-primary: #1b2436;
@@ -2926,7 +2926,7 @@ body,
    declarations pin the field to pure black/white regardless. */
 :root {
   --bg-primary: #ffffff !important;
-  --bg-secondary: #e9eef5 !important;
+  --bg-secondary: #ffffff !important;
 }
 [data-theme="dark"],
 .dark {
@@ -2935,15 +2935,18 @@ body,
 }
 
 /* ===================================================================
-   v2.128.11 DESIGN DISTINCTION (user request: too white, elements
-   indistinguishable). Structure does the separating now that effects
-   are off: every second section sits on the soft band token (light
-   scheme; dark secondary equals the black field, so bands vanish
-   there and cards/borders carry the separation), cards use the
-   solid surface steps, and borders were strengthened in the tokens.
+   v2.128.13 UNIFORM BACKGROUND + SLIDER ANIMATION (user request)
+   The whole page field is one and the same colour --bg-primary in
+   every section (no alternating bands). Distinction comes from the
+   strengthened borders and surface steps of v2.128.11, which stay.
+   The news slider is the one animated island: its card transforms
+   transition again (transform/opacity only, off under reduced motion).
    =================================================================== */
-main section:nth-of-type(even) {
-  background: var(--bg-secondary);
+@media (prefers-reduced-motion: no-preference) {
+  .slide-3d-stage * {
+    transition: transform 500ms ease-out, opacity 500ms ease-out,
+      background-color 300ms ease, border-color 300ms ease, color 300ms ease !important;
+  }
 }
 
 /* v2.128.10: off-screen sections are not laid out or painted until the

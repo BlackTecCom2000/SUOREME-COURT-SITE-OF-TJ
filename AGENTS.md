@@ -74,7 +74,9 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   superseding both the v2.85 opaque rule and the v2.128.4 frosted-glass
   round) ALL effects are off: no animations, transitions, backdrop blur,
   filters or shadows anywhere (global layer at the end of `src/index.css`),
-  surfaces are the opaque `--surface-solid` fill. Transforms stay (layout),
+  surfaces are the opaque `--surface-solid` fill — except the news slider's
+  card transitions, restored by explicit user request in v2.128.13.
+  Transforms stay (layout),
   as do static img grading filters and photo-overlay text-shadow.
 - Background tokens (`--bg-*`) are independent from surface tokens
   (`--surface-*`). Since v2.128.9 there is no background imagery at all:
@@ -103,7 +105,7 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
 - **Three background levels, no fourth.** Background → `--bg-primary`,
   surface → `--surface-solid`, raised → `--surface-solid-alt`. There is no
   second background value: `--bg-secondary` is the background itself in every
-  dark preset, and the light preset's soft band is the only exception. Do not
+  preset (v2.128.13: one uniform field, no alternating section bands). Do not
   add `#05080f`-style one-off section backgrounds.
 - **Four status meanings, nothing else.** `success`, `warning`, `danger`,
   `info` — in Tailwind as `status-success` / `status-warning` / `status-danger`
