@@ -170,7 +170,7 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
                       onClick={() => setSearchQuery('')}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-theme-textMuted hover:text-theme-text"
                     >
-                      Clear
+                      {language === 'tj' ? 'Тоза' : language === 'en' ? 'Clear' : 'Очистить'}
                     </button>
                   )}
                 </div>
