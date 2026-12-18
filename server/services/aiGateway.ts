@@ -9,6 +9,9 @@ export interface AiGatewayOptions {
   model?: string;
   temperature?: number;
   maxTokens?: number;
+  // Selected answer language ('ru' | 'tj' | 'en'); the mock fallback speaks
+  // it too instead of always answering in Russian.
+  language?: string;
 }
 
 // A generic interface for LLM Providers
@@ -24,14 +27,35 @@ class MockProvider implements LLMProvider {
   
   async *generateStream(messages: ChatMessage[], options?: AiGatewayOptions) {
     const lastMessage = messages[messages.length - 1].content.toLowerCase();
-    let response = "Это ответ от локальной fallback модели. ";
-    
-    if (lastMessage.includes('пошлин') || lastMessage.includes('боҷ')) {
-      response += "Госпошлина составляет 2% от цены иска (минимум 80 сомони). ";
-    } else if (lastMessage.includes('срок') || lastMessage.includes('мӯҳлат')) {
-      response += "Срок подачи апелляции составляет 1 месяц со дня вынесения решения в окончательной форме. ";
+    const lang = options?.language === 'tj' || options?.language === 'en' ? options.language : 'ru';
+    const texts = {
+      ru: {
+        base: "Это ответ от локальной fallback модели. ",
+        fee: "Госпошлина составляет 2% от цены иска (минимум 80 сомони). ",
+        term: "Срок подачи апелляции составляет 1 месяц со дня вынесения решения в окончательной форме. ",
+        generic: "Я получил ваш запрос и готов предоставить информацию из базы знаний.",
+      },
+      tj: {
+        base: "Ин ҷавобе аз модели локалӣ аст. ",
+        fee: "Боҷи давлатӣ 2% аз арзиши даъво (ҳадди ақал 80 сомонӣ) мебошад. ",
+        term: "Мӯҳлати шикоят аз болои қарор 1 моҳ аз рӯзи қабули қарор дар шакли ниҳоӣ мебошад. ",
+        generic: "Ман дархости шуморо гирифтам ва омодаам маълумотро аз пойгоҳи дониш пешниҳод кунам.",
+      },
+      en: {
+        base: "This is a response from the local fallback model. ",
+        fee: "The state duty is 2% of the claim amount (minimum 80 somoni). ",
+        term: "The deadline for filing an appeal is 1 month from the date the decision is issued in its final form. ",
+        generic: "I received your request and can provide information from the knowledge base.",
+      },
+    }[lang];
+    let response = texts.base;
+
+    if (lastMessage.includes('пошлин') || lastMessage.includes('боҷ') || lastMessage.includes('duty') || lastMessage.includes('fee')) {
+      response += texts.fee;
+    } else if (lastMessage.includes('срок') || lastMessage.includes('мӯҳлат') || lastMessage.includes('appeal') || lastMessage.includes('deadline')) {
+      response += texts.term;
     } else {
-      response += "Я получил ваш запрос и готов предоставить информацию из базы знаний.";
+      response += texts.generic;
     }
 
     const words = response.split(' ');

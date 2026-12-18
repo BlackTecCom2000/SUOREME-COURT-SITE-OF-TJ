@@ -1,7 +1,7 @@
 import { db } from '../index';
 import { aiGateway, ChatMessage } from './aiGateway';
 import { searchSiteKnowledge } from './siteKnowledge';
-import { detectLang } from '../editorTools';
+import { detectLang, translateText } from '../editorTools';
 
 // Math helper for cosine similarity
 function cosineSimilarity(A: number[], B: number[]) {
@@ -92,15 +92,31 @@ export class RagPipeline {
     // The bot speaks exactly three languages. The UI-selected language wins;
     // otherwise detect from the query — Latin-script Tajik transliteration
     // ("man savol doram") counts as Tajik, not English.
-    const detected = detectLang(query);
+    const detectedRaw = detectLang(query);
     const LATIN_TJ = /\b(man|savol|doram|mekhoham|mekhokham|shahrvandon|malumot|qabul|rohbariyat|sudho|salom|rahmat|mahkamai)\b/i;
+    const sourceLang = detectedRaw === 'en' && LATIN_TJ.test(query) ? 'tj' : detectedRaw;
     const answerLang =
       language === 'ru' || language === 'tj' || language === 'en'
         ? language
-        : detected === 'en' && LATIN_TJ.test(query)
-          ? 'tj'
-          : detected;
+        : sourceLang;
     const answerLangName = answerLang === 'tj' ? 'таджикский (кириллица)' : answerLang === 'en' ? 'English' : 'русский';
+    // An instruction alone does not reliably move a small model off the
+    // question's language, so when the selected language differs the model
+    // receives the question translated into the selected language.
+    let modelQuery = query;
+    if (sourceLang !== answerLang) {
+      try {
+        modelQuery = await translateText(query, sourceLang, answerLang);
+      } catch {
+        modelQuery = query;
+      }
+    }
+    const primeLine =
+      answerLang === 'tj'
+        ? 'Шумо ёрдамчии рақамии Суди Олии Ҷумҳурии Тоҷикистон ҳастед. Танҳо бо забони тоҷикӣ ҷавоб диҳед.'
+        : answerLang === 'en'
+          ? 'You are the digital AI assistant of the Supreme Court of the Republic of Tajikistan. Answer only in English.'
+          : 'Вы — цифровой ИИ-ассистент Верховного Суда Республики Таджикистан на сайте SUD.TJ.';
     // 1. Retrieve knowledge: the indexed DB first, then the static site
     // knowledge base (site texts distilled from the project data), so the
     // assistant always answers from the site's own content when it has it.
@@ -119,7 +135,7 @@ export class RagPipeline {
     }
 
     const systemPrompt = `
-Вы — цифровой ИИ-ассистент Верховного Суда Республики Таджикистан на сайте SUD.TJ. Вы вежливый и полезный помощник: помогаете разобраться и направляете человека дальше, а не отказываете ему.
+${primeLine} Вы вежливый и полезный помощник: помогаете разобраться и направляете человека дальше, а не отказываете ему.
 ПРАВИЛА:
 1. КРАТКОСТЬ И ПОЛЬЗА: отвечайте по делу, обычно в 4–8 предложений. Для инструкций («как подать…») давайте короткие шаги по порядку. Без вступлений, воды и повторов вопроса.
 2. ВОПРОСЫ О СУДЕ И ЗАКОНЕ: сначала опирайтесь на контекст из базы знаний ниже. Если в контексте нет нужных данных, честно скажите, что точной информации в базе нет, и направьте на официальный источник: раздел сайта https://sud.tj/ (законодательство — полка кодексов на главной, судебные акты, раздел «О суде») или в приёмную суда (телефон +992 (37) 233-14-15, info@sud.tj). НЕ выдумывайте номера статей, сроки, суммы пошлин, адреса и телефоны: если не уверены — так и скажите.
@@ -147,12 +163,12 @@ ${contextStr}
     const messages: ChatMessage[] = [
       { role: 'system', content: systemPrompt },
       ...history,
-      { role: 'user', content: query }
+      { role: 'user', content: modelQuery }
     ];
 
     // Return both the stream and the citations
     return {
-      stream: aiGateway.streamResponse(messages, { temperature: 0.2, maxTokens: 700 }), // Factual but not wooden; enough room for step-by-step guidance
+      stream: aiGateway.streamResponse(messages, { temperature: 0.2, maxTokens: 700, language: answerLang }), // Factual but not wooden; enough room for step-by-step guidance
       citations: chunks.map(c => ({ title: c.source_title, url: c.source_url }))
     };
   }
