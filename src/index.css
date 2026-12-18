@@ -5,7 +5,7 @@
 @layer base {
   /* LIGHT THEME (Crisp High-Contrast Ivory & True Black Typography) */
   :root {
-    --bg-primary: #f5f7fb;
+    --bg-primary: #ffffff;
     --bg-secondary: #ffffff;
     --surface-card: rgba(255, 255, 255, 0.88);
     --surface-card-hover: rgba(255, 255, 255, 0.96);
@@ -89,7 +89,7 @@
 
   /* DARK THEME ([data-theme="dark"] / .dark — Pure Crisp White Typography) */
   [data-theme="dark"] {
-    --bg-primary: #05080f;
+    --bg-primary: #000000;
     /* Three background levels, no fourth: background, surface, raised.
        --bg-secondary used to be a separate #08111f, a step nobody could see
        but everybody had to maintain. It is now the background itself. */
@@ -2909,4 +2909,27 @@ html {
 }
 .sheen::after {
   content: none !important;
+}
+
+/* ===================================================================
+   v2.128.9 SOLID BLACK / WHITE BACKGROUNDS (user request)
+   No backdrop photographs or decorative layers anywhere: the page
+   field is --bg-primary (pure #000000 dark / #ffffff light, tokens
+   above and in src/theme/presets.ts) and section fills follow it.
+   =================================================================== */
+body,
+.global-background {
+  background: var(--bg-primary) !important;
+}
+/* Runtime theme presets (localStorage/CMS snapshot) re-inject the old
+   navy/ivory values as inline custom properties; these !important
+   declarations pin the field to pure black/white regardless. */
+:root {
+  --bg-primary: #ffffff !important;
+  --bg-secondary: #ffffff !important;
+}
+[data-theme="dark"],
+.dark {
+  --bg-primary: #000000 !important;
+  --bg-secondary: #000000 !important;
 }

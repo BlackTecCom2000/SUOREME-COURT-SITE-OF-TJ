@@ -77,8 +77,11 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   surfaces are the opaque `--surface-solid` fill. Transforms stay (layout),
   as do static img grading filters and photo-overlay text-shadow.
 - Background tokens (`--bg-*`) are independent from surface tokens
-  (`--surface-*`). Overlay is weak (≤0.15) so the architecture stays visible and
-  saturated.
+  (`--surface-*`). Since v2.128.9 there is no background imagery at all:
+  `GlobalBackground` is a solid plate, `--bg-primary` is pure black
+  (`#000000`) in dark schemes and pure white (`#ffffff`) in light ones
+  (index.css tokens + every preset in `src/theme/presets.ts`). Content
+  images (news photos, portraits, slider art) are content, not backdrops.
 - Public Portal, Admin and Login must read the same tokens. No separate admin
   dark theme and no full-screen `#030712`/`bg-black/80` layers; surfaces use
   `--surface-solid` with `--border-primary`.
