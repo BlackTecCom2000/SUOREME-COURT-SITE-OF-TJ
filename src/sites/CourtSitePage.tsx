@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
-import { ArrowUpRight, Calendar, Clock, Landmark, Mail, MapPin, Phone, Scale, Send, ShieldCheck, Sparkles, Target, Users } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, Mail, MapPin, Phone, Scale, Send, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Reveal } from "../components/Reveal";
@@ -55,11 +55,16 @@ export const CourtSitePage: React.FC = () => {
     setLoading(true);
     Promise.all([
       fetch('/api/hearings?court=' + encodeURIComponent(cfg.courtNameRu)).then((r) => r.json()).catch(() => []),
-      fetch('/api/news?region=' + cfg.region).then((r) => r.json()).catch(() => []),
-      fetch('/api/announcements?region=' + cfg.region).then((r) => r.json()).catch(() => []),
+      // Per-court scope: this site shows only its own court's publications,
+      // never region-wide or Supreme Court items.
+      fetch('/api/news?court=' + encodeURIComponent(cfg.id)).then((r) => r.json()).catch(() => []),
+      fetch('/api/announcements?court=' + encodeURIComponent(cfg.id)).then((r) => r.json()).catch(() => []),
       fetch('/api/leadership?court=' + cfg.id).then((r) => r.json()).catch(() => []),
     ]).then(([h, n, a, l]) => {
-      setHearings(Array.isArray(h) ? h : []);
+      const sortedHearings = (Array.isArray(h) ? [...h] : []).sort((x: any, y: any) =>
+        `${x.hearing_date || ''} ${x.hearing_time || ''}`.localeCompare(`${y.hearing_date || ''} ${y.hearing_time || ''}`)
+      );
+      setHearings(sortedHearings);
       setNews(Array.isArray(n) ? n : []);
       setAnnouncements(Array.isArray(a) ? a : []);
       setDbLeaders(Array.isArray(l) ? l : []);
@@ -227,56 +232,23 @@ export const CourtSitePage: React.FC = () => {
       {/* FEATURED SLIDER + STRATEGY TILES */}
       <section className="relative px-4 md:px-6 py-10 lg:py-14 overflow-hidden">
         <div className="site-container relative z-10 space-y-5">
-          {/* 3D News Carousel (like main project main news) */}
-          <Reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-theme-gold/40 surface shadow-theme-card p-2 sm:p-3">
-              <Judicial3DNewsSlider
-                region={cfg.region}
-                categoryTj="ХАБАРҲО"
-                categoryRu="НОВОСТИ"
-                categoryEn="NEWS"
-                onOpenNewsItem={(item: any) => { if (item && item.url) navigate(item.url); }}
-              />
-            </div>
-          </Reveal>
-
-          {/* Strategy tiles */}
-          <div className="cards-3">
-            {[
-              { icon: Landmark, url: 'http://sud.tj/upload/documents/strategiya_tj_2030.pdf', tj: 'Стратегияи миллии рушди ҶТ 2030', ru: 'Национальная стратегия развития РТ 2030', en: 'National Development Strategy 2030' },
-              { icon: Target, url: 'https://sud.tj/upload/documents/BMR_2021_2025.pdf', tj: 'Барномаи миёнамуҳлати рушди ҶТ', ru: 'Среднесрочная программа развития РТ', en: 'Mid-term Development Programme' },
-              { icon: ShieldCheck, url: 'https://sud.tj/upload/medialibrary/241/2416429f1c2c5124e5d5af5ffb8da83f.pdf', tj: 'Муқовимат ба коррупсия 2030', ru: 'Противодействие коррупции 2030', en: 'Anti-corruption Strategy 2030' },
-            ].map((tile, i) => (
-              <Reveal key={tile.url} delay={i * 80}>
-                <a
-                  href={tile.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex flex-col items-center justify-center text-center gap-3 p-4 sm:p-5 rounded-2xl border border-theme-gold/40 surface bg-gradient-to-b from-theme-gold/20 via-theme-surface to-theme-surface hover:border-theme-gold hover:-translate-y-1 transition-[transform,border-color,box-shadow] h-full min-h-[150px] sm:min-h-[170px] shadow-theme-card"
-                >
-                  <span className="p-3 rounded-full border border-theme-gold/50 bg-theme-gold/15 text-theme-gold group-hover:bg-theme-gold group-hover:text-black transition-colors">
-                    <tile.icon size={26} />
-                  </span>
-                  <span className="font-mono text-2xs sm:text-2xs font-bold uppercase tracking-wider text-theme-text leading-snug">
-                    {language === 'en' ? tile.en : language === 'tj' ? tile.tj : tile.ru}
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-            <Reveal delay={240}>
-              <a
-                href="#court-hearings"
-                className="group flex flex-col items-center justify-center text-center gap-3 p-4 sm:p-5 surface surface-card hover:border-theme-gold hover:-translate-y-1 transition-[transform,border-color,box-shadow] h-full min-h-[150px] sm:min-h-[170px]"
-              >
-                <span className="p-3 rounded-full border border-theme-border text-theme-textSec group-hover:border-theme-gold group-hover:text-theme-gold transition-colors">
-                  <Scale size={26} />
-                </span>
-                <span className="font-mono text-2xs sm:text-2xs font-bold uppercase tracking-wider text-theme-text leading-snug">
-                  {language === 'en' ? 'Case lists' : language === 'tj' ? 'Рӯйхати парвандаҳо' : 'Списки дел'}
-                </span>
-              </a>
+          {/* 3D News Carousel: this court's own news only. Hidden while the
+              court has no publications of its own instead of borrowing the
+              Supreme Court's or the region's items. */}
+          {news.length > 0 && (
+            <Reveal>
+              <div className="relative overflow-hidden rounded-2xl border border-theme-gold/40 surface shadow-theme-card p-2 sm:p-3">
+                <Judicial3DNewsSlider
+                  court={cfg.id}
+                  categoryTj="ХАБАРҲО"
+                  categoryRu="НОВОСТИ"
+                  categoryEn="NEWS"
+                  onOpenNewsItem={(item: any) => { if (item && item.url) navigate(item.url); }}
+                />
+              </div>
             </Reveal>
-          </div>
+          )}
+
         </div>
       </section>
 
@@ -374,14 +346,19 @@ export const CourtSitePage: React.FC = () => {
                       {h.room && <span className="text-theme-gold">{h.room}</span>}
                     </div>
                   </div>
-                  <div className="text-theme-text text-sm font-sans font-medium mb-1">
+                  <div className="text-theme-text text-sm font-sans font-medium mb-2">
                     {language === 'en' ? h.category_en || h.category_ru : language === 'tj' ? h.category_tj || h.category_ru : h.category_ru}
                   </div>
-                  {h.parties_ru && h.parties_ru !== '—' && (
-                    <div className="text-theme-textSec text-xs font-sans">
-                      {language === 'en' ? h.parties_en || h.parties_ru : language === 'tj' ? h.parties_tj || h.parties_ru : h.parties_ru}
+                  <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs font-sans">
+                    <div className="flex gap-1.5">
+                      <dt className="text-theme-textMuted shrink-0">{language === 'en' ? 'Judge:' : language === 'tj' ? 'Судя:' : 'Судья:'}</dt>
+                      <dd className="text-theme-textSec">{(language === 'en' ? h.judge_en || h.judge_ru : language === 'tj' ? h.judge_tj || h.judge_ru : h.judge_ru) || '—'}</dd>
                     </div>
-                  )}
+                    <div className="flex gap-1.5">
+                      <dt className="text-theme-textMuted shrink-0">{language === 'en' ? 'Parties:' : language === 'tj' ? 'Тарафҳо:' : 'Стороны:'}</dt>
+                      <dd className="text-theme-textSec">{((language === 'en' ? h.parties_en || h.parties_ru : language === 'tj' ? h.parties_tj || h.parties_ru : h.parties_ru) || '—')}</dd>
+                    </div>
+                  </dl>
                 </div>
               ))}
             </div>

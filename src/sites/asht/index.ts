@@ -1,0 +1,1 @@
+export { ashtConfig } from './config';

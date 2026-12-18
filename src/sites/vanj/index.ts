@@ -1,0 +1,1 @@
+export { vanjConfig } from './config';

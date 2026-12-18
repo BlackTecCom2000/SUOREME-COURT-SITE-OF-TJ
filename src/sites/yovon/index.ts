@@ -1,0 +1,1 @@
+export { yovonConfig } from './config';

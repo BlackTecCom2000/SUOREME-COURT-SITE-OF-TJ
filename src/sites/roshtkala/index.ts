@@ -1,0 +1,1 @@
+export { roshtkalaConfig } from './config';

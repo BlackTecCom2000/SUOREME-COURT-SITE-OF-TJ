@@ -1,0 +1,1 @@
+export { voseConfig } from './config';

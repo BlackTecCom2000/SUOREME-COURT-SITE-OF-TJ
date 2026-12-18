@@ -1,0 +1,1 @@
+export { khorugConfig } from './config';

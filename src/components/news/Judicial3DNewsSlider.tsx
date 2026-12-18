@@ -32,6 +32,9 @@ export interface Judicial3DNewsSliderProps {
   onOpenNewsItem?: (item: any) => void;
   onOpenAllNews?: () => void;
   region?: string;
+  // Court-site scope (site id): only this court's slides/news, and no
+  // bundled Supreme Court defaults when the court has none of its own.
+  court?: string;
   categoryTj?: string;
   categoryRu?: string;
   categoryEn?: string;
@@ -115,6 +118,7 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
   onOpenNewsItem,
   onOpenAllNews,
   region,
+  court,
   categoryTj,
   categoryRu,
   categoryEn,
@@ -182,12 +186,16 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
 
     let isMounted = true;
     setIsLoadingSlides(true);
-    const url = region
-      ? `/api/slider-3d?region=${encodeURIComponent(region)}`
-      : '/api/slider-3d';
+    const url = court
+      ? `/api/slider-3d?court=${encodeURIComponent(court)}`
+      : region
+        ? `/api/slider-3d?region=${encodeURIComponent(region)}`
+        : '/api/slider-3d';
 
+    // Court-scoped embeddings must never borrow the Supreme Court's bundled
+    // demo slides: an empty court carousel stays empty.
     const applyDefaults = () => {
-      if (isMounted) setSlides(DEFAULT_SLIDER_3D_SLIDES.map(toNewsSlide));
+      if (isMounted) setSlides(court ? [] : DEFAULT_SLIDER_3D_SLIDES.map(toNewsSlide));
     };
 
     (async () => {
@@ -213,9 +221,11 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
             summaryTj: item.summaryTj || item.summary_tj || '',
             summaryRu: item.summaryRu || item.summary_ru || '',
             summaryEn: item.summaryEn || item.summary_en || item.summaryRu || item.summary_ru || '',
-            categoryTj: item.categoryTj || item.category_tj || categoryTj || DEFAULT_CATEGORY.tj,
-            categoryRu: item.categoryRu || item.category_ru || categoryRu || DEFAULT_CATEGORY.ru,
-            categoryEn: item.categoryEn || item.category_en || categoryEn || DEFAULT_CATEGORY.en,
+            // Court-scoped embeddings label their own slides with the host
+            // page's category instead of the server's Supreme Court default.
+            categoryTj: (court ? categoryTj : undefined) || item.categoryTj || item.category_tj || categoryTj || DEFAULT_CATEGORY.tj,
+            categoryRu: (court ? categoryRu : undefined) || item.categoryRu || item.category_ru || categoryRu || DEFAULT_CATEGORY.ru,
+            categoryEn: (court ? categoryEn : undefined) || item.categoryEn || item.category_en || categoryEn || DEFAULT_CATEGORY.en,
             date: item.dateText || item.date_text || '',
             image: item.imageUrl || item.image_url || NEWS_SLIDE_FALLBACK_IMAGE,
             url: item.linkUrl || item.link_url || undefined,
@@ -235,7 +245,7 @@ export const Judicial3DNewsSlider: React.FC<Judicial3DNewsSliderProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [region, categoryRu, categoryTj, categoryEn, slidesOverride, configOverride]);
+  }, [region, court, categoryRu, categoryTj, categoryEn, slidesOverride, configOverride]);
 
   // Responsive side-card offset. A 280px offset pushes both neighbours fully
   // outside a 390px viewport, which left the stage looking like a single card.

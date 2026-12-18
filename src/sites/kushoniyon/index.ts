@@ -1,0 +1,1 @@
+export { kushoniyonConfig } from './config';

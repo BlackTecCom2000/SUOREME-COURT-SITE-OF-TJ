@@ -1,0 +1,1 @@
+export { firdavsiConfig } from './config';

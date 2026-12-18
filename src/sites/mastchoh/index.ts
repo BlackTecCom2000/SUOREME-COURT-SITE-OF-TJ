@@ -1,0 +1,1 @@
+export { mastchohConfig } from './config';

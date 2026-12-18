@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -26,6 +26,7 @@ import {
   SAMPLE_DOCUMENTS,
 } from '../data/sudTjData';
 import { vacancyRegionLabel } from '../lib/vacancyMeta';
+import { courtSiteIdForCourt } from '../sites/registry';
 
 /**
  * Hover / focus previews for navigation links. The desktop navigation chevron
@@ -54,8 +55,8 @@ interface PreviewRow {
   meta?: string;
   badge?: string;
   onSelect: () => void;
-  // Optional second level (e.g. courts inside a region): hovering or focusing
-  // the row expands these rows inline under it.
+  // Optional second level (e.g. courts inside a region): clicking the row
+  // expands these rows in the sub-panel beside the preview.
   children?: PreviewRow[];
 }
 
@@ -220,8 +221,6 @@ export interface NavLinkPreviewProps {
   // Ref for the separate second-level panel (e.g. courts of a region), so the
   // navbar's scroll-to-close guard can exempt scrolling inside it too.
   subPreviewRef?: React.RefObject<HTMLDivElement>;
-  onEnter: () => void;
-  onLeave: () => void;
   onGo: (path: string) => void;
   onOpenTab: (tab: string) => void;
   onGoAnchor: (href: string) => void;
@@ -235,8 +234,6 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
   style,
   previewRef,
   subPreviewRef,
-  onEnter,
-  onLeave,
   onGo,
   onOpenTab,
   onGoAnchor,
@@ -250,24 +247,11 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
   // Second-level panel (e.g. courts of the hovered region), shown separately
   // beside this preview rather than inline under the row.
   const [subPanel, setSubPanel] = useState<{ rowId: string; top: number; left: number } | null>(null);
-  const subCloseTimer = useRef<number | null>(null);
-
-  const cancelSubClose = () => {
-    if (subCloseTimer.current) {
-      window.clearTimeout(subCloseTimer.current);
-      subCloseTimer.current = null;
-    }
-  };
-  const scheduleSubClose = () => {
-    cancelSubClose();
-    subCloseTimer.current = window.setTimeout(() => setSubPanel(null), 180);
-  };
 
   // The component instance survives a switch to another preview link, so a
   // previously opened second-level panel must not leak into the next preview.
   useEffect(() => {
     setSubPanel(null);
-    return cancelSubClose;
   }, [id, kind]);
 
   useEffect(() => {
@@ -416,14 +400,19 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
           title: pick(language, cluster.nameRu, cluster.nameTj, cluster.nameEn),
           meta: `${cluster.courts.length} ${courtWord}`,
           onSelect: () => onOpenTab('courts'),
-          // Second level: hovering or focusing the region reveals its courts.
+          // Second level: clicking the region reveals its courts; clicking a
+          // court goes to that court's own site (/courts/<siteId>).
           children: cluster.courts.map((court) => ({
             id: court.id,
             title: pick(language, court.nameRu, court.nameTj, court.nameEn),
             meta: COURT_TYPE_LABEL[court.type]
               ? tr(COURT_TYPE_LABEL[court.type], language)
               : undefined,
-            onSelect: () => onOpenTab('courts'),
+            onSelect: () => {
+              const siteId = courtSiteIdForCourt(court);
+              if (siteId) onGo(`/courts/${siteId}`);
+              else onOpenTab('courts');
+            },
           })),
         }));
       }
@@ -486,7 +475,6 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
 
   const SUB_PANEL_WIDTH = 300;
   const openSubPanel = (row: PreviewRow, target: HTMLElement) => {
-    cancelSubClose();
     const panel = previewRef.current;
     if (!panel || !row.children) return;
     const panelRect = panel.getBoundingClientRect();
@@ -511,18 +499,6 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
       id={id}
       role="region"
       aria-label={`${linkLabel} — ${kicker}`}
-      onMouseEnter={() => {
-        cancelSubClose();
-        onEnter();
-      }}
-      onMouseLeave={() => {
-        scheduleSubClose();
-        onLeave();
-      }}
-      onFocusCapture={() => {
-        cancelSubClose();
-        onEnter();
-      }}
       style={style}
       className="content-card !p-0 fixed z-[80] overflow-y-auto overscroll-contain rounded-2xl shadow-2xl"
     >
@@ -575,19 +551,20 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
       ) : visibleRows.length > 0 ? (
         <ul className="m-0 max-h-[min(19rem,42dvh)] list-none overflow-y-auto overscroll-contain px-1.5 pb-1.5">
           {visibleRows.map((row) => (
-            <li
-              key={row.id}
-              onMouseEnter={
-                row.children ? (event) => openSubPanel(row, event.currentTarget) : undefined
-              }
-              onMouseLeave={row.children ? scheduleSubClose : undefined}
-              onFocusCapture={
-                row.children ? (event) => openSubPanel(row, event.currentTarget) : undefined
-              }
-            >
+            <li key={row.id}>
               <button
                 type="button"
-                onClick={row.onSelect}
+                aria-haspopup={row.children ? 'true' : undefined}
+                aria-expanded={row.children ? subPanel?.rowId === row.id : undefined}
+                onClick={(event) => {
+                  if (!row.children) {
+                    row.onSelect();
+                  } else if (subPanel?.rowId === row.id) {
+                    setSubPanel(null);
+                  } else {
+                    openSubPanel(row, event.currentTarget);
+                  }
+                }}
                 className="group/preview flex min-h-[44px] w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-theme-bg/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
               >
                 <span className="min-w-0 flex-1">
@@ -640,18 +617,6 @@ export const NavLinkPreview: React.FC<NavLinkPreviewProps> = ({
         id={`${id}-sub`}
         role="region"
         aria-label={subPanelRow.title}
-        onMouseEnter={() => {
-          cancelSubClose();
-          onEnter();
-        }}
-        onMouseLeave={() => {
-          setSubPanel(null);
-          onLeave();
-        }}
-        onFocusCapture={() => {
-          cancelSubClose();
-          onEnter();
-        }}
         style={{ position: 'fixed', top: subPanel.top, left: subPanel.left }}
         className="content-card !p-0 fixed z-[81] w-[300px] max-w-[calc(100vw-16px)] rounded-2xl shadow-2xl"
       >

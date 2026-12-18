@@ -1,0 +1,1 @@
+export { norakConfig } from './config';

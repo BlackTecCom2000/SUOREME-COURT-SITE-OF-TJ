@@ -1,0 +1,1 @@
+export { isfaraConfig } from './config';

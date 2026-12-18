@@ -1,0 +1,1 @@
+export { shohinConfig } from './config';

@@ -1,0 +1,1 @@
+export { khurosonConfig } from './config';

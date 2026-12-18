@@ -1,0 +1,1 @@
+export { shahritusConfig } from './config';

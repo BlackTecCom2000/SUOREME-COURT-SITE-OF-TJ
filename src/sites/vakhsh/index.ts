@@ -1,0 +1,1 @@
+export { vakhshConfig } from './config';

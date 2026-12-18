@@ -160,7 +160,12 @@ export const CourtSiteAdmin: React.FC = () => {
       cfetch('/api/admin/leadership?court=' + cfg.id).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     ]).then(([content, h, l]) => {
       const arr = Array.isArray(content) ? content : content.items || [];
-      setItems(arr.filter((c: any) => c.region === cfg.region));
+      // Own court's items only (court scope; legacy rows by region scope).
+      setItems(arr.filter((c: any) =>
+        c.court
+          ? c.court === cfg.id
+          : (cfg.id === 'sino' && c.region === 'sino') || (cfg.id === 'dushanbe' && c.region === 'dushanbe_rrp')
+      ));
       setHearings(Array.isArray(h) ? h : []);
       setLeaders(Array.isArray(l) ? l : []);
       setIsLoading(false);
@@ -310,8 +315,8 @@ export const CourtSiteAdmin: React.FC = () => {
           ]}
         />
 
-        {tab === 'news' && <ContentManager type="news" region={cfg.region} items={newsItems} isLoading={isLoading} onChanged={loadAll} onDelete={removeContent} onToggle={togglePublish} />}
-        {tab === 'announcements' && <ContentManager type="announcement" region={cfg.region} items={annItems} isLoading={isLoading} onChanged={loadAll} onDelete={removeContent} onToggle={togglePublish} />}
+        {tab === 'news' && <ContentManager type="news" region={cfg.region} court={cfg.id} items={newsItems} isLoading={isLoading} onChanged={loadAll} onDelete={removeContent} onToggle={togglePublish} />}
+        {tab === 'announcements' && <ContentManager type="announcement" region={cfg.region} court={cfg.id} items={annItems} isLoading={isLoading} onChanged={loadAll} onDelete={removeContent} onToggle={togglePublish} />}
         {tab === 'hearings' && <HearingsManager courtName={cfg.courtNameRu} items={hearings} isLoading={isLoading} onChanged={loadAll} onDelete={removeHearing} />}
         {tab === 'leadership' && <LeadershipManager courtId={cfg.id} items={leaders} isLoading={isLoading} onChanged={loadAll} onDelete={removeLeader} />}
       </div>
@@ -322,12 +327,13 @@ export const CourtSiteAdmin: React.FC = () => {
 const ContentManager: React.FC<{
   type: 'news' | 'announcement';
   region: string;
+  court: string;
   items: any[];
   isLoading: boolean;
   onChanged: () => void;
   onDelete: (id: number) => void;
   onToggle: (row: any) => void;
-}> = ({ type, region, items, isLoading, onChanged, onDelete, onToggle }) => {
+}> = ({ type, region, court, items, isLoading, onChanged, onDelete, onToggle }) => {
   const [open, setOpen] = useState(false);
   const [titleRu, setTitleRu] = useState('');
   const [titleTj, setTitleTj] = useState('');
@@ -339,7 +345,7 @@ const ContentManager: React.FC<{
     if (titleRu.trim().length < 2 || !finalSlug) return;
     cfetch('/api/admin/content', {
       method: 'POST',
-      body: JSON.stringify({ type, slug: finalSlug, titleRu: titleRu.trim(), titleTj: titleTj.trim() || undefined, excerptRu: bodyRu.trim().slice(0, 300) || undefined, bodyRu: bodyRu.trim() || undefined, region, status: 'published' }),
+      body: JSON.stringify({ type, slug: finalSlug, titleRu: titleRu.trim(), titleTj: titleTj.trim() || undefined, excerptRu: bodyRu.trim().slice(0, 300) || undefined, bodyRu: bodyRu.trim() || undefined, region, court, status: 'published' }),
     }).then((r) => { if (r.ok) { setOpen(false); setTitleRu(''); setTitleTj(''); setSlug(''); setBodyRu(''); onChanged(); } }).catch(() => undefined);
   };
 
@@ -431,18 +437,22 @@ const HearingsManager: React.FC<{
   const [time, setTime] = useState('09:00');
   const [category, setCategory] = useState('');
   const [room, setRoom] = useState('');
+  const [judge, setJudge] = useState('');
+  const [parties, setParties] = useState('');
 
   const submit = () => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
     cfetch('/api/admin/hearings', {
       method: 'POST',
-      body: JSON.stringify({ courtRu: courtName, courtTj: courtName, hearingDate: date, hearingTime: time || undefined, categoryRu: category.trim() || undefined, categoryTj: category.trim() || undefined, room: room.trim() || undefined }),
-    }).then((r) => { if (r.ok) { setOpen(false); setDate(''); setCategory(''); setRoom(''); onChanged(); } }).catch(() => undefined);
+      body: JSON.stringify({ courtRu: courtName, courtTj: courtName, judgeRu: judge.trim() || undefined, judgeTj: judge.trim() || undefined, hearingDate: date, hearingTime: time || undefined, categoryRu: category.trim() || undefined, categoryTj: category.trim() || undefined, partiesRu: parties.trim() || undefined, partiesTj: parties.trim() || undefined, room: room.trim() || undefined }),
+    }).then((r) => { if (r.ok) { setOpen(false); setDate(''); setCategory(''); setRoom(''); setJudge(''); setParties(''); onChanged(); } }).catch(() => undefined);
   };
 
   const columns: SiteColumn[] = [
     { header: 'Date', accessor: (row) => <span className="font-mono text-xs text-theme-text">{row.hearing_date} {row.hearing_time || ''}</span>, width: '150px' },
     { header: 'Category', accessor: (row) => <span className="text-theme-text">{row.category_ru || ''}</span> },
+    { header: 'Judge', accessor: (row) => <span className="text-theme-text">{row.judge_ru || '—'}</span> },
+    { header: 'Parties', accessor: (row) => <span className="text-theme-textSec">{row.parties_ru && row.parties_ru !== '—' ? row.parties_ru : '—'}</span> },
     { header: 'Room', accessor: (row) => <span className="font-mono text-xs text-theme-goldText">{row.room || ''}</span>, width: '110px' },
     {
       header: '',
@@ -470,6 +480,8 @@ const HearingsManager: React.FC<{
             <SiteInput label="Time" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
             <SiteInput label="Category" value={category} onChange={(e) => setCategory(e.target.value)} />
             <SiteInput label="Room" value={room} onChange={(e) => setRoom(e.target.value)} />
+            <SiteInput label="Judge" value={judge} onChange={(e) => setJudge(e.target.value)} />
+            <SiteInput label="Parties (case)" value={parties} onChange={(e) => setParties(e.target.value)} />
           </div>
           <div className="flex items-center justify-end gap-2">
             <button type="button" className={btnGhost} onClick={() => setOpen(false)}>Cancel</button>

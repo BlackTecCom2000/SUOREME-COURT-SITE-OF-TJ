@@ -1,0 +1,1 @@
+export { fayzobodConfig } from './config';

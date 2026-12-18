@@ -1,0 +1,1 @@
+export { varzobConfig } from './config';

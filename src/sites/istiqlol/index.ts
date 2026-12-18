@@ -1,0 +1,1 @@
+export { istiqlolConfig } from './config';

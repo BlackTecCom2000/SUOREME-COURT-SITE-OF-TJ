@@ -1,0 +1,1 @@
+export { nurobodConfig } from './config';

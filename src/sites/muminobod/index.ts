@@ -1,0 +1,1 @@
+export { muminobodConfig } from './config';

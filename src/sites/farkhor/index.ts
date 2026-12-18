@@ -1,0 +1,1 @@
+export { farkhorConfig } from './config';

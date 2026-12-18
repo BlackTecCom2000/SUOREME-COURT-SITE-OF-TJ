@@ -1,0 +1,1 @@
+export { jayhunConfig } from './config';

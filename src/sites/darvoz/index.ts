@@ -1,0 +1,1 @@
+export { darvozConfig } from './config';

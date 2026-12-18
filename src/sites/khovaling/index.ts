@@ -1,0 +1,1 @@
+export { khovalingConfig } from './config';

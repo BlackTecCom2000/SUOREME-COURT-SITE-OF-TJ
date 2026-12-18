@@ -1,0 +1,1 @@
+export { jbalkhiConfig } from './config';

@@ -1,0 +1,1 @@
+export { shugnonConfig } from './config';

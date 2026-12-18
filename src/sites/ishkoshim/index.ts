@@ -1,0 +1,1 @@
+export { ishkoshimConfig } from './config';

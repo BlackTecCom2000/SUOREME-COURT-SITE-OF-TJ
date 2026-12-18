@@ -1,0 +1,1 @@
+export { temurmalikConfig } from './config';

@@ -1,0 +1,1 @@
+export { dustiConfig } from './config';

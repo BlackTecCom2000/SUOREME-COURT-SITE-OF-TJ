@@ -1,0 +1,1 @@
+export { murgobConfig } from './config';

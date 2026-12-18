@@ -1,0 +1,1 @@
+export { bgafurovConfig } from './config';

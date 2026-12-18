@@ -1,0 +1,1 @@
+export { dangharaConfig } from './config';

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowLeft, Building2, Calendar, ChevronRight, Clock, Compass, ExternalLink, Eye, Gavel, Globe2, Landmark, Lock, Mail, Moon, Newspaper, Phone, Scale, Search, Send, Settings, Sparkles, Sun, Users } from "lucide-react";
+import { ArrowLeft, Building2, Calendar, ChevronRight, Clock, Compass, ExternalLink, Eye, Gavel, Globe2, Landmark, Lock, Mail, Moon, Newspaper, Phone, Scale, Search, Send, Settings, ShieldCheck, Sparkles, Sun, Target, Users } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { useThemeReveal } from "../hooks/useThemeReveal";
 import { useA11y } from "../context/A11yContext";
@@ -79,6 +79,33 @@ const { isDark, revealToggle } = useThemeReveal();
       descTj: 'Суроға ва телефонҳо', descRu: 'Адрес и телефоны', descEn: 'Address and phones',
     },
   ];
+
+  // National strategy documents (same PDFs as the tiles on the court page):
+  // icon buttons in the header, full links in the mega-menu on small widths.
+  const docLinks = [
+    {
+      href: 'http://sud.tj/upload/documents/strategiya_tj_2030.pdf',
+      icon: Landmark,
+      titleTj: 'Стратегияи миллии рушди ҶТ 2030', titleRu: 'Национальная стратегия развития РТ 2030', titleEn: 'National Development Strategy 2030',
+      shortTj: 'Стратегия 2030', shortRu: 'Стратегия 2030', shortEn: 'Strategy 2030',
+    },
+    {
+      href: 'https://sud.tj/upload/documents/BMR_2021_2025.pdf',
+      icon: Target,
+      titleTj: 'Барномаи миёнамуҳлати рушди ҶТ', titleRu: 'Среднесрочная программа развития РТ', titleEn: 'Mid-term Development Programme',
+      shortTj: 'Барномаи рушд', shortRu: 'Программа развития', shortEn: 'Development programme',
+    },
+    {
+      href: 'https://sud.tj/upload/medialibrary/241/2416429f1c2c5124e5d5af5ffb8da83f.pdf',
+      icon: ShieldCheck,
+      titleTj: 'Муқовимат ба коррупсия 2030', titleRu: 'Противодействие коррупции 2030', titleEn: 'Anti-corruption Strategy 2030',
+      shortTj: 'Муқовимат ба коррупсия', shortRu: 'Противодействие коррупции', shortEn: 'Anti-corruption',
+    },
+  ];
+  const docTitle = (d: (typeof docLinks)[number]) =>
+    language === 'en' ? d.titleEn : language === 'tj' ? d.titleTj : d.titleRu;
+  const docShort = (d: (typeof docLinks)[number]) =>
+    language === 'en' ? d.shortEn : language === 'tj' ? d.shortTj : d.shortRu;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none select-none">
@@ -165,6 +192,27 @@ const { isDark, revealToggle } = useThemeReveal();
 
         {/* Right: actions */}
         <div className="pointer-events-auto flex items-center gap-2 relative">
+          {/* Strategy documents: icon-only until 2xl, where the short label joins */}
+          <div className="hidden lg:flex items-center gap-2">
+            {docLinks.map((d) => {
+              const Icon = d.icon;
+              return (
+                <a
+                  key={d.href}
+                  href={d.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={docTitle(d)}
+                  aria-label={docTitle(d)}
+                  className="tap-target h-11 min-w-11 p-2 surface surface-chip text-theme-text hover:border-theme-gold hover:text-theme-goldText transition-colors flex items-center justify-center gap-1.5 text-xs font-mono"
+                >
+                  <Icon size={14} className="shrink-0" />
+                  <span className="hidden 2xl:inline whitespace-nowrap">{docShort(d)}</span>
+                </a>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             onClick={onOpenSearch}
@@ -295,6 +343,26 @@ const { isDark, revealToggle } = useThemeReveal();
                           </span>
                         </button>
                       </li>
+                      <li aria-hidden="true" className="px-2 pt-2 pb-0.5 text-2xs font-mono text-theme-textMuted uppercase tracking-wider">
+                        {language === 'en' ? 'Strategies & programmes' : language === 'tj' ? 'Стратегия ва барномаҳо' : 'Стратегии и программы'}
+                      </li>
+                      {docLinks.map((d) => {
+                        const Icon = d.icon;
+                        return (
+                          <li key={d.href}>
+                            <a
+                              href={d.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={() => setMenuPopoverOpen(false)}
+                              className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-theme-bg/80 border border-transparent hover:border-theme-borderHover transition group flex items-center gap-2"
+                            >
+                              <Icon size={13} className="text-theme-textSec group-hover:text-theme-goldText shrink-0" />
+                              <span className="text-xs font-medium text-theme-text truncate">{docTitle(d)}</span>
+                            </a>
+                          </li>
+                        );
+                      })}
                       {/* Admin used to sit in the fixed action row, where it
                           squeezed the court name at 1024. It belongs with the
                           secondary links: court staff know where to find it. */}

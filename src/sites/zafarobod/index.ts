@@ -1,0 +1,1 @@
+export { zafarobodConfig } from './config';

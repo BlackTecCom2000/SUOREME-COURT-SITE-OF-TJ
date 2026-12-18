@@ -1,0 +1,1 @@
+export { jrasulovConfig } from './config';

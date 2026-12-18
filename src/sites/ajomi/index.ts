@@ -1,0 +1,1 @@
+export { ajomiConfig } from './config';

@@ -1,0 +1,1 @@
+export { ayniConfig } from './config';

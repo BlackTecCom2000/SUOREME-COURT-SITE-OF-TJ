@@ -1,0 +1,1 @@
+export { rogunConfig } from './config';

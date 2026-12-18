@@ -118,8 +118,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const previewRef = useRef<HTMLDivElement>(null);
   const previewSubRef = useRef<HTMLDivElement>(null);
   // Fixed-position dropdown for the extra (···) button on the collegiums row.
-  // Like the link previews, it opens on hover (fine pointers) and hides
-  // shortly after the pointer leaves both the row and the menu.
+  // Click-only like the rest of the desktop nav: the button toggles it open
+  // and closed; scroll, resize, or a click outside dismisses it.
   const [extraMenu, setExtraMenu] = useState<{ top: number; left: number } | null>(null);
   const extraMenuCloseTimer = useRef<number | null>(null);
   const cancelExtraMenuClose = () => {
@@ -128,12 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       extraMenuCloseTimer.current = null;
     }
   };
-  const scheduleExtraMenuClose = (delay = 180) => {
-    cancelExtraMenuClose();
-    extraMenuCloseTimer.current = window.setTimeout(() => setExtraMenu(null), delay);
-  };
-  const openExtraMenu = (anchor: HTMLElement, fromHover: boolean) => {
-    if (fromHover && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const openExtraMenu = (anchor: HTMLElement) => {
     cancelExtraMenuClose();
     const rect = anchor.getBoundingClientRect();
     // Same placement as the link previews: beside the row, flipped to the
@@ -148,10 +143,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     const top = Math.max(12, Math.min(rect.top - 6, Math.max(12, window.innerHeight - 340)));
     setExtraMenu({ top, left });
   };
-  // How the current category was opened: hover-opened menus are pinned (not
-  // toggled shut) by the first click on their tab — hover already opened
-  // them, so that click reads as "open", not "close". A second click closes.
-  const navOpenModeRef = useRef<'hover' | 'click' | null>(null);
   const navCloseTimer = useRef<number | null>(null);
   const previewCloseTimer = useRef<number | null>(null);
   const [navPreview, setNavPreview] = useState<{
@@ -359,21 +350,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  // Link previews are hover surfaces: they hide shortly after the pointer
-  // leaves both the row and the preview itself (the category menu above them
-  // stays sticky until click / outside scroll, unlike the previews).
-  const schedulePreviewClose = (delay = 140) => {
-    cancelPreviewClose();
-    previewCloseTimer.current = window.setTimeout(() => {
-      previewCloseTimer.current = null;
-      setNavPreview(null);
-    }, delay);
-  };
-
-  /** Open the list preview beside the hovered/focused row, clamped to the viewport. */
+  /** Open the list preview beside the clicked row, clamped to the viewport. */
   const openNavPreviewFor = (link: NavMenuLink, element: HTMLElement) => {
     if (!link.preview || typeof window === 'undefined') return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     cancelPreviewClose();
     const rect = element.getBoundingClientRect();
     const vw = window.innerWidth;
@@ -388,6 +367,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     left = Math.max(12, Math.min(left, vw - width - 12));
     const top = Math.max(12, Math.min(rect.top - 6, vh - maxHeight - 12));
     setNavPreview({ id: link.id, label: link.label, kind: link.preview, top, left, width, maxHeight });
+  };
+
+  /** Click-only: a preview link toggles its preview; the preview's own rows
+   *  and footer button carry the navigation actions. */
+  const toggleNavPreviewFor = (link: NavMenuLink, element: HTMLElement) => {
+    if (navPreview?.id === link.id) {
+      setNavPreview(null);
+      return;
+    }
+    setExtraMenu(null);
+    openNavPreviewFor(link, element);
   };
 
   const runPreviewFooter = (kind: NavPreviewKind) => {
@@ -432,20 +422,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         go('/faq');
         break;
     }
-  };
-
-  /** Hover opens the panel only on real pointer devices: on touch a tap
-   *  fires mouseenter before click, which would toggle it straight shut. */
-  const openNavOnHover = (id: string) => {
-    if (typeof window === 'undefined') return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    cancelNavClose();
-    // Switching category dismisses the previous category's link preview.
-    if (openNavCategory !== id) {
-      setNavPreview(null);
-      navOpenModeRef.current = 'hover';
-    }
-    setOpenNavCategory(id);
   };
 
   const closeMenus = () => {
@@ -822,7 +798,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <nav
               id="public-nav-menu"
               aria-label={tx('Разделы портала', 'Бахшҳои портал', 'Portal sections')}
-              onMouseEnter={cancelNavClose}
               className="order-2 mx-auto hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-2.5 xl:flex"
             >
               {navCategories.map((category) => {
@@ -835,20 +810,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => {
                       if (openNavCategory === category.id) {
-                        if (navOpenModeRef.current === 'hover') {
-                          // First click on a hover-opened tab pins it open.
-                          navOpenModeRef.current = 'click';
-                          return;
-                        }
-                        navOpenModeRef.current = null;
                         setOpenNavCategory(null);
                         return;
                       }
                       setNavPreview(null);
-                      navOpenModeRef.current = 'click';
+                      setExtraMenu(null);
                       setOpenNavCategory(category.id);
                     }}
-                    onMouseEnter={() => openNavOnHover(category.id)}
                     aria-expanded={open}
                     aria-haspopup="true"
                     aria-controls={`public-nav-panel-${category.id}`}
@@ -1082,7 +1050,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             ref={navPanelRef}
             role="region"
             aria-label={activeNavCategory.label}
-            onMouseEnter={cancelNavClose}
             className="surface-navigation fixed z-[70] w-fit max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain animate-in fade-in duration-150 !shadow-2xl motion-reduce:animate-none"
           >
             <div className="p-3">
@@ -1162,30 +1129,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                             >
                               <button
                                 type="button"
-                                onClick={link.action}
-                                onMouseEnter={
-                                  link.id === 'collegiums'
-                                    ? (event) => openExtraMenu(event.currentTarget, true)
-                                    : link.preview
-                                      ? (event) => openNavPreviewFor(link, event.currentTarget)
-                                      : undefined
-                                }
-                                onMouseLeave={
-                                  link.id === 'collegiums'
-                                    ? () => scheduleExtraMenuClose(180)
-                                    : link.preview
-                                      ? () => schedulePreviewClose(180)
-                                      : undefined
-                                }
-                                onFocus={
-                                  link.preview
-                                    ? (event) => {
-                                        if (event.currentTarget.matches(':focus-visible')) {
-                                          openNavPreviewFor(link, event.currentTarget);
-                                        }
-                                      }
-                                    : undefined
-                                }
+                                onClick={(event) => {
+                                  if (link.preview) toggleNavPreviewFor(link, event.currentTarget);
+                                  else link.action();
+                                }}
                                 aria-haspopup={link.preview ? 'true' : undefined}
                                 aria-expanded={link.preview ? (previewActive ? 'true' : 'false') : undefined}
                                 aria-controls={link.preview ? `nav-preview-${link.id}` : undefined}
@@ -1228,13 +1175,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                                     )}
                                     aria-haspopup="menu"
                                     aria-expanded={!!extraMenu}
-                                    onMouseEnter={(event) => openExtraMenu(event.currentTarget, true)}
-                                    onMouseLeave={() => scheduleExtraMenuClose(180)}
                                     onClick={(event) => {
-                                      // Touch/keyboard path: tap opens. On hover
-                                      // devices the menu is already open by the
-                                      // time of the click, so it must not toggle shut.
-                                      if (!extraMenu) openExtraMenu(event.currentTarget, false);
+                                      if (extraMenu) {
+                                        setExtraMenu(null);
+                                      } else {
+                                        setNavPreview(null);
+                                        openExtraMenu(event.currentTarget);
+                                      }
                                     }}
                                     className={`absolute right-0 top-0 flex h-full w-11 items-center justify-end pr-[9px] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold ${
                                       extraMenu
@@ -1249,8 +1196,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                                       data-collegium-extra=""
                                       role="menu"
                                       aria-label={link.label}
-                                      onMouseEnter={cancelExtraMenuClose}
-                                      onMouseLeave={() => scheduleExtraMenuClose(180)}
                                       style={{ position: 'fixed', top: extraMenu.top, left: extraMenu.left }}
                                       className="content-card !p-0 fixed z-[80] w-[340px] max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-2xl shadow-2xl"
                                     >
@@ -1327,16 +1272,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               left: navPreview.left,
               width: navPreview.width,
               maxHeight: navPreview.maxHeight,
-            }}
-            onEnter={() => {
-              cancelPreviewClose();
-              cancelNavClose();
-            }}
-            onLeave={() => {
-              // Leaving the preview (or the courts sub-panel) hides the
-              // preview after a short grace period; the category menu itself
-              // stays sticky until click / outside scroll.
-              schedulePreviewClose(160);
             }}
             onGo={(path) => go(path)}
             onOpenTab={(tab) => openServiceTab(tab)}

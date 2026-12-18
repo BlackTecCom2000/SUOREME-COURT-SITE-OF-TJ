@@ -1,0 +1,1 @@
+export { shahrinavConfig } from './config';

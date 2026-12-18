@@ -1,0 +1,1 @@
+export { rudakiConfig } from './config';

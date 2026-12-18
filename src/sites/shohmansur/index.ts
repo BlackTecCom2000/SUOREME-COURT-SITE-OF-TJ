@@ -1,0 +1,1 @@
+export { shohmansurConfig } from './config';

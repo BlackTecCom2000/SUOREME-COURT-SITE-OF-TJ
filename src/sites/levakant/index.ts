@@ -1,0 +1,1 @@
+export { levakantConfig } from './config';

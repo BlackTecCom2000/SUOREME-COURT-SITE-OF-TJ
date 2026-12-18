@@ -1,0 +1,1 @@
+export { panjakentConfig } from './config';

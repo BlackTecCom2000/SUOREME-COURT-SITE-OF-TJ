@@ -1,0 +1,1 @@
+export { kulobConfig } from './config';

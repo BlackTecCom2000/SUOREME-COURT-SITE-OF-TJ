@@ -1,0 +1,1 @@
+export { panjConfig } from './config';

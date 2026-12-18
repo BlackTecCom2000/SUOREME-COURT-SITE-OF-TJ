@@ -25,6 +25,7 @@ import { sanitizeRich, sanitizeRichOrNull } from './utils/sanitizeHtml';
 import { getJwtSecret } from './config/secret';
 import { RAW_REGIONAL_CLUSTERS, SAMPLE_DOCUMENTS } from '../src/data/sudTjData';
 import { SHARED_LEGISLATION } from '../src/sites/shared';
+import { COURT_SITES } from '../src/sites/registry';
 import { mapNewsToSlideData } from '../src/lib/slider3dNews';
 import { DEFAULT_SLIDER_3D_CONFIG } from '../src/types/slider3d';
 
@@ -114,6 +115,12 @@ try {
   const cols = db.prepare("PRAGMA table_info(content)").all() as any[];
   if (!cols.some((c) => c.name === 'region')) db.exec("ALTER TABLE content ADD COLUMN region TEXT");
   if (!cols.some((c) => c.name === 'expires_at')) db.exec("ALTER TABLE content ADD COLUMN expires_at TEXT");
+  // Per-court scope (site id, e.g. 'sino'): a court site shows only its own
+  // publications. NULL = portal-wide (Supreme Court) content.
+  if (!cols.some((c) => c.name === 'court')) db.exec("ALTER TABLE content ADD COLUMN court TEXT");
+  db.exec("UPDATE content SET court='sino' WHERE court IS NULL AND region='sino'");
+  db.exec("UPDATE content SET court='dushanbe' WHERE court IS NULL AND region='dushanbe_rrp'");
+  db.exec("CREATE INDEX IF NOT EXISTS idx_content_court ON content(court)");
 } catch { /* already migrated */ }
 db.exec(`CREATE TABLE IF NOT EXISTS questionnaire_responses (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT, topic TEXT, rating INTEGER, message TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
 // Organisations offering the court equipment, digitalisation, training or
@@ -241,12 +248,13 @@ try {
 } catch { /* already migrated */ }
 
 // Court-site scopes: which region/court names belong to each court site id.
+// Derived from the folder registry (src/sites/<id>/config.ts) so every court
+// site — not just sino/dushanbe — scopes its admins and content to itself.
 // Users with site_id set (and not super_admin) are restricted to their site.
-const COURT_SCOPES: Record<string, { region: string; courtName: string }> = {
-  sino: { region: 'sino', courtName: 'Суди ноҳияи Сино' },
-  dushanbe: { region: 'dushanbe_rrp', courtName: 'Суди шаҳри Душанбе' },
-};
-type Scope = { site: string; region: string; courtName: string };
+const COURT_SCOPES: Record<string, { region: string; courtName: string; court: string }> = Object.fromEntries(
+  Object.values(COURT_SITES).map((cfg) => [cfg.id, { region: cfg.region, courtName: cfg.courtNameRu, court: cfg.id }])
+);
+type Scope = { site: string; region: string; courtName: string; court: string };
 try {
   const lcols = db.prepare("PRAGMA table_info(leadership)").all() as any[];
   if (!lcols.some((c) => c.name === 'court_id')) db.exec("ALTER TABLE leadership ADD COLUMN court_id TEXT");
@@ -385,6 +393,9 @@ try {
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP
       );
     `);
+    // Per-court scope for curated slides: NULL = portal/Supreme Court slides.
+    const slideCols = db.prepare("PRAGMA table_info(slider_3d_slides)").all() as any[];
+    if (!slideCols.some((c) => c.name === 'court')) db.exec("ALTER TABLE slider_3d_slides ADD COLUMN court TEXT");
     const sc = db.prepare('SELECT count(*) as c FROM slider_3d_slides').get() as any;
     if (sc.c === 0) {
       console.log('Seeding initial 3D slider slides...');
@@ -949,22 +960,22 @@ const seedContentData = () => {
 
   // Dushanbe city court portal content (real items from dushanbe.sud.tj)
   const seedRegional = () => {
-    const ins = db.prepare("INSERT OR IGNORE INTO content(type, slug, title_ru, title_tj, title_en, excerpt_ru, status, published_at, region) VALUES(?, ?, ?, ?, ?, ?, 'published', ?, ?)");
-    ins.run('announcement', 'dushanbe-kassatsiya-25-08-2026', 'Рӯйхати парвандаҳои маданӣ, ки дар коллегияи кассатсионӣ санаи 25 августи соли 2026 баррасӣ мегарданд', 'Рӯйхати парвандаҳои маданӣ, ки дар коллегияи кассатсионӣ санаи 25 августи соли 2026 баррасӣ мегарданд', 'Civil cases before the cassation collegium on 25 August 2026', 'Коллегияи кассатсионии суди шаҳри Душанбе', '2026-08-24T08:00:00.000Z', 'dushanbe_rrp');
-    ins.run('announcement', 'dushanbe-plenum-omuzish-08-2026', 'Рафти омӯзиши қарорҳои Пленуми Суди Олии ҶТ дар суди шаҳри Душанбе', 'Рафти омӯзиши қарорҳои Пленуми Суди Олии ҶТ дар суди шаҳри Душанбе', 'Study of Supreme Court Plenum decisions at Dushanbe City Court', 'Омӯзиши қарорҳои Пленум', '2026-08-21T08:00:00.000Z', 'dushanbe_rrp');
-    ins.run('announcement', 'dushanbe-smm-qatnama-2026', 'Қатъномаи СММ дар бораи Даҳсолаи таҳкими сулҳ ба барои наслҳои оянда', 'Қатъномаи СММ дар бораи Даҳсолаи таҳкими сулҳ ба барои наслҳои оянда', 'UN resolution on the Decade for peace for future generations', 'Қатъномаи СММ', '2026-08-19T08:00:00.000Z', 'dushanbe_rrp');
-    ins.run('announcement', 'dushanbe-payomi-peshvo-2026', 'Паёми Пешвои миллат ва рисолати созандаи он', 'Паёми Пешвои миллат ва рисолати созандаи он', 'Message of the Leader of the Nation and its creative mission', 'Паёми Пешвои миллат', '2026-08-14T08:00:00.000Z', 'dushanbe_rrp');
-    ins.run('news', 'dushanbe-andesha-naslho-2026', 'Андешаҳо вобаста ба наслҳои оянда', 'Андешаҳо вобаста ба наслҳои оянда', 'Reflections on future generations', 'Андешаҳо вобаста ба наслҳои оянда', '2026-08-17T08:00:00.000Z', 'dushanbe_rrp');
+    const ins = db.prepare("INSERT OR IGNORE INTO content(type, slug, title_ru, title_tj, title_en, excerpt_ru, status, published_at, region, court) VALUES(?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)");
+    ins.run('announcement', 'dushanbe-kassatsiya-25-08-2026', 'Рӯйхати парвандаҳои маданӣ, ки дар коллегияи кассатсионӣ санаи 25 августи соли 2026 баррасӣ мегарданд', 'Рӯйхати парвандаҳои маданӣ, ки дар коллегияи кассатсионӣ санаи 25 августи соли 2026 баррасӣ мегарданд', 'Civil cases before the cassation collegium on 25 August 2026', 'Коллегияи кассатсионии суди шаҳри Душанбе', '2026-08-24T08:00:00.000Z', 'dushanbe_rrp', 'dushanbe');
+    ins.run('announcement', 'dushanbe-plenum-omuzish-08-2026', 'Рафти омӯзиши қарорҳои Пленуми Суди Олии ҶТ дар суди шаҳри Душанбе', 'Рафти омӯзиши қарорҳои Пленуми Суди Олии ҶТ дар суди шаҳри Душанбе', 'Study of Supreme Court Plenum decisions at Dushanbe City Court', 'Омӯзиши қарорҳои Пленум', '2026-08-21T08:00:00.000Z', 'dushanbe_rrp', 'dushanbe');
+    ins.run('announcement', 'dushanbe-smm-qatnama-2026', 'Қатъномаи СММ дар бораи Даҳсолаи таҳкими сулҳ ба барои наслҳои оянда', 'Қатъномаи СММ дар бораи Даҳсолаи таҳкими сулҳ ба барои наслҳои оянда', 'UN resolution on the Decade for peace for future generations', 'Қатъномаи СММ', '2026-08-19T08:00:00.000Z', 'dushanbe_rrp', 'dushanbe');
+    ins.run('announcement', 'dushanbe-payomi-peshvo-2026', 'Паёми Пешвои миллат ва рисолати созандаи он', 'Паёми Пешвои миллат ва рисолати созандаи он', 'Message of the Leader of the Nation and its creative mission', 'Паёми Пешвои миллат', '2026-08-14T08:00:00.000Z', 'dushanbe_rrp', 'dushanbe');
+    ins.run('news', 'dushanbe-andesha-naslho-2026', 'Андешаҳо вобаста ба наслҳои оянда', 'Андешаҳо вобаста ба наслҳои оянда', 'Reflections on future generations', 'Андешаҳо вобаста ба наслҳои оянда', '2026-08-17T08:00:00.000Z', 'dushanbe_rrp', 'dushanbe');
     const h = db.prepare("INSERT INTO hearings (court_ru, court_tj, hearing_date, hearing_time, category_ru, category_tj, parties_ru, parties_tj, room) SELECT ?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM hearings WHERE court_ru=? AND hearing_date=?)");
     h.run('Суди шаҳри Душанбе', 'Суди шаҳри Душанбе', '2026-09-22', '09:00', 'Маданӣ (кассатсионӣ)', 'Маданӣ (кассатсионӣ)', '—', '—', 'Толори 1', 'Суди шаҳри Душанбе', '2026-09-22');
     h.run('Суди шаҳри Душанбе', 'Суди шаҳри Душанбе', '2026-09-23', '10:00', 'Оилавӣ', 'Оилавӣ', '—', '—', 'Толори 2', 'Суди шаҳри Душанбе', '2026-09-23');
     h.run('Суди ноҳияи Сино', 'Суди ноҳияи Сино', '2026-09-24', '09:30', 'Маданӣ', 'Маданӣ', '—', '—', 'Толори 1', 'Суди ноҳияи Сино', '2026-09-24');
     h.run('Суди ноҳияи Сино', 'Суди ноҳияи Сино', '2026-09-25', '10:00', 'Оилавӣ', 'Оилавӣ', '—', '—', 'Толори 2', 'Суди ноҳияи Сино', '2026-09-25');
-    ins.run('announcement', 'sino-hafta-14-09-2026', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 14.09.2026 сол то 18.09.2026 сол таъин кардашуда', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 14.09.2026 сол то 18.09.2026 сол таъин кардашуда', 'Cases scheduled for the week of 14-18 September 2026', 'Рӯйхати ҳафта', '2026-09-13T08:00:00.000Z', 'sino');
-    ins.run('announcement', 'sino-hafta-07-09-2026', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 07.09.2026 сол то 11.09.2026 сол таъин кардашуда', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 07.09.2026 сол то 11.09.2026 сол таъин кардашуда', 'Cases scheduled for the week of 7-11 September 2026', 'Рӯйхати ҳафта', '2026-09-06T08:00:00.000Z', 'sino');
-    ins.run('news', 'sino-khovar-maqola-2026', 'Нашри мақолаи судяи суди ноҳияи Сино дар саҳифаи расмии АМИТ «Ховар»', 'Нашри мақолаи судяи суди ноҳияи Сино дар саҳифаи расмии АМИТ «Ховар»', 'Sino court judge article published by Khovar news agency', 'Мақола дар «Ховар»', '2026-09-07T08:00:00.000Z', 'sino');
-    ins.run('news', 'sino-majlisi-tantanavi-35', 'Баргузории маҷлиси тантанавӣ бахшида ба 35-солагии Истиқлоли давлатӣ дар суди ноҳияи Сино', 'Баргузории маҷлиси тантанавӣ бахшида ба 35-солагии Истиқлоли давлатӣ дар суди ноҳияи Сино', 'Ceremonial meeting for the 35th anniversary of independence at Sino court', 'Маҷлиси тантанавӣ', '2026-09-06T08:00:00.000Z', 'sino');
-    ins.run('news', 'sino-istiqloliyat-ramzi', 'Истиқлолият рамзи соҳибихтиёрӣ ва пояи устувори давлатдории миллӣ', 'Истиқлолият рамзи соҳибихтиёрӣ ва пояи устувори давлатдории миллӣ', 'Independence as a symbol of sovereignty and national statehood', 'Истиқлолият', '2026-09-06T08:00:00.000Z', 'sino');
+    ins.run('announcement', 'sino-hafta-14-09-2026', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 14.09.2026 сол то 18.09.2026 сол таъин кардашуда', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 14.09.2026 сол то 18.09.2026 сол таъин кардашуда', 'Cases scheduled for the week of 14-18 September 2026', 'Рӯйхати ҳафта', '2026-09-13T08:00:00.000Z', 'sino', 'sino');
+    ins.run('announcement', 'sino-hafta-07-09-2026', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 07.09.2026 сол то 11.09.2026 сол таъин кардашуда', 'Рӯйхати парвандаҳои дар давоми ҳафта аз 07.09.2026 сол то 11.09.2026 сол таъин кардашуда', 'Cases scheduled for the week of 7-11 September 2026', 'Рӯйхати ҳафта', '2026-09-06T08:00:00.000Z', 'sino', 'sino');
+    ins.run('news', 'sino-khovar-maqola-2026', 'Нашри мақолаи судяи суди ноҳияи Сино дар саҳифаи расмии АМИТ «Ховар»', 'Нашри мақолаи судяи суди ноҳияи Сино дар саҳифаи расмии АМИТ «Ховар»', 'Sino court judge article published by Khovar news agency', 'Мақола дар «Ховар»', '2026-09-07T08:00:00.000Z', 'sino', 'sino');
+    ins.run('news', 'sino-majlisi-tantanavi-35', 'Баргузории маҷлиси тантанавӣ бахшида ба 35-солагии Истиқлоли давлатӣ дар суди ноҳияи Сино', 'Баргузории маҷлиси тантанавӣ бахшида ба 35-солагии Истиқлоли давлатӣ дар суди ноҳияи Сино', 'Ceremonial meeting for the 35th anniversary of independence at Sino court', 'Маҷлиси тантанавӣ', '2026-09-06T08:00:00.000Z', 'sino', 'sino');
+    ins.run('news', 'sino-istiqloliyat-ramzi', 'Истиқлолият рамзи соҳибихтиёрӣ ва пояи устувори давлатдории миллӣ', 'Истиқлолият рамзи соҳибихтиёрӣ ва пояи устувори давлатдории миллӣ', 'Independence as a symbol of sovereignty and national statehood', 'Истиқлолият', '2026-09-06T08:00:00.000Z', 'sino', 'sino');
   };
   seedRegional();
 };
@@ -1277,8 +1288,12 @@ const scopeOf = (req:Auth): Scope | null | 'DENIED' => {
   const s = (req as any).scoped as { role:string; site_id:string|null } | undefined;
   if (!s || s.role === 'super_admin' || s.site_id == null) return null;
   const c = COURT_SCOPES[s.site_id];
-  return c ? { site: s.site_id, region: c.region, courtName: c.courtName } : 'DENIED';
+  return c ? { site: s.site_id, region: c.region, courtName: c.courtName, court: c.court } : 'DENIED';
 };
+// A row belongs to a scoped site when its court scope matches; legacy rows
+// without a court scope still match by their region scope.
+const scopeMatches = (sc: Scope, row: { court?: string | null; region?: string | null }): boolean =>
+  row.court ? row.court === sc.court : row.region === sc.region;
 // Blocks site-scoped users from portal-wide admin endpoints.
 const denyScoped = (req:Auth,res:express.Response): boolean => {
   const s = (req as any).scoped as { role:string; site_id:string|null } | undefined;
@@ -1411,14 +1426,20 @@ app.use('/api/admin', (req, _res, next) => {
 // v2.33.0: provenance columns (source_url / original_date / keywords / seo /
 // gallery) travel with every item so an editor can trace a publication back
 // to the official site it was taken from.
-const CONTENT_PUBLIC_COLUMNS = `c.id,c.slug,c.title_ru,c.title_tj,c.title_en,c.excerpt_ru,c.excerpt_tj,c.excerpt_en,c.body_ru,c.body_tj,c.body_en,c.published_at,c.updated_at,c.region,c.source_url,c.source_name,c.original_date,c.keywords,c.seo_title,c.seo_description,c.gallery, m.filename as cover_image`;
+const CONTENT_PUBLIC_COLUMNS = `c.id,c.slug,c.title_ru,c.title_tj,c.title_en,c.excerpt_ru,c.excerpt_tj,c.excerpt_en,c.body_ru,c.body_tj,c.body_en,c.published_at,c.updated_at,c.region,c.court,c.source_url,c.source_name,c.original_date,c.keywords,c.seo_title,c.seo_description,c.gallery, m.filename as cover_image`;
 app.get('/api/news', cache(60), (req,res) => {
+  // ?court=<siteId> is a strict per-court scope (court sites); ?region= is
+  // the legacy portal filter.
+  const court = String(req.query.court || '');
+  if (court) return res.json(db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS} FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='news' AND c.status='published' AND c.deleted_at IS NULL AND c.court=? ORDER BY c.published_at DESC`).all(court));
   const region = String(req.query.region || 'all');
   if (region === 'all') return res.json(db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS} FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='news' AND c.status='published' AND c.deleted_at IS NULL ORDER BY c.published_at DESC`).all());
   return res.json(db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS} FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='news' AND c.status='published' AND c.deleted_at IS NULL AND c.region=? ORDER BY c.published_at DESC`).all(region));
 });
 const contentList = (type: string) => db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS}, c.expires_at FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type=? AND c.status='published' AND c.deleted_at IS NULL ORDER BY c.published_at DESC`).all(type);
 app.get('/api/announcements', cache(60), (req,res) => {
+  const court = String(req.query.court || '');
+  if (court) return res.json(db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS}, c.expires_at FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='announcement' AND c.status='published' AND c.deleted_at IS NULL AND c.court=? ORDER BY c.published_at DESC`).all(court));
   const region = String(req.query.region || 'all');
   if (region === 'all') return res.json(contentList('announcement'));
   return res.json(db.prepare(`SELECT ${CONTENT_PUBLIC_COLUMNS}, c.expires_at FROM content c LEFT JOIN media m ON c.cover_image_id = m.id WHERE c.type='announcement' AND c.status='published' AND c.deleted_at IS NULL AND c.region=? ORDER BY c.published_at DESC`).all(region));
@@ -1582,7 +1603,8 @@ app.get('/api/admin/content', auth, (req:Auth,res) => {
   const q = req.query as any;
   const where: string[] = ['deleted_at IS NULL'];
   const vals: any[] = [];
-  if (sc) { where.push('region=?'); vals.push(sc.region); }
+  if (sc) { where.push('(court=? OR (court IS NULL AND region=?))'); vals.push(sc.court, sc.region); }
+  else if (q.court) { where.push('court=?'); vals.push(String(q.court)); }
   else if (q.region) { where.push('region=?'); vals.push(String(q.region)); }
   if (q.type) { where.push('type=?'); vals.push(String(q.type)); }
   let status = String(q.status || '');
@@ -1598,7 +1620,7 @@ app.get('/api/admin/content/:id', auth, (req:Auth,res) => {
   if (!row) return res.status(404).json({error:'Not found'});
   const sc = scopeOf(req);
   if (sc === 'DENIED') return res.status(403).json({error:'Forbidden'});
-  if (sc && row.region !== sc.region) return res.status(403).json({error:'Forbidden'});
+  if (sc && !scopeMatches(sc, row)) return res.status(403).json({error:'Forbidden'});
   return res.json(row);
 });
 const contentStatus = z.enum(['draft','pending','pending_review','approved','rejected','published','archived','scheduled']);
@@ -1609,7 +1631,7 @@ const normDateTime = (v: any) => {
   const d = new Date(String(v));
   return isNaN(d.getTime()) ? String(v) : d.toISOString();
 };
-app.post('/api/admin/content', auth, requirePerm('content.create'), (req:Auth,res) => { const b = req.body || {}; const p=z.object({type:z.enum(['news','page','act','announcement','vacancy','journal']),slug:z.string().regex(/^[a-z0-9-]+$/),titleRu:z.string().min(2).optional(),title_ru:z.string().min(2).optional(),titleTj:z.string().optional(),title_tj:z.string().optional(),titleEn:z.string().optional(),title_en:z.string().optional(),bodyRu:z.string().optional(),body_ru:z.string().optional(),bodyTj:z.string().optional(),body_tj:z.string().optional(),bodyEn:z.string().optional(),body_en:z.string().optional(),excerptRu:z.string().optional(),excerpt_ru:z.string().optional(),excerptTj:z.string().optional(),excerpt_tj:z.string().optional(),excerptEn:z.string().optional(),excerpt_en:z.string().optional(),region:z.string().max(64).optional(),sourceUrl:z.string().max(500).optional(),source_url:z.string().max(500).optional(),sourceName:z.string().max(160).optional(),source_name:z.string().max(160).optional(),originalDate:z.string().max(32).optional(),original_date:z.string().max(32).optional(),keywords:z.string().max(500).optional(),seoTitle:z.string().max(300).optional(),seo_title:z.string().max(300).optional(),seoDescription:z.string().max(600).optional(),seo_description:z.string().max(600).optional(),gallery:z.string().max(4000).optional(),ai_meta:z.record(z.string(),z.any()).optional(),status:contentStatus.default('draft'), published_at:z.string().optional(), scheduled_at:z.string().optional()}).safeParse(b); if(!p.success)return res.status(400).json({error:'Invalid content', details: p.error}); const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); const x=p.data as any; const pick = (...ks:string[]) => { for (const k of ks) { if (x[k] != null && x[k] !== '') return x[k]; } return null; };
+app.post('/api/admin/content', auth, requirePerm('content.create'), (req:Auth,res) => { const b = req.body || {}; const p=z.object({type:z.enum(['news','page','act','announcement','vacancy','journal']),slug:z.string().regex(/^[a-z0-9-]+$/),titleRu:z.string().min(2).optional(),title_ru:z.string().min(2).optional(),titleTj:z.string().optional(),title_tj:z.string().optional(),titleEn:z.string().optional(),title_en:z.string().optional(),bodyRu:z.string().optional(),body_ru:z.string().optional(),bodyTj:z.string().optional(),body_tj:z.string().optional(),bodyEn:z.string().optional(),body_en:z.string().optional(),excerptRu:z.string().optional(),excerpt_ru:z.string().optional(),excerptTj:z.string().optional(),excerpt_tj:z.string().optional(),excerptEn:z.string().optional(),excerpt_en:z.string().optional(),region:z.string().max(64).optional(),court:z.string().max(64).optional(),sourceUrl:z.string().max(500).optional(),source_url:z.string().max(500).optional(),sourceName:z.string().max(160).optional(),source_name:z.string().max(160).optional(),originalDate:z.string().max(32).optional(),original_date:z.string().max(32).optional(),keywords:z.string().max(500).optional(),seoTitle:z.string().max(300).optional(),seo_title:z.string().max(300).optional(),seoDescription:z.string().max(600).optional(),seo_description:z.string().max(600).optional(),gallery:z.string().max(4000).optional(),ai_meta:z.record(z.string(),z.any()).optional(),status:contentStatus.default('draft'), published_at:z.string().optional(), scheduled_at:z.string().optional()}).safeParse(b); if(!p.success)return res.status(400).json({error:'Invalid content', details: p.error}); const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); const x=p.data as any; const pick = (...ks:string[]) => { for (const k of ks) { if (x[k] != null && x[k] !== '') return x[k]; } return null; };
   const titleRu = pick('titleRu','title_ru'); if(!titleRu || titleRu.length < 2)return res.status(400).json({error:'Invalid content'});
   const status = normStatus(x.status || 'draft');
   // CMS-01: direct publication/approval on create requires the matching permission.
@@ -1617,10 +1639,11 @@ app.post('/api/admin/content', auth, requirePerm('content.create'), (req:Auth,re
   if ((status==='published' || status==='scheduled') && !hasPerm(role,'content.publish')) return res.status(403).json({error:'Forbidden: publication requires publish permission'});
   if ((status==='approved' || status==='archived') && !hasPerm(role,'content.approve')) return res.status(403).json({error:'Forbidden: approval requires approve permission'});
   const region = sc ? sc.region : (x.region || null);
+  const courtScope = sc ? sc.court : (x.court || null);
   const pubAt = status==='published' ? (normDateTime(x.published_at) || new Date().toISOString()) : (status==='scheduled' ? (normDateTime(x.scheduled_at) || normDateTime(x.published_at)) : null);
-  const result=db.prepare('INSERT INTO content(type,slug,title_ru,title_tj,title_en,body_ru,body_tj,body_en,excerpt_ru,excerpt_tj,excerpt_en,region,ai_meta,status,published_at,author_id,published_by,source_url,source_name,original_date,keywords,seo_title,seo_description,gallery) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(x.type,x.slug,titleRu,pick('titleTj','title_tj'),pick('titleEn','title_en'),sanitizeRichOrNull(pick('bodyRu','body_ru')),sanitizeRichOrNull(pick('bodyTj','body_tj')),sanitizeRichOrNull(pick('bodyEn','body_en')),pick('excerptRu','excerpt_ru'),pick('excerptTj','excerpt_tj'),pick('excerptEn','excerpt_en'),region,x.ai_meta ? JSON.stringify(x.ai_meta) : null,status,pubAt,req.user!.id,status==='published' ? req.user!.id : null,pick('sourceUrl','source_url'),pick('sourceName','source_name'),pick('originalDate','original_date'),pick('keywords'),pick('seoTitle','seo_title'),pick('seoDescription','seo_description'),pick('gallery')); audit(req.user!.id,'create',x.type,Number(result.lastInsertRowid)); res.status(201).json({id:result.lastInsertRowid}); });
-app.delete('/api/admin/content/:id', auth, requirePerm('content.delete'), (req:Auth,res) => { const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); if(sc){ const row = db.prepare('SELECT region FROM content WHERE id=?').get(req.params.id) as any; if(!row || row.region !== sc.region)return res.status(403).json({error:'Forbidden'}); } db.prepare('UPDATE content SET deleted_at=CURRENT_TIMESTAMP WHERE id=?').run(req.params.id); audit(req.user!.id,'delete','content',Number(req.params.id)); res.sendStatus(204); });
-app.patch('/api/admin/content/:id', auth, (req:Auth,res) => { const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); const row = db.prepare('SELECT * FROM content WHERE id=? AND deleted_at IS NULL').get(req.params.id) as any; if(!row)return res.status(404).json({error:'Not found'}); if(sc && row.region !== sc.region)return res.status(403).json({error:'Forbidden'});
+  const result=db.prepare('INSERT INTO content(type,slug,title_ru,title_tj,title_en,body_ru,body_tj,body_en,excerpt_ru,excerpt_tj,excerpt_en,region,court,ai_meta,status,published_at,author_id,published_by,source_url,source_name,original_date,keywords,seo_title,seo_description,gallery) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(x.type,x.slug,titleRu,pick('titleTj','title_tj'),pick('titleEn','title_en'),sanitizeRichOrNull(pick('bodyRu','body_ru')),sanitizeRichOrNull(pick('bodyTj','body_tj')),sanitizeRichOrNull(pick('bodyEn','body_en')),pick('excerptRu','excerpt_ru'),pick('excerptTj','excerpt_tj'),pick('excerptEn','excerpt_en'),region,courtScope,x.ai_meta ? JSON.stringify(x.ai_meta) : null,status,pubAt,req.user!.id,status==='published' ? req.user!.id : null,pick('sourceUrl','source_url'),pick('sourceName','source_name'),pick('originalDate','original_date'),pick('keywords'),pick('seoTitle','seo_title'),pick('seoDescription','seo_description'),pick('gallery')); audit(req.user!.id,'create',x.type,Number(result.lastInsertRowid)); res.status(201).json({id:result.lastInsertRowid}); });
+app.delete('/api/admin/content/:id', auth, requirePerm('content.delete'), (req:Auth,res) => { const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); if(sc){ const row = db.prepare('SELECT region,court FROM content WHERE id=?').get(req.params.id) as any; if(!row || !scopeMatches(sc,row))return res.status(403).json({error:'Forbidden'}); } db.prepare('UPDATE content SET deleted_at=CURRENT_TIMESTAMP WHERE id=?').run(req.params.id); audit(req.user!.id,'delete','content',Number(req.params.id)); res.sendStatus(204); });
+app.patch('/api/admin/content/:id', auth, (req:Auth,res) => { const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); const row = db.prepare('SELECT * FROM content WHERE id=? AND deleted_at IS NULL').get(req.params.id) as any; if(!row)return res.status(404).json({error:'Not found'}); if(sc && !scopeMatches(sc, row))return res.status(403).json({error:'Forbidden'});
   const b = req.body || {};
   const p=z.object({status:contentStatus.optional(),slug:z.string().regex(/^[a-z0-9-]+$/).optional(),titleRu:z.string().min(2).optional(),title_ru:z.string().min(2).optional(),titleTj:z.string().optional(),title_tj:z.string().optional(),titleEn:z.string().optional(),title_en:z.string().optional(),bodyRu:z.string().optional(),body_ru:z.string().optional(),bodyTj:z.string().optional(),body_tj:z.string().optional(),bodyEn:z.string().optional(),body_en:z.string().optional(),excerptRu:z.string().optional(),excerpt_ru:z.string().optional(),excerptTj:z.string().optional(),excerpt_tj:z.string().optional(),excerptEn:z.string().optional(),excerpt_en:z.string().optional(),ai_meta:z.record(z.string(),z.any()).optional(),published_at:z.string().optional(),scheduled_at:z.string().optional(),review_notes:z.string().max(2000).optional(),sourceUrl:z.string().max(500).optional(),source_url:z.string().max(500).optional(),sourceName:z.string().max(160).optional(),source_name:z.string().max(160).optional(),originalDate:z.string().max(32).optional(),original_date:z.string().max(32).optional(),keywords:z.string().max(500).optional(),seoTitle:z.string().max(300).optional(),seo_title:z.string().max(300).optional(),seoDescription:z.string().max(600).optional(),seo_description:z.string().max(600).optional(),gallery:z.string().max(4000).optional()}).safeParse(b); if(!p.success)return res.status(400).json({error:'Invalid content', details: p.error});
   const x=p.data as any; const sets:string[]=[]; const vals:any[]=[];
@@ -2220,14 +2243,14 @@ app.post('/api/admin/leadership', auth, requirePerm('leadership.manage'), (req:A
 });
 app.delete('/api/admin/leadership/:id', auth, requirePerm('leadership.manage'), (req:Auth, res) => { const sc = scopeOf(req); if(sc === 'DENIED')return res.status(403).json({error:'Forbidden'}); if(sc){ const row = db.prepare('SELECT court_id FROM leadership WHERE id=?').get(req.params.id) as any; if(!row || row.court_id !== sc.site)return res.status(403).json({error:'Forbidden'}); } db.prepare('DELETE FROM leadership WHERE id=?').run(req.params.id); audit(req.user!.id, 'delete', 'leadership', Number(req.params.id)); res.sendStatus(204); });
 app.post('/api/admin/hearings', auth, requirePerm('hearings.manage'), (req:Auth, res) => {
-  const p = z.object({ courtRu: z.string().min(2), courtTj: z.string().optional(), hearingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), hearingTime: z.string().max(16).optional(), categoryRu: z.string().max(160).optional(), categoryTj: z.string().max(160).optional(), partiesRu: z.string().max(500).optional(), partiesTj: z.string().max(500).optional(), room: z.string().max(64).optional() }).safeParse(req.body);
+  const p = z.object({ courtRu: z.string().min(2), courtTj: z.string().optional(), judgeRu: z.string().max(160).optional(), judgeTj: z.string().max(160).optional(), hearingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), hearingTime: z.string().max(16).optional(), categoryRu: z.string().max(160).optional(), categoryTj: z.string().max(160).optional(), partiesRu: z.string().max(500).optional(), partiesTj: z.string().max(500).optional(), room: z.string().max(64).optional() }).safeParse(req.body);
   if (!p.success) return res.status(400).json({ error: 'Invalid hearing', details: p.error });
   const x = p.data;
   const sc = scopeOf(req);
   if (sc === 'DENIED') return res.status(403).json({error:'Forbidden'});
   const courtRu = sc ? sc.courtName : x.courtRu;
   const courtTj = sc ? sc.courtName : (x.courtTj || null);
-  const result = db.prepare('INSERT INTO hearings (court_ru, court_tj, hearing_date, hearing_time, category_ru, category_tj, parties_ru, parties_tj, room) VALUES (?,?,?,?,?,?,?,?,?)').run(courtRu, courtTj, x.hearingDate, x.hearingTime || null, x.categoryRu || null, x.categoryTj || null, x.partiesRu || null, x.partiesTj || null, x.room || null);
+  const result = db.prepare('INSERT INTO hearings (court_ru, court_tj, judge_ru, judge_tj, hearing_date, hearing_time, category_ru, category_tj, parties_ru, parties_tj, room) VALUES (?,?,?,?,?,?,?,?,?,?,?)').run(courtRu, courtTj, x.judgeRu || null, x.judgeTj || null, x.hearingDate, x.hearingTime || null, x.categoryRu || null, x.categoryTj || null, x.partiesRu || null, x.partiesTj || null, x.room || null);
   audit(req.user!.id, 'create', 'hearing', Number(result.lastInsertRowid));
   res.status(201).json({ id: result.lastInsertRowid });
 });
@@ -2788,6 +2811,9 @@ const contentHasFeaturedColumn = (() => {
 app.get('/api/slider-3d', cache(15), (req, res) => {
   const config = getSlider3DConfig();
   const region = (req.query.region as string) || '';
+  // ?court=<siteId> is a strict per-court scope: only that court's curated
+  // slides and news, with no national/Supreme Court fallback.
+  const court = (req.query.court as string) || '';
   const maxSlides = Math.max(1, Math.min(30, Number(config.maxSlides) || 10));
   const newsOrder =
     config.sourceMode === 'featured' && contentHasFeaturedColumn
@@ -2797,15 +2823,17 @@ app.get('/api/slider-3d', cache(15), (req, res) => {
   const loadNews = (limit: number): any[] => {
     let sql = "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL";
     const params: any[] = [];
-    if (region) { sql += ' AND region=?'; params.push(region); }
+    if (court) { sql += ' AND court=?'; params.push(court); }
+    else if (region) { sql += ' AND region=?'; params.push(region); }
     sql += newsOrder;
     params.push(limit);
     let rows = db.prepare(sql).all(...params) as any[];
 
     // Court pages pass a local id (dushanbe_rrp, sugd, …). National news is
     // stored without that id, so a regional filter would empty the carousel.
-    // Fall back to the latest national publications instead.
-    if (rows.length === 0 && region) {
+    // Fall back to the latest national publications instead. Court-scoped
+    // requests (?court=) never fall back: a court's carousel is its own.
+    if (rows.length === 0 && region && !court) {
       rows = db.prepare(
         "SELECT * FROM content WHERE type='news' AND status='published' AND deleted_at IS NULL ORDER BY published_at DESC LIMIT ?"
       ).all(limit) as any[];
@@ -2814,8 +2842,10 @@ app.get('/api/slider-3d', cache(15), (req, res) => {
   };
 
   const customSlides = () =>
-    (db.prepare('SELECT * FROM slider_3d_slides WHERE is_active=1 ORDER BY sort_order ASC, id ASC LIMIT ?').all(maxSlides) as any[])
-      .map(mapDbSlideToFrontend);
+    (court
+      ? (db.prepare('SELECT * FROM slider_3d_slides WHERE court=? AND is_active=1 ORDER BY sort_order ASC, id ASC LIMIT ?').all(court, maxSlides) as any[])
+      : (db.prepare('SELECT * FROM slider_3d_slides WHERE is_active=1 ORDER BY sort_order ASC, id ASC LIMIT ?').all(maxSlides) as any[])
+    ).map(mapDbSlideToFrontend);
 
   let slides: any[] = [];
 

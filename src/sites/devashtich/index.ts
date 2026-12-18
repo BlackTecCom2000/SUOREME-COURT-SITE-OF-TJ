@@ -1,0 +1,1 @@
+export { devashtichConfig } from './config';

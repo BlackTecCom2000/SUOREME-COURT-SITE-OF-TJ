@@ -1,0 +1,1 @@
+export { spitamenConfig } from './config';

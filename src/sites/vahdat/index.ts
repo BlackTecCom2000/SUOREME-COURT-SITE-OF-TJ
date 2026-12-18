@@ -1,0 +1,1 @@
+export { vahdatConfig } from './config';
