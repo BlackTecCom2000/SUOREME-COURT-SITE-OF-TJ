@@ -92,6 +92,9 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
   onSelectTab,
 }) => {
   const { language, t } = useLanguage();
+  const loadingText = language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…';
+  const emptyNewsText = language === 'en' ? '{emptyNewsText}' : language === 'tj' ? 'Хабарҳо нест' : 'Новостей нет';
+  const emptyAnnouncementsText = language === 'en' ? '{emptyAnnouncementsText}' : language === 'tj' ? 'Эълонҳо нест' : 'Объявлений нет';
   const [searchQuery, setSearchQuery] = useState(courtContext?.shortNameRu || '');
   const [selectedCollegium, setSelectedCollegium] = useState<string>('all');
   const COLLEGIUMS = [
@@ -1629,7 +1632,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="space-y-3 pt-2">
                 {loadingActs ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">{loadingText}</div>
                 ) : filteredActs.map((act) => (
                   <div
                     key={act.id}
@@ -1690,9 +1693,9 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 {loadingNews ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">Loading...</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">{loadingText}</div>
                 ) : news.length === 0 ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">No news found</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">{emptyNewsText}</div>
                 ) : news.map((item) => (
                   <div
                     key={item.id}
@@ -1742,9 +1745,9 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="space-y-3 pt-2">
                 {loadingExtra ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">{loadingText}</div>
                 ) : announcements.length === 0 ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">No announcements found</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">{emptyAnnouncementsText}</div>
                 ) : announcements.map((item) => (
                   <div
                     key={item.id}
@@ -1802,7 +1805,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="space-y-3 pt-2">
                 {loadingExtra ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs">{loadingText}</div>
                 ) : vacancies.length === 0 ? (
                   <div className="text-center py-4 text-theme-textSec font-mono text-xs">No vacancies found</div>
                 ) : vacancies.map((item) => (
@@ -1851,7 +1854,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
               </div>
 
               {loadingExtra || !stats ? (
-                <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+                <div className="text-center py-4 text-theme-textSec font-mono text-xs">{loadingText}</div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                   {[
@@ -1895,7 +1898,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 {loadingExtra ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">Loading...</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">{loadingText}</div>
                 ) : journal.length === 0 ? (
                   <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">No issues found</div>
                 ) : journal.map((item) => (
@@ -2045,7 +2048,7 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {loadingActs ? (
-                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">Loading...</div>
+                  <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">{loadingText}</div>
                 ) : acts.length === 0 ? (
                   <div className="text-center py-4 text-theme-textSec font-mono text-xs col-span-2">No documents found</div>
                 ) : acts.slice(0, 8).map((doc) => (

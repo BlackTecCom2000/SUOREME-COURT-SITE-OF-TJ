@@ -174,9 +174,9 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
 
                 <div className="space-y-3">
                   {loading ? (
-                    <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+                    <div className="text-center py-4 text-theme-textSec font-mono text-xs">{language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…'}</div>
                   ) : news.length === 0 ? (
-                    <div className="text-center py-4 text-theme-textSec font-mono text-xs">No news found</div>
+                    <div className="text-center py-4 text-theme-textSec font-mono text-xs">{language === 'en' ? 'No news found' : language === 'tj' ? 'Хабарҳо нест' : 'Новостей нет'}</div>
                   ) : (
                     news.slice(0, 3).map((item) => (
                       <div

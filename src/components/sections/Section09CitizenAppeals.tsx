@@ -151,7 +151,7 @@ export const Section09CitizenAppeals: React.FC<Section09CitizenAppealsProps> = (
 
                 <div className="space-y-3">
                   {loading ? (
-                    <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+                    <div className="text-center py-4 text-theme-textSec font-mono text-xs">{language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…'}</div>
                   ) : docs.length === 0 ? (
                     <div className="text-center py-4 text-theme-textSec font-mono text-xs">No documents found</div>
                   ) : (
