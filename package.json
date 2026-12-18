@@ -1,7 +1,7 @@
 {
     "name":  "sud-tj",
     "private":  true,
-    "version":  "2.128.6",
+    "version":  "2.128.7",
     "type":  "module",
     "scripts":  {
                     "dev":  "vite",
