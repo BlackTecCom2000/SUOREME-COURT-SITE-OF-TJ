@@ -75,14 +75,16 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   round) ALL effects are off: no animations, transitions, backdrop blur,
   filters or shadows anywhere (global layer at the end of `src/index.css`),
   surfaces are the opaque `--surface-solid` fill — except the news slider's
-  card transitions, restored by explicit user request in v2.128.13.
+  card transitions, restored by explicit user request in v2.128.13, and the
+  neumorphic dual shadows on the surface family (v2.129.0 style itself).
   Transforms stay (layout),
   as do static img grading filters and photo-overlay text-shadow.
 - Background tokens (`--bg-*`) are independent from surface tokens
   (`--surface-*`). Since v2.128.9 there is no background imagery at all:
-  `GlobalBackground` is a solid plate, `--bg-primary` is pure black
-  (`#000000`) in dark schemes and pure white (`#ffffff`) in light ones
-  (index.css tokens + every preset in `src/theme/presets.ts`). Content
+  `GlobalBackground` is a solid plate, `--bg-primary` is the neumorphic
+  field (`#191c22` dark / `#e4e8ef` light — near-black/soft-grey so the dual
+  soft shadows stay visible; index.css tokens + every preset in
+  `src/theme/presets.ts`). Content
   images (news photos, portraits, slider art) are content, not backdrops.
 - Public Portal, Admin and Login must read the same tokens. No separate admin
   dark theme and no full-screen `#030712`/`bg-black/80` layers; surfaces use

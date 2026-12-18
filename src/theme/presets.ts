@@ -78,8 +78,8 @@ export const THEME_PRESETS: ThemePreset[] = [
     config: {
       scheme: 'dark',
       colors: {
-        background: '#000000',
-        backgroundSecondary: '#000000',
+        background: '#191c22',
+        backgroundSecondary: '#191c22',
         // v2.19.3: neutral achromatic glass — the old moonlight-blue tints
         // (158,190,240…) drifted with the photograph under 180% saturation.
         // Alphas are unchanged, so weight and depth stay identical.
@@ -125,8 +125,8 @@ export const THEME_PRESETS: ThemePreset[] = [
     config: {
       scheme: 'light',
       colors: {
-        background: '#ffffff',
-        backgroundSecondary: '#ffffff',
+        background: '#e4e8ef',
+        backgroundSecondary: '#e4e8ef',
         // v2.20.0: cool silver-blue veils (were neutral white). Alphas
         // untouched, so weight stays; dark text keeps full contrast.
         surface: 'rgba(231, 239, 251, 0.62)',
@@ -138,7 +138,7 @@ export const THEME_PRESETS: ThemePreset[] = [
         textMuted: '#475569',
         border: 'rgba(23, 43, 77, 0.26)',
         borderStrong: 'rgba(154, 107, 18, 0.55)',
-        accent: '#9a6b12',
+        accent: '#7a550c',
         accentSecondary: '#1d4ed8',
         success: '#166534',
         warning: '#92400e',
@@ -172,8 +172,8 @@ export const THEME_PRESETS: ThemePreset[] = [
     config: {
       scheme: 'dark',
       colors: {
-        background: '#000000',
-        backgroundSecondary: '#000000',
+        background: '#191c22',
+        backgroundSecondary: '#191c22',
         surface: 'rgba(125, 178, 245, 0.14)',
         surfaceSecondary: 'rgba(110, 165, 235, 0.10)',
         surfaceGlass: 'rgba(140, 190, 250, 0.16)',
@@ -216,8 +216,8 @@ export const THEME_PRESETS: ThemePreset[] = [
     config: {
       scheme: 'dark',
       colors: {
-        background: '#000000',
-        backgroundSecondary: '#000000',
+        background: '#191c22',
+        backgroundSecondary: '#191c22',
         surface: 'rgba(120, 220, 185, 0.12)',
         surfaceSecondary: 'rgba(105, 200, 170, 0.09)',
         surfaceGlass: 'rgba(135, 230, 195, 0.15)',
@@ -260,8 +260,8 @@ export const THEME_PRESETS: ThemePreset[] = [
     config: {
       scheme: 'dark',
       colors: {
-        background: '#000000',
-        backgroundSecondary: '#000000',
+        background: '#191c22',
+        backgroundSecondary: '#191c22',
         surface: 'rgba(178, 150, 245, 0.13)',
         surfaceSecondary: 'rgba(160, 130, 235, 0.10)',
         surfaceGlass: 'rgba(195, 170, 255, 0.16)',

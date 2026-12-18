@@ -5,8 +5,8 @@
 @layer base {
   /* LIGHT THEME (Crisp High-Contrast Ivory & True Black Typography) */
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #ffffff;
+    --bg-primary: #e4e8ef;
+    --bg-secondary: #e4e8ef;
     --surface-card: rgba(255, 255, 255, 0.88);
     --surface-card-hover: rgba(255, 255, 255, 0.96);
     --text-primary: #1b2436;
@@ -14,16 +14,16 @@
     --text-muted: #334155;
     --border-primary: rgba(15, 23, 42, 0.26);
     --border-hover: rgba(154, 107, 18, 0.75);
-    --accent-gold: #9a6b12;
+    --accent-gold: #7a550c;
     --accent-gold-dark: #7a550c;
     --accent-digital: #0369a1;
     --glow-gold: 0 0 30px rgba(184, 138, 36, 0.18);
     --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     --video-overlay: rgba(245, 247, 251, 0.92);
     --data-token-color: #1b2436;
-    --data-accent-color: #9a6b12;
+    --data-accent-color: #7a550c;
     --court-navy: #1b2436;
-    --court-gold: #9a6b12;
+    --court-gold: #7a550c;
 
     /* Main navigation category buttons (v2.126.0): outline-only pills on
        the page's own surface. Only the border and label change state. */
@@ -89,7 +89,7 @@
 
   /* DARK THEME ([data-theme="dark"] / .dark — Pure Crisp White Typography) */
   [data-theme="dark"] {
-    --bg-primary: #000000;
+    --bg-primary: #191c22;
     /* Three background levels, no fourth: background, surface, raised.
        --bg-secondary used to be a separate #08111f, a step nobody could see
        but everybody had to maintain. It is now the background itself. */
@@ -1307,7 +1307,7 @@ html.is-morphing-theme ::view-transition-new(root) {
 [data-theme="light"] .heroes-copy-panel .text-white { color: #14223c; }
 [data-theme="light"] .heroes-copy-panel .text-white\/90 { color: rgba(20, 34, 60, 0.88); }
 [data-theme="light"] .heroes-copy-panel .text-white\/70 { color: rgba(20, 34, 60, 0.66); }
-[data-theme="light"] .heroes-copy-panel .text-theme-gold { color: #9a6b12; }
+[data-theme="light"] .heroes-copy-panel .text-theme-gold { color: #7a550c; }
 @media (max-width: 639px) {
   [data-theme="light"] .heroes-copy-panel {
     backdrop-filter: none;
@@ -2363,12 +2363,12 @@ html[data-a11y="true"] .content-card::before {
    solid (brand + text contrast), as do photo cards (.slide-3d-card).
    =================================================================== */
 :root {
-  --surface-solid: #ffffff;
-  --surface-solid-alt: #e6edf5;
+  --surface-solid: #e4e8ef;
+  --surface-solid-alt: #dbe2ec;
 }
 [data-theme="dark"], .dark {
-  --surface-solid: #12233c;
-  --surface-solid-alt: #1a2f4d;
+  --surface-solid: #191c22;
+  --surface-solid-alt: #20242e;
 }
 
 .surface,
@@ -2925,13 +2925,13 @@ body,
    navy/ivory values as inline custom properties; these !important
    declarations pin the field to pure black/white regardless. */
 :root {
-  --bg-primary: #ffffff !important;
-  --bg-secondary: #ffffff !important;
+  --bg-primary: #e4e8ef !important;
+  --bg-secondary: #e4e8ef !important;
 }
 [data-theme="dark"],
 .dark {
-  --bg-primary: #000000 !important;
-  --bg-secondary: #000000 !important;
+  --bg-primary: #191c22 !important;
+  --bg-secondary: #191c22 !important;
 }
 
 /* ===================================================================
@@ -2947,6 +2947,83 @@ body,
     transition: transform 500ms ease-out, opacity 500ms ease-out,
       background-color 300ms ease, border-color 300ms ease, color 300ms ease !important;
   }
+}
+
+/* ===================================================================
+   v2.129.0 NEUMORPHISM (user request: soft UI for the whole site)
+   One monochromatic field per scheme; every surface is the field
+   colour extruded by dual soft shadows (light from top-left, shade
+   bottom-right), wells/inputs pressed in. No hard borders, no blur.
+   Gold stays the only accent (text, focus outline, selected state).
+   A11y mode and low-end devices keep the flat opaque material.
+   =================================================================== */
+:root {
+  --neu-out: 6px 6px 14px rgba(163, 177, 198, 0.55), -6px -6px 14px rgba(255, 255, 255, 0.95);
+  --neu-out-sm: 4px 4px 10px rgba(163, 177, 198, 0.55), -4px -4px 10px rgba(255, 255, 255, 0.95);
+  --neu-in: inset 5px 5px 10px rgba(163, 177, 198, 0.55), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+}
+[data-theme="dark"],
+.dark {
+  --neu-out: 6px 6px 14px rgba(0, 0, 0, 0.65), -6px -6px 14px rgba(255, 255, 255, 0.07);
+  --neu-out-sm: 4px 4px 10px rgba(0, 0, 0, 0.65), -4px -4px 10px rgba(255, 255, 255, 0.06);
+  --neu-in: inset 6px 6px 12px rgba(0, 0, 0, 0.7), inset -6px -6px 12px rgba(255, 255, 255, 0.05);
+}
+.surface,
+.lg-material,
+.content-card,
+.surface-card,
+.surface-panel,
+.surface-premium,
+.surface-ultra,
+.surface-navigation,
+.surface-large,
+.surface-admin,
+.surface-admin-strong,
+.surface-login-card,
+.title-pod,
+.public-header-shell {
+  background: var(--bg-primary) !important;
+  border-color: transparent !important;
+  box-shadow: var(--neu-out) !important;
+}
+.surface-chip,
+.btn-secondary,
+.btn-ghost,
+.btn-outline,
+.btn-accent,
+.nav-category-button,
+.nav-logo-text {
+  background: var(--bg-primary) !important;
+  border-color: transparent !important;
+  box-shadow: var(--neu-out-sm) !important;
+}
+.surface-input,
+.surface-nest {
+  background: var(--bg-primary) !important;
+  box-shadow: var(--neu-in) !important;
+}
+.btn-secondary:active,
+.btn-ghost:active,
+.btn-outline:active,
+.btn-accent:active,
+.nav-category-button:active {
+  box-shadow: var(--neu-in) !important;
+}
+.nav-category-button[aria-expanded="true"] {
+  border-color: var(--accent-gold) !important;
+}
+html[data-a11y="true"] .surface,
+html[data-a11y="true"] .content-card,
+html[data-a11y="true"] .surface-card,
+html[data-a11y="true"] .surface-panel,
+html[data-a11y="true"] .nav-category-button,
+html[data-device-tier="low-end"] .surface,
+html[data-device-tier="low-end"] .content-card,
+html[data-device-tier="low-end"] .surface-card,
+html[data-device-tier="low-end"] .surface-panel,
+html[data-device-tier="low-end"] .nav-category-button {
+  background: var(--surface-solid) !important;
+  box-shadow: none !important;
 }
 
 /* v2.128.10: off-screen sections are not laid out or painted until the
