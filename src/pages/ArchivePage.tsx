@@ -12,11 +12,11 @@ export const ArchivePage: React.FC = () => {
     L(language, 'Архиви филмҳои Леон Васари', 'Киноархив Леона Васари', 'Leon Vasari Film Archive')
   );
   return (
-    <div style={{ margin: 0, padding: 0, height: '100vh', overflow: 'hidden' }}>
+    <div style={{ margin: 0, padding: 0, height: 'calc(100dvh - var(--nav-offset, 88px))', overflow: 'hidden' }}>
       <iframe
         src="/leon-vasari-archive.html"
         title="Leon Vasari Film Archive"
-        style={{ border: 'none', width: '100%', height: '100vh', display: 'block' }}
+        style={{ border: 'none', width: '100%', height: '100%', display: 'block' }}
         loading="lazy"
       />
     </div>

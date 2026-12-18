@@ -209,8 +209,10 @@
     html {
     /* Native browser smooth scrolling — no JS wheel interception, no jelly. */
     scroll-behavior: smooth;
-    /* Clear the floating public navigation when an anchor is followed. */
-    scroll-padding-top: 4.5rem;
+    /* Clear the floating public navigation when an anchor is followed.
+       The mobile bar ends at 82px (8px inset + 16px shell padding + 56px row
+       + border), so 4.5rem (72px) landed anchor targets underneath it. */
+    scroll-padding-top: 6rem;
   }
   @media (min-width: 768px) {
     html {
@@ -2199,18 +2201,22 @@ html[data-a11y="true"] .content-card::before {
   }
 }
 
-/* The public navigation floats above the page with a fixed height: 64px on
-   phones (8px inset + 56px bar) and 92px from md (12px inset + 56px bar +
-   24px shell padding; the category rail now lives inside that single row).
-   Reserve the full height here so page content never starts underneath the
-   panel. Standalone court sites render their own navigation and never
-   receive this class. */
+/* The public navigation floats above the page. Measured shell bottoms:
+   82px on phones (8px inset + 16px shell padding + 56px row + border) and
+   90px from md (12px inset + 20px shell padding + 56px row + border; the
+   category rail lives inside that single row). --nav-offset reserves the
+   full height plus a 6px breath so page content never starts underneath
+   the panel. Standalone court sites render their own navigation and never
+   receive this class. Measured at 1920x1080 and 390x844 (2026-12-18). */
+:root {
+  --nav-offset: 88px;
+}
 .public-nav-offset {
-  padding-top: 64px;
+  padding-top: var(--nav-offset);
 }
 @media (min-width: 768px) {
-  .public-nav-offset {
-    padding-top: 92px;
+  :root {
+    --nav-offset: 96px;
   }
 }
 
@@ -2607,6 +2613,19 @@ html[data-a11y="true"] .content-card::before {
 @media (min-width: 1024px) {
   .nav-category-button {
     padding: 10px 20px;
+  }
+}
+/* xl band (1280-1439): the container stays capped at 1280px there, so the
+   nowrap rail needs tighter padding/gap to fit between logo and actions.
+   Full spacing returns at 1440px when the container grows. */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  .nav-category-button {
+    padding: 10px 12px;
+    gap: 6px;
+    font-size: 0.8125rem;
+  }
+  #public-nav-menu {
+    gap: 6px;
   }
 }
 .nav-category-button:hover {
