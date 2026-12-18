@@ -6,13 +6,13 @@
   /* LIGHT THEME (Crisp High-Contrast Ivory & True Black Typography) */
   :root {
     --bg-primary: #ffffff;
-    --bg-secondary: #ffffff;
+    --bg-secondary: #e9eef5;
     --surface-card: rgba(255, 255, 255, 0.88);
     --surface-card-hover: rgba(255, 255, 255, 0.96);
     --text-primary: #1b2436;
     --text-secondary: #14223c;
     --text-muted: #334155;
-    --border-primary: rgba(15, 23, 42, 0.12);
+    --border-primary: rgba(15, 23, 42, 0.26);
     --border-hover: rgba(154, 107, 18, 0.75);
     --accent-gold: #9a6b12;
     --accent-gold-dark: #7a550c;
@@ -99,7 +99,7 @@
     --text-primary: #f5f7fc;
     --text-secondary: #f1f5f9;
     --text-muted: #cbd5e1;
-    --border-primary: rgba(255, 255, 255, 0.14);
+    --border-primary: rgba(255, 255, 255, 0.24);
     --border-hover: rgba(223, 190, 126, 0.65);
     --accent-gold: #dfbe7e;
     --accent-gold-dark: #c5a059;
@@ -2364,11 +2364,11 @@ html[data-a11y="true"] .content-card::before {
    =================================================================== */
 :root {
   --surface-solid: #ffffff;
-  --surface-solid-alt: #f8fafc;
+  --surface-solid-alt: #e6edf5;
 }
 [data-theme="dark"], .dark {
-  --surface-solid: #0b1728;
-  --surface-solid-alt: #101f36;
+  --surface-solid: #12233c;
+  --surface-solid-alt: #1a2f4d;
 }
 
 .surface,
@@ -2926,12 +2926,24 @@ body,
    declarations pin the field to pure black/white regardless. */
 :root {
   --bg-primary: #ffffff !important;
-  --bg-secondary: #ffffff !important;
+  --bg-secondary: #e9eef5 !important;
 }
 [data-theme="dark"],
 .dark {
   --bg-primary: #000000 !important;
   --bg-secondary: #000000 !important;
+}
+
+/* ===================================================================
+   v2.128.11 DESIGN DISTINCTION (user request: too white, elements
+   indistinguishable). Structure does the separating now that effects
+   are off: every second section sits on the soft band token (light
+   scheme; dark secondary equals the black field, so bands vanish
+   there and cards/borders carry the separation), cards use the
+   solid surface steps, and borders were strengthened in the tokens.
+   =================================================================== */
+main section:nth-of-type(even) {
+  background: var(--bg-secondary);
 }
 
 /* v2.128.10: off-screen sections are not laid out or painted until the

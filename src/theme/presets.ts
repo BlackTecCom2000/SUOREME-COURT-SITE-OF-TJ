@@ -90,7 +90,7 @@ export const THEME_PRESETS: ThemePreset[] = [
         textPrimary: '#ffffff',
         textSecondary: '#cbd5e1',
         textMuted: '#94a3b8',
-        border: 'rgba(255, 255, 255, 0.16)',
+        border: 'rgba(255, 255, 255, 0.24)',
         borderStrong: 'rgba(223, 190, 126, 0.55)',
         accent: '#dfbe7e',
         accentSecondary: '#9db8e8',
@@ -126,7 +126,7 @@ export const THEME_PRESETS: ThemePreset[] = [
       scheme: 'light',
       colors: {
         background: '#ffffff',
-        backgroundSecondary: '#ffffff',
+        backgroundSecondary: '#e9eef5',
         // v2.20.0: cool silver-blue veils (were neutral white). Alphas
         // untouched, so weight stays; dark text keeps full contrast.
         surface: 'rgba(231, 239, 251, 0.62)',
@@ -136,7 +136,7 @@ export const THEME_PRESETS: ThemePreset[] = [
         textPrimary: '#0b1220',
         textSecondary: '#14223c',
         textMuted: '#475569',
-        border: 'rgba(23, 43, 77, 0.14)',
+        border: 'rgba(23, 43, 77, 0.26)',
         borderStrong: 'rgba(154, 107, 18, 0.55)',
         accent: '#9a6b12',
         accentSecondary: '#1d4ed8',
