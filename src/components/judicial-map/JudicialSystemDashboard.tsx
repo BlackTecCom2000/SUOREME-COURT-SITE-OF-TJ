@@ -1,11 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { CourtNodeData, RegionCluster } from '../../data/sudTjData';
 import { REGIONAL_CLUSTERS } from '../../data/sudTjData';
-import { useLanguage } from '../../context/LanguageContext';
 import { regionAccent } from './regionAccent';
 import { JudiciaryHeader } from './JudiciaryHeader';
 import { TopCourtNavigation } from './TopCourtNavigation';
-import { DigitalConnectorNetwork } from './DigitalConnectorNetwork';
 import { RegionalCourtPanel } from './RegionalCourtPanel';
 import { JudiciaryFooter } from './JudiciaryFooter';
 import { Reveal } from '../Reveal';
@@ -42,7 +40,6 @@ export const JudicialSystemDashboard: React.FC<JudicialSystemDashboardProps> = (
   onResetFilters,
   onOpenImmersive,
 }) => {
-  const { language } = useLanguage();
   const [hoveredRegionId, setHoveredRegionId] = useState<string | null>(null);
   const [expandedRegionId, setExpandedRegionId] = useState<string | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -148,13 +145,6 @@ export const JudicialSystemDashboard: React.FC<JudicialSystemDashboardProps> = (
         </Reveal>
 
         <TopCourtNavigation onSelectSupreme={onSelectSupreme} supremeSelected={supremeSelected} />
-
-        {/* Connector band: own scrim zone so circuit lines never collide with the photo behind */}
-        <Reveal delay={200}>
-          <div className="judmap-panel rounded-2xl px-2 sm:px-3 pt-1 pb-1">
-            <DigitalConnectorNetwork activeRegionId={effectiveActiveRegion} language={language} />
-          </div>
-        </Reveal>
 
         <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-start">
           {hydratedClusters.map((cluster, idx) => (
