@@ -5,8 +5,8 @@
 @layer base {
   /* LIGHT THEME (Crisp High-Contrast Ivory & True Black Typography) */
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #ffffff;
+    --bg-primary: #faf5ec;
+    --bg-secondary: #faf5ec;
     --surface-card: rgba(255, 255, 255, 0.88);
     --surface-card-hover: rgba(255, 255, 255, 0.96);
     --text-primary: #1b2436;
@@ -14,16 +14,16 @@
     --text-muted: #334155;
     --border-primary: rgba(15, 23, 42, 0.26);
     --border-hover: rgba(154, 107, 18, 0.75);
-    --accent-gold: #9a6b12;
+    --accent-gold: #86600a;
     --accent-gold-dark: #7a550c;
     --accent-digital: #0369a1;
     --glow-gold: 0 0 30px rgba(184, 138, 36, 0.18);
     --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     --video-overlay: rgba(245, 247, 251, 0.92);
     --data-token-color: #1b2436;
-    --data-accent-color: #9a6b12;
+    --data-accent-color: #86600a;
     --court-navy: #1b2436;
-    --court-gold: #9a6b12;
+    --court-gold: #86600a;
 
     /* Main navigation category buttons (v2.126.0): outline-only pills on
        the page's own surface. Only the border and label change state. */
@@ -89,7 +89,7 @@
 
   /* DARK THEME ([data-theme="dark"] / .dark — Pure Crisp White Typography) */
   [data-theme="dark"] {
-    --bg-primary: #000000;
+    --bg-primary: #0d0a06;
     /* Three background levels, no fourth: background, surface, raised.
        --bg-secondary used to be a separate #08111f, a step nobody could see
        but everybody had to maintain. It is now the background itself. */
@@ -2363,12 +2363,12 @@ html[data-a11y="true"] .content-card::before {
    solid (brand + text contrast), as do photo cards (.slide-3d-card).
    =================================================================== */
 :root {
-  --surface-solid: #ffffff;
-  --surface-solid-alt: #e6edf5;
+  --surface-solid: #fffdf8;
+  --surface-solid-alt: #f3ead9;
 }
 [data-theme="dark"], .dark {
-  --surface-solid: #12233c;
-  --surface-solid-alt: #1a2f4d;
+  --surface-solid: #171108;
+  --surface-solid-alt: #241a0d;
 }
 
 .surface,
@@ -2925,13 +2925,13 @@ body,
    navy/ivory values as inline custom properties; these !important
    declarations pin the field to pure black/white regardless. */
 :root {
-  --bg-primary: #ffffff !important;
-  --bg-secondary: #ffffff !important;
+  --bg-primary: #faf5ec !important;
+  --bg-secondary: #faf5ec !important;
 }
 [data-theme="dark"],
 .dark {
-  --bg-primary: #000000 !important;
-  --bg-secondary: #000000 !important;
+  --bg-primary: #0d0a06 !important;
+  --bg-secondary: #0d0a06 !important;
 }
 
 /* ===================================================================
