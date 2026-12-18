@@ -1,10 +1,46 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import pkg from './package.json';
+import { COURT_SITE_IDS } from './src/sites/registry';
+
+/**
+ * sitemap.xml is generated from the court registry on every build (and served
+ * in dev), so a new court site can never be missing from the sitemap again.
+ * The previous hand-written public/sitemap.xml listed only two courts while
+ * the registry had grown to dozens.
+ */
+const courtSitemap = (): Plugin => {
+  const STATIC_PATHS = [
+    '/', '/about', '/leadership', '/faq', '/contact', '/privacy', '/accessibility',
+    '/sitemap', '/library', '/heroes', '/search',
+    '/court-info/plenum', '/court-info/structure', '/court-info/collegiums',
+    '/court-info/presidium', '/court-info/history', '/court-info/legislation',
+    '/court-info/reception',
+  ];
+  const xml = () => {
+    const lastmod = new Date().toISOString().slice(0, 10);
+    const urls = [...STATIC_PATHS, ...COURT_SITE_IDS.map((id) => `/courts/${id}`)];
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map((u) => `  <url><loc>https://sud.tj${u}</loc><lastmod>${lastmod}</lastmod></url>`)
+      .join('\n')}\n</urlset>\n`;
+  };
+  return {
+    name: 'court-sitemap',
+    configureServer(server) {
+      server.middlewares.use('/sitemap.xml', (_req, res) => {
+        res.setHeader('Content-Type', 'application/xml');
+        res.end(xml());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml() });
+    },
+  };
+};
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), courtSitemap()],
   base: '/',
   /* The footer used to hardcode "v2.6.0", so the site advertised a version ten
      releases behind and every bump had to be remembered by hand. Reading it
