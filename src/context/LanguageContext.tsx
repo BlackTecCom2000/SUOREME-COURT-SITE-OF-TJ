@@ -15,35 +15,37 @@ const LANGUAGE_STORAGE_KEY = 'supreme-court-language';
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [, startReactTransition] = useTransition();
   const [isMorphing, setIsMorphing] = useState(false);
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      // 1. Check URL param ?lang=ru|tj|en
-      const params = new URLSearchParams(window.location.search);
-      const urlLang = params.get('lang');
-      if (urlLang === 'ru' || urlLang === 'tj' || urlLang === 'en') {
-        return urlLang;
-      }
+  // Deterministic first render: SSR has no window, so the stored/URL
+  // language must not influence the initial markup or hydration mismatches.
+  // The saved choice is applied in the effect below, right after hydration.
+  const [language, setLanguageState] = useState<Language>('ru');
 
-      // 2. Check local storage
-      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (stored === 'ru' || stored === 'tj' || stored === 'en') {
-        return stored;
-      }
-
-      // 3. Browser language detection
-      const navLang = navigator.language?.toLowerCase() || '';
-      if (navLang.startsWith('tg') || navLang.startsWith('tj')) {
-        return 'tj';
-      }
-      if (navLang.startsWith('en')) {
-        return 'en';
-      }
-      if (navLang.startsWith('ru')) {
-        return 'ru';
-      }
+  useEffect(() => {
+    // 1. Check URL param ?lang=ru|tj|en
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang');
+    if (urlLang === 'ru' || urlLang === 'tj' || urlLang === 'en') {
+      setLanguageState((current) => (current === urlLang ? current : urlLang));
+      return;
     }
-    return 'ru';
-  });
+    // 2. Check local storage
+    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (stored === 'ru' || stored === 'tj' || stored === 'en') {
+      setLanguageState((current) => (current === stored ? current : stored));
+      return;
+    }
+    // 3. Browser language detection
+    const navLang = navigator.language?.toLowerCase() || '';
+    const detected: Language | null =
+      navLang.startsWith('tg') || navLang.startsWith('tj')
+        ? 'tj'
+        : navLang.startsWith('en')
+          ? 'en'
+          : navLang.startsWith('ru')
+            ? 'ru'
+            : null;
+    if (detected) setLanguageState((current) => (current === detected ? current : detected));
+  }, []);
 
   const setLanguage = (newLang: Language) => {
     if (newLang === language) return;
