@@ -148,6 +148,13 @@ export const CaseSearchEngine: React.FC<CaseSearchEngineProps> = ({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
+                    aria-label={
+                      language === 'tj'
+                        ? 'Ҷустуҷӯи парванда: рақам, иштирокчӣ, суд ё судя'
+                        : language === 'en'
+                        ? 'Search cases: case ID, party, court or judge'
+                        : 'Поиск дел: номер, участник, суд или судья'
+                    }
                     placeholder={
                       language === 'tj'
                         ? 'Рақами парванда (01-1234/26) / Иштирокчӣ / Суд / Судя...'
