@@ -19,7 +19,7 @@
          server-rendered dialog must therefore be hidden from the first paint,
          before the client effect can close it. This also avoids fetching the
          poster for a splash those visitors never wanted. -->
-    <style>@media (prefers-reduced-motion: reduce){[data-intro-splash]{display:none!important}}#root:has([data-intro-splash])~#intro-static{display:none!important}html[data-intro-page="off"] [data-intro-splash],html[data-intro-page="off"] #intro-static{display:none!important}</style>
+    <style>@media (prefers-reduced-motion: reduce){[data-intro-splash]{display:none!important}}#root:has([data-intro-splash])~#intro-static{display:none!important}html[data-intro-page="off"] [data-intro-splash],html[data-intro-page="off"] #intro-static{display:none!important}#intro-static{position:fixed;inset:0;z-index:100;overflow:hidden;background:#04070d}#intro-static [data-intro-splash]{position:absolute;inset:0}#intro-static video,#intro-static img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Верховный суд Республики Таджикистан — Судебная власть</title>
     <meta name="description" content="Официальный портал Верховного суда Республики Таджикистан. Осуществление судебной власти, защита прав и свобод человека, электронное правосудие." />
