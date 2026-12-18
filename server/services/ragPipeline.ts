@@ -1,6 +1,7 @@
 import { db } from '../index';
 import { aiGateway, ChatMessage } from './aiGateway';
 import { searchSiteKnowledge } from './siteKnowledge';
+import { detectLang } from '../editorTools';
 
 // Math helper for cosine similarity
 function cosineSimilarity(A: number[], B: number[]) {
@@ -87,7 +88,19 @@ export class RagPipeline {
     return finalResults;
   }
 
-  async generateResponse(query: string, history: ChatMessage[]) {
+  async generateResponse(query: string, history: ChatMessage[], language?: string) {
+    // The bot speaks exactly three languages. The UI-selected language wins;
+    // otherwise detect from the query — Latin-script Tajik transliteration
+    // ("man savol doram") counts as Tajik, not English.
+    const detected = detectLang(query);
+    const LATIN_TJ = /\b(man|savol|doram|mekhoham|mekhokham|shahrvandon|malumot|qabul|rohbariyat|sudho|salom|rahmat|mahkamai)\b/i;
+    const answerLang =
+      language === 'ru' || language === 'tj' || language === 'en'
+        ? language
+        : detected === 'en' && LATIN_TJ.test(query)
+          ? 'tj'
+          : detected;
+    const answerLangName = answerLang === 'tj' ? 'таджикский (кириллица)' : answerLang === 'en' ? 'English' : 'русский';
     // 1. Retrieve knowledge: the indexed DB first, then the static site
     // knowledge base (site texts distilled from the project data), so the
     // assistant always answers from the site's own content when it has it.
@@ -122,12 +135,13 @@ export class RagPipeline {
    - Суд района Сино https://sud.tj/courts/sino и суд Душанбе https://sud.tj/courts/dushanbe — заседания, новости, законодательство, контакты судов;
    - Запись на приём и обращения — через разделы сайта и приёмную суда (см. контакты выше);
    - Законодательство — полка книг на главной: Конституция, Гражданский/Уголовный/Трудовой/Семейный кодексы и др. (PDF с sud.tj).
-6. ЯЗЫК: отвечайте на языке вопроса пользователя (таджикский, русский или английский).
+6. ЯЗЫК (ЖЁСТКО): язык ответа — ${answerLangName}. Отвечайте ТОЛЬКО на этом языке: всего у бота три языка (таджикский, русский, английский). Не смешивайте языки в одном ответе и не используйте другие языки.
 
 Контекст из базы знаний:
 ---
 ${contextStr}
 ---
+Язык ответа: ${answerLangName}. Пишите только на этом языке.
 `;
 
     const messages: ChatMessage[] = [

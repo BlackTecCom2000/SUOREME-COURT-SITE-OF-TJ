@@ -444,6 +444,7 @@ export const AILiveChat: React.FC<AILiveChatProps> = ({
       },
       conversationId,
       controller.signal,
+      language,
     );
 
     if (runIdRef.current === runId) {

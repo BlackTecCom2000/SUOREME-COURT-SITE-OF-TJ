@@ -19,7 +19,8 @@ export class AiClient {
     onError: (error: string) => void,
     onComplete: (conversationId?: string) => void,
     conversationId?: string,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    language?: string
   ) {
     try {
       const response = await fetch(`${this.baseUrl}/chat`, {
@@ -27,7 +28,12 @@ export class AiClient {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ message, history, conversationId }),
+        body: JSON.stringify({
+          message,
+          history,
+          conversationId,
+          ...(language === 'ru' || language === 'tj' || language === 'en' ? { language } : {}),
+        }),
         signal,
       });
 

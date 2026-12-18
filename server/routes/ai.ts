@@ -23,6 +23,8 @@ const chatSchema = z.object({
     content: z.string().max(8000),
   })).max(200).default([]),
   conversationId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/).optional(),
+  // The bot speaks exactly three languages; the UI-selected one wins.
+  language: z.enum(['ru', 'tj', 'en']).optional(),
 });
 
 router.post('/chat', aiChatLimiter(), async (req, res) => {
@@ -44,7 +46,7 @@ router.post('/chat', aiChatLimiter(), async (req, res) => {
       .slice(-40)
       .map((m) => ({ role: m.role, content: m.content }));
 
-    const { stream, citations } = await ragPipeline.generateResponse(message, validHistory);
+    const { stream, citations } = await ragPipeline.generateResponse(message, validHistory, parsed.data.language);
     
     // 1. Send Citations immediately so UI can display them while generating
     res.write(`data: ${JSON.stringify({ type: 'citations', citations })}\n\n`);
