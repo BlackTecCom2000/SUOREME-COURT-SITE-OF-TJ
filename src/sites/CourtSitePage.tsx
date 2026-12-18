@@ -329,7 +329,9 @@ export const CourtSitePage: React.FC = () => {
             title={language === 'en' ? 'Scheduled hearings' : language === 'tj' ? 'Парвандаҳои баррасишаванда' : 'Назначенные заседания'}
           />
           {loading ? (
-            <div className="text-center py-4 text-theme-textSec font-mono text-xs">Loading...</div>
+            <div className="text-center py-4 text-theme-textSec font-mono text-xs">
+              {language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…'}
+            </div>
           ) : hearings.length === 0 ? (
             <div className="content-card text-center py-8 font-mono text-xs text-theme-textSec">
               {language === 'en' ? 'No hearings scheduled' : language === 'tj' ? 'Маҷлисҳои таъиншуда нест' : 'Назначенных заседаний нет'}
@@ -377,9 +379,13 @@ export const CourtSitePage: React.FC = () => {
               </Reveal>
               <div className="border-t-2 border-theme-gold pt-4 space-y-4">
                 {loading ? (
-                  <div className="font-mono text-xs text-theme-textSec">Loading...</div>
+                  <div className="font-mono text-xs text-theme-textSec">
+                    {language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…'}
+                  </div>
                 ) : news.length === 0 ? (
-                  <div className="font-mono text-xs text-theme-textSec">No news found</div>
+                  <div className="font-mono text-xs text-theme-textSec">
+                    {language === 'en' ? 'No news found' : language === 'tj' ? 'Хабарҳо нест' : 'Новостей нет'}
+                  </div>
                 ) : news.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/news/' + item.slug} className="block group">
@@ -403,9 +409,13 @@ export const CourtSitePage: React.FC = () => {
               </Reveal>
               <div className="border-t-2 border-theme-gold pt-4 space-y-4">
                 {loading ? (
-                  <div className="font-mono text-xs text-theme-textSec">Loading...</div>
+                  <div className="font-mono text-xs text-theme-textSec">
+                    {language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…'}
+                  </div>
                 ) : announcements.length === 0 ? (
-                  <div className="font-mono text-xs text-theme-textSec">No announcements found</div>
+                  <div className="font-mono text-xs text-theme-textSec">
+                    {language === 'en' ? 'No announcements found' : language === 'tj' ? 'Эълонҳо нест' : 'Объявлений нет'}
+                  </div>
                 ) : announcements.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/announcements/' + item.slug} className="block group">

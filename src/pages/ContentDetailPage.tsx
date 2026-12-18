@@ -157,7 +157,9 @@ export const ContentDetailPage: React.FC = () => {
           404
         </div>
       ) : !item ? (
-        <div className="content-card text-center py-12 font-mono text-xs text-theme-textSec">Loading...</div>
+        <div className="content-card text-center py-12 font-mono text-xs text-theme-textSec">
+          {language === 'en' ? 'Loading…' : language === 'tj' ? 'Боргирӣ…' : 'Загрузка…'}
+        </div>
       ) : (
         <Reveal delay={100}>
           <article className="article-full-width content-card relative overflow-hidden w-full">
