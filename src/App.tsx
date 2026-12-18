@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import React, { useEffect } from 'react';
 import { startGlobalSync } from './hooks/useGlobalSync';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { A11yProvider } from './context/A11yContext';
@@ -41,6 +41,7 @@ export const App: React.FC = () => {
             <Route path="about" element={<AboutCourtPage />} />
             <Route path="leadership" element={<LeadershipPage />} />
             <Route path="court-info/:tab" element={<JudicialSectionPage />} />
+            <Route path="news" element={<Navigate to="/" replace />} />
             <Route path="news/:slug" element={<ContentDetailPage />} />
             <Route path="announcements/:slug" element={<ContentDetailPage />} />
             <Route path="vacancies" element={<VacanciesPage />} />

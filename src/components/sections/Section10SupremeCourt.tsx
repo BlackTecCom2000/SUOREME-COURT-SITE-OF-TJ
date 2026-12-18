@@ -202,7 +202,7 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
                   <BookOpen size={14} />
                   <span>{t('contacts.magazineBtn')}</span>
                 </span>
-                <span className="text-emerald-400">PDF ONLINE</span>
+                <span className="text-status-success">PDF ONLINE</span>
               </div>
             </div>
           </Reveal>
@@ -220,16 +220,16 @@ export const Section10SupremeCourt: React.FC<Section10SupremeCourtProps> = ({
               {
                 label: language === 'tj' ? 'Баро сохт' : language === 'en' ? 'Available' : 'Доступно',
                 value: '24/7',
-                accent: 'text-emerald-600 dark:text-emerald-400',
+                accent: 'text-status-success',
               },
               {
                 label: language === 'tj' ? 'Вилоятҳо' : language === 'en' ? 'Regions' : 'Регионы',
                 value: '5',
-                accent: 'text-cyan-600 dark:text-cyan-400',
+                accent: 'text-status-info',
               },
             ].map((s) => (
               <div key={s.label} className="surface surface-card p-4 rounded-xl border border-theme-gold/20 flex flex-col gap-1">
-                <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
+                <span className={`font-mono text-3xl font-bold tabular-nums ${s.accent}`}>{s.value}</span>
                 <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
               </div>
             ))}

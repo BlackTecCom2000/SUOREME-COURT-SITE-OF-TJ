@@ -50,6 +50,7 @@ export function usePageMeta(
         document.head.appendChild(link);
       }
       link.setAttribute('href', canonical);
+      setMeta('meta[property="og:url"]', { property: 'og:url' }, canonical);
       // hreflang: equivalent language pages via ?lang= (no invented URLs).
       const base = `${url.origin}${url.pathname}`;
       const langs: Array<[string, string]> = [
