@@ -146,6 +146,10 @@ class OllamaProvider implements LLMProvider {
         options: {
           temperature: options?.temperature ?? 0.3,
           num_predict: options?.maxTokens ?? 512,
+          // Small models loop on low-resource text without a repetition
+          // penalty (observed: one word repeated hundreds of times).
+          repeat_penalty: 1.15,
+          repeat_last_n: 128,
         },
         stream: true
       })
@@ -158,25 +162,30 @@ class OllamaProvider implements LLMProvider {
     if (!reader) return;
 
     let buffer = '';
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop() || '';
-      
-      for (const line of lines) {
-        if (!line.trim()) continue;
-        try {
-          const parsed = JSON.parse(line);
-          if (parsed.message?.content) {
-            yield parsed.message.content;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          try {
+            const parsed = JSON.parse(line);
+            if (parsed.message?.content) {
+              yield parsed.message.content;
+            }
+          } catch (e) {
+            // ignore parse errors for partial chunks
           }
-        } catch (e) {
-          // ignore parse errors for partial chunks
         }
       }
+    } finally {
+      // Stop upstream generation when the consumer breaks out (loop guard).
+      try { await reader.cancel(); } catch { /* stream already closed */ }
     }
   }
 
@@ -194,6 +203,41 @@ class OllamaProvider implements LLMProvider {
     const data = await res.json();
     return data.embedding;
   }
+}
+
+// Repetition-loop guard: returns the char index where a degenerate loop
+// starts (one word repeated >=8 times in a row, or a 3-word phrase cycling
+// >=4 times), or -1 when the text is clean. Exported for one-off checks.
+export function findLoopStart(text: string): number {
+  const tokens: { word: string; index: number }[] = [];
+  const re = /\S+/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    const word = m[0].toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    if (word) tokens.push({ word, index: m.index });
+  }
+  let earliest = -1;
+  const consider = (idx: number) => {
+    if (earliest === -1 || idx < earliest) earliest = idx;
+  };
+  for (let i = 7; i < tokens.length; i++) {
+    let run = true;
+    for (let k = 1; k <= 7; k++) {
+      if (tokens[i - k].word !== tokens[i].word) { run = false; break; }
+    }
+    if (run) consider(tokens[i - 7].index);
+  }
+  for (let i = 0; i + 11 < tokens.length; i++) {
+    let cycles = 1;
+    while (
+      i + cycles * 3 + 2 < tokens.length &&
+      tokens[i + cycles * 3].word === tokens[i].word &&
+      tokens[i + cycles * 3 + 1].word === tokens[i + 1].word &&
+      tokens[i + cycles * 3 + 2].word === tokens[i + 2].word
+    ) cycles++;
+    if (cycles >= 4) consider(tokens[i].index);
+  }
+  return earliest;
 }
 
 class AiGateway {
@@ -223,12 +267,34 @@ class AiGateway {
 
   async *streamResponse(messages: ChatMessage[], options?: AiGatewayOptions) {
     const provider = this.getProviderForQuery('legal');
+    const gen = provider.generateStream(messages, options);
+    let emitted = '';
     try {
-      yield* provider.generateStream(messages, options);
+      let step = await gen.next();
+      while (!step.done) {
+        const chunk = step.value;
+        if (chunk) {
+          const candidate = emitted + chunk;
+          const loopAt = findLoopStart(candidate);
+          if (loopAt !== -1) {
+            const clean = candidate.slice(0, loopAt).trimEnd();
+            if (clean.length > emitted.length) yield clean.slice(emitted.length);
+            console.warn(`AI stream repetition loop detected (${provider.name}), truncated`);
+            break;
+          }
+          emitted = candidate;
+          yield chunk;
+        }
+        step = await gen.next();
+      }
     } catch (err) {
       console.error(`Provider ${provider.name} failed, falling back to ${this.fallbackProvider}`);
-      const fallback = this.providers.get(this.fallbackProvider)!;
-      yield* fallback.generateStream(messages, options);
+      if (!emitted) {
+        const fallback = this.providers.get(this.fallbackProvider)!;
+        yield* fallback.generateStream(messages, options);
+      }
+    } finally {
+      try { await gen.return(); } catch { /* generator already finished */ }
     }
   }
 
