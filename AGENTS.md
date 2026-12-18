@@ -70,8 +70,11 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
 - **One background, one surface system.** `GlobalBackground` renders the image +
   atmospheric overlay. Surface styling (`.surface`, `.surface-card`,
   `.surface-panel`, `.surface-input`, `.surface-navigation`, …) lives only on
-  cards/buttons/inputs/modals/nav. No `backdrop-filter` in the surface layer —
-  the material is opaque by design (solid fill + real border).
+  cards/buttons/inputs/modals/nav. Since v2.128.4 (explicit user decision,
+  superseding the v2.85 opaque rule) the material is frosted glass: translucent
+  `--surface-solid` fill + `backdrop-filter` blur/saturate on the surface
+  family, with an opaque fallback where backdrop-filter is unavailable and
+  under reduced-transparency/contrast, a11y mode and low-end devices.
 - Background tokens (`--bg-*`) are independent from surface tokens
   (`--surface-*`). Overlay is weak (≤0.15) so the architecture stays visible and
   saturated.
@@ -80,10 +83,13 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
   `--surface-solid` with `--border-primary`.
 - **Never reintroduce `glass*` classes or `--glass-*` tokens.** They were the
   dead liquid-glass material: the v2.85 opaque rule always overrode them, so the
-  names lied. Internal CMS theme keys (`theme.glass`, `glass_*` design-settings
-  rows) keep their names for database compatibility only.
+  names lied. Frosted glass since v2.128.4 lives in the `.surface*` family and
+  `--surface-*` tokens only — no new `glass*` class names. Internal CMS theme
+  keys (`theme.glass`, `glass_*` design-settings rows) keep their names for
+  database compatibility only.
 - `--surface-*` tokens are the only surface API. Every surface is readable
-  without `backdrop-filter`, so no `@supports` fallback is needed for it.
+  without `backdrop-filter`: the translucent fill only applies inside an
+  `@supports (backdrop-filter…)` block, the opaque base otherwise.
 - No stray white hairlines: avoid one-off `border-t border-theme-border/30` on
   sections. Section separation is done with spacing and background, not borders.
 - Touch targets ≥ 44px. No horizontal overflow at 320px.

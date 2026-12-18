@@ -2354,10 +2354,13 @@ html[data-a11y="true"] .content-card::before {
 }
 
 /* ===================================================================
-   v2.85.0 STATIC OPAQUE SURFACES (user request)
-   One opaque background for every glass surface, in every theme.
-   No backdrop blur, no specular rim, no sheen sweep, no decorative
-   glow pseudo-elements: a card is a card, not a lens.
+   v2.128.4 FROSTED GLASS SURFACES (user request, supersedes v2.85.0)
+   Every surface is frosted glass: translucent solid-token fill +
+   backdrop blur/saturate, in every theme and area (portal, court
+   sites, admin, login). Opaque fallback stays for browsers without
+   backdrop-filter, reduced-transparency/contrast preferences, the
+   accessibility mode and low-end devices. Primary gold fills stay
+   solid (brand + text contrast), as do photo cards (.slide-3d-card).
    =================================================================== */
 :root {
   --surface-solid: #ffffff;
@@ -2389,9 +2392,157 @@ html[data-a11y="true"] .content-card::before {
 .btn-outline,
 .btn-accent {
   background: var(--surface-solid) !important;
+  border: 1px solid var(--border-primary);
+}
+
+/* Frosted glass enhancement: translucent fill + backdrop blur. Nested
+   wells (.surface-nest) sit inside an already-blurred card, so they keep
+   a lighter translucent fill without a second backdrop sample. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .surface,
+  .lg-material,
+  .content-card,
+  .surface-card,
+  .surface-panel,
+  .surface-premium,
+  .surface-ultra,
+  .surface-navigation,
+  .surface-large,
+  .surface-chip,
+  .surface-admin,
+  .surface-admin-strong,
+  .surface-login-card,
+  .surface-input,
+  .surface-nest,
+  .title-pod,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-outline,
+  .btn-accent,
+  .nav-category-button,
+  .nav-logo-text {
+    background: color-mix(in srgb, var(--surface-solid) 72%, transparent) !important;
+    backdrop-filter: blur(18px) saturate(140%) brightness(1.04);
+    -webkit-backdrop-filter: blur(18px) saturate(140%) brightness(1.04);
+  }
+  .surface-nest {
+    background: color-mix(in srgb, var(--surface-solid) 55%, transparent) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .surface-input:disabled,
+  .surface-input[readonly] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  a.surface-card:hover, button.surface-card:hover, div.surface-card:hover,
+  section.surface-card:hover, article.surface-card:hover,
+  .card-interactive:hover,
+  .nav-category-button:hover,
+  .group:hover .nav-logo-text {
+    background: color-mix(in srgb, var(--surface-solid-alt) 80%, transparent) !important;
+  }
+}
+
+/* Accessibility and low-end devices keep the opaque material above. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .surface,
+  .lg-material,
+  .content-card,
+  .surface-card,
+  .surface-panel,
+  .surface-premium,
+  .surface-ultra,
+  .surface-navigation,
+  .surface-large,
+  .surface-chip,
+  .surface-admin,
+  .surface-admin-strong,
+  .surface-login-card,
+  .surface-input,
+  .surface-nest,
+  .title-pod,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-outline,
+  .btn-accent,
+  .nav-category-button,
+  .nav-logo-text {
+    background: var(--surface-solid) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+html[data-a11y="true"] .surface,
+html[data-a11y="true"] .lg-material,
+html[data-a11y="true"] .content-card,
+html[data-a11y="true"] .surface-card,
+html[data-a11y="true"] .surface-panel,
+html[data-a11y="true"] .surface-premium,
+html[data-a11y="true"] .surface-ultra,
+html[data-a11y="true"] .surface-navigation,
+html[data-a11y="true"] .surface-large,
+html[data-a11y="true"] .surface-chip,
+html[data-a11y="true"] .surface-admin,
+html[data-a11y="true"] .surface-admin-strong,
+html[data-a11y="true"] .surface-login-card,
+html[data-a11y="true"] .surface-input,
+html[data-a11y="true"] .surface-nest,
+html[data-a11y="true"] .title-pod,
+html[data-a11y="true"] .btn-secondary,
+html[data-a11y="true"] .btn-ghost,
+html[data-a11y="true"] .btn-outline,
+html[data-a11y="true"] .btn-accent,
+html[data-device-tier="low-end"] .surface,
+html[data-device-tier="low-end"] .lg-material,
+html[data-device-tier="low-end"] .content-card,
+html[data-device-tier="low-end"] .surface-card,
+html[data-device-tier="low-end"] .surface-panel,
+html[data-device-tier="low-end"] .surface-premium,
+html[data-device-tier="low-end"] .surface-ultra,
+html[data-device-tier="low-end"] .surface-navigation,
+html[data-device-tier="low-end"] .surface-large,
+html[data-device-tier="low-end"] .surface-chip,
+html[data-device-tier="low-end"] .surface-admin,
+html[data-device-tier="low-end"] .surface-admin-strong,
+html[data-device-tier="low-end"] .surface-login-card,
+html[data-device-tier="low-end"] .surface-input,
+html[data-device-tier="low-end"] .surface-nest,
+html[data-device-tier="low-end"] .title-pod,
+html[data-device-tier="low-end"] .btn-secondary,
+html[data-device-tier="low-end"] .btn-ghost,
+html[data-device-tier="low-end"] .btn-outline,
+html[data-device-tier="low-end"] .btn-accent {
+  background: var(--surface-solid) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--border-primary);
+}
+@media (forced-colors: active) {
+  .surface,
+  .lg-material,
+  .content-card,
+  .surface-card,
+  .surface-panel,
+  .surface-premium,
+  .surface-ultra,
+  .surface-navigation,
+  .surface-large,
+  .surface-chip,
+  .surface-admin,
+  .surface-admin-strong,
+  .surface-login-card,
+  .surface-input,
+  .surface-nest,
+  .title-pod,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-outline,
+  .btn-accent {
+    background: Canvas !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid CanvasText !important;
+  }
 }
 
 /* Section heading surfaces share the full width of their content column;
@@ -2406,27 +2557,8 @@ html[data-a11y="true"] .content-card::before {
   font-family: 'Times New Roman', Times, serif !important;
 }
 
-/* Kill the decorative overlays that used to sit on top of the surface. */
-.surface::before,
-.lg-material::before,
-.content-card::before,
-.surface-card::before,
-.surface-panel::before,
-.surface-premium::before,
-.surface-ultra::before,
-.surface-navigation::before,
-.surface-large::before,
-.surface-chip::before,
-.surface-admin::before,
-.surface-admin-strong::before,
-.title-pod::before {
-  display: none !important;
-}
-
-/* Sheen is decoration, not function. */
-.sheen::after {
-  content: none !important;
-}
+/* v2.128.4: the specular rim (::before) and sheen (::after) from the
+   layered glass rules above are back on — they are the frosted edge. */
 
 /* v2.100.0 FAQ accordion — native <details>, only the chevron moves. */
 .faq-item > summary .faq-chevron {
@@ -2669,14 +2801,17 @@ html[data-a11y="true"] .content-card::before {
    One merged, lightly translucent shell wraps the header row and the
    category rail: the rail reads as part of the top navigation instead of
    floating pills under a transparent bar. The fill is the site surface
-   token at reduced alpha (no backdrop-filter), so it matches the cards
-   in both schemes while the page field stays faintly visible.
+   token at reduced alpha with the same frosted backdrop blur as every
+   other surface (v2.128.4), so it matches the cards in both schemes
+   while the page field stays faintly visible.
    =================================================================== */
 .public-header-shell {
-  background: color-mix(in srgb, var(--surface-solid) 55%, transparent);
+  background: color-mix(in srgb, var(--surface-solid) 62%, transparent);
   border: 1px solid var(--border-primary);
   border-radius: var(--surface-radius-card, 18px);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(18px) saturate(140%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(140%) brightness(1.04);
 }
 
 /* ===================================================================
