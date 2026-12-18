@@ -2933,3 +2933,10 @@ body,
   --bg-primary: #000000 !important;
   --bg-secondary: #000000 !important;
 }
+
+/* v2.128.10: off-screen sections are not laid out or painted until the
+   scroll approaches them — the compositor only pays for visible work. */
+main section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

@@ -24,7 +24,6 @@ import { HeroesManager } from './admin/pages/heroes/HeroesManager';
 import { SampleDocsManager } from './admin/pages/docs/SampleDocsManager';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
-import { SmoothScroll } from './components/SmoothScroll';
 
 const ScopedDenied: React.FC<{ siteId: string }> = ({ siteId }) => (
   <div className="min-h-screen bg-theme-bg text-theme-text flex items-center justify-center p-4">
@@ -102,7 +101,6 @@ export default function AdminApp() {
     <ThemeProvider>
       <LanguageProvider>
         <AdminAuthProvider>
-          <SmoothScroll />
           <AdminRoutes />
         </AdminAuthProvider>
       </LanguageProvider>

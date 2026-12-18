@@ -12,13 +12,11 @@ const GlobalSearchModal = React.lazy(() => import('./GlobalSearchModal').then(m 
 const AppealCenterModal = React.lazy(() => import('./appeal-center/AppealCenterModal').then(m => ({ default: m.AppealCenterModal })));
 import { CourtNodeData } from '../data/sudTjData';
 import { GlobalBackground } from './GlobalBackground';
-import { useCinematicScroll } from '../hooks/useCinematicScroll';
 
 export const Layout: React.FC = () => {
   const location = useLocation();
-  // Native CSS smooth scrolling (html { scroll-behavior: smooth }) — no JS
-  // inertia, no jelly. The cinematic camera stays untouched.
-  useCinematicScroll(location.pathname);
+  // Scroll is fully native (v2.128.10): no cinematic camera, no JS scroll
+  // smoothing — the compositor owns every frame up to the display rate.
   const navigate = useNavigate();
   // Court sub-sites (/courts/:courtId) and the standalone e-library (/library)
   // render their own attached navigation — the main portal navigation
