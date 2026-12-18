@@ -389,9 +389,9 @@ export const CourtSitePage: React.FC = () => {
                 ) : news.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/news/' + item.slug} className="block group">
-                      <h4 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
+                      <h3 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
                         {titleOf(item)}
-                      </h4>
+                      </h3>
                       <span className="font-mono text-2xs text-theme-textMuted">
                         {item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}
                       </span>
@@ -419,9 +419,9 @@ export const CourtSitePage: React.FC = () => {
                 ) : announcements.slice(0, 6).map((item: any) => (
                   <Reveal key={item.id}>
                     <Link to={'/announcements/' + item.slug} className="block group">
-                      <h4 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
+                      <h3 className="text-xs font-sans font-semibold uppercase leading-snug text-theme-text group-hover:text-theme-goldText transition-colors">
                         {titleOf(item)}
-                      </h4>
+                      </h3>
                       <span className="font-mono text-2xs text-theme-textMuted">
                         {item.published_at ? new Date(item.published_at).toLocaleDateString() : ''}
                       </span>
