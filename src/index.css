@@ -2844,3 +2844,69 @@ html[data-device-tier="low-end"] .btn-accent {
   margin-left: 0;
   margin-right: auto;
 }
+
+/* ===================================================================
+   v2.128.7 EFFECTS OFF (user request: smooth frame delivery)
+   No animations, transitions, backdrop blur, filter effects or
+   shadows on any element; surfaces return to the opaque solid fill.
+   Transforms stay (layout/positioning, slider geometry), img filters
+   stay (static photo grading, no per-frame cost), and photo-overlay
+   text-shadow stays (legibility over photographs, static paint).
+   =================================================================== */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+*:not(img) {
+  filter: none !important;
+}
+html {
+  scroll-behavior: auto !important;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-gold) !important;
+  outline-offset: 2px !important;
+}
+.surface,
+.lg-material,
+.content-card,
+.surface-card,
+.surface-panel,
+.surface-premium,
+.surface-ultra,
+.surface-navigation,
+.surface-large,
+.surface-chip,
+.surface-admin,
+.surface-admin-strong,
+.surface-login-card,
+.surface-input,
+.surface-nest,
+.title-pod,
+.public-header-shell,
+.nav-category-button,
+.nav-logo-text {
+  background: var(--surface-solid) !important;
+}
+.surface::before,
+.lg-material::before,
+.content-card::before,
+.surface-card::before,
+.surface-panel::before,
+.surface-premium::before,
+.surface-ultra::before,
+.surface-navigation::before,
+.surface-large::before,
+.surface-chip::before,
+.surface-admin::before,
+.surface-admin-strong::before,
+.title-pod::before {
+  display: none !important;
+}
+.sheen::after {
+  content: none !important;
+}

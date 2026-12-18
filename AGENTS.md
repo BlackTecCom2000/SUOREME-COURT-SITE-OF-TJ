@@ -70,11 +70,12 @@ new `v<new>` tag, so history stays linear and any version remains reachable.
 - **One background, one surface system.** `GlobalBackground` renders the image +
   atmospheric overlay. Surface styling (`.surface`, `.surface-card`,
   `.surface-panel`, `.surface-input`, `.surface-navigation`, …) lives only on
-  cards/buttons/inputs/modals/nav. Since v2.128.4 (explicit user decision,
-  superseding the v2.85 opaque rule) the material is frosted glass: translucent
-  `--surface-solid` fill + `backdrop-filter` blur/saturate on the surface
-  family, with an opaque fallback where backdrop-filter is unavailable and
-  under reduced-transparency/contrast, a11y mode and low-end devices.
+  cards/buttons/inputs/modals/nav. Since v2.128.7 (explicit user decision,
+  superseding both the v2.85 opaque rule and the v2.128.4 frosted-glass
+  round) ALL effects are off: no animations, transitions, backdrop blur,
+  filters or shadows anywhere (global layer at the end of `src/index.css`),
+  surfaces are the opaque `--surface-solid` fill. Transforms stay (layout),
+  as do static img grading filters and photo-overlay text-shadow.
 - Background tokens (`--bg-*`) are independent from surface tokens
   (`--surface-*`). Overlay is weak (≤0.15) so the architecture stays visible and
   saturated.
