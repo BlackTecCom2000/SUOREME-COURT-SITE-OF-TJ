@@ -6,8 +6,9 @@ import { useTheme } from '../context/ThemeContext';
  *
  * v2.129.2 (user request: bring the gold back): no photographs and no
  * animated layers, but the field itself is warm — solid --bg-primary
- * (warm black #0d0a06 dark / warm ivory #faf5ec light) with one static
- * gold glow from the top edge, the institutional gold of the portal.
+ * (warm black in dark schemes, warm ivory in light ones; tokens live in
+ * src/index.css) with one static gold glow from the top edge, the
+ * institutional gold of the portal.
  * Content images (news photos, portraits, slider art) are content,
  * not backdrops, and stay as they are.
  */

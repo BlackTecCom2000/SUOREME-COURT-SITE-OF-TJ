@@ -217,7 +217,7 @@ export const IntroSplash: React.FC = () => {
   return (
     <div
       ref={overlayRef}
-      className={`fixed inset-0 z-[100] overflow-hidden bg-[#04070d] transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+      className={`fixed inset-0 z-[100] overflow-hidden bg-black transition-opacity duration-500 ease-out motion-reduce:transition-none ${
         isOpen ? 'opacity-100' : 'opacity-0'
       }`}
       aria-hidden={!isOpen}

@@ -388,7 +388,7 @@ export const Section07Contacts: React.FC = () => {
                   <textarea name="message" rows={4} maxLength={5000} required className="surface-input resize-y" />
                 </label>
                 <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-theme-textSec sm:col-span-2">
-                  <input name="consent" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#C9A227]" />
+                  <input name="consent" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-theme-gold" />
                   <span>
                     {language === 'tj'
                       ? 'Ба коркарди маълумоти шахсии худ розӣ мебошам'
