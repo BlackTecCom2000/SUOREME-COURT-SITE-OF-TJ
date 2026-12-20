@@ -4,7 +4,10 @@
    mode all render this block identically in voice to the rest of the site.
    The aliases stay so consumers don't churn. v2.102.0 dropped the dead
    --jm-green / --jm-purple pair: nothing read them, and a status colour that
-   no component uses is just a second palette waiting to happen. */
+   no component uses is just a second palette waiting to happen.
+   Tokens also live on :root: the map menu popover portals to <body>,
+   outside .judmap, so its var(--jm-*) background must resolve there. */
+:root,
 .judmap {
   --jm-surface: var(--surface-solid);
   --jm-surface-2: var(--surface-solid-alt);

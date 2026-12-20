@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Download, FileText, Volume2, VolumeX, Pause, Play, ZoomIn, ZoomOut, RotateCcw, Maximize2, Minimize2, Copy, Check } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 import { pickTri } from '../../sites/types';
 import type { ShelfBook } from './LawBookshelf';
 import { getBestVoice, splitIntoChunks } from '../../utils/speech';
@@ -68,6 +69,7 @@ export const FoliantReader: React.FC<FoliantReaderProps> = ({
   bookKey, book, kindLabel, textContent, pdfUrl, downloadUrl, loading,
 }) => {
   const { language, setLanguage } = useLanguage();
+  const { isDark } = useTheme();
   const [pdfImages, setPdfImages] = useState<Record<number, string>>({});
   const [pdfTexts, setPdfTexts] = useState<Record<number, string>>({});
   const [pdfTotal, setPdfTotal] = useState(0);
@@ -287,7 +289,7 @@ export const FoliantReader: React.FC<FoliantReaderProps> = ({
   useEffect(() => { if (isSpeaking) stopSpeech(); }, [language]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div ref={foliantRef} className="foliant foliant-theme-dark">
+    <div ref={foliantRef} className={`foliant ${isDark ? 'foliant-theme-dark' : 'foliant-theme-light'}`}>
       {/* Header — ONLY: language switch | read aloud | download */}
       <div className="foliant-head">
         <div className="foliant-head-title">
@@ -431,7 +433,7 @@ export const FoliantReader: React.FC<FoliantReaderProps> = ({
                       <div className="foliant-scroll-page foliant-html" style={{ userSelect:'text' } as any}>
                         <div
                           className="foliant-html-content"
-                          style={{ userSelect:'text', fontFamily:'Georgia, serif', fontSize:14, lineHeight:1.7, color:'#1c140d' } as any}
+                          style={{ userSelect:'text', fontFamily:"'Times New Roman', Times, serif", fontSize:14, lineHeight:1.7, color:'#1c140d' } as any}
                           dangerouslySetInnerHTML={{ __html: textPages[0] as string }}
                         />
                         <span className="foliant-scroll-num">1</span>

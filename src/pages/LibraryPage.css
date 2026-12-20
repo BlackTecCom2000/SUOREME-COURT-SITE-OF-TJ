@@ -38,7 +38,7 @@
   border-radius: 12px;
   border: 1px solid var(--border-primary);
   color: var(--text-secondary);
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -80,7 +80,7 @@
 }
 
 .elib-brand-text strong {
-  font-family: Georgia, serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 17px;
   line-height: 1.2;
   white-space: nowrap;
@@ -89,7 +89,7 @@
 }
 
 .elib-brand-text span {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
   border-radius: 12px;
   background: transparent;
   color: var(--text-muted);
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -134,7 +134,8 @@
 
 .elib-search {
   position: relative;
-  flex: 1 1 240px;
+  flex: 0 1 420px;
+  min-width: 240px;
   max-width: 420px;
   display: flex;
   align-items: center;
@@ -149,6 +150,7 @@
 
 .elib-search input {
   width: 100%;
+  min-height: 44px;
   padding: 9px 12px 9px 36px;
   border-radius: 12px;
   border: 1px solid var(--border-primary);
@@ -168,6 +170,18 @@
 
 .elib-chips {
   margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.elib .elib-chips .leglib-chip {
+  min-height: 44px;
+  min-width: 136px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 11px !important;
 }
 
 .elib-filters {
@@ -176,25 +190,29 @@
   align-items: center;
   gap: 8px;
   margin-left: auto;
+  flex-shrink: 0;
 }
 
 .elib-filter {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 6px;
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   color: var(--text-secondary);
 }
 
 .elib-filter select {
-  height: 30px;
+  width: 156px;
+  flex-shrink: 0;
+  height: 44px;
   padding: 0 8px;
   border-radius: 12px;
   border: 1px solid var(--border-primary);
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   outline: none;
 }
@@ -204,13 +222,13 @@
 }
 
 .elib-filter-reset {
-  height: 30px;
+  height: 44px;
   padding: 0 10px;
   border-radius: 12px;
   border: 1px solid var(--accent-gold);
   background: transparent;
   color: var(--accent-gold);
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -242,7 +260,7 @@
 /* The diamond catalog was a fixed-height scroll pane inside the shell. Now
    that the document scrolls, it grows with its books instead of nesting a
    second scrollbar and hiding the last rows. */
-.elib .codepen-catalog {
+.elib .book-catalog {
   height: auto;
   overflow: visible;
   flex: 1 1 auto;
@@ -325,7 +343,7 @@
 }
 
 .elib-item-kind {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -345,7 +363,7 @@
 
 .elib-item-badge {
   flex-shrink: 0;
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   padding: 3px 6px;
   border-radius: 12px;
@@ -383,7 +401,7 @@
 }
 
 .elib-dochead h1 {
-  font-family: Georgia, serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: clamp(20px, 2.6vw, 30px);
   line-height: 1.2;
   margin: 8px 0 6px;
@@ -391,7 +409,7 @@
 
 .elib-kindchip {
   display: inline-block;
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -403,7 +421,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -461,7 +479,7 @@
 }
 
 .elib-docpos {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   color: var(--text-muted);
   padding: 0 4px;
@@ -596,7 +614,7 @@
 
 .tflip-counter,
 .tflip-zoom {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   color: var(--text-muted);
   white-space: nowrap;
@@ -645,7 +663,7 @@
   background: linear-gradient(150deg, #141d33 0%, #0a1020 70%);
   border: 1px solid rgba(223, 190, 126, 0.45);
   color: #f3e6c8;
-  font-family: Georgia, serif;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 .tflip-backcover strong {
@@ -654,7 +672,7 @@
 }
 
 .tflip-backcover span {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.2em;
   color: var(--accent-gold);
@@ -675,7 +693,7 @@
 }
 
 .tflip-text p {
-  font-family: Georgia, serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 14px;
   line-height: var(--leading-body);
   color: #2a2416;
@@ -764,7 +782,7 @@
 }
 
 .foliant-head-title strong {
-  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
@@ -773,7 +791,7 @@
 }
 
 .foliant-head-title span {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -881,6 +899,10 @@
 
 .foliant-theme-cozy .foliant-stagewrap {
   background: radial-gradient(circle at center, rgba(150, 70, 60, 0.16), rgba(0, 0, 0, 0) 78%), #241a18;
+}
+
+.foliant-theme-light .foliant-stagewrap {
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-gold) 12%, transparent), transparent 75%), var(--bg-primary);
 }
 
 .foliant-stage {
@@ -1006,7 +1028,7 @@
 }
 
 .foliant-counter {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   color: var(--accent-gold);
   white-space: nowrap;
@@ -1029,7 +1051,7 @@
   background: rgba(10, 10, 10, 0.9);
   border: 1px solid rgba(223, 190, 126, 0.4);
   color: var(--accent-gold);
-  font-family: Georgia, serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   z-index: 70;
   width: fit-content;
@@ -1047,7 +1069,7 @@
 }
 
 .foliant-kicker {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -1055,7 +1077,7 @@
 }
 
 .foliant-cover-frame h2 {
-  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 21px;
   line-height: 1.2;
   color: #f3e6c8;
@@ -1068,7 +1090,7 @@
 }
 
 .foliant-cover-foot {
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.2em;
   color: rgba(223, 190, 126, 0.7);
@@ -1090,7 +1112,7 @@
 }
 
 .foliant-text p {
-  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 14px;
   line-height: var(--leading-body);
   color: #2a2416;
@@ -1110,7 +1132,7 @@
   left: 0;
   right: 0;
   text-align: center;
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   letter-spacing: 0.14em;
   color: #8a8272;
@@ -1122,7 +1144,7 @@
 }
 
 .foliant-cover-title {
-  font-family: Georgia, 'Cormorant Garamond', serif !important;
+  font-family: 'Times New Roman', Times, serif !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em;
 }
@@ -1168,7 +1190,7 @@
 }
 
 .foliant-scroll-page p {
-  font-family: Georgia, 'Cormorant Garamond', serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 13px;
   line-height: var(--leading-body);
   color: #1c140d;
@@ -1182,7 +1204,7 @@
   right: 12px;
   font-size: 12px;
   color: #8a8272;
-  font-family: ui-monospace, monospace;
+  font-family: 'Times New Roman', Times, serif;
 }
 
 .foliant-scroll,
@@ -1217,7 +1239,7 @@
 .foliant-html-content th, .foliant-html-content td { border: 1px solid #d6c7a5; padding: 8px 10px; text-align: left; }
 .foliant-html-content th { background: #f4efe2; font-weight: 700; }
 .foliant:fullscreen {
-  background: #05080f;
+  background: var(--bg-primary);
   padding: 10px;
   overflow: auto;
   width: 100vw;
@@ -1294,7 +1316,7 @@
   padding: 14px 10px;
   text-align: center;
   color: #f3e6c8;
-  font-family: Georgia, serif;
+  font-family: 'Times New Roman', Times, serif;
   font-size: 12px;
   line-height: 1.5;
   font-weight: 600;

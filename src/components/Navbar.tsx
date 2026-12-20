@@ -760,7 +760,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="group flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-xl px-0.5 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold md:gap-2"
               >
-                <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
+                <div className="header-emblem relative w-8 h-8 md:w-10 md:h-10 rounded-full p-0.5 border border-theme-border bg-theme-bg/80 shadow-md group-hover:scale-105 group-hover:border-theme-borderHover transition duration-300 flex items-center justify-center shrink-0">
                   <img
                     src={`/emblems/emblem-${language}.png`}
                     alt={
@@ -773,20 +773,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="w-full h-full object-contain rounded-full drop-shadow-sm"
                   />
                 </div>
-                {/* Identity stays on one line: the court name never wraps, and
-                    the republic line sits beside it on wide screens instead of
-                    stacking into a second row. Only this text block carries
-                    the surface fill; the emblem stays on the page field. */}
+                {/* Identity stays on one line: the court name never wraps and
+                    truncates instead of colliding with the category rail. The
+                    republic line never joins it — the capped container leaves
+                    no room beside the name at any width. Only this text block
+                    carries the surface fill; the emblem stays on the page field. */}
                 <div className="nav-logo-text flex min-w-0 items-center gap-1.5 overflow-hidden">
                   <div className="min-w-0 truncate font-display text-xs font-semibold leading-none text-theme-text transition-colors group-hover:text-theme-textSec md:text-sm lg:text-base">
                     {t('nav.title')}
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-1 w-1 shrink-0 rounded-full bg-theme-gold 2xl:block"
-                  />
-                  <div className="u-meta hidden shrink-0 whitespace-nowrap leading-none 2xl:block">
-                    {t('nav.subtitle')}
                   </div>
                 </div>
               </a>
@@ -896,9 +890,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     title={t('nav.a11yMenu')}
                   >
                     <Eye size={14} aria-hidden="true" />
-                    <span className="hidden font-mono text-[11px] tracking-[0.06em] 2xl:inline">
-                      {t('nav.a11yMenu')}
-                    </span>
                     <ChevronDown
                       size={12}
                       aria-hidden="true"
@@ -979,7 +970,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="btn-ghost tap-target hidden shrink-0 items-center justify-center px-2.5 text-xs font-mono sm:px-3 md:flex"
                 >
                   <Search size={14} />
-                  <span className="hidden 2xl:inline">{language === 'tj' ? 'Ҷустуҷӯ' : language === 'en' ? 'Search' : 'Поиск'}</span>
                 </button>
               )}
 

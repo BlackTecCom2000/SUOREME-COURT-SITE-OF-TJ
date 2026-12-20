@@ -2153,9 +2153,28 @@ export const JudicialModal: React.FC<JudicialModalProps> = ({
                 </h3>
               </div>
 
-              {/* Calculator */}
-              <div className="w-full">
-                <StateDutyCalculator language={language} />
+              {/* State duty lives in its own tab (one place, one instance);
+                  this card links straight there. */}
+              <div className="surface-nest flex flex-col gap-3 rounded-2xl border border-theme-border p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="font-mono text-xs uppercase tracking-wider text-theme-goldText">
+                    {language === 'tj' ? 'Боҷи давлатӣ' : language === 'en' ? 'State duty' : 'Государственная пошлина'}
+                  </p>
+                  <p className="mt-1 text-sm text-theme-textSec">
+                    {language === 'tj'
+                      ? 'Андозаи боҷро барои муроҷиати худ дар ҳисобкунаки махсус ҳисоб кунед.'
+                      : language === 'en'
+                        ? 'Calculate the duty for your filing in the dedicated calculator.'
+                        : 'Рассчитайте размер пошлины для вашего обращения в специальном калькуляторе.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onSelectTab('duties')}
+                  className="btn-primary min-h-[44px] shrink-0 justify-center text-xs"
+                >
+                  {language === 'tj' ? 'Ҳисоб кардани боҷ' : language === 'en' ? 'Calculate duty' : 'Рассчитать пошлину'}
+                </button>
               </div>
 
               {/* Appeal Form */}

@@ -153,12 +153,12 @@
                    institution rather than a wedding invitation.
        mono     -> real monospace, for case numbers, dates and citations.
      ═══════════════════════════════════════════════════════════════════ */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Times New Roman', Times, serif;
+  --font-display: 'Times New Roman', Times, serif;
   /* Legible serif for small text and inline emphasis, where the display face
      would be too delicate. */
-  --font-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-  --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-mono: 'Times New Roman', Times, serif;
 
   /* Type scale — fluid between 360px and 1440px viewport.
      Steps are named by role, not size, so components never hardcode px.
@@ -272,14 +272,15 @@
   --space-between-3: 28px;
 
   /* v2.107.0: one section ladder again. Card gaps stay at 16-28px, but a
-     public section always owns 64px on a phone and 96px on desktop. Local
-     `mb-12`/`mb-16` values are not allowed to add a second rhythm on top. */
+     public section owns 48px on every width (user request: remove the
+     empty field between sections). Local `mb-12`/`mb-16` values are not
+     allowed to add a second rhythm on top. */
   --space-section-1: 48px;
   --space-section-2: 64px;
-  --space-section-3: 96px;
+  --space-section-3: 48px;
 
   /* Vertical rhythm of the main content column. Sections breathe on this. */
-  --section-pad-y: 64px;
+  --section-pad-y: 48px;
   --section-pad-x: var(--sp-5);
   --card-gap: var(--space-between-2);
   --field-gap: var(--space-between-1);

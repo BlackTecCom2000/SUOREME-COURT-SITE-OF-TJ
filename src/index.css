@@ -787,7 +787,7 @@ html.is-morphing-theme ::view-transition-new(root) {
     background: var(--surface-fill);
     border: 1px solid var(--surface-border);
     color: var(--text-secondary);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: 'Times New Roman', Times, serif;
     font-size: 0.75rem;
     backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
     -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(var(--surface-saturation));
@@ -1479,8 +1479,8 @@ html[data-a11y="true"] .content-card::before {
 .judicial-monument::after { content:''; position:absolute; inset:0; pointer-events:none; background: linear-gradient(90deg,rgba(2,6,11,.38),transparent 34%,transparent 72%,rgba(2,6,11,.24)), linear-gradient(0deg,rgba(2,6,11,.45),transparent 35%); }
 .judicial-monument__scan { position:absolute; z-index:2; inset:0; pointer-events:none; opacity:.6; background: repeating-linear-gradient(0deg,transparent 0 7px,rgba(87,203,255,.1) 8px,transparent 9px), linear-gradient(120deg,transparent 39%,rgba(58,189,248,.34) 50%,transparent 61%); mix-blend-mode:screen; transform: translateX(-110%); }
 .judicial-monument.is-revealed .judicial-monument__scan { animation: monumentScan 2.9s .25s ease-out both; }
-.judicial-monument__archive { position:absolute; z-index:3; inset:18px 18px auto; display:flex; justify-content:space-between; gap:12px; color:rgba(223,190,126,.72); font: 12px/1.35 ui-monospace,monospace; letter-spacing:.13em; }
-.judicial-monument__labels { position:absolute; z-index:3; inset:0; pointer-events:none; color:rgba(255,255,255,.76); font: 12px/1.2 ui-monospace,monospace; letter-spacing:.13em; }
+.judicial-monument__archive { position:absolute; z-index:3; inset:18px 18px auto; display:flex; justify-content:space-between; gap:12px; color:rgba(223,190,126,.72); font: 12px/1.35 'Times New Roman',Times,serif; letter-spacing:.13em; }
+.judicial-monument__labels { position:absolute; z-index:3; inset:0; pointer-events:none; color:rgba(255,255,255,.76); font: 12px/1.2 'Times New Roman',Times,serif; letter-spacing:.13em; }
 .judicial-monument__label { position:absolute; padding:7px 8px; border-left:1px solid rgba(223,190,126,.72); background:rgba(4,10,17,.42); backdrop-filter:blur(5px); }
 .judicial-monument__label--gavel { left:7%; bottom:18%; }.judicial-monument__label--themis { left:45%; top:32%; }.judicial-monument__label--scales { right:5%; bottom:26%; }
 .judicial-monument__impact { position:absolute; z-index:4; left:8%; bottom:13%; width:32%; height:33%; border:0; background:transparent; cursor:pointer; }
@@ -1492,7 +1492,7 @@ html[data-a11y="true"] .content-card::before {
 @media (max-width: 640px) { .judicial-monument,.judicial-monument__image{min-height:300px}.judicial-monument__archive{font-size:12px;inset:12px}.judicial-monument__label{font-size:12px;padding:5px}.judicial-monument__label--themis{left:43%;top:28%} }
 
 /* Accessible object-level interaction over the shared photorealistic installation. */
-.interactive-installation{position:relative;min-height:440px;overflow:hidden;border-radius:1rem;background:#03070c;border:1px solid var(--border-primary);isolation:isolate}.interactive-installation__asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s ease-out,transform .6s ease-out}.interactive-installation__atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(1,5,10,.5),transparent 45%,rgba(1,5,10,.27)),repeating-linear-gradient(0deg,transparent 0 8px,rgba(81,189,244,.05) 9px);z-index:1}.interactive-installation__metadata{position:absolute;z-index:3;inset:15px 16px auto;display:flex;justify-content:space-between;gap:8px;color:rgba(223,190,126,.74);font: 600 12px/1.5 var(--font-mono);letter-spacing:.14em}.justice-hotspot{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;color:#e9edf3;background:rgba(3,9,15,.56);border:1px solid rgba(223,190,126,.32);font: 600 12px/1.5 var(--font-mono);letter-spacing:.12em;transition:.25s ease-out;backdrop-filter:blur(7px)}.justice-hotspot:hover,.justice-hotspot:focus-visible,.justice-hotspot.is-active{border-color:var(--accent-gold);color:var(--accent-gold);outline:none;box-shadow:0 0 24px rgba(223,190,126,.18)}.justice-hotspot--themis{left:43%;top:27%}.justice-hotspot--hammer{left:8%;bottom:22%}.justice-scales-control{position:absolute;z-index:4;right:5%;bottom:18%;display:flex;border:1px solid rgba(223,190,126,.28);background:rgba(3,9,15,.6);backdrop-filter:blur(7px)}.justice-scales-control button{display:flex;gap:4px;align-items:center;padding:7px 8px;border:0;border-right:1px solid rgba(223,190,126,.2);font: 600 12px/1.5 var(--font-mono);letter-spacing:.1em;color:#e9edf3}.justice-scales-control button:last-child{border:0}.justice-scales-control button:hover,.justice-scales-control button:focus-visible{color:var(--accent-gold);outline:none;background:rgba(223,190,126,.1)}.justice-controller{position:absolute;z-index:4;left:16px;bottom:16px;display:flex;gap:4px}.justice-controller button{padding:6px 7px;background:rgba(3,9,15,.65);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.68);font: 600 12px/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.1em}.justice-controller button.is-active,.justice-controller button:focus-visible{color:var(--accent-gold);border-color:var(--accent-gold);outline:none}.justice-info{position:absolute;z-index:4;left:16px;bottom:54px;width:min(270px,58%);padding:11px;border-left:1px solid var(--accent-gold);background:rgba(3,9,15,.68);backdrop-filter:blur(9px);color:#fff}.justice-info__eyebrow{display:block;margin-bottom:5px;color:var(--accent-gold);font: 600 12px/1.5 var(--font-mono);letter-spacing:.13em}.justice-info strong{display:block;font:600 13px ui-monospace,monospace;letter-spacing:.08em}.justice-info p{margin:5px 0 0;font-size:12px;line-height:1.55;color:rgba(255,255,255,.7)}.interactive-installation__hint{position:absolute;z-index:4;right:16px;top:45px;color:rgba(255,255,255,.55);font: 12px ui-monospace,monospace}.active-hammer .interactive-installation__asset{filter:brightness(1.1) saturate(1.12)}.active-scales .interactive-installation__asset{filter:brightness(1.07) sepia(.08)}.has-decision .interactive-installation__atmosphere{animation:decisionFlash 1.2s ease-out}.has-decision .interactive-installation__asset{animation:decisionCamera .7s ease-out}@keyframes decisionFlash{0%{opacity:.1}35%{opacity:.9;background:radial-gradient(circle at 22% 72%,rgba(223,190,126,.5),transparent 28%)}100%{opacity:1}}@keyframes decisionCamera{0%,100%{transform:translateY(0)}45%{transform:translateY(7px)}}.judicial-decision-received{animation:networkReceive 2.2s ease-out}@keyframes networkReceive{0%,100%{box-shadow:none}35%{box-shadow:0 0 0 1px rgba(56,189,248,.6),0 0 50px rgba(56,189,248,.22)}}@media(max-width:640px){.interactive-installation{min-height:360px}.interactive-installation__metadata{font-size:12px}.justice-hotspot span{display:none}.justice-hotspot--themis{left:44%;top:24%}.justice-scales-control{right:10px;bottom:15px}.justice-scales-control button{padding:6px;font-size:12px}.justice-info{bottom:49px;left:10px}.justice-controller{left:10px;bottom:10px}.interactive-installation__hint{display:none}}
+.interactive-installation{position:relative;min-height:440px;overflow:hidden;border-radius:1rem;background:#03070c;border:1px solid var(--border-primary);isolation:isolate}.interactive-installation__asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s ease-out,transform .6s ease-out}.interactive-installation__atmosphere{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(1,5,10,.5),transparent 45%,rgba(1,5,10,.27)),repeating-linear-gradient(0deg,transparent 0 8px,rgba(81,189,244,.05) 9px);z-index:1}.interactive-installation__metadata{position:absolute;z-index:3;inset:15px 16px auto;display:flex;justify-content:space-between;gap:8px;color:rgba(223,190,126,.74);font: 600 12px/1.5 var(--font-mono);letter-spacing:.14em}.justice-hotspot{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;color:#e9edf3;background:rgba(3,9,15,.56);border:1px solid rgba(223,190,126,.32);font: 600 12px/1.5 var(--font-mono);letter-spacing:.12em;transition:.25s ease-out;backdrop-filter:blur(7px)}.justice-hotspot:hover,.justice-hotspot:focus-visible,.justice-hotspot.is-active{border-color:var(--accent-gold);color:var(--accent-gold);outline:none;box-shadow:0 0 24px rgba(223,190,126,.18)}.justice-hotspot--themis{left:43%;top:27%}.justice-hotspot--hammer{left:8%;bottom:22%}.justice-scales-control{position:absolute;z-index:4;right:5%;bottom:18%;display:flex;border:1px solid rgba(223,190,126,.28);background:rgba(3,9,15,.6);backdrop-filter:blur(7px)}.justice-scales-control button{display:flex;gap:4px;align-items:center;padding:7px 8px;border:0;border-right:1px solid rgba(223,190,126,.2);font: 600 12px/1.5 var(--font-mono);letter-spacing:.1em;color:#e9edf3}.justice-scales-control button:last-child{border:0}.justice-scales-control button:hover,.justice-scales-control button:focus-visible{color:var(--accent-gold);outline:none;background:rgba(223,190,126,.1)}.justice-controller{position:absolute;z-index:4;left:16px;bottom:16px;display:flex;gap:4px}.justice-controller button{padding:6px 7px;background:rgba(3,9,15,.65);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.68);font: 600 12px/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.1em}.justice-controller button.is-active,.justice-controller button:focus-visible{color:var(--accent-gold);border-color:var(--accent-gold);outline:none}.justice-info{position:absolute;z-index:4;left:16px;bottom:54px;width:min(270px,58%);padding:11px;border-left:1px solid var(--accent-gold);background:rgba(3,9,15,.68);backdrop-filter:blur(9px);color:#fff}.justice-info__eyebrow{display:block;margin-bottom:5px;color:var(--accent-gold);font: 600 12px/1.5 var(--font-mono);letter-spacing:.13em}.justice-info strong{display:block;font:600 13px 'Times New Roman',Times,serif;letter-spacing:.08em}.justice-info p{margin:5px 0 0;font-size:12px;line-height:1.55;color:rgba(255,255,255,.7)}.interactive-installation__hint{position:absolute;z-index:4;right:16px;top:45px;color:rgba(255,255,255,.55);font: 12px 'Times New Roman',Times,serif}.active-hammer .interactive-installation__asset{filter:brightness(1.1) saturate(1.12)}.active-scales .interactive-installation__asset{filter:brightness(1.07) sepia(.08)}.has-decision .interactive-installation__atmosphere{animation:decisionFlash 1.2s ease-out}.has-decision .interactive-installation__asset{animation:decisionCamera .7s ease-out}@keyframes decisionFlash{0%{opacity:.1}35%{opacity:.9;background:radial-gradient(circle at 22% 72%,rgba(223,190,126,.5),transparent 28%)}100%{opacity:1}}@keyframes decisionCamera{0%,100%{transform:translateY(0)}45%{transform:translateY(7px)}}.judicial-decision-received{animation:networkReceive 2.2s ease-out}@keyframes networkReceive{0%,100%{box-shadow:none}35%{box-shadow:0 0 0 1px rgba(56,189,248,.6),0 0 50px rgba(56,189,248,.22)}}@media(max-width:640px){.interactive-installation{min-height:360px}.interactive-installation__metadata{font-size:12px}.justice-hotspot span{display:none}.justice-hotspot--themis{left:44%;top:24%}.justice-scales-control{right:10px;bottom:15px}.justice-scales-control button{padding:6px;font-size:12px}.justice-info{bottom:49px;left:10px}.justice-controller{left:10px;bottom:10px}.interactive-installation__hint{display:none}}
 .network-zoom-controls{display:flex;overflow:hidden;border:1px solid var(--border-primary);border-radius:.65rem;background:var(--surface-card);backdrop-filter:blur(10px);box-shadow:var(--card-shadow)}.network-zoom-controls button{display:grid;place-items:center;width:30px;height:30px;border-right:1px solid var(--border-primary);color:var(--text-secondary);transition:.2s ease-out}.network-zoom-controls button:last-child{border:0}.network-zoom-controls button:hover,.network-zoom-controls button:focus-visible{color:var(--accent-gold);background:rgba(223,190,126,.1);outline:none}
 
 /* FUTURE JUDICIAL CONTROL CENTER - ADMIN TOKENS & UTILITIES */
@@ -2747,10 +2747,11 @@ html[data-device-tier="low-end"] .btn-accent {
     padding: 10px 20px;
   }
 }
-/* xl band (1280-1439): the container stays capped at 1280px there, so the
-   nowrap rail needs tighter padding/gap to fit between logo and actions.
-   Full spacing returns at 1440px when the container grows. */
-@media (min-width: 1280px) and (max-width: 1439.98px) {
+/* Tight bands: xl (1280-1439, container capped at 1280px) and 2xl+
+   (1536px and up, container capped at 1440px while wide-screen labels
+   appear). The nowrap rail needs tighter padding/gap to fit between
+   logo and actions. Full spacing only at 1440-1535. */
+@media (min-width: 1280px) and (max-width: 1439.98px), (min-width: 1536px) {
   .nav-category-button {
     padding: 10px 12px;
     gap: 6px;
@@ -2843,6 +2844,12 @@ html[data-device-tier="low-end"] .btn-accent {
 .public-readable .title-pod.title-pod--left :is(h1, h2, h3, h4, h5, h6, p) {
   margin-left: 0;
   margin-right: auto;
+}
+/* User request: remove empty field site-wide — section title pods sit
+   tighter vertically (JSX paddings up to p-7 left too much air around
+   centred titles); horizontal padding stays as authored per section. */
+.title-pod {
+  padding-block: clamp(1rem, 2.5vw, 1.375rem) !important;
 }
 
 /* ===================================================================
@@ -2946,6 +2953,105 @@ body,
   .slide-3d-stage * {
     transition: transform 500ms ease-out, opacity 500ms ease-out,
       background-color 300ms ease, border-color 300ms ease, color 300ms ease !important;
+  }
+}
+
+/* Popover entrances (user request): transform/opacity only, off under
+   reduced motion. ID/attribute specificity + !important beats the
+   effects-off kill layer above. Nav panels animate opacity/translateY
+   only (no scale) so the JS placement measure stays exact. */
+@media (prefers-reduced-motion: no-preference) {
+  #a11y-popover {
+    animation: a11y-popover-in 160ms ease-out !important;
+    transform-origin: top right;
+  }
+  [id^="public-nav-panel-"] {
+    animation: nav-panel-in 160ms ease-out !important;
+    transform-origin: top center;
+  }
+}
+@keyframes a11y-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* President link icons (user request): the gold chip lifts and scales
+   on hover/focus, transform only, off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .president-link-icon {
+    transition: transform 180ms ease-out !important;
+  }
+  .president-link:hover .president-link-icon,
+  .president-link:focus-visible .president-link-icon {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+/* Appeal center modal entrance (user request): fade + rise/scale,
+   anchored top-center, off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .appeal-center-panel {
+    animation: appeal-center-in 180ms ease-out !important;
+    transform-origin: top center;
+  }
+}
+@keyframes appeal-center-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Public header (user request: animate everything) — shell entrance
+   plus a 1px lift on interactive elements; transform/opacity and
+   paint-only color transitions, off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .public-header-shell {
+    animation: header-shell-in 220ms ease-out !important;
+    transform-origin: top center;
+  }
+  header .public-header-shell a,
+  header .public-header-shell button {
+    transition: transform 160ms ease-out, color 160ms ease-out,
+      border-color 160ms ease-out, background-color 160ms ease-out !important;
+  }
+  header .public-header-shell svg,
+  .header-emblem {
+    transition: transform 180ms ease-out !important;
+  }
+  header .public-header-shell a:hover,
+  header .public-header-shell button:hover {
+    transform: translateY(-1px);
+  }
+}
+@keyframes header-shell-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

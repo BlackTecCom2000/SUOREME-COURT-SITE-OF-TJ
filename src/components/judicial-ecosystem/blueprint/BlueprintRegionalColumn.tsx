@@ -125,8 +125,8 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
       gridRows.push(visibleCourts.slice(i, i + 2));
     }
   } else {
-    for (let i = 0; i < visibleCourts.length; i += 3) {
-      gridRows.push(visibleCourts.slice(i, i + 3));
+    for (let i = 0; i < visibleCourts.length; i += 2) {
+      gridRows.push(visibleCourts.slice(i, i + 2));
     }
   }
 
@@ -231,7 +231,7 @@ export const BlueprintRegionalColumn: React.FC<BlueprintRegionalColumnProps> = (
                   key={`court-${court.id}`}
                   court={court}
                   colorHex={cluster.colorHex}
-                  height="52px"
+                  height="64px"
                   isSelected={selectedCourtId === court.id}
                   isHighlighted={isMatched(court)}
                   isDimmed={isDimmed(court)}

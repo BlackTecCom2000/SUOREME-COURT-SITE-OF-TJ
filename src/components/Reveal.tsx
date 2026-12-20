@@ -50,7 +50,7 @@ export const Reveal: React.FC<RevealProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1, rootMargin: '0px 0px 12% 0px' }
     );
 
     observer.observe(element);
@@ -68,9 +68,11 @@ export const Reveal: React.FC<RevealProps> = ({
 
     const animation = animate(element, {
       opacity: [0, 1],
-      translateY: [18, 0],
-      duration: 800,
-      delay,
+      translateY: [12, 0],
+      duration: 380,
+      // Call sites pass generous stagger delays (up to ~500ms); compress
+      // them so the entrance feels immediate without losing the cascade.
+      delay: Math.min(Math.round(delay * 0.3), 150),
       ease: 'outQuart',
     });
 

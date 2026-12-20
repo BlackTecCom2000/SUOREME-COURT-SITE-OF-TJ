@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { GlobalBackground } from '../../components/GlobalBackground';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { AdminInput } from '../components/ui/AdminInput';
@@ -38,15 +37,15 @@ export const AdminLogin: React.FC = () => {
   return (
     <div className="min-h-[100dvh] w-full bg-transparent text-theme-text flex flex-col-reverse md:flex-row overflow-x-hidden select-none relative">
       <GlobalBackground />
-      <Link
-        to="/"
+      <a
+        href="/"
         aria-label="На главную — портал Верховного суда"
         title="На главную"
         className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 surface surface-chip inline-flex min-h-[44px] items-center gap-2 px-4 text-xs font-mono text-theme-text hover:text-theme-goldText transition-colors"
       >
         <ArrowLeft size={16} />
         На главную
-      </Link>
+      </a>
       {/* LEFT — branding panel — NO backdrop-filter here, only glass on inner emblem card */}
       <div className="relative w-full md:w-[55%] min-h-[340px] md:min-h-[100dvh] bg-transparent flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden">
         {/* Subtle Background Circuit Mesh */}

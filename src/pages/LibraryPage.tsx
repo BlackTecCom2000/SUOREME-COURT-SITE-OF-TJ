@@ -19,6 +19,7 @@ import {
   useShelfBooks,
 } from '../components/digital-court/LawBookshelf';
 import { FoliantReader } from '../components/digital-court/FoliantReader';
+import { JUDICIAL_ACTS, SAMPLE_DOCUMENTS, LEGISLATIVE_ACTS } from '../data/sudTjData';
 import { DiamondCatalog } from '../components/library/DiamondCatalog';
 import { Reveal } from '../components/Reveal';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -26,6 +27,18 @@ import './LibraryPage.css';
 
 const L = (language: string, tj: string, ru: string, en: string) =>
   language === 'tj' ? tj : language === 'en' ? en : ru;
+
+/** Catalogue dedupe key: same code from different sources collapses to one
+ *  card (DB copy with the PDF wins — it is merged first). */
+const normTitle = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[«»""]/g, ' ')
+    .replace(/республики таджикистан/g, ' ')
+    .replace(/\bрт\b/g, ' ')
+    .replace(/,?\s*часть\s*\d+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export const LibraryPage: React.FC = () => {
   const { language } = useLanguage();
@@ -74,7 +87,78 @@ export const LibraryPage: React.FC = () => {
     };
   }, []);
 
-  const all = useMemo(() => [...shelfBooks, ...acts], [shelfBooks, acts]);
+  // Static site collections (demo acts, sample forms, legislative list) —
+  // merged in so the catalog holds every document the portal already has.
+  const staticBooks = useMemo<ShelfBook[]>(() => {
+    const pick = (tj: string, ru: string) => (language === 'tj' ? tj : ru);
+    return [
+      ...LEGISLATIVE_ACTS.map((a) => ({
+        key: `leg:${a.id}`,
+        url: a.url || null,
+        urlRu: a.url || null,
+        urlTj: a.url || null,
+        urlEn: a.url || null,
+        title: { ru: a.titleRu, tj: a.titleTj, en: a.titleEn },
+        badge: a.typeRu,
+        kind: (a.type === 'constitution' ? 'constitution' : a.type === 'code' ? 'code' : 'law') as DocKind,
+        cover: a.id,
+        docLang: null,
+        meta: [
+          {
+            label: { tj: 'Навъ', ru: 'Тип', en: 'Type' },
+            value: language === 'tj' ? a.typeTj : language === 'en' ? a.typeEn : a.typeRu,
+          },
+        ],
+      })),
+      ...JUDICIAL_ACTS.map((a) => {
+        const [d, m, y] = a.date.split('.');
+        const iso = y && m && d ? `${y}-${m}-${d}` : null;
+        return {
+          key: `demo:${a.id}`,
+          url: null,
+          title: { ru: a.titleRu, tj: a.titleTj, en: a.titleRu },
+          badge: a.id,
+          kind: 'document' as DocKind,
+          docLang: null,
+          docNumber: a.id,
+          actDate: iso,
+          publishedAt: iso,
+          meta: [
+            { label: { tj: 'Коллегия', ru: 'Коллегия', en: 'Collegium' }, value: pick(a.collegiumNameTj, a.collegiumNameRu) },
+            { label: { tj: 'Статус', ru: 'Статус', en: 'Status' }, value: pick(a.statusTj, a.statusRu) },
+            { label: { tj: 'Сана', ru: 'Дата', en: 'Date' }, value: a.date },
+          ],
+        };
+      }),
+      ...SAMPLE_DOCUMENTS.map((d) => ({
+        key: `sample:${d.id}`,
+        url: null,
+        title: { ru: d.titleRu, tj: d.titleTj, en: d.titleRu },
+        badge: d.format,
+        kind: 'document' as DocKind,
+        docLang: null,
+        meta: [
+          { label: { tj: 'Гурӯҳ', ru: 'Категория', en: 'Category' }, value: pick(d.categoryTj, d.categoryRu) },
+          { label: { tj: 'Формат', ru: 'Формат', en: 'Format' }, value: d.format },
+          { label: { tj: 'Ҳаҷм', ru: 'Размер', en: 'Size' }, value: d.size },
+        ],
+      })),
+    ];
+  }, [language]);
+
+  const all = useMemo(() => {
+    const seen = new Set<string>();
+    const out: ShelfBook[] = [];
+    for (const b of [...shelfBooks, ...acts, ...staticBooks]) {
+      const urlKey = b.url ? `u:${String(b.url).toLowerCase()}` : '';
+      const titleKey = `t:${normTitle(pickTri(b.title, 'ru'))}`;
+      if ((urlKey && seen.has(urlKey)) || seen.has(titleKey)) continue;
+      if (urlKey) seen.add(urlKey);
+      seen.add(titleKey);
+      out.push(b);
+    }
+    return out;
+  }, [shelfBooks, acts, staticBooks]);
 
   const kindCounts = useMemo(() => {
     const c: Record<DocKind, number> = { constitution: 0, code: 0, law: 0, document: 0, quote: 0, other: 0 };
@@ -172,7 +256,15 @@ export const LibraryPage: React.FC = () => {
   // Pick content for current UI language — строго, не смешивать файлы до переключения
   const selectedRaw = selected ? contents[selected.key] : null;
   const selectedText: string | null = useMemo(() => {
-    if (!selectedRaw) return null;
+    if (!selectedRaw) {
+      // Static catalogue entries have no stored text: show title + meta
+      // instead of an empty reader.
+      if (!selected) return null;
+      const head = pickTri(selected.title, language);
+      const lines = (selected.meta || []).map((mm) => `${pickTri(mm.label, language)}: ${mm.value}`);
+      const body = [head, ...lines].join('\n\n');
+      return body.trim() ? body : null;
+    }
     if (typeof selectedRaw === 'string') return selectedRaw;
     const r: any = selectedRaw;
     const dl = (r.doc_lang || '').toLowerCase();
@@ -188,7 +280,7 @@ export const LibraryPage: React.FC = () => {
     if (language === 'en') return (r.content_en as string) || null;
     if (language === 'ru') return (r.content_ru as string) || (r.content as string) || null;
     return null;
-  }, [selectedRaw, language]);
+  }, [selectedRaw, language, selected]);
 
   // Pick URL for current language — строго, не показывать файл другого языка до переключения
   const selectedUrl = useMemo(() => {
@@ -387,35 +479,7 @@ export const LibraryPage: React.FC = () => {
       </Reveal>
       </header>
 
-      {/* Library stats — trust signals */}
-      <Reveal delay={300}>
-        <div className="cards-3 mt-8 max-w-full">
-          {[
-            {
-              label: language === 'tj' ? 'Санадҳо' : language === 'en' ? 'Documents' : 'Документы',
-              value: String(filtered.length),
-              accent: 'text-theme-gold',
-            },
-            {
-              label: language === 'tj' ? 'Категорияҳо' : language === 'en' ? 'Categories' : 'Категории',
-              value: String(DOC_KINDS.length),
-              accent: 'text-cyan-600 dark:text-cyan-400',
-            },
-            {
-              label: language === 'tj' ? 'Забонҳо' : language === 'en' ? 'Languages' : 'Языки',
-              value: '3',
-              accent: 'text-emerald-600 dark:text-emerald-400',
-            },
-          ].map((s) => (
-            <div key={s.label} className="surface surface-card p-6 rounded-xl border border-theme-gold/20 flex flex-col gap-2">
-              <span className={`font-mono text-3xl font-bold ${s.accent}`}>{s.value}</span>
-              <span className="font-mono text-2xs text-theme-textMuted uppercase tracking-wider">{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* Body — diamond catalog like CodePen */}
+      {/* Body — book catalog */}
       <Reveal delay={400}>
         <div className="elib-body !max-w-none !p-0">
         {/* Mobile doc picker */}
@@ -443,32 +507,32 @@ export const LibraryPage: React.FC = () => {
             <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4 md:p-6">
               <div className="max-w-[980px] mx-auto">
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <button type="button" onClick={() => setSelectedKey(null)} className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-theme-gold/30 bg-theme-gold/15 text-theme-goldText font-mono text-xs hover:bg-theme-gold hover:text-black transition-colors">
+                  <button type="button" onClick={() => setSelectedKey(null)} className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-full border border-theme-gold/50 px-4 py-2 font-mono text-xs text-theme-goldText transition-colors hover:border-theme-gold hover:bg-theme-gold hover:text-theme-onGold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold">
                     <ChevronLeft size={14} /> {L(language, 'Ба китобҳо', 'К книгам', 'Back to books')}
                   </button>
                   <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => goDoc(-1)} disabled={filtered.length < 2} className="p-2 rounded-full border border-white/10 bg-white/5 text-white hover:border-theme-gold hover:text-theme-gold disabled:opacity-30">
+                    <button type="button" onClick={() => goDoc(-1)} disabled={filtered.length < 2} className="surface-nest inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-theme-border p-2 text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText disabled:opacity-40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold">
                       <ChevronLeft size={16} />
                     </button>
-                    <span className="font-mono text-xs text-white/70 px-2">{selIdx >= 0 ? selIdx + 1 : '—'} / {filtered.length}</span>
-                    <button type="button" onClick={() => goDoc(1)} disabled={filtered.length < 2} className="p-2 rounded-full border border-white/10 bg-white/5 text-white hover:border-theme-gold hover:text-theme-gold disabled:opacity-30">
+                    <span className="surface-nest rounded-full border border-theme-border px-2.5 py-1 font-mono text-xs tabular-nums text-theme-text">{selIdx >= 0 ? selIdx + 1 : '—'} / {filtered.length}</span>
+                    <button type="button" onClick={() => goDoc(1)} disabled={filtered.length < 2} className="surface-nest inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-theme-border p-2 text-theme-text transition-colors hover:border-theme-gold hover:text-theme-goldText disabled:opacity-40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold">
                       <ChevronRight size={16} />
                     </button>
-                    <button type="button" onClick={() => setSelectedKey(null)} className="ml-2 p-2 rounded-full bg-white/10 text-white hover:bg-white/20">
+                    <button type="button" onClick={() => setSelectedKey(null)} aria-label={L(language, 'Пӯшидан', 'Закрыть', 'Close')} className="surface-nest ml-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-theme-border p-2 text-theme-text transition-colors hover:border-status-danger hover:text-status-danger focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold">
                       <span className="text-lg leading-none">×</span>
                     </button>
                   </div>
                 </div>
-                <div className="rounded-2xl overflow-hidden border border-theme-gold/20 bg-[#070a14] shadow-2xl">
-                  <div className="p-4 sm:p-5 border-b border-theme-border/30 bg-theme-surface/40">
+                <div className="surface rounded-2xl overflow-hidden border border-theme-gold/30">
+                  <div className="border-b border-theme-border bg-theme-surface p-4 sm:p-5">
                     <span className="elib-kindchip">{pickTri(DOC_KIND_LABEL[selKind], language)}</span>
-                    <h1 className="text-xl sm:text-2xl font-serif font-bold text-white mt-1">{selTitle}</h1>
+                    <h1 className="text-xl sm:text-2xl font-serif font-bold text-theme-text mt-1">{selTitle}</h1>
                     <div className="elib-docmeta mt-2">
                       <span className="elib-badge">{selected.badge || 'PDF'}</span>
-                      <span className="text-white/60">sud.tj</span>
+                      <span className="text-theme-textMuted">sud.tj</span>
                     </div>
                   </div>
-                  <div className="p-3 sm:p-4 bg-black/20">
+                  <div className="p-3 sm:p-4">
                     <FoliantReader
                       key={selected.key + '|' + language}
                       bookKey={selected.key + '|' + language}

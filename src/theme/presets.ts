@@ -28,7 +28,7 @@ const GLASS_GEOMETRY = {
 
 const TYPE = {
   fontFamily:
-    "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "'Times New Roman', Times, serif",
   headingWeight: 600,
   bodyWeight: 400,
   headingScale: 1,

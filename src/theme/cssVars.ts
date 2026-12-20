@@ -130,7 +130,7 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--theme-shadow-lg': s.large,
     '--theme-shadow-glass': s.glass,
 
-    '--theme-font-family': t.fontFamily,
+    '--theme-font-family': "'Times New Roman', Times, serif",
     '--theme-heading-weight': String(t.headingWeight),
     '--theme-body-weight': String(t.bodyWeight),
     '--theme-heading-scale': String(t.headingScale),
@@ -223,7 +223,7 @@ export const buildCssVariables = (theme: ThemeConfig): Record<string, string> =>
     '--card-shadow': s.medium,
 
     /* ── typography: aliases the token sheet and components actually read ── */
-    '--font-sans': t.fontFamily,
+    '--font-sans': "'Times New Roman', Times, serif",
     '--weight-regular': String(t.bodyWeight),
     '--weight-medium': String(Math.min(800, t.bodyWeight + 100)),
     '--weight-semibold': String(Math.min(800, Math.max(t.bodyWeight + 100, t.headingWeight))),

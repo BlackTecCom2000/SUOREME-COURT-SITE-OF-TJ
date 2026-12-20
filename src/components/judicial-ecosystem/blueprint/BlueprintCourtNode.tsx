@@ -73,7 +73,7 @@ export const BlueprintCourtNode: React.FC<BlueprintCourtNodeProps> = ({
         }
       }}
       className={`
-        relative surface surface-card min-h-[44px] p-2.5 flex items-center justify-center gap-2 cursor-pointer select-none text-center
+        relative surface surface-card min-h-[44px] ${isRegionalHeaderNode ? 'p-2.5 gap-2' : 'px-2 py-2 gap-1.5'} flex items-center justify-center cursor-pointer select-none text-center
         ${isDimmed ? 'opacity-30 grayscale' : 'opacity-100'}
         ${isSelected ? 'surface-active !border-[var(--court-gold)]' : isHighlighted ? 'border-[var(--court-gold)]/40 bg-[var(--surface-fill-hover)]' : 'hover:border-white/20'}
         ${isRegionalHeaderNode ? 'py-3' : ''}
@@ -87,7 +87,7 @@ export const BlueprintCourtNode: React.FC<BlueprintCourtNodeProps> = ({
     >
       {/* Tiny accent dot — region color as small identifier */}
       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: colorHex }} aria-hidden="true" />
-      <MapPin size={11} className="shrink-0 opacity-50" aria-hidden="true" />
+      {isRegionalHeaderNode && <MapPin size={11} className="shrink-0 opacity-50" aria-hidden="true" />}
       <div className="flex-1 min-w-0 text-center">
         <span className="font-mono text-2xs uppercase tracking-wider text-theme-textMuted block break-words leading-tight text-center">{typePrefix}</span>
         <span className={`font-medium block break-words leading-tight text-center ${isRegionalHeaderNode ? 'text-xs text-theme-text' : 'text-2xs sm:text-xs text-theme-text'}`}>
@@ -96,7 +96,7 @@ export const BlueprintCourtNode: React.FC<BlueprintCourtNodeProps> = ({
             : shortName}
         </span>
       </div>
-      <ChevronRight size={12} className="shrink-0 opacity-20 group-hover:opacity-60" aria-hidden="true" />
+      {isRegionalHeaderNode && <ChevronRight size={12} className="shrink-0 opacity-20 group-hover:opacity-60" aria-hidden="true" />}
     </div>
   );
 };

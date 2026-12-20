@@ -360,7 +360,7 @@ export const AppealCenterModal: React.FC<AppealCenterModalProps> = ({
       <div
         ref={dialogRef}
         onKeyDown={onDialogKeyDown}
-        className="my-auto flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden surface surface-premium"
+        className="appeal-center-panel my-auto flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden surface surface-premium"
       >
         <div className="flex items-center justify-between gap-3 border-b border-theme-border px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex min-w-0 flex-1 items-center justify-center gap-3">

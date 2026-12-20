@@ -5,7 +5,9 @@ import {
   MapPin,
   Phone,
   Mail,
-  ArrowUpRight,
+  Handshake,
+  Speech,
+  ScrollText,
   Calendar,
   CheckCircle2,
   ShieldCheck,
@@ -97,9 +99,9 @@ export const Section07Contacts: React.FC = () => {
     language === 'tj' ? 'Пешвои миллат' : language === 'en' ? 'Leader of the Nation' : 'Лидер нации';
 
   const presidentLinks = [
-    { url: 'https://president.tj/meetings', label: language === 'tj' ? 'Мулоқотҳо' : language === 'en' ? 'Meetings' : 'Встречи' },
-    { url: 'https://president.tj/speeches', label: language === 'tj' ? 'Суханрониҳо' : language === 'en' ? 'Speeches' : 'Выступления' },
-    { url: 'https://president.tj/missives', label: language === 'tj' ? 'Паёмҳо' : language === 'en' ? 'Missives' : 'Послания' },
+    { url: 'https://president.tj/meetings', Icon: Handshake, label: language === 'tj' ? 'Мулоқотҳо' : language === 'en' ? 'Meetings' : 'Встречи' },
+    { url: 'https://president.tj/speeches', Icon: Speech, label: language === 'tj' ? 'Суханрониҳо' : language === 'en' ? 'Speeches' : 'Выступления' },
+    { url: 'https://president.tj/missives', Icon: ScrollText, label: language === 'tj' ? 'Паёмҳо' : language === 'en' ? 'Missives' : 'Послания' },
   ];
 
   return (
@@ -116,7 +118,8 @@ export const Section07Contacts: React.FC = () => {
           <div className="surface surface-card p-3 sm:p-4">
           <div className="grid-12 items-stretch">
             <div className="lg:col-span-9 title-pod contacts-title-pod flex flex-col justify-center p-4 sm:p-6 md:p-7 text-center">
-              <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec mb-3">
+              <div className="mb-4 flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec">
+                <span aria-hidden="true" className="h-px w-10 bg-theme-gold/70" />
                 <span className="tracking-widest text-theme-textSec font-semibold">( 01 )</span>
                 <span className="text-theme-textMuted">[ 001 / 008 ]</span>
                 <span className={`w-1.5 h-1.5 rounded-full bg-status-success ml-1 ${motionOff ? '' : 'animate-pulse'}`} />
@@ -125,9 +128,9 @@ export const Section07Contacts: React.FC = () => {
                 </span>
               </div>
 
-              <h1 className="public-section-title text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight mb-3 drop-shadow-sm text-theme-text">
+              <h1 className="public-section-title text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight mb-4 text-theme-text">
                 {t('contacts.title1')}{' '}
-                <span className="italic font-light text-theme-textSec">
+                <span className="italic font-light text-theme-goldText">
                   {t('contacts.title1Italic')}
                 </span>{' '}
                 {t('contacts.title2')}
@@ -137,49 +140,62 @@ export const Section07Contacts: React.FC = () => {
                 {t('contacts.description')}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
-                <MapPin size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
-                <span className="font-mono text-[11px] uppercase tracking-wider text-theme-textMuted">
-                  {t('contacts.legalAddressLabel')}:
+              <div className="surface-nest mt-7 flex items-center justify-center gap-3 rounded-2xl border border-theme-border px-4 py-3 text-center">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                  <MapPin size={18} aria-hidden="true" />
                 </span>
-                <a
-                  href="https://yandex.com/maps/?text=734018%20Dushanbe%20Shevchenko%2055"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-sans text-sm font-medium text-theme-text underline decoration-dotted underline-offset-4 transition-colors hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
-                >
-                  {t('contacts.legalAddressValue')}
-                </a>
+                <span className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-theme-textMuted">
+                    {t('contacts.legalAddressLabel')}
+                  </span>
+                  <a
+                    href="https://yandex.com/maps/?text=734018%20Dushanbe%20Shevchenko%2055"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block font-sans text-sm font-medium text-theme-text underline decoration-dotted underline-offset-4 transition-colors hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                  >
+                    {t('contacts.legalAddressValue')}
+                  </a>
+                </span>
               </div>
 
-              {/* Quick actions: the useful part of this pod — call, write,
-                  or jump straight to the reception schedule below. */}
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              {/* Quick actions: call, write, or jump straight to the
+                  reception schedule — three equal contact tiles. */}
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 <a
                   href="tel:+992372331415"
-                  className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold text-theme-text transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                  className="surface-nest group flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-theme-border p-4 text-center transition-colors hover:border-theme-gold/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
                 >
-                  <Phone size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
-                  <span>{language === 'tj' ? 'Занг занед' : language === 'en' ? 'Call' : 'Позвонить'}</span>
-                  <span className="font-mono text-theme-textMuted">+992 (37) 233-14-15</span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                    <Phone size={17} aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold text-theme-text">{language === 'tj' ? 'Занг занед' : language === 'en' ? 'Call' : 'Позвонить'}</span>
+                  <span className="font-mono text-xs tabular-nums text-theme-textMuted">+992 (37) 233-14-15</span>
                 </a>
                 <a
                   href="mailto:info@sud.tj"
-                  className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold text-theme-text transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                  className="surface-nest group flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-theme-border p-4 text-center transition-colors hover:border-theme-gold/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
                 >
-                  <Mail size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
-                  <span>{language === 'tj' ? 'Навиштан' : language === 'en' ? 'Write to us' : 'Написать нам'}</span>
-                  <span className="font-mono text-theme-textMuted">info@sud.tj</span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                    <Mail size={17} aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold text-theme-text">{language === 'tj' ? 'Навиштан' : language === 'en' ? 'Write to us' : 'Написать нам'}</span>
+                  <span className="font-mono text-xs tabular-nums text-theme-textMuted">info@sud.tj</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setReceptionOpen(true)}
                   aria-haspopup="dialog"
-                  className="surface-nest inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold text-theme-text transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
+                  className="surface-nest group flex min-h-[44px] flex-col items-center gap-2 rounded-2xl border border-theme-border p-4 text-center transition-colors hover:border-theme-gold/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-gold"
                 >
-                  <Calendar size={15} className="shrink-0 text-theme-gold" aria-hidden="true" />
-                  <span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                    <Calendar size={17} aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold text-theme-text">
                     {language === 'tj' ? 'Ҷадвали қабул' : language === 'en' ? 'Reception hours' : 'График приёма'}
+                  </span>
+                  <span className="text-xs text-theme-textMuted">
+                    {language === 'tj' ? 'Бо сабти пешакӣ' : language === 'en' ? 'By appointment' : 'По предварительной записи'}
                   </span>
                 </button>
               </div>
@@ -190,7 +206,7 @@ export const Section07Contacts: React.FC = () => {
                 The portrait is always shown whole: the frame follows the
                 image's own 1712:2048 ratio instead of cropping it. */}
             <div className="mx-auto flex w-full max-w-[320px] lg:col-span-3 lg:mx-0 lg:max-w-none">
-              <div className="flex w-full flex-col overflow-hidden rounded-2xl surface">
+              <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-theme-border surface">
                 <a
                   href={PRESIDENT_MESSAGE.url}
                   target="_blank"
@@ -215,21 +231,23 @@ export const Section07Contacts: React.FC = () => {
                     {leaderLabel}
                   </span>
                 </a>
-                <div className="px-3 py-3 text-center">
-                  <p className="text-center text-xs font-semibold text-theme-text sm:text-sm leading-snug">
+                <div className="px-4 py-4 text-center">
+                  <p className="text-center font-serif text-base font-semibold text-theme-text leading-snug">
                     {presidentLabel}
                   </p>
-                  <div className="mt-2 grid grid-cols-3 gap-2">
+                  <div className="mt-3 grid grid-cols-3 gap-2">
                     {presidentLinks.map((link) => (
                       <a
                         key={link.url}
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/link flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-lg border border-theme-border px-1 py-1 text-center font-mono text-2xs uppercase tracking-wider text-theme-textSec outline-none transition-colors hover:border-theme-borderHover hover:text-theme-text focus-visible:ring-2 focus-visible:ring-theme-gold/70"
+                        className="president-link group/link flex min-h-[52px] flex-col items-center justify-center gap-1.5 rounded-xl border border-theme-border px-1 py-2 text-center text-theme-textSec outline-none transition-colors hover:border-theme-gold/50 hover:text-theme-goldText focus-visible:ring-2 focus-visible:ring-theme-gold/70"
                       >
-                        <span className="leading-tight">{link.label}</span>
-                        <ArrowUpRight size={10} className="shrink-0 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                        <span className="president-link-icon grid h-9 w-9 place-items-center rounded-full border border-theme-gold/30 bg-theme-gold/10 text-theme-goldText">
+                          <link.Icon size={17} aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] font-medium leading-tight text-theme-text">{link.label}</span>
                       </a>
                     ))}
                   </div>
