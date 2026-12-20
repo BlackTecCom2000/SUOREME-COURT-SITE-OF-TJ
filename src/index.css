@@ -2951,8 +2951,7 @@ body,
    =================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   .slide-3d-stage * {
-    transition: transform 500ms ease-out, opacity 500ms ease-out,
-      background-color 300ms ease, border-color 300ms ease, color 300ms ease !important;
+    transition: transform 500ms ease-out, opacity 500ms ease-out !important;
   }
 }
 
@@ -3059,9 +3058,6 @@ body,
    the pre-neumorphism design (the court-site look of v2.128.13): opaque
    solid surfaces, pure black/white field, effects off except slider. */
 
-/* v2.128.10: off-screen sections are not laid out or painted until the
-   scroll approaches them — the compositor only pays for visible work. */
-main section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
-}
+/* v2.128.10 content-visibility removed (user report: heavy scroll).
+   Sections now paint upfront; scrolling stays compositor-only. Lazy
+   images still defer decoding, so initial load stays acceptable. */
