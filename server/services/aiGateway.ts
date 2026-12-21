@@ -147,7 +147,7 @@ class OpenAIProvider implements LLMProvider {
 class OllamaProvider implements LLMProvider {
   name = 'ollama';
   private baseUrl = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
-  private chatModel = process.env.OLLAMA_CHAT_MODEL || 'qwen2.5:3b';
+  private chatModel = process.env.OLLAMA_CHAT_MODEL || 'qwen2.5:14b-instruct';
   private embedModel = process.env.OLLAMA_EMBED_MODEL || 'nomic-embed-text';
   // When the provider runs in the Cloudflare Worker, the PC model is reached
   // through the tunnelled local proxy, which requires this bearer token.
