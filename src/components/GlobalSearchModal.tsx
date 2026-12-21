@@ -124,12 +124,13 @@ export const GlobalSearchModal: React.FC<{ isOpen: boolean; onClose: () => void 
       role="dialog"
       aria-modal="true"
       aria-label={L('Ҷустуҷӯ', 'Поиск', 'Search')}
-      className="fixed inset-0 z-[80] flex items-start justify-center p-3 sm:p-6 pt-[10vh] bg-black/70 backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-[80] flex items-start justify-center px-3 pb-3 sm:px-6 sm:pb-6 bg-black/70 backdrop-blur-md"
+      style={{ top: 'calc(var(--nav-offset, 88px) + 2px)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl surface surface-premium border-theme-gold/25 shadow-2xl overflow-hidden">
+      <div className="search-modal-panel w-full max-w-2xl surface surface-premium border-theme-gold/25 shadow-2xl overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-theme-border">
           <Search size={16} className="text-theme-gold shrink-0" />
           <input

@@ -115,7 +115,7 @@ export const Section07Contacts: React.FC = () => {
         {/* Section header and the President share one row: the head of state
             sits beside the contacts card here, not two sections further down. */}
         <Reveal delay={100}>
-          <div className="surface surface-card p-3 sm:p-4">
+          <div className="glass-edge surface surface-card p-3 sm:p-4">
           <div className="grid-12 items-stretch">
             <div className="lg:col-span-9 title-pod contacts-title-pod flex flex-col justify-center p-4 sm:p-6 md:p-7 text-center">
               <div className="mb-4 flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-theme-textSec">

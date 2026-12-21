@@ -33,6 +33,16 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <LanguageProvider>
         <A11yProvider>
+        {/* Glass edge refraction: SVG displacement filter applied to the
+            masked rim pseudo-elements of floating panels (index.css). */}
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+          <defs>
+            <filter id="glass-edge-distort" x="-25%" y="-25%" width="150%" height="150%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="11" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
         {/* Intro splash: one short local clip per tab session, over the page. */}
         <IntroSplash />
         <Routes>
